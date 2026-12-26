@@ -516,6 +516,13 @@
       "outcome": "The six completed classic shifts and one touch shift passed all 420 checkpoints on the corrected HTML. The independent release gate verified the short courses, daily calendar, models, media digest, engine, effects and clean rebuild. Paired and unstepped software performance recorded.",
       "next": "Push the exact staged tree without force, watch deployment and compare the HTTPS body to this build.",
       "utc": "2026-12-26T22:38:54.230928+00:00"
+    },
+    {
+      "phase": "2.1",
+      "batch": "34 · Published",
+      "outcome": "The main and gh-pages workflows passed. The public HTTP 200 response matched the verified HTML. Chromium touch emulation passed all seven live checks including recruitment, pause, resume and launching Sky Escape.",
+      "next": "Measure sustained frame rate and thermal behavior on physical Android and iOS devices. The landscape SwiftShader trial regressed despite lower draw calls.",
+      "utc": "2026-12-26T22:42:07.000Z"
     }
   ],
   "priorWork": "The original 200 models and the tested parkour rules carry forward. Model factory IDs are stable across changes to the game title.",
@@ -537,7 +544,14 @@
     "source": "gh-pages",
     "workflow": ".github/workflows/deploy.yml",
     "url": "https://luminarylabs-publish.github.io/Skydash-A-Runners-Adventure-Across-The-City/",
-    "deploymentStatus": "Awaiting 2.1 validation"
+    "deployedSha256": "10990d3d702d647dec4d4d969b1a8a2ef994ba93678ec251e6ea92e1deb3072d",
+    "gameCommit": "dd8236ae35ee2e9e206baf933aa8eeaab5fb677e",
+    "pagesCommit": "a0ff07842f4ddd704a2a1d9834e64eb257f380d6",
+    "workflowRun": "https://github.com/LuminaryLabs-Publish/Skydash-A-Runners-Adventure-Across-The-City/actions/runs/52019451672",
+    "pagesRun": "https://github.com/LuminaryLabs-Publish/Skydash-A-Runners-Adventure-Across-The-City/actions/runs/52019523781",
+    "workflowStatus": "success",
+    "deploymentStatus": "success",
+    "liveStatus": 200
   },
   "previousDeployment": {
     "source": "gh-pages",
@@ -610,7 +624,7 @@
       "cityElements": 650
     },
     "testLimit": "Automated replay and visual inspection in the cloud. Physical phone performance and human playtesting remain unverified.",
-    "status": "Sandbox checks complete",
+    "status": "Published and verified over HTTPS",
     "initialProfile": {
       "build": "86a24a5c365da88cf23ea75495f6b8033e86fc7f7eb6518f7dd2e2d13b89f32b",
       "baseline": "175d367c016b747d5cc4982f80eeb138c39e1f185794fd68d677f2321805f1cd",
@@ -721,8 +735,8 @@
           },
           "calls": {
             "before": 148.2,
-            "after": 129.0,
-            "changePercent": -13.0
+            "after": 129,
+            "changePercent": -13
           },
           "triangles": {
             "before": 72591,
@@ -835,7 +849,8 @@
       "proof/v21/performance.json",
       "proof/mobile/touch-shift.json",
       "proof/rebuild.json",
-      "proof/perf.json"
+      "proof/perf.json",
+      "proof/mobile/live.json"
     ]
   }
 }

@@ -22,7 +22,7 @@ A win earns bronze. Silver requires at least 1.5 times the rescue quota. Gold re
 
 ## Performance evidence
 
-The [paired measurements](proof/v21/performance.json) used Chromium 143 with software SwiftShader in the sandbox. Each trial followed 32 identical input frames at DPR 1, with a synchronous pixel read per rendered frame. The [baseline](proof/mobile/currentBefore.json) came from main at `4412a6e`. The [candidate](proof/mobile/currentAfter.json) matched the HUD sequence and buffer sizes. These short measurements include readback cost and are sensitive to host load.
+The [paired measurements](proof/v21/performance.json) used Chromium 143 with software SwiftShader in the sandbox. Each trial followed 32 identical input frames at DPR 1, with a synchronous pixel read per rendered frame. The [baseline](proof/mobile/currentBefore.json) came from main at `4412a6e`. The [candidate](proof/mobile/currentAfter.json) matched the HUD sequence and buffer sizes. These short measurements include readback cost and are sensitive to host load. Landscape draw calls fell 37.6%, but the slowest frames cost more. The 95th percentile rose from 772.0 to 910.4 ms, and average landscape FPS fell 8.5%.
 
 | View | Before FPS | After FPS | Draw calls before → after | Triangles before → after |
 | --- | ---: | ---: | ---: | ---: |
@@ -66,6 +66,10 @@ The six automated shifts covered 360 HUD checkpoints, 1,056 deliveries and 8,762
 - [Three nested producers](kit/Express.nexus) produce [18 roofs, 366 daily routes, 20 runner choices and 650 city entries](kit/express-receipt.json). City entries include vehicles and atmospheric particles. The existing editable library has 310 GLBs. [Blender reopened all 310](proof/portable.json) and checked 496 mapped parts.
 - [Short-mode tests](proof/v21/tests.json) run all five abilities at three tick intervals per mode. [Calendar replay](proof/v21/calendar.json) completed every daily seed with Air Dash, 46–50 deliveries and no leader crashes. These are automated runs.
 - [24 browser checks](proof/browser.json), [30 menu checks](proof/menus.json), [29 interface checks](proof/ui.json) and [26 mobile checks](proof/mobile/checks.json) cover controls, accessibility, settings, resize, lifecycle and recovery. Tests include deliberately missing assets, storage denial and loss of the graphics context. [Fallback checks](proof/v21/fallback.json) withhold the optional multi-draw extension. A touch player can scroll the compact menu, toggle the ghost, start the escape and recruit with the virtual stick.
+
+## Published build
+
+The [game commit](https://github.com/LuminaryLabs-Publish/Skydash-A-Runners-Adventure-Across-The-City/commit/dd8236ae35ee2e9e206baf933aa8eeaab5fb677e) passed [GitHub verification and publishing](https://github.com/LuminaryLabs-Publish/Skydash-A-Runners-Adventure-Across-The-City/actions/runs/52019451672) and [Pages deployment](https://github.com/LuminaryLabs-Publish/Skydash-A-Runners-Adventure-Across-The-City/actions/runs/52019523781). The [public response](proof/mobile/live.json) returned HTTP 200 and matched the local standalone SHA-256 `10990d3d702d647dec4d4d969b1a8a2ef994ba93678ec251e6ea92e1deb3072d`. The HTTPS client handed the verified response to Chromium at the public origin for touch emulation. The smoke test checked preview, entry, steering, recruitment, pause, resume and launching Sky Escape.
 
 ## Reproduce the checks
 
