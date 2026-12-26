@@ -8,7 +8,7 @@ Lead a line of runners across the city. Everyone behind you repeats your turns, 
 
 [Open Skydash on GitHub Pages](https://luminarylabs-publish.github.io/Skydash-A-Runners-Adventure-Across-The-City/) · [Mobile test results](MOBILE.md) · [Deployment history](https://github.com/LuminaryLabs-Publish/Skydash-A-Runners-Adventure-Across-The-City/actions/workflows/deploy.yml)
 
-Download the repository ZIP, extract it and open **index.html** in a current browser with WebGL 2 and gzip DecompressionStream support. The HTML contains the entire game, 200 original world and character models, 30 original 3D interface icons, both fonts and the audio effects. You can also download just [index.html](index.html) with GitHub’s Download raw file control.
+For offline play, download the repository ZIP, extract it and open **index.html** in a current browser with WebGL 2 and gzip DecompressionStream support. The HTML contains the entire game, 200 original world and character models, 30 original 3D interface icons, both fonts and the audio effects. You can also download just [index.html](index.html) with GitHub’s Download raw file control.
 
 Start with **Settings → Video → Graphics → Auto**. If your device gets warm, select Low and turn off dynamic shadows. High fixes the resolution and keeps the original runner geometry. Use a hardware-accelerated browser.
 
@@ -114,6 +114,7 @@ blender -b Skydash-Kit.blend -t 4 --python-exit-code 1 -P catalog.py -- --check
 blender -b --factory-startup -t 4 --python-exit-code 1 -P catalog.py -- --icons
 blender -b Skydash-Icons.blend -t 4 --python-exit-code 1 -P catalog.py -- --icons --check
 cd ..
+blender -b --factory-startup -t 3 --python-exit-code 1 -P kit/mobile.py
 npm run build
 npm test
 ```
@@ -134,7 +135,7 @@ Keep the exports under `media/portable`. The app imports the original factory ou
 
 ### Browser checks
 
-The browser scripts require Python 3, Playwright, Pillow, NumPy and a local Chromium executable specified by the CHROMIUM environment variable. They launch an isolated headless software renderer. Use the local game only. The recording tools additionally use FFmpeg and ffprobe with H.264, AAC and drawtext.
+The browser scripts require Python 3, Playwright, Pillow, NumPy and a local Chromium executable specified by the CHROMIUM environment variable. Run `npm test` first to generate the routes used by the browser checks. The commands below use the local build in headless Chromium.
 
 ```sh
 python3 -m pip install playwright pillow numpy
@@ -143,11 +144,16 @@ npm run test:browser
 python3 tests/plates.py
 python3 tests/record.py verify
 python3 tests/touch-shift.py
-python3 tests/showcase.py
 npm run test:perf
 ```
 
-`verify` plays six complete shifts on one save through keyboard input on a touch-capable landscape viewport. `touch-shift.py` steers with the stick and buttons through a full portrait run and restart using Chromium touch events. The additional Double Jump shift earns enough XP to reach every unlock without editing the save. `showcase.py` exports a 60-second video of the interface, one complete shift and a restart. The first four seconds on the course run at normal speed. The remaining 296 seconds play at 7.4×, with a selection of the gameplay sound effects timed to the action.
+`verify` plays six complete shifts on one save through keyboard input on a touch-capable landscape viewport. `touch-shift.py` steers with the stick and buttons through a full portrait run and restart using Chromium touch events. The additional Double Jump shift earns enough XP to reach every unlock without editing the save.
+
+To check the published game separately, run `python3 tests/live.py`. It compares the HTTPS response with the local build before testing the touch controls.
+
+### Optional recordings
+
+Install FFmpeg and ffprobe with H.264, AAC and drawtext support. Run `python3 tests/showcase.py` for the short showcase. The script exports a 60-second video of the interface, one complete shift and a restart. The first four seconds on the course run at normal speed. The remaining 296 seconds play at 7.4×, with a selection of the gameplay sound effects timed to the action.
 
 To generate the longer recordings and the course contact sheets, use the following optional commands.
 
@@ -159,7 +165,7 @@ python3 tests/atlas.py
 python3 tests/movies.py reel full
 ```
 
-The route and recording tests drive keyboard events against a controlled clock. The menu test includes the unskipped entrance. The graphics sampler uses a separate depth-tested model ID pass to locate visible pixels in the original gameplay images. Performance sampling uses real animation frames. The two recordings use stereo effects mixed from the same input timeline and Web Audio source. These are automated checks. Physical devices and human playtesting require separate evaluation.
+The landscape route and recording tests drive keyboard events against a controlled clock. The menu test includes the unskipped entrance. The graphics sampler uses a separate depth-tested model ID pass to locate visible pixels in the original gameplay images. Performance sampling uses real animation frames. The two recordings use stereo effects mixed from the same input timeline and Web Audio source. These are automated checks. Physical devices and human playtesting require separate evaluation.
 
 ## Publishing
 

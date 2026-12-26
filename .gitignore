@@ -1,21 +1,35 @@
+# Local dependencies and temporary files
 node_modules/
 *.blend1
 __pycache__/
 *.pyc
 *.log
 .DS_Store
+
+# Generated models and intermediate renders
 media/
 kit/models/
 kit/receipt-*.json
 renders/*-alpha.png
+
+# Local exports
 Skydash-*.mp4
 Skydash-Source.zip
 Skydash-Game-and-Models.zip
-verification/
+Skydash-Mobile.zip
 Skydash-Audit.html
 SHA256SUMS
+verification/
+
+# Intermediate test output. Keep the release screenshots and audit JSON tracked.
 proof/audit-preview.jpg
 proof/routes.json
 proof/browser-core.json
-Skydash-Mobile.zip
-
+proof/result-*.jpg
+proof/mobile/live-menu.jpg
+proof/mobile/live-play.jpg
+proof/mobile/touch-0.jpg
+proof/mobile/touch-60.jpg
+proof/mobile/touch-240.jpg
+proof/mobile/before[23]-*.jpg
+proof/mobile/after[23]-*.jpg
