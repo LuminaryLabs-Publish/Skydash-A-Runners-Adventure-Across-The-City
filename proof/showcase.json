@@ -1,0 +1,57 @@
+{
+  "build": "ac0c11907ce1a1fb12e8b5cec1cb84bf685a9c7e5724a34d1be46d9d199d5f58",
+  "sourceFrames": 720,
+  "frameRate": 12,
+  "seconds": 60,
+  "checks": 60,
+  "result": {
+    "kit": "Air dash",
+    "ticks": 18000,
+    "safe": 229,
+    "crashes": 1,
+    "score": 81525,
+    "xp": 1360,
+    "best": 9,
+    "combo": 156,
+    "mode": "win",
+    "jumps": 109,
+    "wallRuns": 23,
+    "kicks": 20,
+    "slides": 27,
+    "vaults": 13,
+    "gaps": 60,
+    "near": 8,
+    "uses": 30,
+    "deliveries": 33,
+    "shortcuts": 3,
+    "moving": 1,
+    "collapses": 0,
+    "blasts": 0
+  },
+  "restart": true,
+  "cues": 83,
+  "streams": [
+    {
+      "codec_name": "h264",
+      "width": 896,
+      "height": 504,
+      "duration": "60.000000",
+      "nb_frames": "1440",
+      "side_data_list": [
+        {}
+      ]
+    },
+    {
+      "codec_name": "aac",
+      "channels": 2,
+      "duration": "60.000000",
+      "nb_frames": "1876"
+    }
+  ],
+  "timeline": [
+    "0\u201312 menu and entrance",
+    "12\u201316 first four seconds",
+    "16\u201356 rest of shift at 7.4x",
+    "56\u201360 results and restart"
+  ]
+}

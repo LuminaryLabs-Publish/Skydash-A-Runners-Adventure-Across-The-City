@@ -4,11 +4,11 @@ from PIL import Image,ImageFont,ImageDraw,ImageFilter
 family=sys.argv[1]
 items=json.load(open('factories/'+family+'.nexus'))['recipes']
 t=Image.open('../renders/'+family+'-alpha.png').convert('RGBA')
-w,h=t.size;cols={'crew':5,'city':10,'roofs':8,'course':6,'props':7,'motion':5}[family];step=w//cols
+w,h=t.size;cols={'navigation':5,'powers':5,'preferences':5,'crew':5,'city':10,'roofs':8,'course':6,'props':7,'motion':5}[family];step=w//cols
 f='/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf'
 img=Image.new('RGBA',(w,h+100),'#101b32');d=ImageDraw.Draw(img)
-d.text((24,24),'SKYDASH   /   CITY KIT',font=ImageFont.truetype(f,32),fill='#cbff4d')
-d.text((w-22,34),{'crew':'01    CREW + GEAR','city':'02    ARCHITECTURE','roofs':'03    ROOFS','course':'04    PARKOUR','props':'05    CITY LIFE','motion':'06    MOVING PARTS'}[family]+'     /     '+str(len(items))+' GLB',font=ImageFont.truetype(f,19),anchor='ra',fill='white')
+d.text((24,24),'SKYDASH   /   CITY KIT' if family not in ['navigation','powers','preferences'] else 'SKYDASH   /   FLOATING ICONS',font=ImageFont.truetype(f,32),fill='#cbff4d')
+d.text((w-22,34),{'navigation':'01    NAVIGATION','powers':'02    RUNNER TOOLS','preferences':'03    SETTINGS','crew':'01    CREW + GEAR','city':'02    ARCHITECTURE','roofs':'03    ROOFS','course':'04    PARKOUR','props':'05    CITY LIFE','motion':'06    MOVING PARTS'}[family]+'     /     '+str(len(items))+' GLB',font=ImageFont.truetype(f,19),anchor='ra',fill='white')
 for i,m in enumerate(items):
  x=i%cols*step;y=i//cols*step+82
  d.rounded_rectangle([x+6,y+6,x+step-6,y+step-6],radius=13,fill=['#c3e5f4','#ffdfbe','#f4c5bb','#bbefe0'][(i//cols+i)%4])
@@ -18,4 +18,5 @@ a=t.getchannel('A')
 shadow=Image.new('RGBA',t.size,'#1f2039');shadow.putalpha(a.filter(ImageFilter.GaussianBlur(6)).point(lambda x:int(x*.18)))
 img.alpha_composite(shadow,(5,81));img.alpha_composite(t,(0,75))
 img.convert('RGB').save('../renders/'+family+'.jpg',quality=93)
+
 

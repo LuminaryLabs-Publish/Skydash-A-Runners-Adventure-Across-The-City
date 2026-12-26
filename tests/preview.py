@@ -9,8 +9,8 @@ def browser(pw):
  if not os.environ.get('CHROMIUM') and staged.is_file() and hashlib.sha256(staged.read_bytes()).hexdigest()=='59bcdf9126d2aa9598d1904da665558547f1d843d4dba933ca1fe3ebf840f2e6':
   exe=str(staged)
  return pw.chromium.launch(executable_path=exe,headless=True,args=['--disable-dev-shm-usage','--enable-unsafe-swiftshader','--use-angle=swiftshader','--ignore-gpu-blocklist'])
-def openpage(b,step=True,width=1280,height=720):
- p=b.new_page(viewport={'width':width,'height':height},device_scale_factor=1)
+def openpage(b,step=True,width=1280,height=720,touch=False):
+ p=b.new_page(viewport={'width':width,'height':height},device_scale_factor=1,has_touch=touch)
  p.on("pageerror",lambda e:print('PAGE ERROR',str(e)[:420],flush=True))
  p.on("console",lambda msg: print(msg.type,msg.text[:200],flush=True) if msg.type=='error' else None)
  if step:
@@ -22,7 +22,7 @@ def openpage(b,step=True,width=1280,height=720):
  if step:p.evaluate("step(0)")
  return p
 def shot(p,name):
- p.evaluate("document.getAnimations().forEach(a=>a.finish())");p.screenshot(path='proof/'+name+'.jpg',type='jpeg',quality=91)
+ p.evaluate("document.getAnimations().forEach(a=>a.finish());if(window.step)step(0)");p.screenshot(path='proof/'+name+'.jpg',type='jpeg',quality=91)
  print(name,p.locator('body').inner_text()[:175].replace('\n',' '),flush=True)
 if __name__=='__main__':
  with sync_playwright() as pw:

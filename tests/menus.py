@@ -61,7 +61,7 @@ with sync_playwright() as pw:
   resize(w,h)
   if w==390:shot(p,'phone-title')
   p.evaluate("document.getAnimations().forEach(a=>a.finish())")
-  inside=p.evaluate("""()=>[...document.querySelectorAll('.home button,.home h1,.home .subtitle')].every(v=>{let r=v.getBoundingClientRect();return r.top>=-1&&r.bottom<=innerHeight+1&&r.left>=-1&&r.right<=innerWidth+1&&v.scrollWidth<=v.clientWidth+2})""")
+  inside=p.evaluate("""()=>[...document.querySelectorAll('.home .station .tag,.home .station .glyph,.home h1,.home .tagline,.home .track,.home .load')].every(v=>{let r=v.getBoundingClientRect();return r.top>=-1&&r.bottom<=innerHeight+1&&r.left>=-1&&r.right<=innerWidth+1&&r.width>0&&r.height>0})""")
   ok(inside,f'Menu controls fit {w} × {h}')
   click('settings');click('tab2');p.evaluate("document.getAnimations().forEach(a=>a.finish())")
   if w==390:shot(p,'phone-options')

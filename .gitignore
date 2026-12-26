@@ -10,6 +10,8 @@ kit/receipt-*.json
 renders/*-alpha.png
 Skydash-*.mp4
 Skydash-Source.zip
+Skydash-Game-and-Models.zip
+verification/
 Skydash-Audit.html
 SHA256SUMS
 proof/audit-preview.jpg

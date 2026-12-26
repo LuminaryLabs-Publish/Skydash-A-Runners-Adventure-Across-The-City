@@ -1,0 +1,101 @@
+{
+  "build": "ac0c11907ce1a1fb12e8b5cec1cb84bf685a9c7e5724a34d1be46d9d199d5f58",
+  "models": 230,
+  "icons": 30,
+  "coatedMeshes": 410,
+  "invertedHulls": 410,
+  "counts": {
+    "weave": 180,
+    "enamel": 69,
+    "steel": 106,
+    "stone": 45,
+    "tread": 10
+  },
+  "distinctChannelValues": {
+    "weave": {
+      "map": [
+        49,
+        49,
+        49
+      ],
+      "normalMap": [
+        36,
+        35,
+        6
+      ],
+      "mask": [
+        15,
+        5,
+        1
+      ]
+    },
+    "enamel": {
+      "map": [
+        26,
+        26,
+        26
+      ],
+      "normalMap": [
+        34,
+        33,
+        2
+      ],
+      "mask": [
+        12,
+        57,
+        1
+      ]
+    },
+    "steel": {
+      "map": [
+        100,
+        100,
+        100
+      ],
+      "normalMap": [
+        27,
+        39,
+        8
+      ],
+      "mask": [
+        12,
+        60,
+        2
+      ]
+    },
+    "stone": {
+      "map": [
+        81,
+        81,
+        81
+      ],
+      "normalMap": [
+        79,
+        84,
+        16
+      ],
+      "mask": [
+        17,
+        42,
+        1
+      ]
+    },
+    "tread": {
+      "map": [
+        33,
+        33,
+        33
+      ],
+      "normalMap": [
+        24,
+        20,
+        7
+      ],
+      "mask": [
+        6,
+        2,
+        1
+      ]
+    }
+  }
+}

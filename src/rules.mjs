@@ -56,7 +56,7 @@ export function pause(s){
  if(s.mode==='pause')s.mode='play'
  else if(s.mode==='play'&&s.lease>0)s.mode='pause'
 }
-const emit=(s,k,x=s.x)=>s.events.push({k,x,z:s.z,y:s.y,at:s.active/60,stage:zone(s),pan:Math.max(-1,Math.min(1,x/7)),combo:s.combo})
+const emit=(s,k,x=s.x,impact=0)=>s.events.push({k,x,impact,z:s.z,y:s.y,at:s.active/60,stage:zone(s),pan:Math.max(-1,Math.min(1,x/7)),combo:s.combo})
 function popup(s,msg,ttl=47){s.notice=msg;s.ttl=ttl}
 function award(s,key,xp,near=false){
  if(s.rewarded.has(key))return
@@ -154,7 +154,7 @@ function step(s,input){
   const w=.5-.5*Math.cos(Math.PI*t)
   s.z=a.z-6+12*w;s.y=a.start+3.8*Math.sin(Math.PI*t)+(ground(a.z+6)-a.start)*t
   s.x=a.x;s.vz=8.7;s.vx=0;s.vy=0;s.angle=Math.PI
-  if(t>=1){s.rope=null;s.land=9;emit(s,'land')}
+  if(t>=1){s.rope=null;s.land=9;emit(s,'land',s.x,.65)}
  }else{
   if(s.wall){s.vz=Math.max(s.vz,10.8+zone(s)*.32);s.vx=0}
   s.z=Math.max(.52,s.z+s.vz/60);s.x+=s.vx/60
@@ -176,7 +176,7 @@ function step(s,input){
    }
   }else if(s.vy!==0||wasAir||wasWall||s.dash){
    if(!s.dash){s.vy-=18.6/60;s.y+=s.vy/60}
-   if(s.y<=floor&&s.vy<=0){s.y=floor;s.vy=0;s.land=11;if(wasAir)emit(s,'land')}
+   if(s.y<=floor&&s.vy<=0){const descending=Math.abs(s.vy);s.y=floor;s.vy=0;s.land=11;if(wasAir)emit(s,'land',s.x,Math.min(1,descending/12))}
   }else s.y=floor
  }
  s.h=Math.max(0,s.y-floor)
@@ -250,4 +250,5 @@ export function advance(s,seconds,input){
   }
  }
 }
+
 

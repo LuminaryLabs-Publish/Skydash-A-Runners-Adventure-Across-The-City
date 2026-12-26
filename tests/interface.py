@@ -1,0 +1,95 @@
+"""Drive pointer, keyboard, game inputs and emulated touch on the shipped document."""
+from preview import *
+from record import act,digest
+import json
+checks=[];errors=[];seen=set();peaks={}
+def good(v,n):
+ if not v:raise AssertionError(n)
+ checks.append(n);print('PASS',n,flush=True)
+def tick(ms=0):p.evaluate("n=>step(n)",ms)
+def settle():
+ p.evaluate("document.getAnimations().forEach(a=>a.finish());step(0)")
+def click(s):
+ p.evaluate("s=>document.querySelector('[data-action='+s+']').click()",s)
+ settle()
+def point(css):
+ a=p.locator(css).first.bounding_box()
+ return (a['x']+a['width']/2,a['y']+a['height']/2)
+def over(css):
+ p.mouse.move(*point(css))
+def lift():return float(p.evaluate("floating.dataset.lift"))
+def page():return p.evaluate("document.body.dataset.page")
+def impact():return float(p.evaluate("view.dataset.impact"))
+def seen_here():seen.update(p.evaluate("floating.dataset.drawn.split(',')"))
+def get_ready():
+ p.on("pageerror",lambda e:errors.append(str(e)))
+ p.on('console',lambda msg:errors.append(msg.text[:160]) if msg.type=='error' else None)
+ tick(250);settle()
+def kick():
+ p.keyboard.down('w');p.keyboard.down('d');tick(500);p.keyboard.press('Space');tick(811)
+ p.keyboard.up('d');before=impact();p.keyboard.press('Space');tick(27)
+ after=impact();p.keyboard.up('w');tick(218);end=impact()
+ return [before,after,end]
+with sync_playwright() as pw:
+ b=browser(pw)
+ p=openpage(b,True,960,640);get_ready()
+ good(page()=='title' and p.evaluate("floating.dataset.projection==='orthographic'&&document.querySelectorAll('.station .glyph').length===5"),'Orthographic canvas and five rooftop actions')
+ for s in ['play','records','settings','locker','guide']:
+  css='.s-'+s
+  over(css);tick(16);v=lift()
+  for _ in range(3):tick(85)
+  settle()
+  tip=p.locator('#tooltip').bounding_box()
+  good(0<v<.9 and lift()>.95 and tip and tip['x']>=0 and tip['y']>=0 and tip['x']+tip['width']<=960 and tip['y']+tip['height']<=640 and p.evaluate("document.querySelector('.station.lit').getAttribute('aria-description')===tooltip.lastElementChild.textContent"),'Eased hover, readable hint and matching accessible description for '+s)
+  p.mouse.move(2,2);tick(270);good(p.locator('#tooltip').is_hidden(),'Leaving '+s+' dismisses the hint')
+ p.keyboard.press('ArrowRight');tick(25);p.keyboard.press('ArrowLeft');tick(130)
+ good(p.evaluate("document.activeElement.dataset.action")== 'locker' and p.locator('#tooltip').is_visible(),'Arrow navigation highlights the focused rooftop')
+ p.keyboard.press('Enter');settle()
+ good(page()=='locker','Enter activates the focused ability roof')
+ over('[data-action=kit2]');tick(120)
+ good('1,500 XP' in p.locator('#tooltip').inner_text() and p.locator('[data-action=kit2]').is_disabled(),'Locked abilities preview their unlock requirement')
+ p.keyboard.press('Escape');settle()
+ p.mouse.click(*point('.s-records .tag'));settle()
+ good(page()=='records','Pointer click on the caption opens Records')
+ click('title');click('guide');click('title');click('settings')
+ for k in ['tab1','tab2','buttons','tab3','back']:click(k)
+ p.mouse.click(*point('.s-play'));settle()
+ good(page()=='arrival','Pointer click on the floating shoe starts the entrance')
+ tick(1120);peaks['entrance']=impact()
+ good(peaks['entrance']>.9,'Entrance landing produces an outline peak')
+ click('skip');peaks['kick']=kick()
+ v0,v1,v2=peaks['kick']
+ print('Kick',peaks,flush=True)
+ good(v0<.15 and v1>.42 and v2<v1*.25,'Wall kick expands outlines and the impulse decays')
+ click('pause');click('title')
+ good(page()=='confirm','Exit confirmation is reachable mid-run')
+ click('accept');click('settings');click('tab3');click('reduced');click('back')
+ p.mouse.move(2,2);tick(30);over('.s-play');tick(16)
+ good(lift()==1 and not p.evaluate("document.getAnimations().some(a=>a.playState==='running')"),'Reduced motion removes float easing and tooltip transitions')
+ click('play');peaks['reduced']=kick()
+ good(page()=='play' and max(peaks['reduced'])==0,'Reduced motion suppresses the entrance and kick pulses')
+ seen_here();p.close()
+ p=openpage(b,True,390,844,touch=True);get_ready()
+ pos=point('.s-settings');p.touchscreen.tap(*pos);tick(70);settle()
+ good(p.locator('#tooltip').is_visible() and page()=='title','First phone tap previews Settings')
+ shot(p,'touch-hover')
+ p.touchscreen.tap(*pos);tick(90);settle()
+ good(page()=='settings' and p.locator('#tooltip').is_hidden(),'Second phone tap opens Settings')
+ p.touchscreen.tap(*point('[data-action=tab3]'));settle()
+ good(p.locator('[data-action=reduced]').is_visible(),'Settings tabs respond to a single touch')
+ click('back')
+ pos=point('.s-play')
+ for i in range(2):p.touchscreen.tap(*pos);tick(100)
+ good(page()=='arrival','Touch launches a run')
+ click('skip');tick(500)
+ good(p.locator('#touch button').count()==3 and p.locator('#touch').is_visible(),'Three mobile action buttons are visible')
+ seen_here()
+ expected=set(json.loads(Path('proof/icon-catalog.json').read_text()))
+ print('Icons',len(seen),'missing',expected-seen,flush=True)
+ good(seen==expected and len(expected)==30,'Every icon reached a real orthographic draw call')
+ good(not errors,'No script or rendering errors in the interaction sequence')
+ p.evaluate("floating.dispatchEvent(new Event('webglcontextlost',{cancelable:true}))")
+ good('Graphics context lost' in p.locator('#overlay').inner_text() and p.locator('#floating').is_hidden(),'Loss of the icon graphics context offers a reload')
+ Path('proof/ui.json').write_text(json.dumps(dict(build=digest,checks=checks,icons=sorted(seen),impact=peaks,automated=True,phone='Chromium touch emulation'),indent=2))
+ b.close()
+

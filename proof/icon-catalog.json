@@ -1,0 +1,332 @@
+{
+  "ui-shoe": {
+    "family": "navigation",
+    "sizeXYZm": [
+      3.5254,
+      1.0175,
+      1.791
+    ],
+    "meshes": 1,
+    "triangles": 2744,
+    "sha256": "5e5803f57337ea8f2747bb8590db4c07504a1e5fc051c1fe4d9ce6cbcf73ccae"
+  },
+  "ui-bolt": {
+    "family": "navigation",
+    "sizeXYZm": [
+      2.1847,
+      0.719,
+      2.5056
+    ],
+    "meshes": 1,
+    "triangles": 936,
+    "sha256": "f81177d6f7188087c98e9b3a15ebe6881917b068056eae1023a08a3bd9f1dd86"
+  },
+  "ui-map": {
+    "family": "navigation",
+    "sizeXYZm": [
+      2.19,
+      0.681,
+      2.0839
+    ],
+    "meshes": 1,
+    "triangles": 1620,
+    "sha256": "18b008c72a5a3100e0411e197eba2c603ff270b05528bd5da8c6e963758d80d1"
+  },
+  "ui-trophy": {
+    "family": "navigation",
+    "sizeXYZm": [
+      2.46,
+      1.77,
+      1.882
+    ],
+    "meshes": 1,
+    "triangles": 3792,
+    "sha256": "3a4d288981d41255756cc4375b5846ca12fbc3b4805e641d11d21cd6bada810c"
+  },
+  "ui-gear": {
+    "family": "navigation",
+    "sizeXYZm": [
+      2.284,
+      0.7755,
+      2.284
+    ],
+    "meshes": 1,
+    "triangles": 3936,
+    "sha256": "70883b50e0dfbc7f747b40235e05e1d1ac9268f241ffbb138d0e6b993b234592"
+  },
+  "ui-resume": {
+    "family": "navigation",
+    "sizeXYZm": [
+      1.6947,
+      0.44,
+      2.1253
+    ],
+    "meshes": 1,
+    "triangles": 80,
+    "sha256": "5e1df7c2b1218a6f0f8393700d3abf5d79c69ba5cd32d8b0ffd8ed02d7165b65"
+  },
+  "ui-restart": {
+    "family": "navigation",
+    "sizeXYZm": [
+      2.1614,
+      0.44,
+      2.3069
+    ],
+    "meshes": 1,
+    "triangles": 1012,
+    "sha256": "de902e59d069749405691ae85b68126ffa895a7022de7b8bf6bbece8ef81deac"
+  },
+  "ui-home": {
+    "family": "navigation",
+    "sizeXYZm": [
+      2.6534,
+      1.2875,
+      2.2065
+    ],
+    "meshes": 1,
+    "triangles": 904,
+    "sha256": "5ecdd385c47734d6edb5f633a0dc76a890d56a12b30ee0c23a6eefa5ee2c2ad6"
+  },
+  "ui-back": {
+    "family": "navigation",
+    "sizeXYZm": [
+      1.9372,
+      0.42,
+      1.4982
+    ],
+    "meshes": 1,
+    "triangles": 192,
+    "sha256": "3ef1e724e50b91120a5784da8b50bf19fff629aa34483a7e894b5db23611630a"
+  },
+  "ui-pause": {
+    "family": "navigation",
+    "sizeXYZm": [
+      1.46,
+      0.5945,
+      1.85
+    ],
+    "meshes": 1,
+    "triangles": 432,
+    "sha256": "5441677d76be390a5e1b2815f41c2e34dc26489a372bb11af125f7bed5de37c3"
+  },
+  "ui-dash": {
+    "family": "powers",
+    "sizeXYZm": [
+      1.9915,
+      0.44,
+      1.974
+    ],
+    "meshes": 1,
+    "triangles": 328,
+    "sha256": "c883a799d94d9a483cc06c90e8a375ed953d9aeb82ea3deeb14b73b1739752a5"
+  },
+  "ui-leap": {
+    "family": "powers",
+    "sizeXYZm": [
+      1.88,
+      0.44,
+      2.0249
+    ],
+    "meshes": 1,
+    "triangles": 328,
+    "sha256": "c8d202fe12eb66ac0add359c4b08f7d257e9f63ed5e7233453410dfad8115709"
+  },
+  "ui-clock": {
+    "family": "powers",
+    "sizeXYZm": [
+      2.0,
+      0.9175,
+      2.388
+    ],
+    "meshes": 1,
+    "triangles": 2420,
+    "sha256": "e7f7c65e66cb969980295a8bf51089932215b6a4f6ef767b516f7d9e1e981a03"
+  },
+  "ui-hook": {
+    "family": "powers",
+    "sizeXYZm": [
+      1.7526,
+      0.457,
+      2.4317
+    ],
+    "meshes": 1,
+    "triangles": 1916,
+    "sha256": "44bf195c056953d125d4fa693cf58c4c3fed21133320bd4280db54278d044dd5"
+  },
+  "ui-pulse": {
+    "family": "powers",
+    "sizeXYZm": [
+      2.466,
+      0.665,
+      1.997
+    ],
+    "meshes": 1,
+    "triangles": 1964,
+    "sha256": "55fd11b08d6fe05f56cb28d1c3c8d86d5e4a39ea05cddbc47f1fe9a293267253"
+  },
+  "ui-jump": {
+    "family": "powers",
+    "sizeXYZm": [
+      1.4982,
+      0.42,
+      1.9372
+    ],
+    "meshes": 1,
+    "triangles": 192,
+    "sha256": "807791fddbd80b386a2a6851a4aa861863bd775b54b380415be7080119123896"
+  },
+  "ui-slide": {
+    "family": "powers",
+    "sizeXYZm": [
+      1.4982,
+      0.42,
+      1.9372
+    ],
+    "meshes": 1,
+    "triangles": 192,
+    "sha256": "5776c2e4a2bd333b7384e6243603cd82cc1673dfefd842da076faede878b17cf"
+  },
+  "ui-medal": {
+    "family": "powers",
+    "sizeXYZm": [
+      1.74,
+      0.6175,
+      2.4894
+    ],
+    "meshes": 1,
+    "triangles": 1060,
+    "sha256": "f0b451606a3916f216bbfd3eca45cd263ef1556225ec088eb9e9b8b80cdf4d55"
+  },
+  "ui-rescue": {
+    "family": "powers",
+    "sizeXYZm": [
+      1.53,
+      1.0,
+      1.976
+    ],
+    "meshes": 1,
+    "triangles": 1092,
+    "sha256": "8508cb71998144a7cd5d9947eff8c8a59b17ce5f27b268bd3b4014734fa0fee9"
+  },
+  "ui-lock": {
+    "family": "powers",
+    "sizeXYZm": [
+      1.829,
+      0.7865,
+      2.259
+    ],
+    "meshes": 1,
+    "triangles": 1376,
+    "sha256": "1fecef08f9d81919eced9c4d573441922ccaf5b0e853d64b555350698f21a872"
+  },
+  "ui-screen": {
+    "family": "preferences",
+    "sizeXYZm": [
+      2.463,
+      0.81,
+      1.854
+    ],
+    "meshes": 1,
+    "triangles": 648,
+    "sha256": "50696b17da6bd5fe41412af5854c18c95d246fd4414aed124cd1f655d5dc5fc5"
+  },
+  "ui-sound": {
+    "family": "preferences",
+    "sizeXYZm": [
+      2.159,
+      0.44,
+      2.0053
+    ],
+    "meshes": 1,
+    "triangles": 684,
+    "sha256": "68b9d355630fe5c88473c8518caeae0fe33a3e59faa87829b1fd35b26a9b106b"
+  },
+  "ui-controls": {
+    "family": "preferences",
+    "sizeXYZm": [
+      2.7428,
+      0.775,
+      1.7009
+    ],
+    "meshes": 1,
+    "triangles": 1116,
+    "sha256": "018d11f37adf6b4879268ca3f182e935a02318134d4ee75b2aa4ab3b97cd7aa1"
+  },
+  "ui-access": {
+    "family": "preferences",
+    "sizeXYZm": [
+      2.3379,
+      0.552,
+      2.365
+    ],
+    "meshes": 1,
+    "triangles": 824,
+    "sha256": "320dffc18f6cb83ab3e3d149ff1d13a966631a2633ba9a3f504e08442fe61e91"
+  },
+  "ui-sun": {
+    "family": "preferences",
+    "sizeXYZm": [
+      2.256,
+      0.46,
+      2.256
+    ],
+    "meshes": 1,
+    "triangles": 1148,
+    "sha256": "dc799deb0538fc7f8bdab2d1cb22c32dd0ad75f826e01af0924ef870bd4fba09"
+  },
+  "ui-check": {
+    "family": "preferences",
+    "sizeXYZm": [
+      2.3686,
+      0.44,
+      1.8585
+    ],
+    "meshes": 1,
+    "triangles": 164,
+    "sha256": "38462d3029894f91d10a3b13bac10db9ab880755359238a1f9c1f2681c6acca8"
+  },
+  "ui-swap": {
+    "family": "preferences",
+    "sizeXYZm": [
+      1.6243,
+      0.42,
+      2.1202
+    ],
+    "meshes": 1,
+    "triangles": 384,
+    "sha256": "42912d5be79f9fd6b9b243bcf0668688a5d077a84ab389d269dd045eec1e22c4"
+  },
+  "ui-reset": {
+    "family": "preferences",
+    "sizeXYZm": [
+      2.1614,
+      0.5765,
+      2.3069
+    ],
+    "meshes": 1,
+    "triangles": 1500,
+    "sha256": "76cd9aa290da0aea8dcd4fdc917096bad1bd236506533706bcd83884a880378f"
+  },
+  "ui-eye": {
+    "family": "preferences",
+    "sizeXYZm": [
+      2.5575,
+      0.8105,
+      1.5757
+    ],
+    "meshes": 1,
+    "triangles": 1072,
+    "sha256": "42b70036956e439eb3ae797f1ff4d62ab54d7436d374596ef5db8c038c6ed595"
+  },
+  "ui-close": {
+    "family": "preferences",
+    "sizeXYZm": [
+      1.9375,
+      0.472,
+      1.9375
+    ],
+    "meshes": 1,
+    "triangles": 216,
+    "sha256": "ba31b18394f5a8ea5013a35a1c281110efcedc2648c13fe38a0f70236444545d"
+  }
+}

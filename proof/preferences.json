@@ -1,0 +1,72 @@
+{
+  "ui-screen": {
+    "triangles": 648,
+    "meshes": 1,
+    "nodes": [
+      "Glyph"
+    ]
+  },
+  "ui-sound": {
+    "triangles": 684,
+    "meshes": 1,
+    "nodes": [
+      "Glyph.001"
+    ]
+  },
+  "ui-controls": {
+    "triangles": 1116,
+    "meshes": 1,
+    "nodes": [
+      "Glyph.002"
+    ]
+  },
+  "ui-access": {
+    "triangles": 824,
+    "meshes": 1,
+    "nodes": [
+      "Glyph.003"
+    ]
+  },
+  "ui-sun": {
+    "triangles": 1148,
+    "meshes": 1,
+    "nodes": [
+      "Glyph.004"
+    ]
+  },
+  "ui-check": {
+    "triangles": 164,
+    "meshes": 1,
+    "nodes": [
+      "Glyph.005"
+    ]
+  },
+  "ui-swap": {
+    "triangles": 384,
+    "meshes": 1,
+    "nodes": [
+      "Glyph.006"
+    ]
+  },
+  "ui-reset": {
+    "triangles": 1500,
+    "meshes": 1,
+    "nodes": [
+      "Glyph.007"
+    ]
+  },
+  "ui-eye": {
+    "triangles": 1072,
+    "meshes": 1,
+    "nodes": [
+      "Glyph.008"
+    ]
+  },
+  "ui-close": {
+    "triangles": 216,
+    "meshes": 1,
+    "nodes": [
+      "Glyph.009"
+    ]
+  }
+}

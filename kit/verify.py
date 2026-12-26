@@ -8,9 +8,9 @@ sc.world=bpy.data.worlds.new('Powder')
 sc.world.color=(.43,.52,.68)
 sc.render.engine='CYCLES';sc.cycles.samples=8;sc.cycles.use_denoising=False
 sc.view_settings.view_transform='Standard'
-sc.render.resolution_percentage=100;cols={'crew':5,'city':10,'roofs':8,'course':6,'props':7,'motion':5}[family];unit={'crew':224,'city':156,'motion':218}.get(family,178);sc.render.resolution_x=unit*cols;sc.render.resolution_y=unit*len(doc['recipes'])//cols
+sc.render.resolution_percentage=100;cols={'navigation':5,'powers':5,'preferences':5,'crew':5,'city':10,'roofs':8,'course':6,'props':7,'motion':5}[family];unit={'navigation':242,'powers':242,'preferences':242,'crew':224,'city':156,'motion':218}.get(family,178);sc.render.resolution_x=unit*cols;sc.render.resolution_y=unit*len(doc['recipes'])//cols
 cam=bpy.data.cameras.new('Camera');c=bpy.data.objects.new('Camera',cam);sc.collection.objects.link(c);sc.camera=c;cam.type='ORTHO'
-theta=radians(16 if family=='crew' else 30)
+theta=radians(14 if family in ['crew','navigation','powers','preferences'] else 30)
 c.location=(0,-36*math.cos(theta),36*math.sin(theta))
 c.rotation_euler=(Vector((0,0,0))-c.location).to_track_quat('-Z','Y').to_euler()
 
@@ -37,7 +37,7 @@ for i,rec in enumerate(doc['recipes']):
   o.parent=root
   if family=='crew' and i<20 and (o.name.startswith('Arm') or o.name.startswith('Leg')):
    o.rotation_euler.x+=(-1 if 'Arm' in o.name else 1)*(-1 if 'L' in o.name else 1)*(.064+.009*(i%4))
- root.rotation_euler.z=radians(([-27,28,146,-20][i%4]) if family=='crew' else -31)
+ root.rotation_euler.z=radians(([-27,28,146,-20][i%4]) if family=='crew' else (-18 if name.startswith("ui-") else -31))
  if family=='crew' and i>=20:root.rotation_euler.z=radians(152 if i>=25 else -24)
  bpy.context.view_layer.update()
  pts=bounds(objects);x0,x1=bbox(pts,right);z0,z1=bbox(pts,up)
@@ -54,4 +54,5 @@ sc.render.film_transparent=True
 sc.render.filepath=os.path.abspath('../renders/'+family+'-alpha.png')
 json.dump(records,open('../proof/'+family+'.json','w'),indent=2)
 bpy.ops.render.render(write_still=True)
+
 

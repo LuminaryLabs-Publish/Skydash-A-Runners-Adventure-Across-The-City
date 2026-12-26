@@ -1,0 +1,11 @@
+{
+  "build": "ac0c11907ce1a1fb12e8b5cec1cb84bf685a9c7e5724a34d1be46d9d199d5f58",
+  "recoveredGLBs": 230,
+  "catalogsReopened": [
+    30,
+    200
+  ],
+  "standaloneByteMatch": true,
+  "rules": 15,
+  "npmCiOffline": true
+}

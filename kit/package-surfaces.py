@@ -1,0 +1,29 @@
+"""Package a matched standalone game, all textured GLBs and their shared source tiles."""
+from pathlib import Path
+from zipfile import ZipFile, ZIP_DEFLATED
+import hashlib,json
+base=Path(__file__).resolve().parents[1]
+folder=base/'media/portable'
+manifest=json.loads((folder/'manifest.json').read_text())
+report=json.loads((base/'proof/portable.json').read_text())
+sha=lambda v: hashlib.sha256(v).hexdigest()
+assert manifest['build']==report['build']==sha((base/'index.html').read_bytes())
+assert report['reopened']==len(manifest['roster'])==230
+assert report['mappedParts']==410 and report['texturePNGs']==len(manifest['textures'])==15
+files={r['path']:r['exported'] for r in manifest['roster'].values()}
+files.update(manifest['textures'])
+out=base/'Skydash-Game-and-Models.zip'
+with ZipFile(out,'w',compression=ZIP_DEFLATED,compresslevel=7) as z:
+ z.write(base/'index.html','Skydash.html')
+ z.writestr('START HERE.txt',"SKYDASH   /   A RUNNER'S ADVENTURE ACROSS THE CITY\r\n\r\nExtract this folder and open Skydash.html in a browser with WebGL 2.\r\nHover for help or tap once to preview a rooftop and twice to choose it.\r\nUse WASD to run, Space to jump or kick, C to slide, E for your ability and P to pause.\r\n\r\nThe Models folder contains the 230 portable glTF models, textures and import notes.\r\nYou can move the game anywhere. It contains its own copy of the game assets.\r\n")
+ for path in sorted([*files,'manifest.json','README.txt']):
+  p=(folder/path).resolve()
+  assert p.is_relative_to(folder.resolve()) and p.is_file()
+  z.write(p,'Models/'+path)
+with ZipFile(out) as z:
+ assert z.testzip() is None and len(z.namelist())==249
+ assert sha(z.read('Skydash.html'))==manifest['build']
+ for path,h in files.items():
+  assert sha(z.read('Models/'+path))==h
+print(out.name,out.stat().st_size,sha(out.read_bytes()))
+

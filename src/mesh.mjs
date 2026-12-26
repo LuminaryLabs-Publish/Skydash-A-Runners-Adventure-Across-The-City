@@ -1,8 +1,9 @@
 // Narrow mesh importer for the layout produced by this Blender kit. One draw per pivot.
 import * as T from 'three'
-export function templates(){
+import {engineskin} from './rules.mjs'
+export function templates(finish){
  const data=JSON.parse(document.getElementById('assets').textContent)
- if(Object.keys(data).length!==200)throw Error('Incomplete model pack')
+ if(Object.keys(data).length!==230)throw Error('Incomplete model pack')
  const models={},mat=new T.MeshLambertMaterial({vertexColors:true})
  for(const [name,raw] of Object.entries(data)){
   const buf=Uint8Array.from(atob(raw),c=>c.charCodeAt(0)).buffer,dv=new DataView(buf)
@@ -29,10 +30,11 @@ export function templates(){
    for(const [key,a] of Object.entries({position:vs,normal:ns,color:cs}))g.setAttribute(key,new T.Float32BufferAttribute(a,3))
    g.setIndex(idx);g.computeBoundingSphere()
    const mesh=new T.Mesh(g,mat);mesh.name=node.name;mesh.position.fromArray(node.translation||[0,0,0])
-   mesh.castShadow=mesh.receiveShadow=true;group.add(mesh)
+   finish.prepare(name,mesh,engineskin.includes(name));mesh.castShadow=mesh.receiveShadow=true;group.add(mesh)
   }
   models[name]=group
  }
  document.getElementById('assets').textContent=''
  return models
 }
+

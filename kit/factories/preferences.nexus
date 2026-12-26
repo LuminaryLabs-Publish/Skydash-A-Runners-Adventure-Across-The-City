@@ -1,0 +1,76 @@
+{
+  "id": "preferences",
+  "kind": "producer",
+  "version": "1",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "make-blender-preferences",
+      "use": "blender-preferences",
+      "version": "1",
+      "bind": {
+        "state": "input.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "make-blender-preferences.state"
+  },
+  "recipes": [
+    {
+      "id": "ui-screen",
+      "form": "screen",
+      "tint": "41bcfb"
+    },
+    {
+      "id": "ui-sound",
+      "form": "sound",
+      "tint": "fd7248"
+    },
+    {
+      "id": "ui-controls",
+      "form": "controls",
+      "tint": "8d7efa"
+    },
+    {
+      "id": "ui-access",
+      "form": "access",
+      "tint": "9bdf42"
+    },
+    {
+      "id": "ui-sun",
+      "form": "sun",
+      "tint": "ffc01d"
+    },
+    {
+      "id": "ui-check",
+      "form": "check",
+      "tint": "6bde3b"
+    },
+    {
+      "id": "ui-swap",
+      "form": "swap",
+      "tint": "6bb5ff"
+    },
+    {
+      "id": "ui-reset",
+      "form": "reset",
+      "tint": "ff7739"
+    },
+    {
+      "id": "ui-eye",
+      "form": "eye",
+      "tint": "61b9ff"
+    },
+    {
+      "id": "ui-close",
+      "form": "close",
+      "tint": "ff5841"
+    }
+  ]
+}

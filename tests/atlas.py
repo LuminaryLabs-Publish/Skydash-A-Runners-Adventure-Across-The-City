@@ -11,9 +11,8 @@ watch="""window.__THREE_DEVTOOLS__=new EventTarget()
 __THREE_DEVTOOLS__.addEventListener('observe',e=>{
  const s=e.detail
  if(!s.isScene)return
- window.stage=s
  const after=s.onAfterRender
- s.onAfterRender=function(r,s,c,...args){window.eye=c;window.gpu=r;return after.call(this,r,s,c,...args)}
+ s.onAfterRender=function(r,s,c,...args){if(c.isPerspectiveCamera){window.stage=s;window.eye=c;window.gpu=r}return after.call(this,r,s,c,...args)}
 })
 let clock=0,jobs=[],counter=0
 performance.now=()=>clock

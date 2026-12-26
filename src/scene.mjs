@@ -1,4 +1,6 @@
 import * as T from 'three'
+import {makeBoard} from './district.mjs'
+import {finishKit} from './finish.mjs'
 import {templates} from './mesh.mjs'
 import {skills,engineskin,followers,roof,deck,ground,zone,sweeper,shuttle,sink,supported,bankX} from './rules.mjs'
 const bits='hut vent solar tower water wind crane sign pipe palm umbrella planter tank dish shop horn kite cargo duct lounge marker arrow flag mast halo rings pylon ad helipad sails hoist depot rotor door satellite'.split(' ')
@@ -10,8 +12,9 @@ const themes=[
  [0x463b86,0xffa7bd,0x32305d,0x181634]
 ]
 export function makeScene(canvas){
- const models=templates(),scene=new T.Scene(),cam=new T.PerspectiveCamera(52,1,.12,130)
+ const finish=finishKit(),models=templates(finish),scene=new T.Scene(),cam=new T.PerspectiveCamera(52,1,.12,130)
  const renderer=new T.WebGLRenderer({canvas,antialias:false,alpha:false,powerPreference:'high-performance'})
+ const board=makeBoard(renderer,models,finish)
  renderer.shadowMap.type=T.PCFShadowMap
  const sun=new T.DirectionalLight(0xffeedc,2.22),hemi=new T.HemisphereLight(0xe4f4ff,0xe5b9b3,1.87)
  scene.add(sun,sun.target,hemi)
@@ -21,22 +24,30 @@ export function makeScene(canvas){
  scene.fog=new T.FogExp2(0xa4dbf5,.024)
  const sky=scene.background=new T.Color(themes[0][0])
  let quality=true,reduce=false,phase=-1,renderScale=1,chase=1,particlesOn=true
- const lite=new T.ShaderMaterial({
- vertexColors:true,
- uniforms:{mist:{value:scene.fog.color},dusk:{value:new T.Vector3(1,1,1)}},
- vertexShader:'varying vec3 tint;uniform vec3 mist;uniform vec3 dusk;void main(){vec4 p=modelViewMatrix*vec4(position,1.);vec3 n=normalize(mat3(modelMatrix)*normal);float s=max(0.,dot(n,vec3(-.48,.799,.365)));vec3 c=color*(vec3(.512,.57,.657)+s*vec3(.69,.58,.45)+n.y*.109)*dusk;float fog=smoothstep(11.,73.,-p.z);tint=sqrt(clamp(mix(c,mist,fog),0.,1.));gl_Position=projectionMatrix*p;}',
- fragmentShader:'varying vec3 tint;void main(){gl_FragColor=vec4(tint,1.);}'
- })
- const full=models.blaze.children[0].material
- const play=new T.Group(),intro=new T.Group();scene.add(play,intro)
+ let inkHit=0,strong=false,uiClock=0
+ function syncInk(s,t,events,entry){
+  inkHit=reduce||!s||t<uiClock?0:inkHit*Math.exp(-Math.max(0,t-uiClock)*9)
+  uiClock=t
+  if(!reduce&&s){
+   for(const e of events){
+    const strength=e.k==='land'?(.2+.72*e.impact):({crash:1,ability4:1,ability0:.68,kick:.69,spring:.48,join:.16,bank:.58,vault:.23}[e.k]||0)
+    inkHit=Math.max(inkHit,strength*Math.exp(-Math.max(0,s.active/60-e.at)*9))
+   }
+   if(entry<1)inkHit=Math.max(0,1-Math.abs(entry-.535)*8)
+  }
+  finish.set(canvas.clientWidth,canvas.clientHeight,inkHit,strong)
+  canvas.dataset.impact=inkHit.toFixed(3)
+ }
+ const play=new T.Group();scene.add(play)
  const atlas=new Map(),colors=new Map(),dots=new T.CircleGeometry(1,16),ring=new T.RingGeometry(.69,.756,28),cube=new T.BoxGeometry(1,1,1)
  const shade=new T.MeshBasicMaterial({color:0x152341,transparent:true,opacity:.27,depthWrite:false})
  const white=new T.MeshBasicMaterial({color:0xffffff})
  function paint(c){
-  if(!colors.has(c))colors.set(c,new T.MeshBasicMaterial({color:c}))
+  if(!colors.has(c))colors.set(c,finish.material('enamel',c))
   return colors.get(c)
  }
  function resize(){
+  board.reset()
   const w=canvas.clientWidth,h=canvas.clientHeight
   cam.aspect=w/h;cam.updateProjectionMatrix()
   renderer.setPixelRatio(Math.min(devicePixelRatio,quality?1.5:1)*renderScale);renderer.setSize(w,h,false)
@@ -44,7 +55,7 @@ export function makeScene(canvas){
  function prefs(q,r,settings={}){
   renderScale=(settings.scale??100)/100;chase=(settings.distance??100)/100;particlesOn=settings.particles!==false
   reduce=r;quality=q;renderer.shadowMap.enabled=q;resize()
-  full.needsUpdate=true;for(const m of Object.values(models))m.traverse(o=>{if(o.isMesh)o.material=q?full:lite});scene.traverse(o=>{if(o.material===full||o.material===lite)o.material=q?full:lite})
+  strong=!!settings.contrast
  }
  window.addEventListener('resize',resize);resize()
  function put(g,id,x=0,z=0,y=0,scale=1,angle=0){
@@ -115,17 +126,6 @@ export function makeScene(canvas){
   return {spot,rig,pose,id,kit}
  }
  let current=null,hero=null,team=[],blocks=new Map(),particles=[],dust=0
- const stars=[0,7,2,1].map(n=>character(intro,n,'star'))
- const deck0=put(intro,'terrace-0',0,4);put(intro,'fracture-0',5.175,9)
- for(let j=0;j<16;j++){
-  const x=((j%8)-3.5)*8.34,z=19+Math.floor(j/8)*14+j%3,h=(j*7)%14-5
-  put(intro,'spire-'+((j*9+7)%50),x,z,h,.875)
-  put(intro,['palm','tower','wind','crane','sails'][j%5],x,z,h+1)
- }
- put(intro,'palm',5.78,4,0,1.55)
- put(intro,'flag',-.78,3,0,1.11)
- put(intro,'sign',-3,5.9,0,1.36)
- for(let j=0;j<2;j++)put(intro,'arrow',1.41+j*2.6,-1.81,.062,.8)
  function streets(i,k){
   const g=new T.Group();play.add(g)
   const r=roof(i),b=r.base,Y=r.y,f=i%10,skin=(k+i)%5
@@ -201,25 +201,19 @@ export function makeScene(canvas){
   }
  }
  function render(s,t,events=[],entry=1){
-  const title=!s;current=s;intro.visible=title;play.visible=!title
-  const stage=title?0:zone(s),color=themes[stage]
+  if(!s){board.draw();return}
+  board.reset()
+  syncInk(s,t,events,entry)
+  current=s
+  const stage=zone(s),color=themes[stage]
   if(stage!==phase){
    sky.set(color[0]);scene.fog.color.copy(sky);sun.color.set(color[1]);hemi.groundColor.set(color[2])
    hemi.color.set(stage===4?0xe1dafa:0xfffafa);hemi.intensity=stage===4?1.68:1.965
-   lite.uniforms.dusk.value.set(...[[1,1,1],[.94,1.02,.96],[1.06,.856,.74],[.952,.851,1.04],[.81,.75,1.03]][stage]);phase=stage
+   phase=stage
   }
   const mobile=cam.aspect<.95
   const time=reduce?0:t
-  if(title){
-   stars.forEach((o,i)=>{
-    const x=[1.55,3.23,-.52,1.82,4.34][i],z=[0,1.65,1.82,3.94,4.66][i]
-    o.pose({x,z,y:ground(z)+(i===0?.538+.08*Math.sin(time*1.8):0),h:i===0?.6:0,angle:[-.26,-.411,.27,.18,-.21][i],step:2.64+.153*Math.sin(time*2)+i*.99},time)
-   })
-   cam.fov=50;cam.updateProjectionMatrix()
-   cam.position.set((mobile?3.22:3.54)+.186*Math.sin(time*.57),(mobile?3.34:2.68)+.081*Math.sin(time*.86),mobile?7.37:5.22)
-   cam.lookAt(mobile?1.92:-.54,mobile?.218:1.401,-.659)
-   sun.position.set(-11,23,13);sun.target.position.set(0,0,0)
-  }else{
+  {
    if(!hero||hero.kit!==s.kit){
     if(hero)play.remove(hero.spot)
     hero=character(play,0,'hero',s.kit)
@@ -309,10 +303,11 @@ export function makeScene(canvas){
    cam.rotateZ(sway)
    sun.position.set(-16,26,13-s.z);sun.target.position.set(0,0,-s.z-4)
   }
-  scene.fog.density=title?.025:(stage===4?.022:.0188)*Math.min(1,cam.aspect+.31)
+  scene.fog.density=(stage===4?.022:.0188)*Math.min(1,cam.aspect+.31)
   renderer.render(scene,cam)
  }
- return {render,prefs,resize,renderer}
+ return {render,prefs,resize,renderer,models,finish}
 }
+
 
 

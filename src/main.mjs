@@ -1,3 +1,4 @@
+import {makeFloating,home} from './floating.mjs'
 import {makeRun} from './sim.mjs'
 import {recover,settle,neutral,TARGET,LIMIT,skills,pause,zone,districts} from './rules.mjs'
 import {sfx} from './sound.mjs'
@@ -5,7 +6,7 @@ import {makeScene} from './scene.mjs'
 import {makeOptions,resetOptions,keymap,keyName} from './options.mjs'
 const $=id=>document.getElementById(id),view=$('view'),layer=$('overlay'),ink=$('ink'),ctx=ink.getContext('2d')
 const badge=$('arrive'),key='skydash.v1'
-let app=null,run=null,last=0,menu='boot',audio=null,fx=null,pointer=null,stash=true,anim=0,save=recover('{}'),tab=0,listen='',intro=-1,impact=false,confirm='',fatalState=false
+let deck=null,app=null,run=null,last=0,menu='boot',audio=null,fx=null,pointer=null,stash=true,anim=0,save=recover('{}'),tab=0,listen='',intro=-1,impact=false,confirm='',fatalState=false
 let raw=null
 try{raw=localStorage.getItem(key)||localStorage.getItem('relay.v2');if(raw)save=recover(raw)}catch{stash=false}
 if(!raw&&matchMedia('(prefers-reduced-motion: reduce)').matches)save.reduced=true
@@ -32,14 +33,11 @@ function show(page,focus=''){
  layer.hidden=['play','arrival'].includes(page)
  $('hud').hidden=page!=='play';ink.hidden=!['play','pause','pausedSettings','confirm'].includes(page)
  badge.hidden=page!=='arrival'
- if(layer.hidden){listen='';return}
+ if(layer.hidden){listen='';deck?.sync(page);return}
  clear()
  if(page==='title'){
-  mark='Rooftop rescue'
-  const next=skills.find(x=>x[1]>save.xp)
-  body='<h1 aria-label="Skydash">SKY<span>DASH</span></h1><div class="subtitle">A Runner&#39;s Adventure Across The City</div><p>Lead <b>60 runners</b> to safety in five minutes. Jump the gaps, run the walls and stay clear of your own line.</p>'
-  actions=button('play','Start run <i>»</i>','go')+button('locker','Abilities','secondary')+button('guide','How to play','secondary')
-  foot='<div class="profile"><b style="color:'+ready[4]+'">'+ready[0]+'</b><span>'+save.xp.toLocaleString('en-US')+' XP</span><span>Best '+save.best.toLocaleString('en-US')+'</span></div><div class="rail"><i style="width:'+(next?Math.min(100,save.xp/next[1]*100):100)+'%"></i></div><div class="utilities">'+button('records','Records','utility')+button('settings','<svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M2 6h6m4 0h10M2 12h12m4 0h4M2 18h3m4 0h13M8 3v6m8 0v6m-9 0v6" fill="none" stroke="currentColor" stroke-width="2.3"/></svg> Settings','utility')+'</div>'+(!stash?'<div class="warn">Session only · Storage unavailable</div>':'')
+  layer.innerHTML=home(save,stash)
+  deck.sync(page);return
  }else if(page==='records'){
   mark='Runner profile'
   body='<h2>City <span>records</span></h2><div class="stats">'+stat(save.best,'BEST SCORE')+stat(save.runs,'SHIFTS')+stat(save.xp,'XP')+'</div><div class="stats">'+stat(save.wins,'WINS')+stat(save.evacuated,'RESCUED')+stat(save.record,'BEST LINE')+'</div><p>Visit five districts in each shift. The final minute doubles delivery points.</p>'
@@ -72,6 +70,7 @@ function show(page,focus=''){
   actions=button('play','Restart','go')+button('locker','Abilities')+button('title','Main menu')
  }
  layer.innerHTML='<section class="'+page+'" aria-label="'+page+'"><div class="flag">'+mark+'</div>'+body+'<div class="actions">'+actions+'</div>'+foot+'</section>'
+ deck.sync(page)
  lease()
  if(focus)layer.querySelector('[data-action="'+focus+'"]')?.focus({preventScroll:true})
  layer.firstChild.scrollTop=prev
@@ -209,8 +208,6 @@ function hud(s){
  draw(fmt(LIMIT-s.active),a+46*u,y+21*u,27*u,'#ffffff')
  draw('✚',a+99*u,y+21*u,15*u,'#caff41','DM')
  draw(s.safe+' / 60',a+151*u,y+21*u,24*u,'#caff41')
- plate(W-53,y,39,39,'#0a1732cc')
- for(let j=0;j<2;j++){ctx.fillStyle='white';ctx.fillRect(W-39+8*j,y+12,4,15)}
  if(s.ttl){
   const text=s.notice.toUpperCase(),sz=W<540?18:23
   ctx.font=sz+'px Relay';const width=ctx.measureText(text).width+37
@@ -229,6 +226,7 @@ function hud(s){
 }
 function frame(now){
  if(fatalState)return
+ deck?.paint(now)
  if(menu==='arrival'){
   const t=Math.min(1,Math.max(0,(now-intro)/2100))
   if(!impact&&t>=.52){impact=true;cue('drop')}
@@ -257,7 +255,7 @@ function frame(now){
  fx=menu;requestAnimationFrame(frame)
 }
 function fatal(err){
- fatalState=true;badge.hidden=true;document.body.dataset.ready="error"
+ fatalState=true;$('floating').hidden=true;$('tooltip').hidden=true;badge.hidden=true;document.body.dataset.ready="error"
  console.error(err)
  layer.hidden=false;layer.className='layer modal';$('hud').hidden=true
  layer.innerHTML='<section><h2>Course unavailable</h2><p>Open the complete HTML in a browser with WebGL 2 enabled. If graphics were interrupted, reload to reconnect.</p><div id="error"></div><button class="wide" onclick="location.reload()">Reload</button></section>'
@@ -271,11 +269,12 @@ async function boot(){
   const unpacked=new Blob([archive]).stream().pipeThrough(new DecompressionStream('gzip'))
   assets.textContent=await new Response(unpacked).text()
   await document.fonts.ready
-  app=makeScene(view);apply()
-  view.addEventListener('webglcontextlost',e=>{e.preventDefault();suspend();fatal('Graphics context lost')})
+  app=makeScene(view);apply();deck=makeFloating(app.models,app.finish,save)
+  for(const canvas of [view,$('floating')])canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();suspend();fatal('Graphics context lost')})
   app.render(null,0)
   show('title');document.body.dataset.ready='true';requestAnimationFrame(frame)
  }catch(err){fatal(err)}
 }
 boot()
+
 

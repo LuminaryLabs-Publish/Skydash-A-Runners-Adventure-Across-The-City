@@ -9,7 +9,8 @@ for(const [name,h] of Object.entries(pin.files)){
  if(createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex')!==h)throw Error(name)
 }
 const {createFactoryService,parseProducerDocument}=await import('./Engine/src/core-domains/factory/services.js');
-const providers=new Map(),all=new Set(),master=read('Rooftop.nexus');
+const ui=process.argv[2]==='ui',provider=ui?'icons.py':'model.py';
+const providers=new Map(),all=new Set(),master=read(ui?'Hover.nexus':'Rooftop.nexus');
 fs.mkdirSync('models',{recursive:true});
 for(const {use:id} of parseProducerDocument(master).steps){
  const file='factories/'+id+'.nexus', family=parseProducerDocument(read(file));
@@ -18,19 +19,20 @@ for(const {use:id} of parseProducerDocument(master).steps){
   all.add(item.id)
  }
  providers.set(id,family);
- const fingerprint=sha(file)+sha('model.py');
+ const fingerprint=sha(file)+sha(provider);
  providers.set('blender-'+id,{id:'blender-'+id,version:'1',fingerprint,inputs:{state:'object'},outputs:{state:'object'},async execute({state}){
  console.log('Building',id);
- execFileSync(process.env.BLENDER||'blender',['-b','--factory-startup','-t','4','--python-exit-code','1','-P','model.py','--',file],{stdio:'inherit'});
+ execFileSync(process.env.BLENDER||'blender',['-b','--factory-startup','-t','4','--python-exit-code','1','-P',provider,'--',file],{stdio:'inherit'});
  if(process.env.SHEETS==='1')execFileSync('sh',['sheet.sh',id],{stdio:'inherit'});
  const files=Object.fromEntries(family.recipes.map(a=>[a.id,sha('models/'+a.id+'.glb')]));
  return {state:{...state,[id]:{files,fingerprint}}}
  }})
 }
 const factory=createFactoryService(id=>providers.get(id));
-const only=process.argv[2];
+const only=process.argv[ui?3:2];
 if (only && !providers.has(only)) throw Error(only);
 const result=await factory.openDocument(only?read('factories/'+only+'.nexus'):master).produce({state:{}});
-fs.writeFileSync(only?'receipt-'+only+'.json':'receipt.json',JSON.stringify({pin:pin.ref,...result},null,2));
+fs.writeFileSync(only?'receipt-'+only+'.json':ui?'icons-receipt.json':'receipt.json',JSON.stringify({pin:pin.ref,...result},null,2));
 console.log('Produced',only||all.size)
+
 

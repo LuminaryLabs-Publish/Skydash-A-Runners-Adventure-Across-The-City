@@ -84,6 +84,16 @@ if __name__=='__main__':
    assert p.locator('[data-action=kit1]').is_enabled()
    act(p,'play');p.evaluate('step(0)');shot(p,'restart')
    assert p.evaluate('ink.dataset.safe')=='0'
+  elif sys.argv[1]=='verify':
+   # Six real shifts, every route command and HUD checkpoint, no frame export.
+   for i,tag in [(0,'seed'),(1,'1'),(1,'extra'),(2,'2'),(3,'3'),(4,'4')]:
+    summary=loop(p,i,tag=tag)
+   assert set(summary['drawn'])==set(json.load(open('proof/catalog.json')))
+   p.reload();p.wait_for_function('document.body.dataset.ready',polling=40);p.evaluate('step(0)');act(p,'locker')
+   assert p.locator('button.wide:disabled').count()==0 and p.locator('.selected').get_attribute('data-action')=='kit4'
+   act(p,'play');p.evaluate('step(0)')
+   assert p.evaluate('ink.dataset.safe')=='0' and p.evaluate('ink.dataset.clock')=='05:00'
+   print('Six shifts, full course roster, reload, all abilities and clean restart passed.')
   else:
    # Build an actual save through earlier shifts, then use it to select the other four kits.
    loop(p,0,tag='seed')

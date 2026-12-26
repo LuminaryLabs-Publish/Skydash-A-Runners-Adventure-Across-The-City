@@ -3,8 +3,11 @@ import bpy,sys,json,hashlib,os,math
 from pathlib import Path
 from mathutils import Vector
 os.chdir(Path(__file__).parent)
+ui='--icons' in sys.argv
+catalog='../proof/icon-catalog.json' if ui else '../proof/catalog.json'
+count=30 if ui else 200
 if '--check' in sys.argv:
- ref=json.load(open('../proof/catalog.json'))
+ ref=json.load(open(catalog))
  for name,stat in ref.items():
   root=bpy.data.objects.get('Asset • '+name)
   assert root and root.get('model')==name
@@ -14,7 +17,7 @@ if '--check' in sys.argv:
 else:
  bpy.ops.wm.read_factory_settings(use_empty=True)
  sc=bpy.context.scene
- rec=json.load(open('receipt.json'))['outputs']['state']
+ rec=json.load(open('icons-receipt.json' if ui else 'receipt.json'))['outputs']['state']
  records={}
  for fam,block in rec.items():
   coll=bpy.data.collections.new('Kit • '+fam);sc.collection.children.link(coll)
@@ -39,19 +42,20 @@ else:
    for o in meshes:
     for owner in list(o.users_collection):owner.objects.unlink(o)
     coll.objects.link(o);o.parent=root
-   x,y={'crew':((i%10-4.5)*2,-(i//10)*3),'city':((i%10-4.5)*12,150+13*(i//10)),'roofs':((i%10-4.5)*18,18+(i//10)*22),'course':((i%10-4.5)*16,236+(i//10)*25),'props':((i%7-3)*14,349+(i//7)*14),'motion':((i%5-2)*9,306+10*(i//5))}[fam]
+   x,y=((i%5-2)*4, -4*(i//5) - ['navigation','powers','preferences'].index(fam)*10) if ui else {'crew':((i%10-4.5)*2,-(i//10)*3),'city':((i%10-4.5)*12,150+13*(i//10)),'roofs':((i%10-4.5)*18,18+(i//10)*22),'course':((i%10-4.5)*16,236+(i//10)*25),'props':((i%7-3)*14,349+(i//7)*14),'motion':((i%5-2)*9,306+10*(i//5))}[fam]
    root.location=(x,y,-min(p.z for p in pts))
    root.empty_display_size=.125
    records[name]={'family':fam,'sizeXYZm':size,'meshes':len(meshes),'triangles':tris,'sha256':h}
- assert len(records)==200 and len(set(x['sha256'] for x in records.values()))==200
+ assert len(records)==count and len(set(x['sha256'] for x in records.values()))==count
  for screen in bpy.data.screens:
   for area in screen.areas:
    if area.type=='VIEW_3D':
     sp=area.spaces.active
     sp.shading.color_type='MATERIAL';sp.shading.show_cavity=True
-    sp.region_3d.view_location=(0,-1.5,1)
-    sp.region_3d.view_distance=12;sp.overlay.show_overlays=False
+    sp.region_3d.view_location=(0,-12,1) if ui else (0,-1.5,1)
+    sp.region_3d.view_distance=25 if ui else 12;sp.overlay.show_overlays=False
  bpy.ops.object.select_all(action='DESELECT')
- bpy.ops.wm.save_as_mainfile(filepath=str(Path('Skydash-Kit.blend').resolve()),compress=True)
- json.dump(records,open('../proof/catalog.json','w'),indent=2)
+ bpy.ops.wm.save_as_mainfile(filepath=str(Path('Skydash-Icons.blend' if ui else 'Skydash-Kit.blend').resolve()),compress=True)
+ json.dump(records,open(catalog,'w'),indent=2)
+
 

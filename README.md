@@ -6,9 +6,21 @@ Lead a line of runners across the city. Everyone behind you repeats your turns, 
 
 ## Play
 
-Download the repository ZIP, extract it and open **index.html** in a current browser with WebGL 2 and gzip DecompressionStream support. The HTML contains the entire game, 200 original modular models, both fonts and the audio effects. You can also download just [index.html](index.html) with GitHub’s Download raw file control.
+Download the repository ZIP, extract it and open **index.html** in a current browser with WebGL 2 and gzip DecompressionStream support. The HTML contains the entire game, 200 original world and character models, 30 original 3D interface icons, both fonts and the audio effects. You can also download just [index.html](index.html) with GitHub’s Download raw file control.
+
+Use a hardware-accelerated browser. The software WebGL renderer in the test environment ran too slowly for comfortable live play. If the game stutters, turn off shadows and lower Resolution under Settings → Video. See [measured frame times](UI-Review.md#performance-and-recording).
 
 For consistent local saves, serve the folder with `python3 -m http.server 8000 --bind 127.0.0.1` and visit http://127.0.0.1:8000/. Each browser and origin has its own records. If local storage is blocked the game keeps the current session in memory.
+
+### Rooftop menu
+
+Each roof is a button. Point at an icon or its caption to lift the model and open a nearby explanation. Click once to choose it. With a keyboard, use the arrow keys to select a roof and Enter to open it. Tab moves through controls and Escape goes back.
+
+On a touchscreen, tap once for a preview and again to choose a roof or equip an ability. Settings, pause and in-run controls respond on the first tap. A locked ability explains how much XP it needs.
+
+![Hovering over the folded map opens the movement guide hint](proof/hover.jpg)
+
+The skyline menu and floating icons use orthographic cameras. The course uses a perspective chase camera to show depth across gaps. There is one game clock. Icons, entrances and the course draw from the same animation loop.
 
 ### First run
 
@@ -49,8 +61,18 @@ Glowing shoes and gloves indicate readiness. Earn XP by delivering people, chain
 - **Video** adjusts the render resolution, camera distance, trails, particles and dynamic shadows. Fullscreen appears in supporting browsers. Dynamic shadows start off to help slower devices.
 - **Audio** includes an effects switch, volume, stereo panning, menu sounds and a preview control.
 - **Controls** includes remapping, touch visibility and a left-handed layout.
-- **Access** provides reduced motion, a higher contrast interface, HUD scale and an entrance toggle. Reduced motion skips the arrival and limits camera movement.
+- **Access** provides reduced motion, a higher contrast interface, HUD scale and an entrance toggle. Reduced motion skips the arrival, stops icon motion and outline pulses, and limits camera movement. High contrast thickens the outlines.
 - **Restore defaults** resets preferences and bindings while keeping game progress.
+
+### Surfaces and impacts
+
+The model loader projects UVs onto each solid part. Five shared surfaces give fabric a woven pattern, add seams to concrete, put grain in brushed metal and distinguish painted enamel from rubber tread. Each surface has a base-color texture, a normal map derived from height and a packed occlusion, roughness and metalness mask. Vertex colors carry the original palette.
+
+An inverted hull draws a dark silhouette behind each model. Hard landings use vertical speed, and wall kicks, dashes, collisions and other events supply their own impulse. The outline swells, then fades back. The runner reacts most strongly. Building outlines fade with distance to keep the next jump readable.
+
+![Production materials rendered at three controlled impact strengths](proof/surfaces.jpg)
+
+The [verification report](UI-Review.md) describes the tests, measurements and limits of this release.
 
 ## Build and test
 
@@ -66,25 +88,44 @@ The build recovers the individual GLB files into `kit/models` from the compresse
 
 - `src/main.mjs` owns the menu, settings, entry sequence, inputs, HUD and save lifecycle. `src/options.mjs` contains the settings controls.
 - `src/sim.mjs` registers one simulate system with Nexus Engine. `src/rules.mjs` implements the course, trajectory history, collisions, 60 Hz simulation, rewards and save validation.
+- `src/district.mjs` lays out the rooftop menu, and `src/floating.mjs` aligns the orthographic icons with their accessible controls. `src/finish.mjs` builds the material tiles, welded outline normals and impact shader.
 - `src/mesh.mjs` loads the kit’s vertex-color GLBs. `src/scene.mjs` owns the procedural runner poses, camera arc, effects, shadows and district lighting. `src/sound.mjs` contains original Web Audio effects.
 - `kit/Rooftop.nexus` runs six nested producer documents in `kit/factories`. `kit/model.py` constructs geometry and `kit/catalog.py` builds a grouped Blender library. Stable producer IDs identify versions of the model recipes.
-- `proof/candidate.json` records the exact standalone build digest. `proof/rules.json`, `proof/browser.json` and `proof/menus.json` list completed checks. `spine.json` records the development and validation sequence.
+- `kit/Hover.nexus` runs three 10-model producers with `kit/icons.py`. The separate `kit/icons-receipt.json` keeps the existing world model fingerprints intact.
+- `proof/candidate.json` records the exact standalone build digest. `proof/rules.json`, `proof/browser.json` and `proof/menus.json` cover movement and navigation. `proof/ui.json` and `proof/materials.json` list completed checks. `spine.json` records the development and validation sequence.
 
 ### Asset production
 
 Blender 4.3.2, Python 3, Pillow, DejaVu Sans Bold and a POSIX shell were used for the model batch. The six families contain 30 runners and wearables, 50 buildings, 40 rooftop modules, 30 course obstacles, 35 decorations and 15 moving pieces. The editable scene groups each family into a collection with a named root per asset. The game animates runner pivots in code.
 
+The three interface families are [navigation](renders/navigation.jpg), [powers](renders/powers.jpg) and [preferences](renders/preferences.jpg). Edit the [icon library](kit/Skydash-Icons.blend) or [world library](kit/Skydash-Kit.blend) in Blender. The editable files contain geometry, pivots and base colors. The game creates the normal maps, surface masks and hulls at load time.
+
 ```sh
 cd kit
 SHEETS=1 node build.mjs
+SHEETS=1 node build.mjs ui
 blender -b --factory-startup -t 4 --python-exit-code 1 -P catalog.py
 blender -b Skydash-Kit.blend -t 4 --python-exit-code 1 -P catalog.py -- --check
+blender -b --factory-startup -t 4 --python-exit-code 1 -P catalog.py -- --icons
+blender -b Skydash-Icons.blend -t 4 --python-exit-code 1 -P catalog.py -- --icons --check
 cd ..
 npm run build
 npm test
 ```
 
-To regenerate a single family for inspection use `SHEETS=1 node build.mjs crew` in the kit directory. Run the full master before packaging to refresh the single authoritative receipt. Edit recipes and construction code to propagate art changes to the game. Make a copy of any hand-edited Blender scene before regenerating it.
+To regenerate a single family for inspection use `SHEETS=1 node build.mjs crew` in the kit directory. For a single icon family, use `SHEETS=1 node build.mjs ui navigation`. Run the corresponding master before packaging to refresh its receipt. Edit recipes and construction code to propagate art changes to the game. Make a copy of any hand-edited Blender scene before regenerating it.
+
+### Portable shaded GLBs
+
+Build the game first. The following commands export all 230 models from the verified game with their projected UVs, vertex colors and three embedded PBR textures. They also write the 15 standalone surface PNGs. Blender reopens every model and checks that the images and normal-map nodes are present. The final step creates a portable ZIP with the game and the models.
+
+```sh
+node kit/export-surfaces.mjs
+blender -b --factory-startup -t 3 --python-exit-code 1 -P kit/check-surfaces.py
+python3 kit/package-surfaces.py
+```
+
+Keep the exports under `media/portable`. The app imports the original factory outputs under `kit/models`. Live outline widths and animation depend on the camera, the current pose and gameplay events. Use Blender’s Material Preview to inspect the portable surfaces.
 
 ### Browser checks
 
@@ -94,11 +135,22 @@ The browser scripts require Python 3, Playwright, Pillow, NumPy and a local Chro
 python3 -m pip install playwright pillow numpy
 mkdir -p media
 npm run test:browser
+python3 tests/plates.py
+python3 tests/surfaces.py
+python3 tests/record.py verify
+python3 tests/showcase.py
+npm run test:perf
+```
+
+`verify` plays six complete shifts on one save. The additional Double Jump shift earns enough XP to reach every unlock without editing the save. `showcase.py` exports a 60-second video of the interface, one complete shift and a restart. The first four seconds on the course run at normal speed. The remaining 296 seconds play at 7.4×, with a selection of the gameplay sound effects timed to the action.
+
+To generate the longer recordings and the course contact sheets, use the following optional commands.
+
+```sh
 python3 tests/record.py full
 python3 tests/record.py kits
 python3 tests/audio.py
 python3 tests/atlas.py
-npm run test:perf
 python3 tests/movies.py reel full
 ```
 
@@ -107,3 +159,4 @@ The route and recording tests drive keyboard events against a controlled clock. 
 ## Components and notices
 
 The runtime uses [Nexus Engine at 447816e](https://github.com/LuminaryLabs-Dev/NexusEngine/tree/447816ea39e89fa7095b7a1ffdf46d8fba7f68cd). The [build-time factory service at 2b3e3f8](https://github.com/LuminaryLabs-Dev/NexusEngine/tree/2b3e3f85bf61306cba5ce73358c48ad7564c842c) is pinned separately. Both carry the MIT license. Three.js 0.180.0 is distributed under MIT. Barlow Condensed and DM Sans use the Open Font License. The component notices are included in the source folders and the standalone game.
+
