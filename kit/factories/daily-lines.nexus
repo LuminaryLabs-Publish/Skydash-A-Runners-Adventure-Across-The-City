@@ -1,0 +1,142 @@
+{
+  "id": "daily-lines",
+  "kind": "producer",
+  "version": "1",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "build-0",
+      "use": "expand-daily-lines",
+      "version": "1",
+      "bind": {
+        "state": "input.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "build-0.state"
+  },
+  "recipe": {
+    "count": 366,
+    "seed": 214792,
+    "objectives": [
+      [
+        "wallRuns",
+        "Ride walls",
+        2
+      ],
+      [
+        "jumps",
+        "Jump",
+        10
+      ],
+      [
+        "deliveries",
+        "Use gates",
+        3
+      ],
+      [
+        "vaults",
+        "Vault",
+        2
+      ],
+      [
+        "gaps",
+        "Clear gaps",
+        5
+      ],
+      [
+        "slides",
+        "Slide",
+        3
+      ]
+    ],
+    "variants": [
+      [
+        "Copper",
+        "ff4829"
+      ],
+      [
+        "Tide",
+        "157cef"
+      ],
+      [
+        "Lemon",
+        "ffb727"
+      ],
+      [
+        "Spearmint",
+        "04cbaa"
+      ],
+      [
+        "Orchard",
+        "b6ef46"
+      ],
+      [
+        "Dune",
+        "ea7026"
+      ],
+      [
+        "Nova",
+        "8354fb"
+      ],
+      [
+        "Bubblegum",
+        "f34885"
+      ],
+      [
+        "Orbit",
+        "1ed6f9"
+      ],
+      [
+        "Fern",
+        "148858"
+      ],
+      [
+        "Chilli",
+        "c92734"
+      ],
+      [
+        "Salsa",
+        "567af9"
+      ],
+      [
+        "Jet",
+        "f792bf"
+      ],
+      [
+        "Poppy",
+        "469db8"
+      ],
+      [
+        "Flash",
+        "8ab732"
+      ],
+      [
+        "Swift",
+        "f3912d"
+      ],
+      [
+        "Coral",
+        "33bcc1"
+      ],
+      [
+        "Moss",
+        "7de29c"
+      ],
+      [
+        "Sam",
+        "9763ec"
+      ],
+      [
+        "Opal",
+        "f9d066"
+      ]
+    ]
+  }
+}

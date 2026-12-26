@@ -13,7 +13,20 @@ assert game==candidate['game']==read('spine.json')['build']['game']
 assert digest('src/engine-runtime.mjs')==candidate['engine']
 assert digest('src/effect-atlas.json')==read('kit/effect-receipt.json')['atlas']
 assert candidate['nexus']==read('kit/effect-receipt.json')['pin']=='a671e5427b605448f72f4fadd4411ea7d4c13abf'
-for name in ['rules','browser','menus','ui','mobile/checks','mobile/touch-shift','mobile/final','materials','portable','surfaces','rebuild']:
+assert digest('kit/express-receipt.json')==candidate['express']
+assert digest('src/express.json')==read('kit/express-receipt.json')['sha256']
+assert all(digest(k)==v for k,v in proof('rebuild')['verifiedByteMatches'].items())
+assert proof('v21/calendar')['wins']==366
+assert len(proof('v21/tests')['rows'])==10
+assert len(proof('v21/browser')['checks'])>=19
+assert len(proof('v21/fallback')['checks'])==6
+assert proof('v21/escape-audio')['results']['0']['eventCount']>0
+assert proof('perf')['game']==game
+for run in proof('v21/browser')['runs'].values():
+ assert run['checkpoints']==12 and run['safe']>=12 and run['trainRides']>=1
+assert proof('v21/escape-audio')['candidate']==game
+assert proof('v21/escape-audio')['sfxSource']==digest('src/sound.mjs')
+for name in ['v21/browser','v21/fallback','v21/tests','v21/calendar','v21/performance','rules','browser','menus','ui','mobile/checks','mobile/touch-shift','mobile/currentAfter','materials','portable','surfaces','rebuild']:
  r=proof(name)
  assert r['build']==game and not r.get('errors') and not r.get('browserErrors'),name
 assert proof('v2/gallery')['game']==proof('v2/contact')['game']==game
@@ -37,6 +50,11 @@ for n,(key,k) in enumerate([('seed',0),('1',1),('extra',1),('2',2),('3',3),('4',
  assert set(proof('expansion-catalog'))<=set(row['drawn'])
 assert set(row['drawn'])==names and len(names)==280
 print('Verified',game,'with six browser shifts,',xp,'earned XP and',len(names),'in-game GLBs plus 30 icons.')
+if '--escape' in sys.argv:
+ v=proof('v21/video')
+ assert v['build']==game and v['seconds']==60 and v['sourceFrames']==720
+ assert digest('Skydash-Sky-Escape.mp4')==v['digest']
+ print('Verified 60s Sky Escape browser capture and stereo cues.')
 if '--media' in sys.argv:
  short=proof('showcase')
  long=proof('uncut')

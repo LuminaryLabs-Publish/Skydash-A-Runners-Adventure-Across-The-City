@@ -1,0 +1,17 @@
+{
+  "pin": "2b3e3f85bf61306cba5ce73358c48ad7564c842c",
+  "inputs": {
+    "Express.nexus": "8169b5e66754c3133923352843de1277f9dffd4fd38006ef6c3c7e478d2d062c",
+    "express.mjs": "858dc9fbe790d48bca93de6de724f9e50a1b6caf364d485e68dd855fcd7ec7b2",
+    "factories/sky-escape.nexus": "c435898ebe941fd627f0f8206d2839b5a906d06a50538f66bd59a1cc8441489c",
+    "factories/city-life.nexus": "66834161321202f794544942dbd15024e1370551006532beb257daa00448c488",
+    "factories/daily-lines.nexus": "004e269c3197e7a96a71d5bfc6b0a88968f6a765ed9b96d2f225c776a836cd09"
+  },
+  "counts": {
+    "roofs": 18,
+    "dailyRoutes": 366,
+    "runners": 20,
+    "cityElements": 650
+  },
+  "sha256": "c7620b63170b4ef36403c8bd8cdf83073e857d40d5f86fef4b3230d72914f36a"
+}

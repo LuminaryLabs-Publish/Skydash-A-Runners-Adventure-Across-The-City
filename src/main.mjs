@@ -1,6 +1,7 @@
+import {looks,dateKey,daily,personal,mission,segment} from './express.mjs'
 import {makeFloating,home} from './floating.mjs'
 import {makeRun} from './sim.mjs'
-import {recover,settle,neutral,TARGET,LIMIT,skills,pause,zone,districts} from './rules.mjs'
+import {recover,settle,neutral,skills,pause,zone,districts} from './rules.mjs'
 import {sfx} from './sound.mjs'
 import {makeScene} from './scene.mjs'
 import {makeOptions,resetOptions,keymap,keyName} from './options.mjs'
@@ -39,9 +40,23 @@ function show(page,focus=''){
  if(page==='title'){
   layer.innerHTML=home(save,stash)
   deck.sync(page);return
+ }else if(page==='dispatch'){
+  const day=dateKey(),job=daily(day),look=looks[save.look]
+  const best=k=>{
+   const r=save.records[k]
+   return r&&(k!=='daily'||r.day===day)?r.medal+' · '+r.score.toLocaleString('en-US'):'Unranked'
+  }
+  mark='Rush routes　 /　 60 seconds'
+  body='<h2>Sky <span>Escape</span></h2><p>Outrun the falling tower. Deliver 12 runners at green arches and pass the lift on roof 12 before time runs out.</p>'
+  body+='<div class="routes">'+button('escape','Sky Escape<small>Ride a train wall　·　'+best('escape')+'</small>','route')+
+    button('daily','Daily run<small>'+job.mission[1]+' × '+job.mission[2]+'　·　'+best('daily')+'</small>','route')+'</div>'
+  body+='<div class="stamp">Daily course　/　'+day+' UTC　 ·　 '+ready[0]+'</div>'
+  body+='<div class="wardrobe">'+button('prevLook','‹')+'<strong style="--swatch:#'+look[1]+'">'+look[0]+'</strong>'+button('nextLook','›')+'</div>'
+  body+='<div class="small">Jump toward the opposite wall to transfer. Tap Slide in the air to spin, then again just before landing for a boost.</div>'
+  actions=button('title','Back')+button('echo','Ghost '+(save.echo?'on':'off'))+button('locker','Abilities')
  }else if(page==='records'){
   mark='Runner profile'
-  body='<h2>City <span>records</span></h2><div class="stats">'+stat(save.best,'BEST SCORE')+stat(save.runs,'SHIFTS')+stat(save.xp,'XP')+'</div><div class="stats">'+stat(save.wins,'WINS')+stat(save.evacuated,'RESCUED')+stat(save.record,'BEST LINE')+'</div><p>Visit five districts in each shift. The final minute doubles delivery points.</p>'
+  body='<h2>City <span>records</span></h2><div class="stats">'+stat(save.best,'BEST SCORE')+stat(save.runs,'SHIFTS')+stat(save.xp,'XP')+'</div><div class="stats">'+stat(save.wins,'WINS')+stat(save.evacuated,'RESCUED')+stat(save.record,'BEST LINE')+'</div><p>Five-minute shift　·　'+(save.records.shift?.medal||'Unranked')+'<br>Sky Escape　·　'+(save.records.escape?.medal||'Unranked')+'<br>Daily　·　'+(save.records.daily?.day===dateKey()?save.records.daily.medal:'Unranked')+'</p>'
   actions=button('title','Back')+button('locker','Abilities')+button('play','Start run','go')
  }else if(page==='locker'){
   mark='Loadout　 /　 '+save.xp+' XP'
@@ -53,7 +68,7 @@ function show(page,focus=''){
   actions=button('play','Start run','go')+button('title','Back')
  }else if(page==='pause'){
   mark='Paused　 /　 '+districts[zone(s)]
-  body='<h2>'+fmt(LIMIT-s.active)+' <span>left</span></h2><p>Pause time left　<em id="lease"></em><br>Play resumes automatically at zero.</p><p>'+s.safe+' rescued　·　'+s.chain.length+' in line　·　'+s.xp+' XP</p><p><em>'+ready[0]+'</em>　'+ready[3]+'</p>'
+  body='<h2>'+fmt(s.limit-s.active)+' <span>left</span></h2><p>Pause time left　<em id="lease"></em><br>Play resumes automatically at zero.</p><p>'+s.safe+' rescued　·　'+s.chain.length+' in line　·　'+s.xp+' XP</p><p><em>'+ready[0]+'</em>　'+ready[3]+'</p>'
   actions=button('resume','Resume','go')+button('settings','Settings')+button('play','Restart')+button('title','Main menu')
  }else if(page==='confirm'){
   mark='Paused　 /　 <span id="lease"></span>'
@@ -64,11 +79,13 @@ function show(page,focus=''){
   body=makeOptions(save,tab,listen)
   actions=button('back','Done','go')+button('reset','Restore defaults')
  }else{
-  mark='Shift complete　 /　 '+skills[s.kit][0]
-  body='<h2>'+(page==='win'?'City <span>safe</span>':'Rescue <span>shortfall</span>')+'</h2><p>'+s.safe+' of '+TARGET+' rescued　·　'+s.crashes+' crash'+(s.crashes===1?'':'es')+'</p><div class="stats">'+stat(s.score,'POINTS')+stat(s.best,'BEST LINE')+stat(s.peak,'COMBO')+'</div><p><em>+'+s.xp+' XP</em>　/　'+save.xp+' total</p>'
+  mark=(s.express?s.course==='daily'?'Daily run':'Sky Escape':'Shift complete')+'　 /　 '+skills[s.kit][0]
+  body='<h2>'+(page==='win'?'City <span>safe</span>':s.express&&!s.lift?'Lift <span>missed</span>':'Rescue <span>shortfall</span>')+'</h2><p>'+s.safe+' of '+s.target+' rescued　·　'+s.crashes+' crash'+(s.crashes===1?'':'es')+'</p><div class="stats">'+stat(s.score,'POINTS')+stat(s.best,'BEST LINE')+stat(s.peak,'COMBO')+'</div><p><em>+'+s.xp+' XP</em>　/　'+save.xp+' total</p>'
+  const [statKey,label,quota]=mission(s)
+  body+='<div class="award">'+(s.grade?s.grade+' medal　'+(s.personalBest?'Personal best':''):'')+'</div><div class="small">'+label+'　'+s.stats[statKey]+' / '+quota+(s.firstContract?'　+100 XP included':'')+(s.express?'　·　 Lift '+(s.lift?'reached':'missed'):'')+'</div>'
   const gained=skills.filter(([n,c])=>c>save.xp-s.xp&&c<=save.xp),next=skills.find(([n,c])=>c>save.xp)
   body+='<div class="small">'+(gained.length?'Unlocked '+gained.map(x=>x[0]).join(' • '):next?next[1]-save.xp+' XP to '+next[0]:'Every ability unlocked')+'</div>'
-  actions=button('play','Restart','go')+button('locker','Abilities')+button('title','Main menu')
+  actions=button('play','Restart','go')+(s.express?button('dispatch','Routes'):button('locker','Abilities'))+button('title','Main menu')
  }
  layer.innerHTML='<section class="'+page+'" aria-label="'+page+'"><div class="flag">'+mark+'</div>'+body+'<div class="actions">'+actions+'</div>'+foot+'</section>'
  deck.sync(page)
@@ -86,8 +103,8 @@ function enter(){
  intro=-1;last=performance.now()
  show('play');hud(run.s)
 }
-function begin(){
- wake();clear();cut();run=makeRun(save.kit);impact=false
+function begin(course='shift',day){
+ wake();clear();cut();run=makeRun(save.kit,course,day);personal(run.s,save);impact=false
  if(!save.reduced&&save.arrival){show('arrival');intro=performance.now();badge.querySelector('b').textContent='Ready';app.render(run.s,0,[],0)}
  else enter()
 }
@@ -99,7 +116,16 @@ function act(a){
  }
  if(a==='accept'&&menu==='confirm'){a=confirm;confirm=''}
  if(a==='cancel'&&menu==='confirm'){confirm='';a='resume'}
- if(a==='play'){begin();return}
+ if(a==='play'){begin(run?.s.course,run?.s.day);return}
+ if(a==='dispatch'){run=null;show('dispatch');return}
+ if(menu==='dispatch'){
+  if(a==='escape'||a==='daily'){begin(a);return}
+  if(['prevLook','nextLook','echo'].includes(a)){
+   if(a==='echo')save.echo=!save.echo
+   else save.look=(save.look+looks.length+(a==='nextLook'?1:-1))%looks.length
+   store();show('dispatch',a);return
+  }
+ }
  if(a==='pause'||a==='resume'){
   if(!run||run.s.ended)return
   if(!run.s.lease){run.s.notice='Pause used up';run.s.ttl=66;return}
@@ -172,7 +198,7 @@ addEventListener('keydown',e=>{
   if(menu==='play')act('pause')
   else if(menu==='pause')act('resume')
   else if(menu==='confirm')show('pause')
-  else if(['settings','pausedSettings','guide','locker','records'].includes(menu))act('back')
+  else if(['settings','pausedSettings','guide','locker','records','dispatch'].includes(menu))act('back')
   return
  }
  if(e.code==='Enter'&&['title','win','loss'].includes(menu)&&document.activeElement.tagName!=='BUTTON'){e.preventDefault();act('play');return}
@@ -243,9 +269,9 @@ function hud(s){
  const c=save.contrast?'#020716':zone(s)===4?'#ad3325ed':'#0a1732ed'
  const a=W*.5-104*u
  plate(a,y,208*u,42*u,c)
- draw(fmt(LIMIT-s.active),a+46*u,y+21*u,27*u,'#ffffff')
+ draw(fmt(s.limit-s.active),a+46*u,y+21*u,27*u,'#ffffff')
  draw('✚',a+99*u,y+21*u,15*u,'#caff41','DM')
- draw(s.safe+' / 60',a+151*u,y+21*u,24*u,'#caff41')
+ draw(s.safe+' / '+s.target,a+151*u,y+21*u,24*u,'#caff41')
  if(s.ttl){
   const text=s.notice.toUpperCase();let sz=W<540?18:23
   ctx.font=sz+'px Relay';sz=Math.min(sz,Math.floor(sz*(W-54)/Math.max(1,ctx.measureText(text).width)))
@@ -253,13 +279,21 @@ function hud(s){
   plate((W-width)/2,y+54,width,35,s.restart?'#d73f29ed':'#142440eb')
   draw(text,W/2,y+71,sz,'#ffffff')
  }
- if(s.slow||s.charge){
+ if(s.express&&!s.ttl){
+  const i=Math.max(0,Math.floor(s.z/34)),name=segment(s,i)?.name||'Sky lift'
+  const status=s.lift?'LIFT SECURED':s.wave<136&&s.z-s.wave<9?'ROOF FALLING   •   RUN':i>=12?'NEXT GREEN ARCH':name.toUpperCase()+'   '+(i+1)+' / 12'
+  const top=y+45*u
+  plate(W/2-81*u,top,162*u,22*u,c)
+  draw(status,W/2,top+11*u,15*u,s.lift?'#caff41':'#ffffff')
+ }
+ ink.dataset.course=s.course
+ if(s.slow||s.charge||s.focus&&!save.reduced){
   const fade=ctx.createRadialGradient(W/2,H/2,H*.26,W/2,H/2,Math.max(H,W)*.58)
-  fade.addColorStop(0,'#00000000');fade.addColorStop(1,skills[s.kit][4]+'71')
+  fade.addColorStop(0,'#00000000');fade.addColorStop(1,s.focus?'#ffbb4545':skills[s.kit][4]+'71')
   ctx.fillStyle=fade;ctx.fillRect(0,0,W,H)
  }
- ink.dataset.clock=fmt(LIMIT-s.active);ink.dataset.safe=s.safe;ink.dataset.line=s.chain.length;ink.dataset.xp=s.xp;ink.dataset.mode=s.mode
- ink.setAttribute('aria-label',fmt(LIMIT-s.active)+' • '+s.safe+' rescued')
+ ink.dataset.clock=fmt(s.limit-s.active);ink.dataset.safe=s.safe;ink.dataset.line=s.chain.length;ink.dataset.xp=s.xp;ink.dataset.mode=s.mode
+ ink.setAttribute('aria-label',fmt(s.limit-s.active)+' • '+s.safe+' rescued')
  $('touch').querySelector('[data-control=act]').style.borderColor=s.cd?'#fff4':skills[s.kit][4]
  ctx.restore();lease()
 }

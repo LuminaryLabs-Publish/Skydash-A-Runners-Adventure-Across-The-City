@@ -46,6 +46,8 @@ with sync_playwright() as pw:
  if holding:touch('End')
  body=p.locator('body').inner_text()
  saved=p.evaluate("JSON.parse(localStorage.getItem('skydash.v1'))")
+ for r in saved.get('records',{}).values():
+  r['samples']=len(r.pop('track',[]))
  assert count==60 and 'CITY SAFE' in body and saved['xp']==out['xp'] and saved['evacuated']==out['safe'] and saved['best']==out['score'],(count,body,saved)
  settle();tap('[data-action=play]');p.evaluate('step(2200)');settle()
  assert p.evaluate("ink.dataset.clock==='05:00'&&ink.dataset.line==='0'&&ink.dataset.safe==='0'") and not errors,errors

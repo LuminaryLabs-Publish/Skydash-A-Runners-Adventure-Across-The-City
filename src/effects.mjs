@@ -79,11 +79,12 @@ export function makeEffects(scene){
    const power=e.k==='bank'||e.k==='win'
    burst(e.fx||e.k,e,e.t??t,power?1.7:e.k==='land'?.6+e.impact:1)
    if(e.k==='crash')burst('crash',e,t)
+   if(e.k==='rumble')burst('rubble',e,t,1.85)
    if(e.k==='barrel')burst('embers',e,t)
    if(power)for(let i=-2;i<=2;i++)burst(e.k,{...e,x:e.x+i*1.12,y:e.y+.64},t,1.3)
   }
   if(Math.floor(tick/5)!==Math.floor(last/5)&&!s.restart){
-   if(s.wall||s.dash||s.kick||s.rope||s.skid||s.slow)burst(s.wall?'wall':s.rope?'ability3':s.skid?'slick':'rush',s,t,.77)
+   if(s.flow||s.flip||s.wall||s.dash||s.kick||s.rope||s.skid||s.slow)burst(s.wall?'wall':s.rope?'ability3':s.skid?'slick':'rush',s,t,.77)
    else if(Math.abs(s.vz)>5&&s.h<.1)burst(s.duck?'slide':'run',s,t,.63)
    for(const q of nearby)if(q.age<0&&q.z-s.z<25&&q.z-s.z>-7&&(q.warn||q.hot)){
     const p={x:q.x,z:q.z,y:q.base+.15}
@@ -92,7 +93,7 @@ export function makeEffects(scene){
    }
   }
   if(Math.floor(tick/10)!==Math.floor(last/10)){
-   const stage=Math.min(4,Math.floor(s.active/3600))
+   const stage=Math.min(4,Math.floor(s.active/(s.limit/5)))
    for(let j=0;j<=tier;j++)burst(['spray','gust','plume','neon','neon'][stage],{x:Math.sin(tick*3.1+j*2.5)*7,y:s.y+.8+j*1.82,z:s.z+3+(tick+11*j)%13},t,.56)
   }
   last=tick
@@ -100,7 +101,7 @@ export function makeEffects(scene){
    if(t-bursts[i].t>2.25){bursts.splice(i,1);continue}
    draw(bursts[i],t)
   }
-  if(!s.restart&&s.history.length>27&&(s.wall||s.kick||s.dash||s.slow||s.charge||s.rope)){
+  if(!s.restart&&s.history.length>27&&(s.flow||s.flip||s.wall||s.kick||s.dash||s.slow||s.charge||s.rope)){
    for(let i=0;i<pos.count;i++){
     const j=a.positions[i*3+2],p=s.history[j*2],w=a.positions[i*3]*.17*(1-j/14)
     pos.setXYZ(i,p.x+w*Math.cos(p.angle),p.y+.17+.065*(i%2),-p.z-w*Math.sin(p.angle))

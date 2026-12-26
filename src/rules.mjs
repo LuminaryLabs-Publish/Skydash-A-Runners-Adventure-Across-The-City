@@ -1,3 +1,4 @@
+import {segment,routeState,skyStage,railFace,loadProfile,record,tape} from './express.mjs'
 import {danger,contact,playerHazard,prize,effectEvent,destroy,blasts,closeBlast} from './hazards.mjs'
 // Skydash • metres, +z forward. Simulation time and the run clock are separate.
 export const FPS=60,LIMIT=18000,LEASE=7200,WALL=25200,TARGET=60,SPAN=34
@@ -9,7 +10,7 @@ export const skills=[
  ['Shockwave',5000,5,'Smash barriers and detonate barrels from cover.','#ff7648']]
 export const districts=['Breakwater','Jade Heights','Ochre Works','Violet Exchange','Night Market']
 export const engineskin=['blaze','comet','sunny','mint','kiwi','dune','indigo','pop','orbit','fern','chili','salsa','jet','poppy','flash','swift','coral','moss','sam','opal']
-export const freshSave=()=>({xp:0,best:0,kit:0,sound:true,shadows:false,reduced:false,runs:0,wins:0,evacuated:0,record:0,volume:75,spatial:true,menuFx:true,distance:100,contrast:false,scale:100,detail:0,hud:100,swap:false,buttons:0,particles:true,arrival:true,bindings:{}})
+export const freshSave=()=>({look:0,echo:true,records:{},xp:0,best:0,kit:0,sound:true,shadows:false,reduced:false,runs:0,wins:0,evacuated:0,record:0,volume:75,spatial:true,menuFx:true,distance:100,contrast:false,scale:100,detail:0,hud:100,swap:false,buttons:0,particles:true,arrival:true,bindings:{}})
 export function recover(raw){
  const q=freshSave()
  try{const o=JSON.parse(raw)
@@ -20,16 +21,17 @@ export function recover(raw){
   const b=o?.bindings?.[k]
   if(typeof b==='string'&&/^(Key[A-OQ-Z]|Digit[0-9]|Space|ShiftLeft)$/.test(b)&&!used.has(b)){q.bindings[k]=b;used.add(b)}
  }
+ loadProfile(q,o)
  if(!skills[q.kit]||skills[q.kit][1]>q.xp)q.kit=0
  }catch{}
  return q
 }
 export function settle(s,save){
  if(s.settled||!s.ended)return false
- s.settled=true;save.wins+=Number(s.mode==='win');save.evacuated+=s.safe;save.record=Math.max(save.record,s.best);save.xp+=s.xp;save.runs++;save.best=Math.max(save.best,s.score);return true
+ s.settled=true;record(s,save);save.wins+=Number(s.mode==='win');save.evacuated+=s.safe;save.record=Math.max(save.record,s.best);save.xp+=s.xp;save.runs++;save.best=Math.max(save.best,s.score);return true
 }
 export const neutral=()=>({up:0,down:0,left:0,right:0,jump:false,slide:false,act:false})
-export const zone=s=>Math.min(4,Math.floor(s.active/3600))
+export const zone=skyStage
 const heights=[0,0,1.7,3.4,3.4,1.7,0,1.7,0,0,1.7,1.7]
 const plans=new Map()
 export function roof(i){
@@ -49,10 +51,10 @@ export const bankX=r=>r.gate?0:r.bonus?r.side*4.91:Infinity
 export function shuttle(s,r){return 3.86*Math.sin(s.time*1.66+r.i*1.4)}
 export function sweeper(s,r){return r.side*(3.68+1.28*Math.sin(s.time*(1.8+zone(s)*.19)+r.i))}
 export function sink(s,i){const x=s.broken.get(i);return x===undefined?0:Math.min(9,Math.max(0,s.time-x-.38)**2*13)}
-export function fresh(kit=0){return {kit,active:0,wallTime:0,lease:LEASE,mode:'play',ended:false,settled:false,fraction:0,time:0,sub:0,
+export function fresh(kit=0,course="shift",day){return {...routeState(course,day),kit,active:0,wallTime:0,lease:LEASE,mode:'play',ended:false,settled:false,fraction:0,time:0,sub:0,
  x:0,z:1.55,y:0,h:0,vy:0,vx:0,vz:0,angle:Math.PI,dist:0,step:0,wall:0,hang:0,kick:0,vault:0,duck:0,fall:0,land:0,coyote:0,dash:0,rope:null,slow:0,cd:0,pulse:0,charge:0,
  safe:0,score:0,xp:0,combo:0,peak:0,since:0,crashes:0,best:0,restart:0,fail:'',tick:0,clean:true,dropped:false,lastSafe:0,wind:0,skid:0,stun:0,cool:new Map(),stranded:new Map(),entered:new Map(),aim:new Map(),taught:new Set(),destroyed:new Map(),blasts:[],chain:[],history:[],taken:new Set(),rewarded:new Set(),broken:new Map(),cleared:new Map(),events:[],notice:'',ttl:0,
- stats:{lost:0,stumbles:0,returns:0,impacts:0,jumps:0,wallRuns:0,kicks:0,slides:0,vaults:0,gaps:0,near:0,uses:0,deliveries:0,shortcuts:0,moving:0,collapses:0,blasts:0}}}
+ stats:{rides:0,transfers:0,precision:0,tricks:0,escapes:0,lost:0,stumbles:0,returns:0,impacts:0,jumps:0,wallRuns:0,kicks:0,slides:0,vaults:0,gaps:0,near:0,uses:0,deliveries:0,shortcuts:0,moving:0,collapses:0,blasts:0}}}
 export function pause(s){
  if(s.mode==='pause')s.mode='play'
  else if(s.mode==='play'&&s.lease>0)s.mode='pause'
@@ -63,21 +65,31 @@ function award(s,key,xp,near=false){
  if(s.rewarded.has(key))return
  s.rewarded.add(key)
  s.combo=s.since<216?s.combo+1:1;s.peak=Math.max(s.peak,s.combo);s.since=0
- if(near){s.score+=50;s.stats.near++;emit(s,'near');popup(s,'Close call  ×'+s.combo)}
+ if(near){freeze(s);s.score+=50;s.stats.near++;emit(s,'near');popup(s,'Close call  ×'+s.combo)}
  s.xp+=Math.max(1,Math.round((xp+Math.min(8,s.combo-1))/8));s.score+=xp*10+Math.min(15,s.combo)*5
+}
+const expressRoofs=new Map()
+export function courseRoof(s,i){
+ const base=roof(i),t=segment(s,base.i)
+ if(!t)return base
+ if(!expressRoofs.has(base.i))expressRoofs.set(base.i,{...base,...t,i:base.i,bonus:false,weak:t.tower?false:base.weak})
+ return expressRoofs.get(base.i)
+}
+function freeze(s){
+ if(!s.focusDelay&&!s.slow){s.focus=13;s.focusDelay=96}
 }
 function crash(s,c){
  s.crashes++;s.fail=c;s.restart=59;s.combo=0
- s.clean=false;s.dropped=true;s.stun=s.skid=s.wind=0
- const poses=followers(s)
+ s.flow=s.flip=s.brace=s.focus=s.crossTime=s.peel=0;s.trick=false;s.clean=false;s.dropped=true;s.stun=s.skid=s.wind=0
+ const poses=followers(s,false)
  for(const [j,a] of s.chain.entries())strand(s,a,poses[j]??s,'train')
  s.chain=[];s.history=[];s.rope=null;s.dash=s.duck=s.vault=s.wall=s.hang=s.vx=s.vz=s.vy=s.kick=0
- const r=roof(Math.floor(s.z/SPAN)),fx=c==='Train collision'?'train':c==='Moving barrier'?'sweeper':c==='Missed the roof'?(s.z-r.base<29?'fracture':r.exit==='bridge'?'bridge':r.exit==='moving'?'shuttle':'gap'):r.main==='vault'?'crate':r.main==='slide'?'overhead':'hurdle'
+ const r=courseRoof(s,Math.floor(s.z/SPAN)),fx=c==='Train collision'?'train':c==='Moving barrier'?'sweeper':c==='Missed the roof'?(s.z-r.base<29?'fracture':r.exit==='bridge'?'bridge':r.exit==='moving'?'shuttle':'gap'):r.main==='vault'?'crate':r.main==='slide'?'overhead':'hurdle'
  emit(s,'crash',s.x,1,fx);popup(s,c,60)
 }
 export function supported(s,r,x,z){
  const a=z-r.base
- if(Math.abs(x)>7.06)return false
+ if(Math.abs(x)>7.06||s.express&&z<s.wave)return false
  if(a>29.05){
   if(r.exit==='bridge')return Math.abs(x)<2.36
   if(r.exit==='moving')return Math.abs(x-shuttle(s,r))<1.93
@@ -89,23 +101,32 @@ export function supported(s,r,x,z){
 function remember(s,d){
  if(d<.0001)return
  s.dist+=d;s.step+=d*2.28
- const {x,z,y,h,dist,angle,step,wall,duck,kick,vault,land,dash,rope,pulse,vz}=s
- s.history.unshift({x,y,z,h,dist,angle,step,wall,duck,kick,vault,land,dash,rope:rope?{...rope}:null,pulse,vz})
+ const {x,z,y,h,dist,angle,step,wall,duck,kick,vault,land,dash,rope,pulse,vz,flip,flow}=s
+ s.history.unshift({x,y,z,h,dist,angle,step,wall,duck,kick,vault,land,dash,rope:rope?{...rope}:null,pulse,vz,flip,flow})
  if(s.history.length>850)s.history.pop()
 }
 // Members retain their own replay cursor. Removing a runner never teleports the people behind them.
-export function followers(s){
+export function followers(s,animate=true){
  const tail=[];let j=0
  for(let k=0;k<s.chain.length;k++){
   const a=s.chain[k],t=Math.min(a.cursor??Infinity,s.dist-(k+1)*1.52)
   while(s.history[j]&&s.history[j].dist>t)j++
   if(!s.history[j])break
-  tail.push({...s.history[j],skin:a.skin,key:a.key,stumble:a.stumble||0})
+  const pose={...s.history[j],skin:a.skin,key:a.key,stumble:a.stumble||0}
+  if(animate&&a.rejoin){
+   const t=Math.min(1,(s.tick-a.rejoin.tick)/24)
+   if(t<1){
+    for(const k of ['x','y','z'])pose[k]=a.rejoin[k]+(pose[k]-a.rejoin[k])*t
+    pose.y+=.62*Math.sin(t*Math.PI);pose.rejoining=1-t
+   }
+  }
+  tail.push(pose)
  }
  return tail
 }
 function safeSpot(s,p){
- const r=roof(Math.floor(p.z/SPAN)),z=p.z-r.base
+ const r=courseRoof(s,Math.floor(p.z/SPAN)),z=p.z-r.base
+ if(s.express&&p.z<s.wave+3){const end=courseRoof(s,Math.ceil((s.wave+4)/SPAN));return {x:0,z:end.base+4,y:end.y}}
  if(z>28.92||!supported(s,r,p.x,p.z)||r.weak&&p.x*r.side>=3.35&&z>10&&z<18)
   return {x:Math.sign(p.x)*1.5,z:r.base+26.4,y:r.y+r.rise}
  return {x:p.x,z:p.z,y:ground(p.z)}
@@ -124,9 +145,9 @@ export function trainStep(s,travel){
   a.cursor=Math.min(target,(a.cursor??target)+(a.stumble?0:travel+.055))
   limit=a.cursor
  }
- const poses=followers(s),lost=new Set(),nearby=new Map()
+ const poses=followers(s,false),lost=new Set(),nearby=new Map()
  for(let j=0;j<poses.length;j++){
-  const p=poses[j],a=s.chain[j],r=roof(Math.floor(p.z/SPAN)),z=p.z-r.base
+  const p=poses[j],a=s.chain[j],r=courseRoof(s,Math.floor(p.z/SPAN)),z=p.z-r.base
   if(a.cool>s.tick)continue
   let dangerHere=nearby.get(r.i)
   if(!dangerHere){dangerHere=danger(s,r);nearby.set(r.i,dangerHere)}
@@ -159,9 +180,9 @@ export function trainStep(s,travel){
  }
  for(const [key,p] of s.stranded){
   if(Math.abs(s.z-p.z)>35)continue
-  if(!supported(s,roof(Math.floor(p.z/SPAN)),p.x,p.z))Object.assign(p,safeSpot(s,p))
+  if(!supported(s,courseRoof(s,Math.floor(p.z/SPAN)),p.x,p.z))Object.assign(p,safeSpot(s,p))
   if(p.after<=s.tick&&s.chain.length<36&&Math.hypot(p.x-s.x,p.z-s.z)<1.48&&Math.abs(s.y-p.y)<2.1){
-   s.stranded.delete(key);s.chain.push({key,skin:p.skin,cool:s.tick+48})
+   s.stranded.delete(key);s.chain.push({key,skin:p.skin,cool:s.tick+48,rejoin:{x:p.x,y:p.y,z:p.z,tick:s.tick}})
    s.best=Math.max(s.best,s.chain.length);s.stats.returns++
    prize(s,'return'+key,75,'Comeback');effectEvent(s,'recover',p,.26)
   }
@@ -185,7 +206,7 @@ function use(s,input){
  }else{
   s.pulse=33
   const i=Math.floor(s.z/SPAN)
-  for(const r of [roof(i),roof(i+1)]){
+  for(const r of [courseRoof(s,i),courseRoof(s,i+1)]){
    const q=danger(s,r)
    if(['barrel','glass','debris','drone','rotor'].includes(q.kind)&&Math.hypot(q.z-s.z,q.x-s.x)<12)destroy(s,q,true)
    if(Math.hypot(r.base+14-s.z,s.x)<12&&!s.cleared.has(r.i)){
@@ -198,15 +219,21 @@ function use(s,input){
 function step(s,input){
  s.tick++;blasts(s)
  if(s.restart){if(!--s.restart){
-   const r=roof(Math.max(0,Math.floor(s.z/SPAN)))
+   const r=courseRoof(s,Math.max(0,Math.floor(s.z/SPAN)))
+   if(s.express)s.wave=Math.min(s.wave,r.base-21)
    s.x=s.h=s.fall=s.step=s.dist=s.land=0;s.z=r.base+1.55;s.y=r.y;s.angle=Math.PI
   }return}
+ if(s.express){
+  const old=s.wave
+  s.wave=Math.min(4*SPAN,s.wave+5.9/60)
+  if(Math.floor(old/SPAN)<Math.floor(s.wave/SPAN)&&s.wave>0){if(s.wave>=SPAN)s.stats.escapes++;effectEvent(s,'rumble',{x:0,y:ground(s.wave),z:s.wave},.35,'rubble')}
+ }
  if(s.since++>215)s.combo=0
- for(const k of ['kick','land','duck','vault','dash','pulse','charge','coyote'])if(s[k]>0)s[k]--
+ for(const k of ['peel','flow','brace','flip','crossTime','kick','land','duck','vault','dash','pulse','charge','coyote'])if(s[k]>0)s[k]--
  const dx=input.right-input.left,dz=input.up-input.down,m=Math.max(1,Math.hypot(dx,dz))
  const prev=s.z,oldx=s.x,wasAir=s.h>.001,wasWall=s.wall
- const r0=roof(Math.floor(s.z/SPAN)),on=(!wasAir&&!s.fall&&!s.rope&&!s.wall)
- const speed=s.stun>0?1.8:8.65+zone(s)*.43+Math.min(.9,s.combo*.064)
+ const r0=courseRoof(s,Math.floor(s.z/SPAN)),on=(!wasAir&&!s.fall&&!s.rope&&!s.wall)
+ const speed=s.stun>0?1.8:8.65+zone(s)*.43+Math.min(.9,s.combo*.064)+(s.flow?1.62:0)
  if(s.stun)s.stun--
  if(!s.dash&&!s.rope){
   s.vz=toward(s.vz,speed*dz/m,(s.skid&&on?.108:on?.78:.42))
@@ -216,10 +243,16 @@ function step(s,input){
  if(s.skid)s.skid--
  if(input.jump&&!s.rope){
   if(s.wall){
-   s.vx=-s.wall*9.35;s.vz=Math.max(s.vz,8.5);s.vy=8.6;s.wall=0;s.kick=24;s.stats.kicks++;emit(s,'kick');award(s,'kick'+r0.i,12);prize(s,'chainWall'+r0.i,100,'Wall chain')
+   const cross=dx===-s.wall
+   s.lastWall=s.wall;s.crossTime=cross?60:0
+   s.vx=-s.wall*(cross?15.8:9.35);s.vz=Math.max(s.vz,8.5);s.vy=cross?6.3:8.6;s.wall=0;s.kick=cross?39:24;s.stats.kicks++;emit(s,'kick');award(s,'kick'+r0.i,12);prize(s,'chainWall'+r0.i,100,'Wall chain')
   }else if((on||s.fall>0&&s.fall<=5)&&!s.vault){
    s.vy=10.45;s.h=.001;s.duck=0;s.stats.jumps++;emit(s,'jump')
   }
+ }
+ if(input.slide&&!on&&!s.wall&&!s.rope&&!s.vault&&!s.fall){
+  if(s.vy<0&&s.h<1.9)s.brace=13
+  else if(s.h>.68&&!s.trick){s.flip=29;s.trick=true;emit(s,'twist',s.x,.18,'rush')}
  }
  if(input.slide&&on&&!s.duck&&!input.jump){s.duck=44;s.stats.slides++;emit(s,'slide')}
  if(input.act)use(s,input)
@@ -235,24 +268,38 @@ function step(s,input){
   s.z=Math.max(.52,s.z+s.vz/60);s.x+=s.vx/60
   if(Math.hypot(s.vx,s.vz)>.42)s.angle=Math.atan2(s.vx,-s.vz)
  }
- const r=roof(Math.floor(s.z/SPAN)),z=s.z-r.base,floor=deck(r,s.z)
+ const r=courseRoof(s,Math.floor(s.z/SPAN)),z=s.z-r.base,floor=deck(r,s.z)
  if(!s.entered.has(r.i))s.entered.set(r.i,zone(s))
  if(!s.rope){
-  if(z>=2&&z<=22&&Math.abs(s.x)>5.93){
-   s.x=Math.sign(s.x)*5.93;s.vx=0
+  const face=railFace(s,r)
+  if(z>=2&&z<=22&&Math.abs(s.x)>face+.05){
+   s.x=Math.sign(s.x)*(face+.05);s.vx=0
   }
-  if(!s.wall&&!s.kick&&!s.dash&&z>=2&&z<20.5&&Math.abs(s.x)>=5.29&&(s.h>.22||s.vy>1)&&s.vz>2){
-   s.wall=Math.sign(s.x);s.hang=0;s.stats.wallRuns++;emit(s,'wall');award(s,'wall'+r.i,20)
+  if(!s.wall&&!s.kick&&!s.dash&&z>=2&&z<20.5&&Math.abs(s.x)>=face-.59&&(s.h>.22||s.vy>1)&&s.vz>2){
+   s.wall=Math.sign(s.x)
+   if(s.crossTime&&s.lastWall===-s.wall){
+    s.flow=72;s.crossTime=0;s.stats.transfers++;prize(s,'transfer'+r.i,250,'Wall transfer');freeze(s)
+   }
+   if(r.train){s.stats.rides++;prize(s,'ride'+r.i,240,'Train surf');emit(s,'rail',s.x,.33,'metal')}
+   s.hang=s.peel=0;s.stats.wallRuns++;emit(s,'wall');award(s,'wall'+r.i,20)
   }
   if(s.wall){
-   s.x=s.wall*5.88;s.vx=0;s.vy=0
+   s.x=s.wall*face;if(r.train)s.vz=Math.max(s.vz,12.5);s.vx=0;s.vy=0
    s.y=toward(s.y,floor+2.22,.19)
-   if(++s.hang>124||z>=20.75||dx*s.wall<0){
+   if(dx*s.wall>=0)s.peel=0
+   else if(!s.peel)s.peel=8
+   if(++s.hang>124||z>=20.75||s.peel===1){
     s.vx=-s.wall*6;s.vy=2.5;s.kick=23;s.wall=0
    }
   }else if(s.vy!==0||wasAir||wasWall||s.dash){
    if(!s.dash){s.vy-=18.6/60;s.y+=s.vy/60}
-   if(s.y<=floor&&s.vy<=0){const descending=Math.abs(s.vy);s.y=floor;s.vy=0;s.land=11;if(wasAir)emit(s,'land',s.x,Math.min(1,descending/12))}
+   if(s.y<=floor&&s.vy<=0){
+    if(wasAir&&supported(s,r,s.x,s.z)){
+     if(s.trick){s.stats.tricks++;prize(s,'flip'+r.i,125,'Air spin')}
+     if(s.brace){s.stats.precision++;s.flow=76;prize(s,'precision'+r.i,150,'Precision');emit(s,'boost',s.x,.32,'rush')}
+    }
+    s.trick=false;s.flip=s.brace=0
+    const descending=Math.abs(s.vy);s.y=floor;s.vy=0;s.land=11;if(wasAir)emit(s,'land',s.x,Math.min(1,descending/12))}
   }else s.y=floor
  }
  s.h=Math.max(0,s.y-floor)
@@ -297,6 +344,9 @@ function step(s,input){
    s.taken.add(a.key);s.chain.push({...a});s.best=Math.max(s.best,s.chain.length);emit(s,'join',a.x)
   }
  }
+ if(s.express&&!s.lift&&r.gate&&r.i>=s.extract&&Math.abs(z-25.3)<1.28&&Math.abs(s.x)<4.93){
+  s.lift=true;prize(s,'lift',400,'Sky lift')
+ }
  if(s.chain.length&&Math.abs(z-25.3)<1.28&&Math.abs(s.x-bankX(r))<(r.gate?4.93:1.86)){
   const n=s.chain.length,bonus=zone(s)===4?2:1
   s.safe+=n;s.stats.deliveries++;s.score+=n*(100+(n-1)*10)*bonus;s.xp+=n*4
@@ -312,25 +362,29 @@ export function advance(s,seconds,input){
  let n=Math.floor(s.fraction+1e-6);s.fraction-=n
  while(n-->0&&!s.ended){
   s.wallTime++
+  const before=s.active
   if(s.mode==='pause'){
    if(--s.lease<=0){s.mode='play';popup(s,'Pause expired')}
   }else{
    s.active++;if(s.active===14400){emit(s,'warning');popup(s,'Final minute  /  2× points',100)}
    if(s.ttl>0)s.ttl--
    if(s.cd>0)s.cd--
-   s.sub+=s.slow>0?.4:1
+   s.sub+=s.slow>0?.4:s.focus>0?.54:1
+   if(s.focus)s.focus--;if(s.focusDelay)s.focusDelay--
    if(s.slow)s.slow--
    if(s.sub>=.999999){
     s.sub-=1;s.time+=1/60
     step(s,input);input.jump=input.slide=input.act=false
    }
   }
-  if(s.mode==='play'&&s.active>0&&s.active%3600===0){
+  if(s.active===before)continue
+  tape(s)
+  if(s.mode==='play'&&s.active>0&&s.active%(s.limit/5)===0){
    if(s.clean&&s.safe>s.lastSafe)prize(s,'clean'+s.active,1000,'Flawless district')
    s.lastSafe=s.safe;s.clean=true
   }
-  if(s.active>=LIMIT||s.wallTime>=WALL){
-   s.ended=true;s.mode=s.safe>=TARGET?'win':'loss';emit(s,s.mode)
+  if(s.active>=s.limit||s.wallTime>=WALL){
+   s.ended=true;s.mode=s.safe>=s.target&&(!s.express||s.lift)?'win':'loss';emit(s,s.mode)
   }
  }
 }

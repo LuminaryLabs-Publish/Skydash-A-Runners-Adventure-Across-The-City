@@ -1,0 +1,72 @@
+{
+  "build": "86a24a5c365da88cf23ea75495f6b8033e86fc7f7eb6518f7dd2e2d13b89f32b",
+  "baseline": "175d367c016b747d5cc4982f80eeb138c39e1f185794fd68d677f2321805f1cd",
+  "method": "60 Hz input clock, CPU wall time including one synchronous pixel read per rendered view frame, touch, DPR 1",
+  "environment": "Chromium 143 with SwiftShader in the cloud. Sequential matched views. No concurrent browser captures. No physical phone or GPU.",
+  "portrait": {
+    "samples": 32,
+    "buffers": [
+      "390x844"
+    ],
+    "metrics": {
+      "fps": {
+        "before": 3.08,
+        "after": 3.68,
+        "changePercent": 19.5
+      },
+      "medianMs": {
+        "before": 323.85,
+        "after": 280.85,
+        "changePercent": -13.3
+      },
+      "p95Ms": {
+        "before": 582.3,
+        "after": 427.4,
+        "changePercent": -26.6
+      },
+      "calls": {
+        "before": 148.2,
+        "after": 129.0,
+        "changePercent": -13.0
+      },
+      "triangles": {
+        "before": 72591,
+        "after": 72406,
+        "changePercent": -0.3
+      }
+    }
+  },
+  "landscape": {
+    "samples": 32,
+    "buffers": [
+      "844x390"
+    ],
+    "metrics": {
+      "fps": {
+        "before": 2.34,
+        "after": 3.17,
+        "changePercent": 35.5
+      },
+      "medianMs": {
+        "before": 369.55,
+        "after": 284.75,
+        "changePercent": -22.9
+      },
+      "p95Ms": {
+        "before": 1055.3,
+        "after": 539.6,
+        "changePercent": -48.9
+      },
+      "calls": {
+        "before": 179.7,
+        "after": 112.1,
+        "changePercent": -37.6
+      },
+      "triangles": {
+        "before": 92812,
+        "after": 88564,
+        "changePercent": -4.6
+      }
+    }
+  }
+}

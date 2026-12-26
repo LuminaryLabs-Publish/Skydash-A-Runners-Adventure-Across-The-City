@@ -1,0 +1,13 @@
+{
+  "build": "10990d3d702d647dec4d4d969b1a8a2ef994ba93678ec251e6ea92e1deb3072d",
+  "engine": "Chromium touch emulation, WebGL multi-draw withheld",
+  "checks": [
+    "WebGL fallback initialized",
+    "Centered launch target accepts first tap",
+    "Finger scroll reaches lower controls in compact landscape",
+    "Ghost toggle responds to touch after scroll",
+    "Scroll back and launch a full escape",
+    "Fallback renderer draws and the touch stick recruits"
+  ],
+  "errors": []
+}

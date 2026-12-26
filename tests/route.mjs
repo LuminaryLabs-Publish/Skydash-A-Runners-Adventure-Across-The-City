@@ -1,16 +1,22 @@
 import {danger} from '../src/hazards.mjs'
 import {makeRun} from '../src/sim.mjs'
-import {fresh,neutral,advance,roof,skills,zone} from '../src/rules.mjs'
+import {courseRoof,fresh,neutral,advance,roof,skills,zone} from '../src/rules.mjs'
 import fs from 'node:fs'
 const route=[]
+const mode=process.argv[2]||'shift'
+const short=mode!=='shift'
+if(short){fs.mkdirSync('proof/v21',{recursive:true});fs.mkdirSync('media/v21',{recursive:true})}
 const dt=5
-for(let k=0;k<5;k++){
- const {s,frame,input}=makeRun(k)
+const calendar=short&&process.argv[3]==='--calendar'
+for(let runIndex=0;runIndex<(calendar?366:5);runIndex++){
+ const k=calendar?0:runIndex
+ const day=calendar?new Date(Date.UTC(2026,0,1+runIndex)).toISOString().slice(0,10):process.argv[3]
+ const {s,frame,input}=makeRun(k,mode,day)
  let last='',fail=0,once=false
  const moves=[],events=[],checks=[],seen=new Set(),outings={}
- for(let t=0;t<18000;t+=dt){
-  const r=roof(Math.floor(s.z/34)),a=s.z-r.base,i=r.i
-  const side=r.side,wall=i===1||i%7===0||i%9===5||i===2,edge=i%8===6&&!wall&&danger(s,r).kind!=='slick',edgeDir=r.weak?-side:side
+ for(let t=0;t<s.limit;t+=dt){
+  const r=courseRoof(s,Math.floor(s.z/34)),a=s.z-r.base,i=r.i
+  const side=r.side,wall=short?[4,6].includes(i):i===1||i%7===0||i%9===5||i===2,edge=!short&&i%8===6&&!wall&&danger(s,r).kind!=='slick',edgeDir=r.weak?-side:side
   let h=0,w=1,j=0,c=0,e=0
   const risk=danger(s,r)
   // Stay out of vent plumes and fan jets on the approach to a rail.
@@ -49,7 +55,9 @@ for(let k=0;k<5;k++){
     if(k===4&&a>4.7&&a<6&&!seen.has('u'+i))e=1
     if(e)seen.add('u'+i)
   }
-  if(i===3&&a>7.7&&!once)once=true
+  if(short&&i===0&&s.h>.91&&s.vy>3&&!seen.has('spin')){c=1;seen.add('spin')}
+  if(short&&i===0&&s.h<1.37&&s.vy<0&&!seen.has('brace')){c=1;seen.add('brace')}
+  if(!short&&i===3&&a>7.7&&!once)once=true
   if(once&&s.crashes===0)w=-1
   if(s.restart){w=h=j=c=e=0}
   const keys=(w===1?'w':w===-1?'s':'')+(h===1?'d':h===-1?'a':'')
@@ -66,9 +74,24 @@ for(let k=0;k<5;k++){
   }
   if(s.active%300===0)checks.push([s.active,s.safe,s.chain.length,s.score])
  }
- const outcome={kit:skills[k][0],ticks:s.active,safe:s.safe,crashes:s.crashes,score:s.score,xp:s.xp,best:s.best,combo:s.peak,mode:s.mode,...s.stats}
+ const outcome={lift:s.lift,kit:skills[k][0],ticks:s.active,safe:s.safe,crashes:s.crashes,score:s.score,xp:s.xp,best:s.best,combo:s.peak,mode:s.mode,...s.stats}
+ if(calendar){
+  route.push([s.day,s.route.id,s.safe,s.stats.rides,s.crashes,s.mode])
+  continue
+ }
  console.log(JSON.stringify(outcome),JSON.stringify(outings))
  route.push({k,moves,checks,outcome,events})
 }
-fs.writeFileSync('proof/routes.json',JSON.stringify(route))
-fs.writeFileSync('proof/runs.json',JSON.stringify(route.map(r=>r.outcome),null,2))
+if(calendar){
+ const wins=route.filter(r=>r[5]==='win').length
+ const build=JSON.parse(fs.readFileSync('proof/candidate.json')).game
+ fs.writeFileSync('proof/v21/calendar.json',JSON.stringify({build,wins,columns:['day','course','delivered','trainRides','crashes','result'],route},null,1))
+ console.log('Daily wins with starting kit',wins,'/',route.length)
+ if(route.length!==new Set(route.map(r=>r[1])).size||wins!==route.length)process.exitCode=1
+}else if(process.argv[4]==='--today'){
+ fs.writeFileSync('media/v21/today.json',JSON.stringify(route))
+}else{
+fs.writeFileSync(short?'media/v21/'+mode+'.json':'proof/routes.json',JSON.stringify(route))
+fs.writeFileSync(short?'proof/v21/'+mode+'-runs.json':'proof/runs.json',JSON.stringify(route.map(r=>r.outcome),null,2))
+
+}

@@ -1,0 +1,98 @@
+{
+  "id": "sky-escape",
+  "kind": "producer",
+  "version": "1",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "build-0",
+      "use": "expand-sky-escape",
+      "version": "1",
+      "bind": {
+        "state": "input.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "build-0.state"
+  },
+  "recipe": {
+    "roofs": 18,
+    "acts": [
+      [
+        "Tower fall",
+        0
+      ],
+      [
+        "Rail chase",
+        4
+      ],
+      [
+        "Sky lift",
+        8
+      ]
+    ],
+    "rails": [
+      "hurdle",
+      "slide",
+      "vault",
+      "hurdle",
+      "hurdle",
+      "slide",
+      "hurdle",
+      "vault",
+      "slide",
+      "vault",
+      "hurdle",
+      "slide",
+      "vault",
+      "hurdle",
+      "vault",
+      "slide",
+      "vault",
+      "hurdle"
+    ],
+    "exits": [
+      "gap",
+      "pad",
+      "bridge",
+      "gap",
+      "pad",
+      "bridge",
+      "gap",
+      "gap",
+      "bridge",
+      "moving",
+      "gap",
+      "bridge",
+      "gap",
+      "pad",
+      "bridge",
+      "moving",
+      "pad",
+      "bridge"
+    ],
+    "train": [
+      4,
+      5,
+      6,
+      7
+    ],
+    "gates": [
+      2,
+      5,
+      8,
+      11,
+      14,
+      17
+    ],
+    "lift": 11,
+    "quota": 12,
+    "seconds": 60
+  }
+}

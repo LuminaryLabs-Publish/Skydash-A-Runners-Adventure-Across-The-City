@@ -1,0 +1,62 @@
+{
+  "build": "10990d3d702d647dec4d4d969b1a8a2ef994ba93678ec251e6ea92e1deb3072d",
+  "clock": "controlled 60 Hz logic, DOM keys, Chromium",
+  "film": true,
+  "checks": [
+    "Runner and ghost switch persist",
+    "escape starts at 60s after the entrance",
+    "escape matches all 12 checkpoints and wins",
+    "escape records 600 ghost samples, five districts, moving train and lift",
+    "Spin, precision, gold medal and first bonus paid",
+    "Restart shows the saved ghost and runner",
+    "Idle collapse and loss preserve the win",
+    "Medal and outfit survive reload",
+    "daily starts at 60s after the entrance",
+    "daily matches all 12 checkpoints and wins",
+    "daily records 600 ghost samples, five districts, moving train and lift",
+    "Daily win belongs to the shown UTC date",
+    "Five-minute shift remains available",
+    "Touch routes fit at 390 \u00d7 844",
+    "Touch routes fit at 320 \u00d7 568",
+    "Touch routes fit at 740 \u00d7 360",
+    "Touch routes fit at 844 \u00d7 390",
+    "Touch launches the escape",
+    "Touch restart keeps the short mode and resets the line"
+  ],
+  "errors": [],
+  "runs": {
+    "escape": {
+      "checkpoints": 12,
+      "safe": 50,
+      "weather": [
+        "spray",
+        "wind",
+        "embers",
+        "rain",
+        "neon"
+      ],
+      "peakInstances": 299,
+      "trainRides": 2,
+      "score": 25265,
+      "medal": "Gold",
+      "frames": 720
+    },
+    "daily": {
+      "checkpoints": 12,
+      "safe": 50,
+      "weather": [
+        "neon",
+        "spray",
+        "wind",
+        "embers",
+        "rain"
+      ],
+      "peakInstances": 270,
+      "trainRides": 2,
+      "score": 25215,
+      "medal": "Gold",
+      "frames": 0
+    }
+  },
+  "day": "2026-12-26"
+}

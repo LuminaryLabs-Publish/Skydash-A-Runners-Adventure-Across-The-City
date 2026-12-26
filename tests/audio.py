@@ -2,7 +2,8 @@
 from preview import *
 import wave,base64,json,hashlib,math
 import numpy as np
-routes=json.load(open('proof/routes.json'))
+express='--escape' in sys.argv
+routes=json.load(open('media/v21/escape.json' if express else 'proof/routes.json'))
 program=Path('src/sound.mjs').read_text().replace('export function','function')
 results={};rate=32000;cache={}
 with sync_playwright() as pw:
@@ -22,7 +23,7 @@ with sync_playwright() as pw:
    }""",[rate,name,stage])
    cache[name,stage]=np.frombuffer(base64.b64decode(block),dtype='<f4')*math.sqrt(2)
   return cache[name,stage]
- for k,(start,end) in enumerate([(0,300),(15,24),(26,35),(24,33),(24,33)]):
+ for k,(start,end) in enumerate([(0,60)] if express else [(0,300),(15,24),(26,35),(24,33),(24,33)]):
   cues=[a for a in routes[k]['events'] if start<=a['at']<end]
   duration=end-start
   a=np.zeros((rate*duration,2),np.float32)
@@ -36,7 +37,7 @@ with sync_playwright() as pw:
   a*=min(2.55,.88/np.max(np.abs(a)))
   raw=(a*32767).astype('<i2').tobytes()
   assert len(a)==duration*rate and np.max(abs(a))<1 and np.any(a[:,0]!=a[:,1])
-  with wave.open('media/sound%d.wav'%k,'wb') as w:
+  with wave.open(('media/v21/sound%d.wav' if express else 'media/sound%d.wav')%k,'wb') as w:
    w.setnchannels(2);w.setsampwidth(2);w.setframerate(rate);w.writeframes(raw)
   hit=sum(np.max(abs(a[int((c['at']-start)*rate):int((c['at']-start+.024)*rate)]))>.001 for c in cues)
   result=dict(firstSecond=start,duration=duration,eventCount=len(cues),onset24ms=int(hit),peak=float(np.max(abs(a))),rms=float(np.sqrt(np.mean(a*a))),panned=int(sum(1 for c in cues if abs(c['pan'])>.12)))
@@ -46,9 +47,7 @@ with sync_playwright() as pw:
  j=round(math.ceil(.52*2.1*12)*rate/12)
  drop=sample('drop',0)[:len(entry)-j,None]
  entry[j:j+len(drop)]=drop*1.8
- with wave.open('media/entry.wav','wb') as w:
+ with wave.open('media/v21/entry.wav' if express else 'media/entry.wav','wb') as w:
   w.setnchannels(2);w.setsampwidth(2);w.setframerate(rate);w.writeframes((entry*32767).astype('<i2').tobytes())
  browser1.close()
-Path('proof/audio.json').write_text(json.dumps(dict(candidate=json.load(open('proof/candidate.json'))['game'],sfxSource=hashlib.sha256(Path('src/sound.mjs').read_bytes()).hexdigest(),rate=rate,results=results),indent=2))
-
-
+Path('proof/v21/escape-audio.json' if express else 'proof/audio.json').write_text(json.dumps(dict(candidate=json.load(open('proof/candidate.json'))['game'],sfxSource=hashlib.sha256(Path('src/sound.mjs').read_bytes()).hexdigest(),rate=rate,results=results),indent=2))

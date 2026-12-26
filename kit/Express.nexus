@@ -1,0 +1,40 @@
+{
+  "id": "skydash-express",
+  "kind": "producer",
+  "version": "1",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "build-0",
+      "use": "sky-escape",
+      "version": "1",
+      "bind": {
+        "state": "input.state"
+      }
+    },
+    {
+      "id": "build-1",
+      "use": "city-life",
+      "version": "1",
+      "bind": {
+        "state": "build-0.state"
+      }
+    },
+    {
+      "id": "build-2",
+      "use": "daily-lines",
+      "version": "1",
+      "bind": {
+        "state": "build-1.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "build-2.state"
+  }
+}

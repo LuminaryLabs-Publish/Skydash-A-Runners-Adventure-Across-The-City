@@ -1,7 +1,7 @@
 {
   "intent": "Skydash: A Runner's Adventure Across The City",
   "goal": "Make a train of rescued people copy every turn, leap and slide. Route them to evacuation arches on a timed 3D rooftop course. Jump across the tail or steer clear. Touch another runner at matching height and break the chain. A follower can stumble, lag behind, or wait at an impact site or the nearest stable landing until rescued again.",
-  "scope": "Five minutes of active play, two minutes of cumulative pause time and 60 rescues. One equipped skill, five abilities, 200 world and character models plus 30 interface models, 30 hazards and 50 landmarks. Orthographic menu and indicators, perspective gameplay, responsive controls and adjustable motion and contrast. Mobile rendering presets, swipe input, safe touch placement and a deployable Pages artifact. Ten new hazard families join the original nine. One hundred variations and 200 effect presets support five timed districts.",
+  "scope": "Five minutes of active play, two minutes of cumulative pause time and 60 rescues. One equipped skill, five abilities, 200 world and character models plus 30 interface models, 30 hazards and 50 landmarks. Orthographic menu and indicators, perspective gameplay, responsive controls and adjustable motion and contrast. Mobile rendering presets, swipe input, safe touch placement and a deployable Pages artifact. Ten new hazard families join the original nine. One hundred variations and 200 effect presets support five timed districts. Sky Escape and the daily course add a one-minute challenge. Save 12 people and reach the lift. Five lighting and weather phases follow the same clock as the full shift.",
   "production": [
     "Build the parkour and follower rules. Replay all five ability routes.",
     "Generate six .nexus families and verify the 200 individual GLBs and editable Blender scene.",
@@ -12,7 +12,14 @@
     "Verify the 0.0.7 branch, bake the public particle model and validate every sample before packing.",
     "Resolve each runner against the current hazard timing, preserve the leader's input trail and prevent repeat rescue awards.",
     "Review six light bands, animated fog, model placement, GPU batches, both touch orientations and the exact standalone build.",
-    "Exercise complete runs and compare release bytes with the verified local artifact."
+    "Exercise complete runs and compare release bytes with the verified local artifact.",
+    "Profile the original shift, batch repeated geometry and reproduce identical input sequences.",
+    "Build a continuous one-minute escape with wall transfers, an advancing collapse and a moving rail section.",
+    "Keep each follower’s collision cursor independent of the comeback animation.",
+    "Apply the district palette to animated traffic, aircraft, trains and weather.",
+    "Test precision, focus, sound and the reduced-motion path.",
+    "Rotate 366 daily courses and store the best ghost, medals and outfit in the existing profile.",
+    "Rebuild in a clean checkout, inspect browser captures and verify the exact release bytes."
   ],
   "sources": [
     "src/sim.mjs",
@@ -57,7 +64,17 @@
     "proof/v2/contact.json",
     "proof/v2/gallery.json",
     "proof/mobile/final.json",
-    "UPGRADE.md"
+    "UPGRADE.md",
+    "kit/Express.nexus",
+    "kit/express-receipt.json",
+    "src/express.mjs",
+    "src/metropolis.mjs",
+    "src/street-batches.mjs",
+    "tests/express.mjs",
+    "tests/escape.py",
+    "proof/v21/calendar.json",
+    "proof/v21/performance.json",
+    "SKY-ESCAPE.md"
   ],
   "evidence": [
     {
@@ -380,11 +397,131 @@
       "outcome": "Decoded 60 and 300 second H.264 / AAC files, full stereo run peak 0.831 and RMS 0.0164. Controlled shift and upload verified. Real animation timing after recording yielded 8.04 world FPS without shadows, 4.37 with, on SwiftShader. Final digest checks passed for app, recordings, Pages and evidence.",
       "next": "For hardware certification use a physical phone for a sustained thermal and frame-pacing test.",
       "utc": "2026-12-26T20:46:37.619559+00:00"
+    },
+    {
+      "phase": "12",
+      "batch": "2.1 / 01-03 · Baseline",
+      "outcome": "Restored 4412a6e from main and checked the HTTPS hash before measuring. SwiftShader 12.96 / 9.44 FPS, 148.2 / 179.7 draws on phone layouts, 32 samples each.",
+      "next": "Pool markers and skyline draws, verify the rendering, then prove the escape.",
+      "utc": "2026-12-26T21:49:11.373555+00:00"
+    },
+    {
+      "phase": "12",
+      "batch": "04 · Draw cost",
+      "outcome": "Packed and slim passes lowered calls to 102.9 / 111.1, but the software portrait test regressed. Use native tower draws on narrow screens.",
+      "next": "Build nested Express providers for the collapsing tower, rail chase and sky lift.",
+      "utc": "2026-12-26T21:51:19.959584+00:00"
+    },
+    {
+      "phase": "13",
+      "batch": "05 · Express",
+      "outcome": "Nested factory emitted 18 route segments, 366 daily variants, 20 runners, 650 city elements. Added a 60 s mode and a sky lift at gate 12, sharing the original scheduler.",
+      "next": "Prove transfers, collapsing floors, train walls, rescues, daily play and the original shift.",
+      "utc": "2026-12-26T21:53:11.867660+00:00"
+    },
+    {
+      "phase": "2.1",
+      "batch": "06 · Motion",
+      "outcome": "Five kits completed Sky Escape and daily simulation with 2 rides each. Checked five classic routes across three cadences.",
+      "next": "Inspect the moving cars, city and menus in Chromium.",
+      "utc": "2026-12-26T21:57:27.787570+00:00"
+    },
+    {
+      "phase": "2.1",
+      "batch": "08 · Browser",
+      "outcome": "Stepped Chromium completed 50 deliveries, two moving wall rides, gold and 515 XP. A crane beam obstructed the party. The reversal test caught the new rescue arc overriding self-collisions.",
+      "next": "Keep the rescue arc visual, verify reversals, cull the near beam and profile without competing work.",
+      "utc": "2026-12-26T22:01:46.320800+00:00"
+    },
+    {
+      "phase": "2.1",
+      "batch": "10 · Retest",
+      "outcome": "366 of 366 calendar seeds finish with the starting ability. Blender 4.3.2 reopened 310 GLBs. Reversal regression fixed. Sequential SwiftShader profiles 3.08 to 3.68 portrait and 2.34 to 3.17 landscape, 32 frames each, no actual handset.",
+      "next": "Run capture and replay, retest the original shifts and verify the source build.",
+      "utc": "2026-12-26T22:04:29.912468+00:00"
+    },
+    {
+      "phase": "2.1",
+      "batch": "12 · Audit",
+      "outcome": "30 orthographic icons reached the renderer. The controlled five-minute seed run matched 60 HUD checkpoints and delivered 193 people. Confirmed the 0.0.7 branch points to a671e54 and recorded the matched buffer profiles.",
+      "next": "Complete the trophy, daily and touch flows plus remaining original routes and clean replay.",
+      "utc": "2026-12-26T22:08:38.810368+00:00"
+    },
+    {
+      "phase": "2.1",
+      "batch": "15 · Full loop",
+      "outcome": "The first two full five-minute browser shifts reached 193 and 181 deliveries. The Sky Escape capture crossed the lift before the final district. All 109 browser, menu, orthographic and mobile checks passed.",
+      "next": "Verify a saved replay, all remaining abilities and the exact release artifact.",
+      "utc": "2026-12-26T22:11:45.091730+00:00"
+    },
+    {
+      "phase": "2.1",
+      "batch": "18 · Repair",
+      "outcome": "First clean build matched all 12 file checks. The first 60s capture passed 12 checkpoints but a real 390px touch left the title open. A global button transform displaced the centered shortcut.",
+      "next": "Pin the shortcut to the center during hover and press. Recheck all release evidence on the revised HTML.",
+      "utc": "2026-12-26T22:14:58.668954+00:00"
+    },
+    {
+      "phase": "2.1",
+      "batch": "18 · Short courses",
+      "outcome": "The fixed and UTC courses match every five-second checkpoint. Gold medal, cooldown, ghost, loss, reload and confirmed touch restart verified.",
+      "next": "Check the remaining full shifts and exact release.",
+      "utc": "2026-12-26T22:16:05.583484+00:00"
+    },
+    {
+      "phase": "2.1",
+      "batch": "19 · Mobile",
+      "outcome": "Only the launch button positioning changed in the compiled game. Real touch hit, route selection and confirmed restart now pass at 390x844, 320x568, 740x360 and 844x390. Full simulation and all 366 UTC seeds passed again.",
+      "next": "Complete the repeat browser recording and verify exact build provenance.",
+      "utc": "2026-12-26T22:16:44.398116+00:00"
+    },
+    {
+      "phase": "2.1",
+      "batch": "21 · WebGL compatibility",
+      "outcome": "Withheld the optional multi-draw extension in a touch browser. All six checks passed, including finger scrolling, ghost toggling, launching Sky Escape and steering to recruit.",
+      "next": "Check the compact six-shift session after the earlier software-renderer screenshot timeout.",
+      "utc": "2026-12-26T22:21:21.630985+00:00"
+    },
+    {
+      "phase": "2.1",
+      "batch": "23 · Full shifts",
+      "outcome": "All six pre-fix shift replays produced 1056 rescues and 8762 XP, including an intentional reversal. All 280 gameplay models and 30 menu models were observed. Active build is now 10990d3 with the title-only repair.",
+      "next": "Replace the provisional results after the corrected shift, touch, recording and rebuild checks.",
+      "utc": "2026-12-26T22:22:43.319125+00:00"
+    },
+    {
+      "phase": "2.1",
+      "batch": "26 · Clean release",
+      "outcome": "The 10990d3 clean rebuild matched 12 files including the browser bundle, runner parts, particle atlas and runtime. Touch-only shift passed 342 commands and 60 checkpoints, delivering 193 and restarting cleanly. One swipe missed during the heavily loaded run and passed unchanged on retry.",
+      "next": "Finish recording, gallery and the six-shift controlled run. Profile again in isolation.",
+      "utc": "2026-12-26T22:28:20.463855+00:00"
+    },
+    {
+      "phase": "2.1",
+      "batch": "27 · Staged scenes",
+      "outcome": "On the release hash, 100 staged encounters drew 30 variants and 50 district props, all 200 effects rendered, no staged encounters denied particles. The retest passed 26 mobile checks. Blender reopened 310 mapped exports.",
+      "next": "Attach the exact replay results and capture. Measure frame time with other rendering stopped.",
+      "utc": "2026-12-26T22:30:14.195311+00:00"
+    },
+    {
+      "phase": "2.1",
+      "batch": "28 · Release capture",
+      "outcome": "All 19 short-mode checks passed on 10990d3. Daily and fixed modes won with 50 deliveries and Gold. Recaptured 720 unique browser samples and 183 timed cues. MP4 bytes match the pre-fix clip.",
+      "next": "Finish the isolated performance comparison and the remaining classic ability checks.",
+      "utc": "2026-12-26T22:31:53.633053+00:00"
+    },
+    {
+      "phase": "2.1",
+      "batch": "30 · Candidate",
+      "outcome": "The six completed classic shifts and one touch shift passed all 420 checkpoints on the corrected HTML. The independent release gate verified the short courses, daily calendar, models, media digest, engine, effects and clean rebuild. Paired and unstepped software performance recorded.",
+      "next": "Push the exact staged tree without force, watch deployment and compare the HTTPS body to this build.",
+      "utc": "2026-12-26T22:38:54.230928+00:00"
     }
   ],
   "priorWork": "The original 200 models and the tested parkour rules carry forward. Model factory IDs are stable across changes to the game title.",
   "build": {
-    "game": "175d367c016b747d5cc4982f80eeb138c39e1f185794fd68d677f2321805f1cd",
+    "game": "10990d3d702d647dec4d4d969b1a8a2ef994ba93678ec251e6ea92e1deb3072d",
+    "express": "4eef2899dd5158911cb732ba899f38ade50b6c98e34c2c41740b0dca40b9c9f2",
     "nexus": "a671e5427b605448f72f4fadd4411ea7d4c13abf",
     "effects": "3e419804715e0ee470000ac11eb53a9e265feb473fb2661eb36b9fbc425d4d84",
     "courses": "909bdd244f7d55712fb9cfb8fc2b7624c110cbd14bf84dc7ae83d88f5d4b001e",
@@ -400,26 +537,17 @@
     "source": "gh-pages",
     "workflow": ".github/workflows/deploy.yml",
     "url": "https://luminarylabs-publish.github.io/Skydash-A-Runners-Adventure-Across-The-City/",
-    "deployedSha256": "175d367c016b747d5cc4982f80eeb138c39e1f185794fd68d677f2321805f1cd",
-    "gameCommit": "fa29dd0089f428deb83989c109b06599ea314109",
-    "pagesCommit": "e34ad940a5497c0e39b0ef9372105f4b70a5841d",
-    "workflowRun": "https://github.com/LuminaryLabs-Publish/Skydash-A-Runners-Adventure-Across-The-City/actions/runs/52005494276",
-    "pagesRun": "https://github.com/LuminaryLabs-Publish/Skydash-A-Runners-Adventure-Across-The-City/actions/runs/52005589513",
-    "workflowStatus": "success",
-    "deploymentStatus": "success",
-    "liveStatus": 200
+    "deploymentStatus": "Awaiting 2.1 validation"
   },
   "previousDeployment": {
     "source": "gh-pages",
     "workflow": ".github/workflows/deploy.yml",
     "url": "https://luminarylabs-publish.github.io/Skydash-A-Runners-Adventure-Across-The-City/",
-    "deployedSha256": "8b335e1c4a4df181412e6d64cec7c725c621107fe815dcb812848140759a276c",
-    "gameCommit": "ad634a05b7376171800192dccd78119ad1c74b1f",
-    "pagesCommit": "8405cd9db91a7066d45faac018daa0b4d66b9370",
-    "firstSuccessfulDeployment": 51962611252,
-    "verifiedWorkflowCommit": "bafafdf9b5a3977497b52d9959fbaa1930536f25",
-    "workflowRun": "https://github.com/LuminaryLabs-Publish/Skydash-A-Runners-Adventure-Across-The-City/actions/runs/51963192817",
-    "pagesRun": "https://github.com/LuminaryLabs-Publish/Skydash-A-Runners-Adventure-Across-The-City/actions/runs/51963252867",
+    "deployedSha256": "175d367c016b747d5cc4982f80eeb138c39e1f185794fd68d677f2321805f1cd",
+    "gameCommit": "fa29dd0089f428deb83989c109b06599ea314109",
+    "pagesCommit": "e34ad940a5497c0e39b0ef9372105f4b70a5841d",
+    "workflowRun": "https://github.com/LuminaryLabs-Publish/Skydash-A-Runners-Adventure-Across-The-City/actions/runs/52005494276",
+    "pagesRun": "https://github.com/LuminaryLabs-Publish/Skydash-A-Runners-Adventure-Across-The-City/actions/runs/52005589513",
     "workflowStatus": "success",
     "deploymentStatus": "success",
     "liveStatus": 200
@@ -471,5 +599,243 @@
       "checks": "python3 tests/release.py --media --live",
       "status": "Verified standalone game, recordings, Pages bytes and automated mobile smoke test. Physical phone FPS and long-duration thermal testing remain unmeasured."
     }
+  },
+  "v21": {
+    "baseline": "4412a6ebcf8f4185f835b8c66c8b5c42f04a2be5",
+    "description": "One Nexus simulation with a timed shift, fixed escape and UTC daily route. Game code owns the route, rewards and renderer.",
+    "factory": {
+      "roofs": 18,
+      "dailyRoutes": 366,
+      "runners": 20,
+      "cityElements": 650
+    },
+    "testLimit": "Automated replay and visual inspection in the cloud. Physical phone performance and human playtesting remain unverified.",
+    "status": "Sandbox checks complete",
+    "initialProfile": {
+      "build": "86a24a5c365da88cf23ea75495f6b8033e86fc7f7eb6518f7dd2e2d13b89f32b",
+      "baseline": "175d367c016b747d5cc4982f80eeb138c39e1f185794fd68d677f2321805f1cd",
+      "method": "60 Hz input clock, CPU wall time including one synchronous pixel read per rendered view frame, touch, DPR 1",
+      "environment": "Chromium 143 with SwiftShader in the cloud. Sequential matched views. No concurrent browser captures. No physical phone or GPU.",
+      "portrait": {
+        "samples": 32,
+        "buffers": [
+          "390x844"
+        ],
+        "metrics": {
+          "fps": {
+            "before": 3.08,
+            "after": 3.68,
+            "changePercent": 19.5
+          },
+          "medianMs": {
+            "before": 323.85,
+            "after": 280.85,
+            "changePercent": -13.3
+          },
+          "p95Ms": {
+            "before": 582.3,
+            "after": 427.4,
+            "changePercent": -26.6
+          },
+          "calls": {
+            "before": 148.2,
+            "after": 129,
+            "changePercent": -13
+          },
+          "triangles": {
+            "before": 72591,
+            "after": 72406,
+            "changePercent": -0.3
+          }
+        }
+      },
+      "landscape": {
+        "samples": 32,
+        "buffers": [
+          "844x390"
+        ],
+        "metrics": {
+          "fps": {
+            "before": 2.34,
+            "after": 3.17,
+            "changePercent": 35.5
+          },
+          "medianMs": {
+            "before": 369.55,
+            "after": 284.75,
+            "changePercent": -22.9
+          },
+          "p95Ms": {
+            "before": 1055.3,
+            "after": 539.6,
+            "changePercent": -48.9
+          },
+          "calls": {
+            "before": 179.7,
+            "after": 112.1,
+            "changePercent": -37.6
+          },
+          "triangles": {
+            "before": 92812,
+            "after": 88564,
+            "changePercent": -4.6
+          }
+        }
+      }
+    },
+    "checkpoints": [
+      "Sky Escape, UTC daily and the full five-minute shift",
+      "Air spin, precision, transfers and train walls",
+      "Individual follower recovery and reversal contact",
+      "Tower fall, traffic, aircraft and changing weather",
+      "Impact, camera, toon bands and stereo cues",
+      "Earned abilities, local records and ghost replay",
+      "Clean build, automated browser checks and hardware limitations"
+    ],
+    "limits": "A controlled recording is separate from device FPS. No optional phone hardware was present in the cloud.",
+    "performance": {
+      "build": "10990d3d702d647dec4d4d969b1a8a2ef994ba93678ec251e6ea92e1deb3072d",
+      "baseline": "175d367c016b747d5cc4982f80eeb138c39e1f185794fd68d677f2321805f1cd",
+      "method": "60 Hz input clock, CPU wall time including one synchronous pixel read per rendered view frame, touch, DPR 1",
+      "environment": "Chromium 143 with SwiftShader in the cloud. Sequential matched views. No concurrent browser captures. No physical phone or GPU.",
+      "portrait": {
+        "samples": 32,
+        "buffers": [
+          "390x844"
+        ],
+        "metrics": {
+          "fps": {
+            "before": 2.57,
+            "after": 2.73,
+            "changePercent": 6.2
+          },
+          "medianMs": {
+            "before": 384.4,
+            "after": 354.05,
+            "changePercent": -7.9
+          },
+          "p95Ms": {
+            "before": 666.3,
+            "after": 642.6,
+            "changePercent": -3.6
+          },
+          "calls": {
+            "before": 148.2,
+            "after": 129.0,
+            "changePercent": -13.0
+          },
+          "triangles": {
+            "before": 72591,
+            "after": 72406,
+            "changePercent": -0.3
+          }
+        }
+      },
+      "landscape": {
+        "samples": 32,
+        "buffers": [
+          "844x390"
+        ],
+        "metrics": {
+          "fps": {
+            "before": 2.34,
+            "after": 2.14,
+            "changePercent": -8.5
+          },
+          "medianMs": {
+            "before": 397.95,
+            "after": 389.05,
+            "changePercent": -2.2
+          },
+          "p95Ms": {
+            "before": 772,
+            "after": 910.4,
+            "changePercent": 17.9
+          },
+          "calls": {
+            "before": 179.7,
+            "after": 112.1,
+            "changePercent": -37.6
+          },
+          "triangles": {
+            "before": 92812,
+            "after": 88564,
+            "changePercent": -4.6
+          }
+        }
+      }
+    },
+    "automated": {
+      "shortModes": {
+        "escape": {
+          "checkpoints": 12,
+          "safe": 50,
+          "weather": [
+            "spray",
+            "wind",
+            "embers",
+            "rain",
+            "neon"
+          ],
+          "peakInstances": 299,
+          "trainRides": 2,
+          "score": 25265,
+          "medal": "Gold",
+          "frames": 720
+        },
+        "daily": {
+          "checkpoints": 12,
+          "safe": 50,
+          "weather": [
+            "neon",
+            "spray",
+            "wind",
+            "embers",
+            "rain"
+          ],
+          "peakInstances": 270,
+          "trainRides": 2,
+          "score": 25215,
+          "medal": "Gold",
+          "frames": 0
+        }
+      },
+      "utcDailySeeds": 366,
+      "fiveMinuteWins": 6,
+      "shiftDeliveries": 1056,
+      "classicCheckpoints": 360,
+      "touchCommands": 342,
+      "touchCheckpoints": 60,
+      "browserChecks": 134,
+      "gameplayModelsDrawn": 280,
+      "iconsDrawn": 30,
+      "comparisonFiles": 12
+    },
+    "capture": {
+      "build": "10990d3d702d647dec4d4d969b1a8a2ef994ba93678ec251e6ea92e1deb3072d",
+      "digest": "df14fac5cc5fb73987bbf3324a831941826839a63d3689e9d8455544c1ae5e58",
+      "sourceFrames": 720,
+      "seconds": 60,
+      "captureFps": 12,
+      "playbackFps": 24,
+      "unique": 720,
+      "width": 960,
+      "height": 540,
+      "audio": "aac",
+      "channels": 2,
+      "capture": "Full uninterrupted Sky Escape. DOM commands, stepped browser time, game effects placed using their simulation times, two displayed frames per sample."
+    },
+    "scope": "Six automated five-minute shifts on the exact release, a separate touch run, a fixed 60s escape, a UTC daily run and simulated calendar coverage. No hands-on physical-device or human playtest.",
+    "evidence": [
+      "proof/v21/browser.json",
+      "proof/v21/calendar.json",
+      "proof/v21/tests.json",
+      "proof/v21/video.json",
+      "proof/v21/fallback.json",
+      "proof/v21/performance.json",
+      "proof/mobile/touch-shift.json",
+      "proof/rebuild.json",
+      "proof/perf.json"
+    ]
   }
 }

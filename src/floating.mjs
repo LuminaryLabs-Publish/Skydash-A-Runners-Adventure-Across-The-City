@@ -4,6 +4,12 @@ import {skills} from './rules.mjs'
 
 const kits=['dash','leap','clock','hook','pulse']
 const hints={
+ dispatch:['clock','Rush routes','Play a 60-second escape, try today’s course or change your runner.'],
+ escape:['shoe','Sky Escape','Lead 12 people to safety and cross the lift on roof 12.'],
+ daily:['map','Daily run','A different route and bonus challenge every day at midnight UTC.'],
+ prevLook:['back','Previous runner','Switch to the previous outfit for all runs.'],
+ nextLook:['resume','Next runner','Switch to the next outfit for all runs.'],
+ echo:['eye','Personal ghost','Race a translucent replay of your best finish on this course.'],
  play:['shoe','Start run','Lead 60 people through the green gates in five minutes.'],
  locker:['bolt','Abilities','Equip one power. Earn XP to unlock four more.'],
  records:['trophy','Records','See your best score, longest line and total rescues.'],
@@ -37,7 +43,7 @@ const hints={
  arrival:['shoe','Animated entrance','Play the camera sweep before each run.'],
  swap:['swap','Left-handed touch','Swap the stick and the action buttons.'],
  buttons:['controls','Touch controls','Choose automatic, always visible or hidden.'],
- skip:['resume','Skip entrance','Begin with all five minutes on the clock.'],
+ skip:['resume','Skip entrance','Start with the full time on the clock.'],
  jump:['jump','Jump','Jump next to a wall, then jump again to kick.'],
  slide:['slide','Slide','Duck under a violet barrier.']
 }
@@ -48,7 +54,7 @@ export function home(save,stored){
  '<nav aria-label="Rooftop menu">'+['play','locker','guide','records','settings'].map(button).join('')+'</nav>'+
  '<div class="track">'+slot('medal')+'<strong>'+save.xp.toLocaleString('en-US')+' XP</strong><i></i><span>Best '+save.best.toLocaleString('en-US')+'</span></div>'+
  '<div class="load">'+slot(kits[save.kit])+'<div><small>Equipped</small><strong>'+skills[save.kit][0]+'</strong></div></div>'+
- '<div class="hintline">'+(!stored?'SESSION ONLY · Storage unavailable':matchMedia('(pointer:coarse)').matches?'Tap an icon to preview · Tap again to choose':'<kbd>←</kbd> <kbd>→</kbd> Select　 <kbd>Enter</kbd> Choose')+'</div></section>'
+ '<button class="hintline express" data-action="dispatch">'+slot('clock')+'<span>60s Escape　 /　 Daily</span></button>'+(!stored?'<div class="volatile">SESSION ONLY · Storage unavailable</div>':'')+'</section>'
 }
 export function makeFloating(models,finish,save){
  const canvas=document.getElementById('floating'),tip=document.getElementById('tooltip')
@@ -81,7 +87,7 @@ export function makeFloating(models,finish,save){
   const k=button.dataset.action||button.dataset.control||button.querySelector('input')?.dataset.value
   const txt=button.innerText.trim()
   if(k==='act')return [kits[save.kit],skills[save.kit][0],skills[save.kit][3]]
-  if(k==='play'&&['win','loss','pause'].includes(page))return ['restart','Restart','Begin a fresh five-minute shift.']
+  if(k==='play'&&['win','loss','pause'].includes(page))return ['restart','Restart','Start this course again.']
   if(k==='accept')return txt.toLowerCase().includes('leave')?['home','Leave run','Lose this shift’s XP and return to the menu.']:['restart','Restart','Start again from the first roof.']
   if(k==='title'&&txt.toLowerCase()==='back')return ['back','Back','Return to the rooftop menu.']
   if(/^kit[0-4]$/.test(k)){
@@ -149,7 +155,7 @@ export function makeFloating(models,finish,save){
   const surface=next==='play'?document.getElementById('hud'):next==='arrival'?document.getElementById('arrive'):root
   if(surface===root&&next!=='title'){
    const sub=surface.querySelector('h2')
-   const symbol={pause:'pause',win:'trophy',loss:'rescue',records:'medal',confirm:'close',guide:'map',locker:'bolt',settings:'gear',pausedSettings:'gear'}[next]
+   const symbol={dispatch:'clock',pause:'pause',win:'trophy',loss:'rescue',records:'medal',confirm:'close',guide:'map',locker:'bolt',settings:'gear',pausedSettings:'gear'}[next]
    if(sub&&symbol)sub.insertAdjacentHTML('afterbegin',slot(symbol))
    if(next==='records')surface.querySelectorAll('.stats div').forEach((el,i)=>el.insertAdjacentHTML('afterbegin',slot(['trophy','clock','bolt','medal','rescue','shoe'][i])))
    if(next==='guide')surface.querySelectorAll('.guide p').forEach((el,i)=>el.insertAdjacentHTML('afterbegin',slot(['controls','jump','bolt','rescue'][i])))

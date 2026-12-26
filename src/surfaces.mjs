@@ -34,6 +34,7 @@ export function makeSurfaces(finish,sun,hemi,scene){
    defines:{...(far?{FAR_TILE:1}:{}),...(kind==='stone'?{STONE:1}:{})},
    uniforms:{...uniforms,paint:{value:base.color},surface:{value:tile(kind)},orm:{value:base.aoMap},relief:{value:base.normalScale.x},metal:{value:kind==='steel'?.274:kind==='enamel'?.085:.04}},
    vertexShader:`${bands}
+    #include <batching_pars_vertex>
     uniform vec3 paint,lightDir,sunlight,up,down;
     uniform float metal;
     varying vec3 albedo;
@@ -44,6 +45,11 @@ export function makeSurfaces(finish,sun,hemi,scene){
     void main(){
       vec4 p=vec4(position,1.);
       vec3 n=normal;
+      #include <batching_vertex>
+      #ifdef USE_BATCHING
+       p=batchingMatrix*p;
+       n=mat3(batchingMatrix)*n;
+      #endif
       vec3 c=paint;
       #ifdef USE_COLOR
         c*=color;
@@ -118,7 +124,7 @@ export function makeSurfaces(finish,sun,hemi,scene){
   if(!base?.isMeshStandardMaterial||o.userData.fullDetail)return
   if(!o.userData.sourceSurface)o.userData.sourceSurface=base
   const dist=center.setFromMatrixPosition(o.matrixWorld).distanceTo(camera.position)
-  const near=tier===1?10:7,far=tier===1?34:28
+  const near=tier===1?8:6,far=tier===1?29:24
   const detail=tier===2||(dist<near||shadow&&dist<32)&&!o.userData.skyline
   o.material=detail&&(shadow||base.name!=='stone')?base:simplify(base,dist>far)
  }

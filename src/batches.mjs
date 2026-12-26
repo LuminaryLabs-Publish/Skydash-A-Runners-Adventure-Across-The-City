@@ -58,7 +58,7 @@ export function makeBatches(scene,finish,mark){
   for(const [key,pieces] of model){
    const root=pivots[key].matrixWorld,layer=key==='Head'?faces:uniforms
    for(const p of pieces){
-    if(density<19&&p.size*density<.8)continue
+    if(density<31&&p.size*density<1.04)continue
     mat.multiplyMatrices(root,p.matrix);insert(layer,mat,p.paint);instances++
    }
   }

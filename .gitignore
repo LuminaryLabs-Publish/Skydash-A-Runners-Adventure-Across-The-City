@@ -33,3 +33,30 @@ proof/mobile/touch-60.jpg
 proof/mobile/touch-240.jpg
 proof/mobile/before[23]-*.jpg
 proof/mobile/after[23]-*.jpg
+
+# Iterative 2.1 render trials and local delivery archive.
+proof/mobile/packed21*
+proof/mobile/slim21*
+proof/mobile/metro21*
+proof/mobile/sd20*
+proof/v21/trial-*.jpg
+Skydash-Express.zip
+
+# Additional transient shots from tests/browser.py and tests/menus.py.
+proof/access-settings.jpg
+proof/audio-settings.jpg
+proof/bindings.jpg
+proof/collision.jpg
+proof/dash.jpg
+proof/intro.jpg
+proof/kick.jpg
+proof/landing.jpg
+proof/locker.jpg
+proof/miss.jpg
+proof/phone-kit.jpg
+proof/phone-options.jpg
+proof/records.jpg
+proof/resize.jpg
+proof/start.jpg
+
+Skydash-2.1.zip

@@ -1,0 +1,71 @@
+{
+  "id": "city-life",
+  "kind": "producer",
+  "version": "1",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "build-0",
+      "use": "expand-city-life",
+      "version": "1",
+      "bind": {
+        "state": "input.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "build-0.state"
+  },
+  "recipe": {
+    "districts": [
+      "Breakwater",
+      "Jade Heights",
+      "Ochre Works",
+      "Violet Exchange",
+      "Night Market"
+    ],
+    "palettes": [
+      [
+        "ffe077",
+        "37e6df",
+        "ff6345"
+      ],
+      [
+        "ff8153",
+        "e4ff72",
+        "38ddc9"
+      ],
+      [
+        "ffc348",
+        "eeeccc",
+        "ff6942"
+      ],
+      [
+        "ef8cff",
+        "5fffe4",
+        "434991"
+      ],
+      [
+        "ff4d6b",
+        "27d9e4",
+        "feab52"
+      ]
+    ],
+    "weather": [
+      "spray",
+      "wind",
+      "embers",
+      "rain",
+      "neon"
+    ],
+    "traffic": 36,
+    "aircraft": 2,
+    "carriages": 8,
+    "flecks": 84
+  }
+}

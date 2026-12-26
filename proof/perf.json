@@ -1,40 +1,40 @@
 {
-  "game": "175d367c016b747d5cc4982f80eeb138c39e1f185794fd68d677f2321805f1cd",
+  "game": "10990d3d702d647dec4d4d969b1a8a2ef994ba93678ec251e6ea92e1deb3072d",
   "environment": "Chromium / software SwiftShader. Real animation frames. No physical GPU or phone.",
   "shadow": {
     "samples": 90,
-    "fps": 4.57,
-    "medianMs": 116.7,
-    "p95Ms": 616.7,
-    "heapAtStartMiB": 33.28,
-    "heapBeforeGCMiB": 35.59,
-    "heapAfterGCMiB": 12.11,
+    "fps": 2.11,
+    "medianMs": 366.6,
+    "p95Ms": 1049.9,
+    "heapAtStartMiB": 34.47,
+    "heapBeforeGCMiB": 13.65,
+    "heapAfterGCMiB": 12.75,
     "resolution": "800x450",
     "buffers": [
       "528x297",
       "664x373",
       "800x450"
     ],
-    "worldFrames": 86,
-    "worldFps": 4.37,
+    "worldFrames": 85,
+    "worldFps": 2.0,
     "finalTier": "0"
   },
   "lightweight": {
     "samples": 90,
-    "fps": 9.28,
-    "medianMs": 66.7,
-    "p95Ms": 300.0,
-    "heapAtStartMiB": 21.09,
-    "heapBeforeGCMiB": 16.82,
-    "heapAfterGCMiB": 11.73,
+    "fps": 3.06,
+    "medianMs": 250.0,
+    "p95Ms": 766.5,
+    "heapAtStartMiB": 15.35,
+    "heapBeforeGCMiB": 12.8,
+    "heapAfterGCMiB": 12.43,
     "resolution": "800x450",
     "buffers": [
       "528x297",
       "664x373",
       "800x450"
     ],
-    "worldFrames": 78,
-    "worldFps": 8.04,
+    "worldFrames": 88,
+    "worldFps": 2.99,
     "finalTier": "0"
   }
 }

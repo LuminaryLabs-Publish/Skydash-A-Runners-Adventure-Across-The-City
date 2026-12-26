@@ -1,0 +1,14 @@
+{
+  "build": "10990d3d702d647dec4d4d969b1a8a2ef994ba93678ec251e6ea92e1deb3072d",
+  "digest": "df14fac5cc5fb73987bbf3324a831941826839a63d3689e9d8455544c1ae5e58",
+  "sourceFrames": 720,
+  "seconds": 60,
+  "captureFps": 12,
+  "playbackFps": 24,
+  "unique": 720,
+  "width": 960,
+  "height": 540,
+  "audio": "aac",
+  "channels": 2,
+  "capture": "Full uninterrupted Sky Escape. DOM commands, stepped browser time, game effects placed using their simulation times, two displayed frames per sample."
+}

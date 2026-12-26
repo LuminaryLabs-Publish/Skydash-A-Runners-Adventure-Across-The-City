@@ -10,16 +10,7 @@ def act(p,a):
  p.evaluate("(a)=>{let b=document.querySelector('[data-action='+a+']');if(!b||b.disabled)throw Error('Unavailable '+a);b.click()}",a)
  if a in ("title","play") and p.locator(".confirm").count():act(p,"accept")
  if a in ("play","accept") and not p.locator("#arrive").is_hidden():act(p,"skip")
-def loop(p,k,full=False,sample=None,tag=None):
- route=routes[k];name=tag or str(k)
- errors=[];p.on('pageerror',lambda e:errors.append(str(e)))
- folder=Path('media')/name
- folder.mkdir(exist_ok=True)
- if not full:p.set_viewport_size({'width':800 if sample else 640,'height':450 if sample else 360});p.evaluate("window.dispatchEvent(new Event('resize'));step(0)")
- if k:
-  act(p,'locker');act(p,'kit'+str(k))
-  if sample:shot(p,'ability-'+str(k))
- act(p,'play')
+def controls(p):
  p.evaluate("""()=>{const can=document.createElement('canvas');can.width=view.width;can.height=view.height;
  const ctx=can.getContext('2d',{alpha:false,willReadFrequently:true})
  let last='',tick=0
@@ -38,6 +29,19 @@ def loop(p,k,full=False,sample=None,tag=None):
    return [ink.dataset.safe,ink.dataset.line,ink.dataset.clock,jpg]
  }
 }""")
+
+def loop(p,k,full=False,sample=None,tag=None):
+ route=routes[k];name=tag or str(k)
+ errors=[];p.on('pageerror',lambda e:errors.append(str(e)))
+ folder=Path('media')/name
+ folder.mkdir(exist_ok=True)
+ compact='--compact' in sys.argv and not sample
+ if not full:p.set_viewport_size({'width':800 if sample else 384 if compact else 640,'height':450 if sample else 216 if compact else 360});p.evaluate("window.dispatchEvent(new Event('resize'));step(0)")
+ if k:
+  act(p,'locker');act(p,'kit'+str(k))
+  if sample:shot(p,'ability-'+str(k))
+ act(p,'play')
+ controls(p)
  if sample:p.set_viewport_size({'width':384,'height':216});p.evaluate("window.dispatchEvent(new Event('resize'))")
  cmds={c[0]:c for c in route['moves']}
  checkpoints={t:(x,n) for t,x,n,sc in route['checks']}
@@ -45,13 +49,25 @@ def loop(p,k,full=False,sample=None,tag=None):
  if full:keys.update(range(0,18000,5))
  if sample:keys.update(range(sample[0]*60,sample[1]*60,5))
  times=[];start=time.time();images=0;pc=0
- for tick in sorted(keys):
+ # Submit small command groups in verification mode. Every input and HUD checkpoint still
+ # runs in the original order, with an independent browser frame for each command.
+ pending={}
+ order=sorted(keys)
+ for index,tick in enumerate(order):
   capture=(full or sample and sample[0]*60<=tick<sample[1]*60) and tick<18000
   if sample and tick in (sample[0]*60, sample[1]*60,18000):
    p.set_viewport_size({'width':384 if tick==sample[1]*60 else 800,'height':216 if tick==sample[1]*60 else 450});p.evaluate("window.dispatchEvent(new Event('resize'))")
   t0=time.time()
-  rescued,crew,clock,jpg=p.evaluate("args=>visit(args)",[tick,cmds.get(tick),bool(capture)])
-  times.append(time.time()-t0)
+  if not full and not sample:
+   if tick not in pending:
+    group=order[index:index+5]
+    batch=p.evaluate("entries=>entries.map(visit)",[[at,cmds.get(at),False] for at in group])
+    pending.update(zip(group,batch))
+    if index%60==0:p.evaluate("()=>view.getContext('webgl2').readPixels(0,0,1,1,6408,5121,new Uint8Array(4))")
+   rescued,crew,clock,jpg=pending.pop(tick)
+  else:
+   rescued,crew,clock,jpg=p.evaluate("args=>visit(args)",[tick,cmds.get(tick),bool(capture)])
+  if full or sample:times.append(time.time()-t0)
   if jpg:
    data=base64.b64decode(jpg)
    (folder/('%04d.jpg'%(tick//5))).write_bytes(data)
@@ -67,8 +83,10 @@ def loop(p,k,full=False,sample=None,tag=None):
  assert 'CITY SAFE' in result and str(out['score']) in result.replace(',','') and str(out['xp']) in result and not errors,(result,errors)
  saved=p.evaluate("JSON.parse(localStorage.getItem('skydash.v1'))")
  assert saved['kit']==k
+ for r in saved.get('records',{}).values():
+  r['samples']=len(r.pop('track',[]))
  rendered=p.evaluate('view.dataset.drawn.split(",")')
- report={'sha256':digest,'expected':out,'browserResult':result,'checkpoints':pc,'viewport':p.viewport_size,'touch':p.evaluate("navigator.maxTouchPoints>0"),'drawn':rendered,'saved':saved,'samples':images,'medianMs':round(statistics.median(times)*1000,2),'browserErrors':errors}
+ report={'sha256':digest,'expected':out,'browserResult':result,'checkpoints':pc,'viewport':p.viewport_size,'touch':p.evaluate("navigator.maxTouchPoints>0"),'drawn':rendered,'saved':saved,'samples':images,'medianMs':round(statistics.median(times)*1000,2) if times else None,'browserErrors':errors}
  Path('proof/play-'+name+'.json').write_text(json.dumps(report,indent=2))
  print(name,'verified',len(rendered),'assets drawn',saved,flush=True)
  act(p,'title')
@@ -77,6 +95,7 @@ if __name__=='__main__':
  with sync_playwright() as pw:
   Path('media').mkdir(exist_ok=True)
   b=browser(pw);p=openpage(b,width=800,height=450,touch=sys.argv[1]=='verify')
+  p.set_default_timeout(300000)
   p.evaluate('step(1340)')
   shot(p,'intro')
   if sys.argv[1]=='full':

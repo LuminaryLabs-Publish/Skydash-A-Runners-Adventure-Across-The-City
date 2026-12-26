@@ -1,17 +1,22 @@
 {
-  "build": "175d367c016b747d5cc4982f80eeb138c39e1f185794fd68d677f2321805f1cd",
+  "build": "10990d3d702d647dec4d4d969b1a8a2ef994ba93678ec251e6ea92e1deb3072d",
   "recoveredGLBs": 310,
-  "standaloneByteMatch": true,
-  "candidateReceiptByteMatch": true,
-  "runnerPartsByteMatch": true,
-  "rules": 15,
+  "source": "Staged Git archive, empty dependency and model directories",
   "npmCiOffline": true,
-  "hazardGroups": 6,
-  "source": "Staged Git archive, empty dependency and model directories, same locked npm packages",
-  "coursesByteMatch": true,
-  "presets": 200,
-  "atlasByteMatch": true,
-  "effectReceiptByteMatch": true,
-  "runtimeByteMatch": true,
-  "nexusPin": "a671e5427b605448f72f4fadd4411ea7d4c13abf"
+  "nexusPin": "a671e5427b605448f72f4fadd4411ea7d4c13abf",
+  "presetCount": 200,
+  "verifiedByteMatches": {
+    "index.html": "10990d3d702d647dec4d4d969b1a8a2ef994ba93678ec251e6ea92e1deb3072d",
+    "proof/candidate.json": "c79034c744c6ab395ae750fa0b025d9f9c7d88e2235f39da0224b3a443728e9f",
+    "src/express.json": "c7620b63170b4ef36403c8bd8cdf83073e857d40d5f86fef4b3230d72914f36a",
+    "kit/express-receipt.json": "4eef2899dd5158911cb732ba899f38ade50b6c98e34c2c41740b0dca40b9c9f2",
+    "src/runner-parts.json": "6164b548c3051030ee7776c5d07a10a65ba71f813ba2fa32e608935a02ffea26",
+    "src/encounters.json": "909bdd244f7d55712fb9cfb8fc2b7624c110cbd14bf84dc7ae83d88f5d4b001e",
+    "src/effect-atlas.json": "2cfd6a57019298c7ed3ac491e42960a5497309ed708ce4ec607a3ca6ddd685e2",
+    "kit/effect-receipt.json": "3e419804715e0ee470000ac11eb53a9e265feb473fb2661eb36b9fbc425d4d84",
+    "src/engine-runtime.mjs": "8273a2e64226290e59dee623b38acbbad4aa21325d580685b7596a6789249608",
+    "proof/v21/tests.json": "f5cbc4a65d5ed23b20c3dd92efa146fbb85ae7b3b182f22b3039f45c3850d100",
+    "proof/v21/escape-runs.json": "61c2242d056bfa3c24d4d83e584c52b8dbe6ba359ea3356a7f6a5a86ddcc8e4c",
+    "proof/v21/daily-runs.json": "d3e5c06e46b53941cc40c2bac0521724a0a0841ec0bafa809b60f3081bfd377e"
+  }
 }

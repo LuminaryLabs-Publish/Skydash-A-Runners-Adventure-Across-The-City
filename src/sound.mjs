@@ -1,5 +1,6 @@
 // One-shot action effects. Same functions for browser and offline recording.
 const designs={
+ rumble:[83,32,.78,.153],rail:[358,117,.52,.083],twist:[283,828,.37,.064],boost:[175,746,.29,.085],
  electric:[880,58,.27,.095],fan:[126,255,.41,.04],steam:[581,161,.44,.063],crane:[93,39,.34,.13],
  glass:[1750,460,.19,.05],drone:[1190,231,.2,.048],slick:[510,89,.29,.041],rotor:[82,327,.23,.08],
  debris:[113,57,.28,.1],barrel:[115,29,.49,.14],trip:[190,105,.1,.04],lost:[460,173,.22,.058],
@@ -16,7 +17,7 @@ export function sfx(ctx,e,t=ctx.currentTime,volume=1,stereo=true){
  const [a,b,d,g]=preset
  const pan=ctx.createStereoPanner(),amp=ctx.createGain(),o=ctx.createOscillator()
  pan.pan.setValueAtTime(stereo?e.pan*.81:0,t);const bus=ctx.createGain();bus.gain.value=volume;pan.connect(bus);bus.connect(ctx.destination)
- o.type=['crash','break','ability4','land','wall','slide'].includes(e.k)?'triangle':'sine'
+ o.type=['rumble','rail','crash','break','ability4','land','wall','slide'].includes(e.k)?'triangle':'sine'
  o.frequency.setValueAtTime(a,t);o.frequency.exponentialRampToValueAtTime(b,t+d)
  amp.gain.setValueAtTime(.0001,t);amp.gain.exponentialRampToValueAtTime(g*(1+e.stage*.088),t+.009)
  amp.gain.exponentialRampToValueAtTime(.0001,t+d)

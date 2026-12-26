@@ -1,0 +1,16 @@
+{
+  "candidate": "10990d3d702d647dec4d4d969b1a8a2ef994ba93678ec251e6ea92e1deb3072d",
+  "sfxSource": "1ed37d776e175b73b72f9ad0697b7968cb49bc67c02d7ac6770f41b3706fa3e4",
+  "rate": 32000,
+  "results": {
+    "0": {
+      "firstSecond": 0,
+      "duration": 60,
+      "eventCount": 183,
+      "onset24ms": 183,
+      "peak": 0.3733402192592621,
+      "rms": 0.016866009682416916,
+      "panned": 21
+    }
+  }
+}

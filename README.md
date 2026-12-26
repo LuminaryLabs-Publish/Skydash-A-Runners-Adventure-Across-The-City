@@ -6,13 +6,25 @@ Lead a line of runners across the city. Everyone behind you repeats your turns, 
 
 ## Play
 
-[Open Skydash on GitHub Pages](https://luminarylabs-publish.github.io/Skydash-A-Runners-Adventure-Across-The-City/) · [Mobile test results](MOBILE.md) · [Deployment history](https://github.com/LuminaryLabs-Publish/Skydash-A-Runners-Adventure-Across-The-City/actions/workflows/deploy.yml)
+[Open Skydash on GitHub Pages](https://luminarylabs-publish.github.io/Skydash-A-Runners-Adventure-Across-The-City/) · [Sky Escape and 2.1 test results](SKY-ESCAPE.md) · [Previous mobile tests](MOBILE.md) · [Deployment history](https://github.com/LuminaryLabs-Publish/Skydash-A-Runners-Adventure-Across-The-City/actions/workflows/deploy.yml)
 
 For offline play, download the repository ZIP, extract it and open **index.html** in a current browser with WebGL 2 and gzip DecompressionStream support. The HTML contains the entire game, 200 original world and character models, 30 original 3D interface icons, both fonts and the audio effects. You can also download just [index.html](index.html) with GitHub’s Download raw file control.
 
 Start with **Settings → Video → Graphics → Auto**. If your device gets warm, select Low and turn off dynamic shadows. High fixes the resolution and keeps the original runner geometry. Use a hardware-accelerated browser.
 
 For consistent local saves, serve the folder with `python3 -m http.server 8000 --bind 127.0.0.1` and visit http://127.0.0.1:8000/. Each browser and origin has its own records. If local storage is blocked the game keeps the current session in memory.
+
+### Sky Escape and Daily Run
+
+Select **60s Escape / Daily** at the bottom of the menu. Use the arrows to change your runner. Select **Sky Escape** for a fixed course or **Daily Run** for a new UTC challenge. **Start run** on the central roof still launches the five-minute shift.
+
+In 60 seconds, save at least 12 runners at green arches and pass the lift on roof 12 or a later green arch. Stay ahead of the collapsing tower. Ride the sides of the trains on roofs 5–8. Once the HUD says **Lift secured**, keep collecting people for your medal until the clock runs out.
+
+![Riding a moving train in Sky Escape](proof/v21/rail.jpg)
+
+- Jump beside a wall. Hold toward the opposite wall and jump again to cross.
+- Tap Slide on the way up to spin. Tap again just before touchdown to earn a precision boost.
+- Win with the displayed objective for a one-time 100 XP bonus on that course. Daily challenges refresh at midnight UTC. A translucent runner replays your best winning line. Switch **Ghost** off in the route picker to hide it.
 
 ### Rooftop menu
 
@@ -50,7 +62,7 @@ Watch the rings on the roof. Gold signals a build-up, red marks the active zone 
 
 Steer with the stick and press Jump, Slide or Skill with your other thumb. You can also swipe up on the course to jump or kick, or swipe down to slide. Under **Settings → Controls**, change the keyboard bindings, show or hide touch controls, or switch hands. Reassigning an occupied key swaps the two actions. The arrow keys and pause controls remain available.
 
-![Wall running above the first rooftop](proof/mobile/final-landscape-wall.jpg)
+![Wall running above the first rooftop](proof/mobile/currentAfter-landscape-wall.jpg)
 
 ### Progression
 
@@ -103,6 +115,8 @@ The build recovers the individual GLB files into `kit/models` from the compresse
 - `kit/Hover.nexus` runs three 10-model producers with `kit/icons.py`. The separate `kit/icons-receipt.json` keeps the existing world model fingerprints intact.
 - `proof/candidate.json` records the exact standalone build digest. `proof/rules.json`, `proof/browser.json` and `proof/menus.json` cover movement and navigation. `proof/ui.json` and `proof/materials.json` list completed checks. `spine.json` records the development and validation sequence.
 
+The [Express factory](kit/Express.nexus) runs the rooftop, city and daily route producers. To change their data, edit the recipes under `kit/factories`, run `npm run express`, then rebuild. Run `npm run test:calendar` for all 366 daily seeds. See the [release checks](SKY-ESCAPE.md#reproduce-the-checks) for the recording and browser tests.
+
 ### Asset production
 
 Run `blender -b --factory-startup -t 3 --python-exit-code 1 -P kit/mobile.py` after changing the runner factory. This regenerates `src/runner-parts.json` from the same `crew.nexus` recipes and Blender model provider. Commit the regenerated file with the source and rebuilt HTML.
@@ -153,6 +167,7 @@ The browser scripts require Python 3, Playwright, Pillow, NumPy and a local Chro
 python3 -m pip install playwright pillow numpy
 mkdir -p media
 npm run test:browser
+npm run test:escape
 python3 tests/plates.py
 python3 tests/gallery.py
 python3 tests/record.py verify

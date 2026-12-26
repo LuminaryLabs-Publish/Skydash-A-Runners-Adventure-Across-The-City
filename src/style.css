@@ -221,3 +221,25 @@ kbd{display:inline-block;font:12px DM;background:#354b69;border:1px solid #96b5d
 }
 @media (max-width:355px){#touch{gap:6px}#touch button{width:49px}#pad{width:82px}}
 
+
+/* The second launch point shares the orthographic icon layer. */
+.home .express{transform:translateX(-50%);display:flex;align-items:center;gap:8px;justify-content:center;min-height:44px;cursor:pointer;font:clamp(17px,2.75vh,28px) Relay;color:#e3ff81;border:2px solid #88efd7;padding:5px 19px;z-index:4;transition:color .19s,background .19s}
+.home .express:hover,.home .express:focus-visible{color:#132347;background:#a5fbea}
+.home .volatile{position:absolute;top:26%;left:50%;transform:translateX(-50%);background:#102544;color:#fff;font:12px DM;padding:5px;border-radius:10px}
+.layer.modal section.dispatch{width:min(96vw,525px)}
+.dispatch h2{margin-bottom:8px}
+.dispatch .routes{display:grid;gap:9px}
+.dispatch .route{display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap:12px;background:#274061;color:#fff;text-align:left;border-radius:14px;border:1px solid #688099;padding:10px 12px;font:25px Relay}
+.dispatch .route:first-child{color:#0c2341;background:#cefc53;border-color:#e1ff9c}
+.dispatch .route:hover,.wardrobe button:hover{background:#68e7ec;color:#12244b}
+.dispatch .route .glyph{grid-row:1/3;width:38px;height:38px}
+.dispatch .route small,.stamp{font:12px/1.4 DM;text-transform:none}
+.stamp{margin-top:8px;color:#a0e9ff}
+.wardrobe{display:flex;align-items:center;justify-content:space-between;margin:14px 0 10px;background:#0b1831;border-radius:12px}
+.wardrobe strong,.award{display:flex;gap:9px;align-items:center;font:24px Relay;color:#fdda76}
+.wardrobe strong::before{content:"";width:16px;height:16px;background:var(--swatch);border:2px solid white;border-radius:50%}
+.wardrobe button{display:flex;align-items:center;justify-content:center;background:#274061;font-size:0;min-width:52px;height:44px;border-radius:12px}
+.wardrobe .glyph{width:29px;height:29px}
+.dispatch .actions{margin-top:15px}
+.dispatch .actions button{font-size:clamp(17px,4vw,21px);padding:8px 10px}
+@media(max-height:500px){.home .express{bottom:max(4px,env(safe-area-inset-bottom));padding:4px 13px}}

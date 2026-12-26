@@ -4,19 +4,19 @@ export const names={electric:'Live grid',fan:'Crosswind',steam:'Steam jet',crane
 export const advice={electric:'Jump the live grid',fan:'Lean into the wind',steam:'Wait for the vent',crane:'Slide below cargo',glass:'Sprint through glass',drone:'Dodge the beam',slick:'Brake before the blue',rotor:'Jump the blade',debris:'Clear the shadow',barrel:'Blast from cover'}
 export const dimensions={electric:[1.73,1.28,.31],fan:[1.79,1.18,2.14],steam:[1.62,1.18,1.91],crane:[1.62,.63,2.04],glass:[1.86,.38,2.17],drone:[1.27,1.19,2.9],slick:[1.71,1.31,.12],rotor:[1.66,.48,1.45],debris:[1.38,.94,1.19],barrel:[1.34,.82,1.29]}
 export function danger(s,r){
- const n=r.i,stage=s.entered.get(n)??Math.min(4,Math.floor(s.active/3600))
- const c=courses[stage*20+n%20],{kind:k,period,offset}=c
- const phase=((s.tick+offset)%period)/period,angle=phase*6.2831853
+ const n=r.i,stage=s.entered.get(n)??Math.min(4,Math.floor(s.active/(s.limit/5)))
+ const c=courses[stage*20+n%20],{kind:k,period,offset}=c,change=s.route?.route[n%18]
+ const phase=((s.tick+offset+(change?.[0]||0))%period)/period,angle=phase*6.2831853
  const timed=['electric','steam','drone','debris'].includes(k)
  const hot=timed?phase>=.52&&phase<.8:k==='rotor'?Math.abs(Math.cos(angle))>.42:true
  const warn=timed&&phase>=.21&&phase<.52
  const [width,depth,height]=dimensions[k]
  const z=r.base+c.at,base=r.y+r.rise*Math.max(0,Math.min(1,(c.at-18)/7))
- const x0=c.x*(n<2?1.25:(stage>0&&n%4===0||stage>2&&n%5===2)?.29:1)
+ const x0=c.x*(change?.[1]||1)*(s.express?1:(n<2?1.25:(stage>0&&n%4===0||stage>2&&n%5===2)?.29:1))
  const x=k==='crane'?Math.max(-5,Math.min(5,x0+Math.sin(angle)*2.29)):k==='drone'&&(warn||hot)?(s.aim.get(n)??x0):x0
  const y=base+(k==='drone'?3.52+.16*Math.sin(angle):k==='debris'?Math.min(6,Math.max(0,(.52-phase)*29,(phase-.8)*30)):k==='crane'?.92:0)
  const age=s.destroyed.has(n)?s.tick-s.destroyed.get(n):-1
- return {kind:k,key:n,id:'sd-'+k+'-'+c.variant,course:c.id,x,y,z,base,phase,angle,hot,warn,width,depth,height,age}
+ return {kind:k,key:n,id:'sd-'+k+'-'+(change?.[2]??c.variant),course:c.id,x,y,z,base,phase,angle,hot,warn,width,depth,height,age}
 }
 export function contact(q,p){
  if(q.age>=0||!q.hot||p.wall||Math.abs(p.x-q.x)>q.width||Math.abs(p.z-q.z)>q.depth||p.h>=q.height)return ''
@@ -26,7 +26,7 @@ export function contact(q,p){
  return 'hit'
 }
 export function effectEvent(s,k,p,impact=0,fx=k){
- s.events.push({k,fx,x:p.x,y:p.y,z:p.z,impact,t:s.time,at:s.active/60,pan:Math.max(-1,Math.min(1,(p.x-s.x*.4)/7)),stage:Math.min(4,Math.floor(s.active/3600)),combo:s.combo})
+ s.events.push({k,fx,x:p.x,y:p.y,z:p.z,impact,t:s.time,at:s.active/60,pan:Math.max(-1,Math.min(1,(p.x-s.x*.4)/7)),stage:Math.min(4,Math.floor(s.active/(s.limit/5))),combo:s.combo})
 }
 export function prize(s,key,points,label){
  if(s.rewarded.has(key))return

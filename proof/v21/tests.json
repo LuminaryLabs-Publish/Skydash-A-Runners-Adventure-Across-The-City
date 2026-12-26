@@ -1,0 +1,144 @@
+{
+  "build": "10990d3d702d647dec4d4d969b1a8a2ef994ba93678ec251e6ea92e1deb3072d",
+  "checks": [
+    "escape finishes on all five abilities at three tick intervals",
+    "daily finishes on all five abilities at three tick intervals",
+    "Jump transfers to the opposite wall with directional input grace and focus recovery",
+    "Falling edge, missed lift, pause lease, defeat and clean restart",
+    "Course records, one-time rewards and invalid saves",
+    "All daily IDs, weather batches and roster are reachable",
+    "Rescue animation converges on the sampled trail without moving the collision cursor"
+  ],
+  "rows": [
+    {
+      "mode": "escape",
+      "kit": 0,
+      "medal": "Gold",
+      "mission": [
+        "rides",
+        "Ride a train wall",
+        1
+      ],
+      "met": true,
+      "score": 25265,
+      "safe": 50
+    },
+    {
+      "mode": "escape",
+      "kit": 1,
+      "medal": "Gold",
+      "mission": [
+        "rides",
+        "Ride a train wall",
+        1
+      ],
+      "met": true,
+      "score": 26470,
+      "safe": 51
+    },
+    {
+      "mode": "escape",
+      "kit": 2,
+      "medal": "Gold",
+      "mission": [
+        "rides",
+        "Ride a train wall",
+        1
+      ],
+      "met": true,
+      "score": 19190,
+      "safe": 34
+    },
+    {
+      "mode": "escape",
+      "kit": 3,
+      "medal": "Gold",
+      "mission": [
+        "rides",
+        "Ride a train wall",
+        1
+      ],
+      "met": true,
+      "score": 26270,
+      "safe": 51
+    },
+    {
+      "mode": "escape",
+      "kit": 4,
+      "medal": "Gold",
+      "mission": [
+        "rides",
+        "Ride a train wall",
+        1
+      ],
+      "met": true,
+      "score": 20795,
+      "safe": 39
+    },
+    {
+      "mode": "daily",
+      "kit": 0,
+      "medal": "Gold",
+      "mission": [
+        "wallRuns",
+        "Ride walls",
+        2
+      ],
+      "met": true,
+      "score": 23310,
+      "safe": 50
+    },
+    {
+      "mode": "daily",
+      "kit": 1,
+      "medal": "Gold",
+      "mission": [
+        "wallRuns",
+        "Ride walls",
+        2
+      ],
+      "met": true,
+      "score": 26420,
+      "safe": 51
+    },
+    {
+      "mode": "daily",
+      "kit": 2,
+      "medal": "Gold",
+      "mission": [
+        "wallRuns",
+        "Ride walls",
+        2
+      ],
+      "met": true,
+      "score": 19190,
+      "safe": 34
+    },
+    {
+      "mode": "daily",
+      "kit": 3,
+      "medal": "Gold",
+      "mission": [
+        "wallRuns",
+        "Ride walls",
+        2
+      ],
+      "met": true,
+      "score": 26270,
+      "safe": 51
+    },
+    {
+      "mode": "daily",
+      "kit": 4,
+      "medal": "Gold",
+      "mission": [
+        "wallRuns",
+        "Ride walls",
+        2
+      ],
+      "met": true,
+      "score": 20795,
+      "safe": 39
+    }
+  ]
+}

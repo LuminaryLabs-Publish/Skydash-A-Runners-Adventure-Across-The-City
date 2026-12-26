@@ -1,18 +1,29 @@
 {
-  "build": "175d367c016b747d5cc4982f80eeb138c39e1f185794fd68d677f2321805f1cd",
+  "build": "10990d3d702d647dec4d4d969b1a8a2ef994ba93678ec251e6ea92e1deb3072d",
   "environment": "Chromium touch emulation, controlled presentation clock, 360x640",
-  "commands": 347,
+  "commands": 342,
   "checks": 60,
   "saved": {
-    "xp": 1627,
-    "best": 78145,
+    "look": 0,
+    "echo": true,
+    "records": {
+      "shift": {
+        "day": "2026-12-26",
+        "score": 76000,
+        "medal": "Silver",
+        "contract": false,
+        "samples": 3000
+      }
+    },
+    "xp": 1573,
+    "best": 76000,
     "kit": 0,
     "sound": true,
     "shadows": false,
     "reduced": false,
     "runs": 1,
     "wins": 1,
-    "evacuated": 198,
+    "evacuated": 193,
     "record": 9,
     "volume": 75,
     "spatial": true,
@@ -29,12 +40,12 @@
     "bindings": {}
   },
   "afterGcMiBPerMinute": [
-    11.62,
-    14.12,
-    14.56,
-    15.19,
-    15.4,
-    15.5
+    12.07,
+    14.8,
+    15.27,
+    15.76,
+    16.09,
+    16.26
   ],
   "touchRestart": true,
   "errors": []
