@@ -1,9 +1,0 @@
-{
-  "build": "8b335e1c4a4df181412e6d64cec7c725c621107fe815dcb812848140759a276c",
-  "recoveredGLBs": 230,
-  "standaloneByteMatch": true,
-  "candidateReceiptByteMatch": true,
-  "runnerPartsByteMatch": true,
-  "rules": 15,
-  "npmCiOffline": true
-}
