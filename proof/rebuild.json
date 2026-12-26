@@ -1,9 +1,17 @@
 {
-  "build": "8b335e1c4a4df181412e6d64cec7c725c621107fe815dcb812848140759a276c",
-  "recoveredGLBs": 230,
+  "build": "175d367c016b747d5cc4982f80eeb138c39e1f185794fd68d677f2321805f1cd",
+  "recoveredGLBs": 310,
   "standaloneByteMatch": true,
   "candidateReceiptByteMatch": true,
   "runnerPartsByteMatch": true,
   "rules": 15,
-  "npmCiOffline": true
+  "npmCiOffline": true,
+  "hazardGroups": 6,
+  "source": "Staged Git archive, empty dependency and model directories, same locked npm packages",
+  "coursesByteMatch": true,
+  "presets": 200,
+  "atlasByteMatch": true,
+  "effectReceiptByteMatch": true,
+  "runtimeByteMatch": true,
+  "nexusPin": "a671e5427b605448f72f4fadd4411ea7d4c13abf"
 }

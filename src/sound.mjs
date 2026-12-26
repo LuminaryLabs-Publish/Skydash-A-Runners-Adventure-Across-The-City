@@ -1,5 +1,9 @@
 // One-shot action effects. Same functions for browser and offline recording.
 const designs={
+ electric:[880,58,.27,.095],fan:[126,255,.41,.04],steam:[581,161,.44,.063],crane:[93,39,.34,.13],
+ glass:[1750,460,.19,.05],drone:[1190,231,.2,.048],slick:[510,89,.29,.041],rotor:[82,327,.23,.08],
+ debris:[113,57,.28,.1],barrel:[115,29,.49,.14],trip:[190,105,.1,.04],lost:[460,173,.22,.058],
+ recover:[612,1624,.18,.066],reward:[821,1332,.14,.04],
  select:[442,591,.052,.043],drop:[218,52,.23,.16],
  jump:[211,486,.128,.042],spring:[154,789,.236,.061],kick:[181,438,.137,.061],land:[109,39,.135,.141],slide:[157,61,.386,.055],
  join:[779,1290,.099,.042],wall:[284,637,.218,.043],clear:[373,452,.069,.025],near:[411,1169,.186,.049],vault:[88,44,.089,.083],
@@ -32,5 +36,3 @@ export function sfx(ctx,e,t=ctx.currentTime,volume=1,stereo=true){
   src.connect(f).connect(v).connect(pan);src.start(t);src.stop(t+d)
  }
 }
-
-

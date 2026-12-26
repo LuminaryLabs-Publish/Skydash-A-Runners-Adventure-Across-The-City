@@ -1,3 +1,6 @@
+import {createBanks} from './toon.mjs'
+import {makeEffects} from './effects.mjs'
+import {danger} from './hazards.mjs'
 import * as T from 'three'
 import {qualityPlan} from './quality.mjs'
 import {makeSurfaces} from './surfaces.mjs'
@@ -34,7 +37,7 @@ export function makeScene(canvas){
   uiClock=t
   if(!reduce&&s){
    for(const e of events){
-    const strength=e.k==='land'?(.2+.72*e.impact):({crash:1,ability4:1,ability0:.68,kick:.69,spring:.48,join:.16,bank:.58,vault:.23}[e.k]||0)
+    const strength=e.k==='land'?(.2+.72*e.impact):({crash:1,ability4:1,ability0:.68,kick:.69,spring:.48,join:.16,bank:.58,vault:.23}[e.k]||e.impact||0)
     inkHit=Math.max(inkHit,strength*Math.exp(-Math.max(0,s.active/60-e.at)*9))
    }
    if(entry<1)inkHit=Math.max(0,1-Math.abs(entry-.535)*8)
@@ -125,7 +128,7 @@ export function makeScene(canvas){
    rig.visible=true
    const wall=p.wall||0,slide=p.duck>0,jump=p.h>.085&&!(p.vault>0),run=moving||jump
    const angle=p.angle??0,v=p.step||0,step=run?Math.sin(v):.064*Math.sin(3*t+id)
-   const lean=slide?-1.105:p.dash?.7:jump?.155:run?.205:.018
+   const lean=p.stumble?.79:p.stun?.55:slide?-1.105:p.dash?.7:jump?.155:run?.205:.018
    rig.rotation.order='YXZ';rig.rotation.set(lean,angle,-wall*.72+(p.kick?.148:0),'YXZ')
    spot.position.set(p.x,ground(p.z)+.035,-p.z)
    const slope=roof(Math.floor(p.z/34));oval.rotation.x=-Math.PI/2+((p.z-slope.base>=18&&p.z-slope.base<=25)?Math.atan2(slope.rise,7):0);if(foot)foot.rotation.x=oval.rotation.x
@@ -164,13 +167,58 @@ export function makeScene(canvas){
   if(!available)return character(parent,skin,role)
   parent.add(available.spot);available.spot.visible=true;return available
  }
- let current=null,hero=null,team=[],blocks=new Map(),particles=[],dust=0
+ let current=null,hero=null,team=[],blocks=new Map()
+ const effects=makeEffects(scene),clouds=createBanks(scene),lost=new Map()
+ const signals=[0xff3c46,0xffbf22,0x54ffda].map(color=>new T.MeshBasicMaterial({color,side:T.DoubleSide}))
+ function riskView(q,d,s){
+  if(q.beam)q.beam.visible=d.kind==='crane'&&d.z>s.z-1.2
+  if(q.hazard?.name!==d.id){
+   q.hazard?.removeFromParent()
+   q.hazard=put(q.g,d.id)
+  }
+  const o=q.hazard,k=d.kind,slope=d.z-q.r.base>18?Math.atan2(q.r.rise,7):0
+  o.visible=d.age<0&&d.z>s.z-(['crane','fan','debris','drone','glass','rotor'].includes(k)?1.22:7)&&d.z<s.z+40
+  q.target.visible=q.ray.visible=false
+  if(!o.visible)return
+  o.position.set(d.x,d.y+.042,-d.z)
+  if(k==='rotor'||k==='fan')o.children[1].rotation.z=d.angle*(k==='fan'?5:1)
+  if(k==='steam'||k==='slick'||k==='electric')o.rotation.x=slope
+  if(k==='crane'){
+   if(!q.beam){
+    q.beam=mesh(q.g,cube,paint(0xd48a24),0,0,-d.z);q.beam.scale.set(14,.33,.28)
+   }
+   q.beam.position.y=d.y+5.47
+   o.rotation.z=-Math.sin(d.angle)*.11
+  }
+  if(k==='drone')o.rotation.y=Math.sin(d.angle)*.4
+  const hot=d.hot
+  q.target.visible=true;q.target.material=signals[hot?0:d.warn?1:2]
+  const pulse=d.warn?.9+.13*Math.sin(s.time*16):1
+  q.target.position.set(d.x,d.base+.112,-d.z)
+  q.target.rotation.x=-Math.PI*.5+slope
+  q.target.scale.set(d.width*1.58*pulse,Math.max(.94,d.depth)*1.68*pulse,1)
+  if((k==='drone'||k==='steam'||k==='debris'||k==='electric')&&(hot||d.warn)){
+   const h=k==='drone'?d.y-d.base:k==='debris'?d.y-d.base:k==='steam'?1.8:.45
+   q.ray.visible=h>.02;q.ray.material=q.target.material
+   q.ray.position.set(d.x,d.base+h*.5,-d.z);q.ray.scale.set(hot?.14:.035,h,hot?.14:.035)
+  }
+ }
  function streets(i,k){
   const g=new T.Group();play.add(g);g.userData.supports=[];g.userData.facades=[]
   const r=roof(i),b=r.base,Y=r.y,f=i%10,skin=(k+i)%5
   function place(id,x,z,y=deck(r,b+z),s=1,a=0){return put(g,id,x,b+z,y,s,a)}
   const slab=place('terrace-'+f,0,9,Y)
   slab.scale.x=r.side;slab.children[0].castShadow=false
+  // Sunken glass and stepped lintels make the exposed storeys legible in portrait.
+  for(let row=0;row<4;row++){
+   const h=Y-3.06-row*3.06
+   const lip=mesh(g,cube,paint(0x1d324f),0,h+.99,.088-b)
+   lip.scale.set(13.82,.34,.38)
+   for(let j=-3;j<=3;j++){
+    const pane=mesh(g,cube,paint((Math.abs(i*3+j+row*7)%6===1)?0xffbd60:[0x215780,0x387891,0x164461][(row+j+3)%3]),j*1.88,h,.026-b)
+    pane.scale.set(1.51,1.72,.12)
+   }
+  }
   const moving=place('fracture-'+skin,5.175*r.side,14,Y)
   if(!r.weak){moving.visible=false;const fill=mesh(g,cube,paint(0xbecfd1),5.175*r.side,Y-.16,-b-14);fill.scale.set(3.65,.32,8)}
   const ramp=place('ramp-'+f,0,21.5,Y+r.rise*.5)
@@ -221,26 +269,21 @@ export function makeScene(canvas){
     const kind=bits[(v*9)%35],th=(v*17)%50,cap=[1,4,8].includes(Math.floor(th/5))?3.246:[2,3,7,9].includes(Math.floor(th/5))?2.33:.304
     const prop=place(kind,x,z,y+cap,1.08)
     if([3,7].includes(Math.floor(th/5))){prop.position.x+=2.32;prop.position.z-=1.53;prop.position.y=y+.31;prop.scale.setScalar(.63)}
+    if(col===0&&q===1){
+     const mark=place('sd-'+["pagoda","orchard","transmitter","observatory","harbour","turbine","tram","garden","refinery","arcade"][(i+(side>0?5:0))%10]+'-'+k,x-side*2.29,z+1.99,y+.31,1.05)
+     mark.children[0].castShadow=false;g.userData.facades.push(mark)
+    }
     prop.children[0].castShadow=false;g.userData.facades.push(prop)
    }
   }
-  blocks.set(i,{g,r,moving,rail,railShadow,bar,gate,shuttleMesh,recruits})
+  const target=disc(g,0,0,0,1,1,signals[0],ring),ray=mesh(g,cube,signals[0])
+  blocks.set(i,{g,r,target,ray,moving,rail,railShadow,bar,gate,shuttleMesh,recruits})
  }
 
  const fx=mesh(play,new T.RingGeometry(.91,1,64),new T.MeshBasicMaterial({color:0xff692b,transparent:true,side:T.DoubleSide,depthWrite:false}))
  const tether=mesh(play,cube,paint(0xffd43b)),hook=put(play,'rings',0,0,0,.37)
  fx.rotation.x=-Math.PI/2
- const trail=Array.from({length:11},()=>mesh(play,cube,new T.MeshBasicMaterial({color:0x41eff8,transparent:true,depthWrite:false})))
  let zoom=0,sway=0,lastTime=0,camX=0,lift=0,restartValue=0
- function sparks(ev,t,count,range){
-  if(tier===0)count=Math.ceil(count*.56)
-  for(let j=0;j<count;j++){
-   const a=j*2.41,c=ev.k==='crash'?0xff6948:ev.k==='bank'?[0xb8ff36,0xffdf52,0xf9fff7][j%3]:ev.k==='land'?0xf1edcf:0x55ffff
-   if(particles.length>=96)break
-   const color=paint(c).color,low=ev.k==='land'
-   particles.push({color,t,x:ev.x,y:ev.y+(low?.07:.72),z:ev.z,dx:Math.cos(a)*range,dz:Math.sin(a)*range,dy:low?.83:3+j%5})
-  }
- }
  function render(s,t,events=[],entry=1){
   if(!s){board.draw();return}
   board.reset()
@@ -263,10 +306,12 @@ export function makeScene(canvas){
    if(t<.21||t<lastTime){camX=s.x*.37;zoom=sway=0;lift=ground(s.z);restartValue=0}
    lastTime=t
    for(let i=Math.max(0,index-1);i<=index+2;i++)if(!blocks.has(i))streets(i,stage)
+   const risks=[]
    for(const [i,q] of blocks){
-    q.g.visible=q.r.base+34>s.z-13&&q.r.base<s.z+56
+    q.g.visible=q.r.base+34>s.z-13&&q.r.base<s.z+(tier===0?45:56)
     if(i<index-1||i>index+2){for(const [,o] of q.recruits)stash(o,'recruit');play.remove(q.g);blocks.delete(i);continue}
     const {r,moving,rail,railShadow,bar,gate,shuttleMesh,recruits}=q
+    const d=danger(s,r);riskView(q,d,s);risks.push(d)
     moving.position.y=r.y-sink(s,i)
     const age=s.cleared.has(i)?s.time-s.cleared.get(i):0
     rail.visible=age<.7&&s.z-r.base<16
@@ -283,6 +328,13 @@ export function makeScene(canvas){
      if(o.spot.visible)o.pose(a,time,false)
     }
    }
+   for(const [key,o] of lost)if(!s.stranded.has(key)||Math.abs(s.stranded.get(key).z-s.z)>26||s.stranded.get(key).skin!==o.id){
+    stash(o,'recruit');lost.delete(key)
+   }
+   for(const [key,p] of s.stranded)if(Math.abs(p.z-s.z)<=26){
+    if(!lost.has(key))lost.set(key,borrow(play,p.skin,'recruit'))
+    const o=lost.get(key);o.pose(p,time,false);o.rig.rotation.z=.09*Math.sin(time*5)
+   }
    hero.pose(s,time,!!(Math.abs(s.vz)+Math.abs(s.vx)>.27||s.wall))
    if(s.restart){hero.rig.rotation.z=(59-s.restart)*.024;hero.rig.position.y-=s.fail==='Missed the roof'?(59-s.restart)**2*.005:0}
    for(const o of team)o.spot.visible=false
@@ -295,13 +347,9 @@ export function makeScene(canvas){
     }
     team[j].spot.visible=true;team[j].pose(p,time,Math.abs(s.vx)+Math.abs(s.vz)>.2)
    })
-   if(!reduce&&particlesOn)for(const e of events){
-    if(['join','bank','crash','land','wall','kick','ability0','ability1'].includes(e.k))sparks(e,t,e.k==='bank'?44:e.k==='land'?6:12,e.k==='bank'?6.4:2.43)
-   }
-   for(let i=particles.length-1;i>=0;i--){
-    const p=particles[i],a=t-p.t
-    if(!particlesOn||reduce||a<0||a>.79)particles.splice(i,1)
-   }
+   clouds(s,time,sky,stage)
+   const m=effects.frame(s,events,tier,particlesOn&&!reduce,risks,skills[s.kit][4])
+   canvas.dataset.burst=[m.n,m.cap,m.calls,m.peak,m.denied].join(',')
    fx.visible=s.pulse>0
    if(fx.visible){
     fx.material.opacity=s.pulse/33;fx.scale.setScalar(13*(1-s.pulse/34))
@@ -312,11 +360,6 @@ export function makeScene(canvas){
     const p=new T.Vector3(s.x,s.y+1.72,-s.z),a=new T.Vector3(s.rope.x,s.rope.y,-s.rope.z)
     hook.position.copy(a);tether.position.lerpVectors(p,a,.5);tether.scale.set(.065,.065,p.distanceTo(a));tether.lookAt(a)
    }
-   trail.forEach((o,j)=>{
-    const a=s.history[j*2]
-    o.visible=particlesOn&&!reduce&&!!a&&!s.restart&&!!(s.kick||s.wall||s.dash||s.slow||s.charge)
-    if(o.visible){o.position.set(a.x,a.y+.19,-a.z);o.scale.set(.211-.015*j,.096,.36);o.rotation.y=a.angle;o.material.opacity=.78-j*.062;o.material.color.set(skills[s.kit][4])}
-   })
    const f=1-Math.exp(-dt*5.52),fast=Math.min(1,Math.hypot(s.vx,s.vz)/11)
    zoom+=((reduce?.38:Math.min(1,line.length/9))-zoom)*f
    sway+=((reduce?0:s.wall*.069+s.vx*.0024)-sway)*f
@@ -339,6 +382,7 @@ export function makeScene(canvas){
     hero.rig.rotation.y-=(1-v)*2.38
     hero.rig.position.y+=.1*settle
    }else hero.rig.scale.y=1
+   if(!reduce&&inkHit>.24){cam.position.x+=.082*inkHit*Math.sin(t*71);cam.position.y+=.061*inkHit*Math.cos(t*53)}
    cam.rotateZ(sway)
    sun.position.set(-16,26,13-s.z);sun.target.position.set(0,0,-s.z-4)
   }
@@ -354,12 +398,12 @@ export function makeScene(canvas){
     tmpBox.copy(m.geometry.boundingBox).applyMatrix4(m.matrixWorld)
     o.visible=batch.frustum.intersectsBox(tmpBox)
     m.userData.skyline=true
-    if(o.visible)m.children[0].visible=tier===2||tmpBox.distanceToPoint(cam.position)<(tier===0?27:46)
+    if(o.visible)m.children[0].visible=tier===2||tmpBox.distanceToPoint(cam.position)<(tier===0?22:31)
    }
    for(const [,o]of q.recruits)if(o.spot.visible)batch.actor(o.rig,o.spot.userData.actor.pivots)
   }
   for(const o of team)if(o.spot.visible)batch.actor(o.rig,o.spot.userData.actor.pivots)
-  for(const p of particles)batch.particle(p,t-p.t)
+  for(const o of lost.values())batch.actor(o.rig,o.spot.userData.actor.pivots)
   canvas.dataset.pieces=batch.end()
   canvas.dataset.pose=s.duck?'slide':s.wall?'wall':s.h>0?'jump':'stride'
   surfaces.refresh()

@@ -9,8 +9,9 @@ for(const [name,h] of Object.entries(pin.files)){
  if(createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex')!==h)throw Error(name)
 }
 const {createFactoryService,parseProducerDocument}=await import('./Engine/src/core-domains/factory/services.js');
-const ui=process.argv[2]==='ui',provider=ui?'icons.py':'model.py';
-const providers=new Map(),all=new Set(),master=read(ui?'Hover.nexus':'Rooftop.nexus');
+const expansion=process.argv[2]==='expansion'
+const ui=process.argv[2]==='ui',provider=expansion?'expansion.py':ui?'icons.py':'model.py';
+const providers=new Map(),all=new Set(),master=read(expansion?'Expansion.nexus':ui?'Hover.nexus':'Rooftop.nexus');
 fs.mkdirSync('models',{recursive:true});
 for(const {use:id} of parseProducerDocument(master).steps){
  const file='factories/'+id+'.nexus', family=parseProducerDocument(read(file));
@@ -29,10 +30,10 @@ for(const {use:id} of parseProducerDocument(master).steps){
  }})
 }
 const factory=createFactoryService(id=>providers.get(id));
-const only=process.argv[ui?3:2];
+const only=process.argv[ui||expansion?3:2];
 if (only && !providers.has(only)) throw Error(only);
 const result=await factory.openDocument(only?read('factories/'+only+'.nexus'):master).produce({state:{}});
-fs.writeFileSync(only?'receipt-'+only+'.json':ui?'icons-receipt.json':'receipt.json',JSON.stringify({pin:pin.ref,...result},null,2));
+fs.writeFileSync(only?'receipt-'+only+'.json':expansion?'expansion-receipt.json':ui?'icons-receipt.json':'receipt.json',JSON.stringify({pin:pin.ref,...result},null,2));
 console.log('Produced',only||all.size)
 
 

@@ -1,0 +1,206 @@
+{
+  "id": "hazards",
+  "kind": "producer",
+  "version": "1",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "make-blender-hazards",
+      "use": "blender-hazards",
+      "version": "1",
+      "bind": {
+        "state": "input.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "make-blender-hazards.state"
+  },
+  "recipes": [
+    {
+      "id": "sd-electric-0",
+      "base": "electric",
+      "variant": 0,
+      "tint": "ffd329"
+    },
+    {
+      "id": "sd-electric-1",
+      "base": "electric",
+      "variant": 1,
+      "tint": "ff6835"
+    },
+    {
+      "id": "sd-electric-2",
+      "base": "electric",
+      "variant": 2,
+      "tint": "11d9f4"
+    },
+    {
+      "id": "sd-fan-0",
+      "base": "fan",
+      "variant": 0,
+      "tint": "ffd329"
+    },
+    {
+      "id": "sd-fan-1",
+      "base": "fan",
+      "variant": 1,
+      "tint": "ff6835"
+    },
+    {
+      "id": "sd-fan-2",
+      "base": "fan",
+      "variant": 2,
+      "tint": "11d9f4"
+    },
+    {
+      "id": "sd-steam-0",
+      "base": "steam",
+      "variant": 0,
+      "tint": "ffd329"
+    },
+    {
+      "id": "sd-steam-1",
+      "base": "steam",
+      "variant": 1,
+      "tint": "ff6835"
+    },
+    {
+      "id": "sd-steam-2",
+      "base": "steam",
+      "variant": 2,
+      "tint": "11d9f4"
+    },
+    {
+      "id": "sd-crane-0",
+      "base": "crane",
+      "variant": 0,
+      "tint": "ffd329"
+    },
+    {
+      "id": "sd-crane-1",
+      "base": "crane",
+      "variant": 1,
+      "tint": "ff6835"
+    },
+    {
+      "id": "sd-crane-2",
+      "base": "crane",
+      "variant": 2,
+      "tint": "11d9f4"
+    },
+    {
+      "id": "sd-glass-0",
+      "base": "glass",
+      "variant": 0,
+      "tint": "ffd329"
+    },
+    {
+      "id": "sd-glass-1",
+      "base": "glass",
+      "variant": 1,
+      "tint": "ff6835"
+    },
+    {
+      "id": "sd-glass-2",
+      "base": "glass",
+      "variant": 2,
+      "tint": "11d9f4"
+    },
+    {
+      "id": "sd-drone-0",
+      "base": "drone",
+      "variant": 0,
+      "tint": "ffd329"
+    },
+    {
+      "id": "sd-drone-1",
+      "base": "drone",
+      "variant": 1,
+      "tint": "ff6835"
+    },
+    {
+      "id": "sd-drone-2",
+      "base": "drone",
+      "variant": 2,
+      "tint": "11d9f4"
+    },
+    {
+      "id": "sd-slick-0",
+      "base": "slick",
+      "variant": 0,
+      "tint": "ffd329"
+    },
+    {
+      "id": "sd-slick-1",
+      "base": "slick",
+      "variant": 1,
+      "tint": "ff6835"
+    },
+    {
+      "id": "sd-slick-2",
+      "base": "slick",
+      "variant": 2,
+      "tint": "11d9f4"
+    },
+    {
+      "id": "sd-rotor-0",
+      "base": "rotor",
+      "variant": 0,
+      "tint": "ffd329"
+    },
+    {
+      "id": "sd-rotor-1",
+      "base": "rotor",
+      "variant": 1,
+      "tint": "ff6835"
+    },
+    {
+      "id": "sd-rotor-2",
+      "base": "rotor",
+      "variant": 2,
+      "tint": "11d9f4"
+    },
+    {
+      "id": "sd-debris-0",
+      "base": "debris",
+      "variant": 0,
+      "tint": "ffd329"
+    },
+    {
+      "id": "sd-debris-1",
+      "base": "debris",
+      "variant": 1,
+      "tint": "ff6835"
+    },
+    {
+      "id": "sd-debris-2",
+      "base": "debris",
+      "variant": 2,
+      "tint": "11d9f4"
+    },
+    {
+      "id": "sd-barrel-0",
+      "base": "barrel",
+      "variant": 0,
+      "tint": "ffd329"
+    },
+    {
+      "id": "sd-barrel-1",
+      "base": "barrel",
+      "variant": 1,
+      "tint": "ff6835"
+    },
+    {
+      "id": "sd-barrel-2",
+      "base": "barrel",
+      "variant": 2,
+      "tint": "11d9f4"
+    }
+  ]
+}

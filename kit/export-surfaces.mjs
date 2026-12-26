@@ -17,7 +17,7 @@ globalThis.document={getElementById(k){assert.equal(k,'assets');return node}}
 const finish=finishKit(),models=templates(finish)
 delete globalThis.document
 const family={}
-for(const name of ['catalog','icon-catalog']){
+for(const name of ['catalog','icon-catalog','expansion-catalog']){
  const meta=JSON.parse(fs.readFileSync('proof/'+name+'.json'))
  for(const [id,data] of Object.entries(meta))family[id]=data.family
 }
@@ -96,13 +96,13 @@ for(const [id,group] of Object.entries(models)){
  fs.writeFileSync(out+'/'+path,glb)
  roster[id]={path,original:sha(Buffer.from(raw[id],'base64')),exported:sha(glb),parts:group.children.length,materials:gltf.materials.map(m=>m.name)}
 }
-assert.equal(Object.keys(roster).length,230)
+assert.equal(Object.keys(roster).length,310)
 assert.equal(Object.keys(textures).length,15)
 fs.writeFileSync(out+'/manifest.json',JSON.stringify({build,textures,roster},null,2))
 fs.writeFileSync(out+'/README.txt',[
  "SKYDASH   /   A RUNNER'S ADVENTURE ACROSS THE CITY",
  "",
- "Open any of the 230 self-contained GLB files in Blender or a glTF 2.0 viewer.",
+ "Open any of the 310 self-contained GLB files in Blender or a glTF 2.0 viewer.",
  "Use Material Preview or Rendered view in Blender. Each model has UVs, embedded",
  "color, normal and packed occlusion, roughness and metalness textures, vertex",
  "paint and the original part pivots. The textures folder holds separate PNGs.",
@@ -115,5 +115,4 @@ fs.writeFileSync(out+'/README.txt',[
  "kit/models so their hashes continue to match the .nexus receipts.",
  "The manifest links each derivative to the exact source model in this release."
 ].join('\n'))
-console.log('Exported 230 portable models, 15 PNGs, game',build)
-
+console.log('Exported 310 portable models, 15 PNGs, game',build)

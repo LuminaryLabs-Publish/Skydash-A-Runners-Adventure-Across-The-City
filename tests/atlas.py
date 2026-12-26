@@ -5,7 +5,7 @@ import hashlib,base64,json,io
 from PIL import Image,ImageFont,ImageDraw
 def get(n):return json.loads(Path('proof/'+n+'.json').read_text())
 meta=get('catalog')
-assert len(meta)==200 and digest==get('play-4')['sha256'] and set(meta)==set(get('play-4')['drawn'])
+assert len(meta)==200 and digest==get('play-4')['sha256'] and (set(meta)|set(get('expansion-catalog')))==set(get('play-4')['drawn'])
 # All five selections came from an earned loadout in the completed six-shift test.
 watch="""window.__THREE_DEVTOOLS__=new EventTarget()
 __THREE_DEVTOOLS__.addEventListener('observe',e=>{

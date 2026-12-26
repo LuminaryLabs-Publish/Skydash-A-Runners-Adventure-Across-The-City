@@ -1,0 +1,32 @@
+{
+  "id": "skydash-expansion",
+  "kind": "producer",
+  "version": "1",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "make-hazards",
+      "use": "hazards",
+      "version": "1",
+      "bind": {
+        "state": "input.state"
+      }
+    },
+    {
+      "id": "make-landmarks",
+      "use": "landmarks",
+      "version": "1",
+      "bind": {
+        "state": "make-hazards.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "make-landmarks.state"
+  }
+}

@@ -27,7 +27,7 @@ async function run(){
  box(0,0,W,H,0,'#0d1b33')
  box(40,32,167,52,9,lime);label('SKYDASH',123,72,'43px Relay','#0c2141','center')
  label('SURFACES & IMPACT',233,77,'52px Relay','#fffceb')
- label('230 MODELS     /     410 MESH PARTS',W-42,66,'20px DM',sky,'right')
+ label('310 MODELS     /     496 MESH PARTS',W-42,66,'20px DM',sky,'right')
  const xs=[765,1001,1237],pulses=[0,Number(document.body.dataset.kick),1]
  for(const [ttl,x] of [['MATERIAL',44],['BASE COLOR',299],['NORMAL',430],['ORM MASK',561],['AT REST',xs[0]],['WALL KICK   '+Math.round(100*pulses[1])+'%',xs[1]],['IMPACT   100%',xs[2]]])
   label(ttl,x,132,'17px DM',sky,x===44?'left':'center')
@@ -72,4 +72,3 @@ async function run(){
  window.review=evidence
 }
 run().catch(e=>{window.review={error:String(e)}})
-

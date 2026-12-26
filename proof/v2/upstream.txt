@@ -1,0 +1,13 @@
+✔ fixed ticks, nested death and scheduled children, deterministic state and reset (86.014792ms)
+✔ idempotency, snapshot continuation, isolated inputs and contact route (35.468225ms)
+✔ bad definitions, budget and unknown contact rollback (7.205907ms)
+✔ factory nested production returns reusable definition and replayable runtime instances (98.933342ms)
+✔ layer order only changes frame ordering, not particle motion or events (57.153456ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3068.877995

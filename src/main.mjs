@@ -247,7 +247,8 @@ function hud(s){
  draw('✚',a+99*u,y+21*u,15*u,'#caff41','DM')
  draw(s.safe+' / 60',a+151*u,y+21*u,24*u,'#caff41')
  if(s.ttl){
-  const text=s.notice.toUpperCase(),sz=W<540?18:23
+  const text=s.notice.toUpperCase();let sz=W<540?18:23
+  ctx.font=sz+'px Relay';sz=Math.min(sz,Math.floor(sz*(W-54)/Math.max(1,ctx.measureText(text).width)))
   ctx.font=sz+'px Relay';const width=ctx.measureText(text).width+37
   plate((W-width)/2,y+54,width,35,s.restart?'#d73f29ed':'#142440eb')
   draw(text,W/2,y+71,sz,'#ffffff')

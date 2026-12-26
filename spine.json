@@ -1,14 +1,18 @@
 {
   "intent": "Skydash: A Runner's Adventure Across The City",
-  "goal": "Make a train of rescued people copy every turn, leap and slide. Route them to evacuation arches on a timed 3D rooftop course. Jump across the tail or steer clear. Touch another runner at matching height and break the chain.",
-  "scope": "Five minutes of active play, two minutes of cumulative pause time and 60 rescues. One equipped skill, five abilities, 200 world and character models plus 30 interface models. Orthographic menu and indicators, perspective gameplay, responsive controls and adjustable motion and contrast. Mobile rendering presets, swipe input, safe touch placement and a deployable Pages artifact.",
+  "goal": "Make a train of rescued people copy every turn, leap and slide. Route them to evacuation arches on a timed 3D rooftop course. Jump across the tail or steer clear. Touch another runner at matching height and break the chain. A follower can stumble, lag behind, or wait at an impact site or the nearest stable landing until rescued again.",
+  "scope": "Five minutes of active play, two minutes of cumulative pause time and 60 rescues. One equipped skill, five abilities, 200 world and character models plus 30 interface models, 30 hazards and 50 landmarks. Orthographic menu and indicators, perspective gameplay, responsive controls and adjustable motion and contrast. Mobile rendering presets, swipe input, safe touch placement and a deployable Pages artifact. Ten new hazard families join the original nine. One hundred variations and 200 effect presets support five timed districts.",
   "production": [
     "Build the parkour and follower rules. Replay all five ability routes.",
     "Generate six .nexus families and verify the 200 individual GLBs and editable Blender scene.",
     "Exercise the standalone build in a browser, inspect representative frames and review recovery paths.",
     "Animate the title-to-run transition, persist settings, confirm the byte-identical rebuild and deliver the tested game.",
     "Generate the three icon families, texture and outline the full roster, then verify the shipped HTML with a clean rebuild, controlled shader probes, browser interaction checks and six complete shifts.",
-    "Measure matched frames, optimize the 3D renderer, test phone inputs and run complete shifts. Verify and publish the same standalone HTML through GitHub Pages."
+    "Measure matched frames, optimize the 3D renderer, test phone inputs and run complete shifts. Verify and publish the same standalone HTML through GitHub Pages.",
+    "Verify the 0.0.7 branch, bake the public particle model and validate every sample before packing.",
+    "Resolve each runner against the current hazard timing, preserve the leader's input trail and prevent repeat rescue awards.",
+    "Review six light bands, animated fog, model placement, GPU batches, both touch orientations and the exact standalone build.",
+    "Exercise complete runs and compare release bytes with the verified local artifact."
   ],
   "sources": [
     "src/sim.mjs",
@@ -41,7 +45,19 @@
     "MOBILE.md",
     ".github/workflows/deploy.yml",
     "proof/mobile/live.json",
-    "tests/live.py"
+    "tests/live.py",
+    "kit/Particles.nexus",
+    "kit/effect-receipt.json",
+    "kit/Expansion.nexus",
+    "kit/expansion-receipt.json",
+    "kit/Encounters.nexus",
+    "src/hazards.mjs",
+    "src/toon.mjs",
+    "src/effects.mjs",
+    "proof/v2/contact.json",
+    "proof/v2/gallery.json",
+    "proof/mobile/final.json",
+    "UPGRADE.md"
   ],
   "evidence": [
     {
@@ -238,19 +254,128 @@
       "outcome": "Workflow 51963192817 passed the rebuild, tests and publication check. Native Pages run 51963252867 succeeded. The normal public URL returned HTTP 200 with 4,290,389 bytes matching SHA-256 8b335e1c4a4df181412e6d64cec7c725c621107fe815dcb812848140759a276c.",
       "next": "The release is live. Physical phone frame rates, thermal behavior, battery use and human play remain unmeasured.",
       "utc": "2026-12-26T14:47:02.782268+00:00"
+    },
+    {
+      "phase": "7",
+      "batch": "01 · Pin and baseline",
+      "outcome": "Resolved NexusEngine refs/heads/0.0.7 to a671e5427b605448f72f4fadd4411ea7d4c13abf, also currently at 0.0.6. Upstream particle tests 5/5. Original ab14768 full-size matched input trial on software Chromium measured 3.35 portrait and 5.54 landscape fps.",
+      "next": "Verify the real-time bundle and build new factories.",
+      "utc": "2026-12-26T20:09:05.512651+00:00"
+    },
+    {
+      "phase": "7",
+      "batch": "02-04 · Nexus and Blender",
+      "outcome": "Both engine branches resolved to a671e54. Five upstream particle tests passed. Baked 200 presets, 168761 samples, 1798 children. Reopened 30 hazards and 50 landmarks. Software baseline 3.35 / 5.54 FPS.",
+      "next": "Activate course templates and independent train simulation.",
+      "utc": "2026-12-26T20:16:48.947908+00:00"
+    },
+    {
+      "phase": "8",
+      "batch": "05-06 · Contact and rescue pass",
+      "outcome": "310 model / 496 part materials check passed. Initial input scripts won with 128–186 evacuated, but extra sweeper crashes after wind and mist failed the one-crash regression.",
+      "next": "Check updated routes and six-band shading.",
+      "utc": "2026-12-26T20:19:02.374288+00:00"
+    },
+    {
+      "phase": "9",
+      "batch": "07 · First green movement pass",
+      "outcome": "All five simulations won with 150–198 rescued and only the deliberate train reversal crash each. Outcomes repeated at three cadences.",
+      "next": "Compare 6-band and cloud pass with the baseline.",
+      "utc": "2026-12-26T20:21:09.340708+00:00"
+    },
+    {
+      "phase": "9",
+      "batch": "08 · Software comparison",
+      "outcome": "SwiftShader readback pass one 6.55 portrait and 4.81 landscape. Reduced double-sided fog overdraw, lowered the banks, added stylized facade lights and edge shadows. Fixed the missing drone variant, added pre-lock tracking.",
+      "next": "Re-run routes, profile and inspect.",
+      "utc": "2026-12-26T20:23:10.196673+00:00"
+    },
+    {
+      "phase": "9",
+      "batch": "09 · Hold pass 2",
+      "outcome": "Inspection revealed dark gaps through terrace slabs. Discarded pass 2 as a performance comparator. Renamed reserved shader variable and included WebGL console errors in the capture gate.",
+      "next": "Verify final lighting, record uninterrupted shift.",
+      "utc": "2026-12-26T20:24:21.470488+00:00"
+    },
+    {
+      "phase": "10",
+      "batch": "10 · Corrected software profile",
+      "outcome": "No rendering errors. Matched SwiftShader readback 6.15 / 5.95 FPS vs 3.35 / 5.54 baseline. This is not phone performance. Recording candidate 175d367c.",
+      "next": "Browser, touch, collapse and pool stress validation.",
+      "utc": "2026-12-26T20:25:32.231629+00:00"
+    },
+    {
+      "phase": "10",
+      "batch": "11 · Independent impacts and export",
+      "outcome": "All 19 hazards × 5 kits passed deterministic fixtures. All 100 templates have a passing lane. Member 36 separated off camera. All 200 presets respect 500 / 1500 / 3000 pool limits. Blender verified 310 textured GLBs. Fixed stale archive count and checked every entry including the editable libraries.",
+      "next": "Inspect contact sheets, progress, save, touch and browser evidence.",
+      "utc": "2026-12-26T20:26:49.104083+00:00"
+    },
+    {
+      "phase": "11",
+      "batch": "12-13 · Navigation and contact sheets",
+      "outcome": "Reproduced loss, restart, session-only storage, missing models, context loss and small-screen settings. All 80 new models and 200 preset samples appeared in staged WebGL review. Six real input shifts are in progress.",
+      "next": "Verify clean archive rebuild, finish touch and desktop checks, then publish.",
+      "utc": "2026-12-26T20:30:06.101166+00:00"
+    },
+    {
+      "phase": "11",
+      "batch": "14 · Clean installation",
+      "outcome": "Recovered 310 assets from an isolated staged-source archive. npm ci --offline, npm run build, npm test and both byte comparisons passed. Both Engine branch refs still pointed to the same pinned commit.",
+      "next": "Independently rebake effects and layouts, then verify release evidence.",
+      "utc": "2026-12-26T20:32:09.219973+00:00"
+    },
+    {
+      "phase": "11",
+      "batch": "15 · Mobile and interface",
+      "outcome": "109 browser checks passed along with impact coverage in five materials. Emulated touch at 360x640 completed all 347 input events and 60 checkpoints, 198 delivered, 1627 XP, saved and restarted. Post-GC JS heap 11.62–15.50 MiB across a shift.",
+      "next": "Record and inspect the 60-second showcase and a complete run.",
+      "utc": "2026-12-26T20:32:40.791104+00:00"
+    },
+    {
+      "phase": "11",
+      "batch": "16 · Material inspection",
+      "outcome": "All five test materials showed strictly increasing inverted hull coverage from rest to wall kick and full impact. Reviewed district sheets, wet roof and mid-run captures.",
+      "next": "Check remaining kit runs and independent particle bake before release.",
+      "utc": "2026-12-26T20:34:52.763917+00:00"
+    },
+    {
+      "phase": "11",
+      "batch": "17-18 · Progression and kit coverage",
+      "outcome": "Five browser shifts completed on one save. The 5000 XP threshold was reached without editing storage. Full recording reached Ochre Works with 70 rescues.",
+      "next": "Finish shockwave, verify every new GLB was drawn and compare the release digest across all tests.",
+      "utc": "2026-12-26T20:36:41.570748+00:00"
+    },
+    {
+      "phase": "11",
+      "batch": "19-20 · Six shifts and rebake",
+      "outcome": "Six wins, 1075 delivered, 8788 earned XP, all 280 world and 30 interface GLBs. Full reload and restart passed. Recompiled all 200 effects, 100 layouts and pinned runtime in an isolated checkout, with a byte-identical index and matching receipts.",
+      "next": "Publish the validated candidate and verify its HTTPS bytes while the full recording completes.",
+      "utc": "2026-12-26T20:38:24.517261+00:00"
     }
   ],
   "priorWork": "The original 200 models and the tested parkour rules carry forward. Model factory IDs are stable across changes to the game title.",
   "build": {
-    "game": "8b335e1c4a4df181412e6d64cec7c725c621107fe815dcb812848140759a276c",
+    "game": "175d367c016b747d5cc4982f80eeb138c39e1f185794fd68d677f2321805f1cd",
+    "nexus": "a671e5427b605448f72f4fadd4411ea7d4c13abf",
+    "effects": "3e419804715e0ee470000ac11eb53a9e265feb473fb2661eb36b9fbc425d4d84",
+    "courses": "909bdd244f7d55712fb9cfb8fc2b7624c110cbd14bf84dc7ae83d88f5d4b001e",
+    "expansion": "3a11489deabbf4ee03ffc91994721661e8930baec9558f7972f27436abadf2c5",
     "runnerParts": "6164b548c3051030ee7776c5d07a10a65ba71f813ba2fa32e608935a02ffea26",
-    "engine": "e0f37a55933707bad12a6af4ea7181c4d8ed2522f9f9483e4bda6c860be11353",
+    "engine": "8273a2e64226290e59dee623b38acbbad4aa21325d580685b7596a6789249608",
     "factories": "176e0ffbafcb448023dc2892e3efe6db1a74377f3ceb4c160d453b51a1e18f55",
     "iconFactory": "84d113d501a133a90ab1740e3f0483fac62fb674d692e2f4077da6026e932d72",
     "icons": 30,
-    "glbs": 230
+    "glbs": 310
   },
   "publication": {
+    "source": "gh-pages",
+    "workflow": ".github/workflows/deploy.yml",
+    "url": "https://luminarylabs-publish.github.io/Skydash-A-Runners-Adventure-Across-The-City/",
+    "candidate": "175d367c016b747d5cc4982f80eeb138c39e1f185794fd68d677f2321805f1cd",
+    "deploymentStatus": "verified locally, waiting for publishing workflow"
+  },
+  "previousDeployment": {
     "source": "gh-pages",
     "workflow": ".github/workflows/deploy.yml",
     "url": "https://luminarylabs-publish.github.io/Skydash-A-Runners-Adventure-Across-The-City/",
@@ -264,5 +389,37 @@
     "workflowStatus": "success",
     "deploymentStatus": "success",
     "liveStatus": 200
+  },
+  "v2": {
+    "engine": "0.0.7",
+    "pin": "a671e5427b605448f72f4fadd4411ea7d4c13abf",
+    "phases": [
+      "Confirm the public particle API and pin",
+      "Independent train replay, loss and recovery",
+      "19 hazards and warnings",
+      "200 simulated presets",
+      "Six lighting bands, outlines, fog and impacts",
+      "Five movement abilities",
+      "Five districts, 100 patterns and 80 GLBs",
+      "Bonuses and save compatibility",
+      "Adaptive mobile costs and particle limits",
+      "One Nexus schedule with modular providers",
+      "Integration, visual review and deployment"
+    ],
+    "check": "Match build game digests in every new report. Earlier entries describe prior candidates.",
+    "verification": {
+      "standalone": "175d367c016b747d5cc4982f80eeb138c39e1f185794fd68d677f2321805f1cd",
+      "upstreamTests": 5,
+      "npmClean": true,
+      "rebakeByteMatch": true,
+      "controlledBrowserRuns": 6,
+      "controlledBrowserChecks": 360,
+      "touchOnlyRun": true,
+      "touchChecks": 60,
+      "observedModels": 310,
+      "observedPresets": 200,
+      "softwareProfile": "proof/mobile/final.json",
+      "hardwareLimit": "No physical GPU, phone or thermal reading. No human playtest."
+    }
   }
 }

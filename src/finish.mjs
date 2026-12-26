@@ -1,3 +1,4 @@
+import {inkLight} from './toon.mjs'
 import * as T from 'three'
 
 // Material tiles share a wrapped height field. RGB masks store occlusion, roughness and metalness.
@@ -54,6 +55,7 @@ export function finishKit(){
   const {map,normalMap,mask}=tile(kind)
   const m=new T.MeshStandardMaterial({vertexColors:paint===null,color:paint??0xffffff,roughness:1,metalness:1,map,normalMap,aoMap:mask,roughnessMap:mask,metalnessMap:mask})
   m.name=kind;m.normalScale.setScalar(kind==='stone'?1.18:.84)
+  m.onBeforeCompile=inkLight
   materials.set(key,m);return m
  }
  function ink(name,thickness,weight){
@@ -106,7 +108,7 @@ export function finishKit(){
  }
  function prepare(id,mesh,runner){
   const isIcon=id.startsWith('ui-'),slab=/^(terrace|ramp|landing|bridge|fracture)-/.test(id)
-  const structural=/^spire-/.test(id),metal=/^(gear|glove|battery|ui-(gear|trophy|bolt|hook|clock|lock|medal|screen|sound)|wall|gate|shuttle|slide|hurdle|sweeper|crane|tower|pipe|vent|duct|tank|mast)/.test(id)
+  const structural=/^spire-/.test(id),metal=/^(sd-(electric|crane|rotor|steam|fan|drone|barrel)|gear|glove|battery|ui-(gear|trophy|bolt|hook|clock|lock|medal|screen|sound)|wall|gate|shuttle|slide|hurdle|sweeper|crane|tower|pipe|vent|duct|tank|mast)/.test(id)
   const kind=slab?'stone':runner&&mesh.name!=='Head'?'weave':metal||structural?'steel':/^(pad|vault)-/.test(id)?'tread':'enamel'
   const style=isIcon?ink('glyph',2.45,.82):runner?ink('runner',1.68,1.36):structural||slab?ink('district',.66,.095):ink('object',1.04,.48)
   coat(mesh,kind,style,slab?3.6:structural?6:runner?.37:isIcon?1.44:1.65)

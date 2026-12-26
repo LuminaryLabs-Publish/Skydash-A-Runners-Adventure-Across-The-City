@@ -24,6 +24,12 @@ On a touchscreen, tap once for a preview and again to choose a roof or equip an 
 
 The skyline menu and floating icons use orthographic cameras. The course uses a perspective chase camera to show depth across gaps. There is one game clock. Icons, entrances and the course draw from the same animation loop.
 
+### Rooftop rescue update
+
+A person at the back can miss a moving platform that you cleared moments earlier. Turn back for the gold marker, jump over the oncoming train and approach the stranded runner to bring them back. A fall puts them on a stable landing. Keep the line intact for a full-train bonus.
+
+Watch the rings on the roof. Gold signals a build-up, red marks the active zone and mint marks a safe window. Sprint through glass, duck the cargo, move away from a drone lock and countersteer against fans. Shockwave can set off paired barrels from cover. Read the [upgrade and validation notes](UPGRADE.md).
+
 ### First run
 
 1. Choose **Start run**. Watch the rooftop landing or skip it. You have five full minutes once the camera settles.
@@ -44,7 +50,7 @@ The skyline menu and floating icons use orthographic cameras. The course uses a 
 
 Steer with the stick and press Jump, Slide or Skill with your other thumb. You can also swipe up on the course to jump or kick, or swipe down to slide. Under **Settings → Controls**, change the keyboard bindings, show or hide touch controls, or switch hands. Reassigning an occupied key swaps the two actions. The arrow keys and pause controls remain available.
 
-![Wall running above the first rooftop](proof/wall.jpg)
+![Wall running above the first rooftop](proof/mobile/final-landscape-wall.jpg)
 
 ### Progression
 
@@ -74,7 +80,7 @@ An inverted hull draws a dark silhouette behind each model. Hard landings use ve
 
 ![Production materials rendered at three controlled impact strengths](proof/surfaces.jpg)
 
-See [mobile performance and testing](MOBILE.md) for the current build and the [earlier art review](UI-Review.md) for the initial interface release.
+See [mobile performance and testing](MOBILE.md) for the previous mobile baseline and the [earlier art review](UI-Review.md) for the initial interface release.
 
 ## Build and test
 
@@ -101,7 +107,7 @@ The build recovers the individual GLB files into `kit/models` from the compresse
 
 Run `blender -b --factory-startup -t 3 --python-exit-code 1 -P kit/mobile.py` after changing the runner factory. This regenerates `src/runner-parts.json` from the same `crew.nexus` recipes and Blender model provider. Commit the regenerated file with the source and rebuilt HTML.
 
-Blender 4.3.2, Python 3, Pillow, DejaVu Sans Bold and a POSIX shell were used for the model batch. The six families contain 30 runners and wearables, 50 buildings, 40 rooftop modules, 30 course obstacles, 35 decorations and 15 moving pieces. The editable scene groups each family into a collection with a named root per asset. The game animates runner pivots in code.
+Blender 4.3.2, Python 3, Pillow, DejaVu Sans Bold and a POSIX shell were used for the model batch. The original six families contain 30 runners and wearables, 50 buildings, 40 rooftop modules, 30 course obstacles, 35 decorations and 15 moving pieces. The editable scene groups each family into a collection with a named root per asset. The game animates runner pivots in code.
 
 The three interface families are [navigation](renders/navigation.jpg), [powers](renders/powers.jpg) and [preferences](renders/preferences.jpg). Edit the [icon library](kit/Skydash-Icons.blend) or [world library](kit/Skydash-Kit.blend) in Blender. The editable files contain geometry, pivots and base colors. The game creates the normal maps, surface masks and hulls at load time.
 
@@ -109,6 +115,10 @@ The three interface families are [navigation](renders/navigation.jpg), [powers](
 cd kit
 SHEETS=1 node build.mjs
 SHEETS=1 node build.mjs ui
+SHEETS=1 node build.mjs expansion
+node courses.mjs
+blender -b --factory-startup -t 4 --python-exit-code 1 -P catalog.py -- --expansion
+blender -b Skydash-Expansion.blend -t 4 --python-exit-code 1 -P catalog.py -- --expansion --check
 blender -b --factory-startup -t 4 --python-exit-code 1 -P catalog.py
 blender -b Skydash-Kit.blend -t 4 --python-exit-code 1 -P catalog.py -- --check
 blender -b --factory-startup -t 4 --python-exit-code 1 -P catalog.py -- --icons
@@ -121,9 +131,11 @@ npm test
 
 To regenerate a single family for inspection use `SHEETS=1 node build.mjs crew` in the kit directory. For a single icon family, use `SHEETS=1 node build.mjs ui navigation`. Run the corresponding master before packaging to refresh its receipt. Edit recipes and construction code to propagate art changes to the game. Make a copy of any hand-edited Blender scene before regenerating it.
 
+The expansion adds [30 hazard variants](renders/hazards.jpg) and [50 skyline props](renders/landmarks.jpg) in `kit/Skydash-Expansion.blend`. Run `npm run courses` to compile the course document. For a fresh particle bake, check out the linked Engine commit in a separate directory and run `NEXUS_ROOT=/absolute/path/to/NexusEngine npm run effects`. Normal builds use the checked-in particle atlas, runtime and receipt.
+
 ### Portable shaded GLBs
 
-Build the game first. The following commands export all 230 models from the verified game with their projected UVs, vertex colors and three embedded PBR textures. They also write the 15 standalone surface PNGs. Blender reopens every model and checks that the images and normal-map nodes are present. The final step creates a portable ZIP with the game and the models.
+Build the game first. The following commands export all 310 models from the verified game with their projected UVs, vertex colors and three embedded PBR textures. They also write the 15 standalone surface PNGs. Blender reopens every model and checks that the images and normal-map nodes are present. The final step creates a portable ZIP with the game and the models.
 
 ```sh
 node kit/export-surfaces.mjs
@@ -142,6 +154,7 @@ python3 -m pip install playwright pillow numpy
 mkdir -p media
 npm run test:browser
 python3 tests/plates.py
+python3 tests/gallery.py
 python3 tests/record.py verify
 python3 tests/touch-shift.py
 npm run test:perf
@@ -173,5 +186,4 @@ The landscape route and recording tests drive keyboard events against a controll
 
 ## Components and notices
 
-The runtime uses [Nexus Engine at 447816e](https://github.com/LuminaryLabs-Dev/NexusEngine/tree/447816ea39e89fa7095b7a1ffdf46d8fba7f68cd). The [build-time factory service at 2b3e3f8](https://github.com/LuminaryLabs-Dev/NexusEngine/tree/2b3e3f85bf61306cba5ce73358c48ad7564c842c) is pinned separately. Both carry the MIT license. Three.js 0.180.0 is distributed under MIT. Barlow Condensed and DM Sans use the Open Font License. The component notices are included in the source folders and the standalone game.
-
+The runtime uses [Nexus Engine branch 0.0.7 at a671e54](https://github.com/LuminaryLabs-Dev/NexusEngine/tree/a671e5427b605448f72f4fadd4411ea7d4c13abf). The [build-time factory service at 2b3e3f8](https://github.com/LuminaryLabs-Dev/NexusEngine/tree/2b3e3f85bf61306cba5ce73358c48ad7564c842c) is pinned separately. Both carry the MIT license. Three.js 0.180.0 is distributed under MIT. Barlow Condensed and DM Sans use the Open Font License. The component notices are included in the source folders and the standalone game.

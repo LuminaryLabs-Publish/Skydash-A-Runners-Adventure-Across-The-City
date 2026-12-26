@@ -1,0 +1,352 @@
+{
+  "sd-pagoda-0": {
+    "triangles": 964,
+    "meshes": 1,
+    "nodes": [
+      "District"
+    ]
+  },
+  "sd-pagoda-1": {
+    "triangles": 964,
+    "meshes": 1,
+    "nodes": [
+      "District.001"
+    ]
+  },
+  "sd-pagoda-2": {
+    "triangles": 964,
+    "meshes": 1,
+    "nodes": [
+      "District.002"
+    ]
+  },
+  "sd-pagoda-3": {
+    "triangles": 964,
+    "meshes": 1,
+    "nodes": [
+      "District.003"
+    ]
+  },
+  "sd-pagoda-4": {
+    "triangles": 964,
+    "meshes": 1,
+    "nodes": [
+      "District.004"
+    ]
+  },
+  "sd-orchard-0": {
+    "triangles": 1048,
+    "meshes": 1,
+    "nodes": [
+      "District.005"
+    ]
+  },
+  "sd-orchard-1": {
+    "triangles": 1368,
+    "meshes": 1,
+    "nodes": [
+      "District.006"
+    ]
+  },
+  "sd-orchard-2": {
+    "triangles": 1048,
+    "meshes": 1,
+    "nodes": [
+      "District.007"
+    ]
+  },
+  "sd-orchard-3": {
+    "triangles": 1368,
+    "meshes": 1,
+    "nodes": [
+      "District.008"
+    ]
+  },
+  "sd-orchard-4": {
+    "triangles": 1048,
+    "meshes": 1,
+    "nodes": [
+      "District.009"
+    ]
+  },
+  "sd-transmitter-0": {
+    "triangles": 932,
+    "meshes": 1,
+    "nodes": [
+      "District.010"
+    ]
+  },
+  "sd-transmitter-1": {
+    "triangles": 932,
+    "meshes": 1,
+    "nodes": [
+      "District.011"
+    ]
+  },
+  "sd-transmitter-2": {
+    "triangles": 932,
+    "meshes": 1,
+    "nodes": [
+      "District.012"
+    ]
+  },
+  "sd-transmitter-3": {
+    "triangles": 932,
+    "meshes": 1,
+    "nodes": [
+      "District.013"
+    ]
+  },
+  "sd-transmitter-4": {
+    "triangles": 932,
+    "meshes": 1,
+    "nodes": [
+      "District.014"
+    ]
+  },
+  "sd-observatory-0": {
+    "triangles": 1160,
+    "meshes": 1,
+    "nodes": [
+      "District.015"
+    ]
+  },
+  "sd-observatory-1": {
+    "triangles": 1160,
+    "meshes": 1,
+    "nodes": [
+      "District.016"
+    ]
+  },
+  "sd-observatory-2": {
+    "triangles": 1160,
+    "meshes": 1,
+    "nodes": [
+      "District.017"
+    ]
+  },
+  "sd-observatory-3": {
+    "triangles": 1160,
+    "meshes": 1,
+    "nodes": [
+      "District.018"
+    ]
+  },
+  "sd-observatory-4": {
+    "triangles": 1160,
+    "meshes": 1,
+    "nodes": [
+      "District.019"
+    ]
+  },
+  "sd-harbour-0": {
+    "triangles": 824,
+    "meshes": 1,
+    "nodes": [
+      "District.020"
+    ]
+  },
+  "sd-harbour-1": {
+    "triangles": 824,
+    "meshes": 1,
+    "nodes": [
+      "District.021"
+    ]
+  },
+  "sd-harbour-2": {
+    "triangles": 824,
+    "meshes": 1,
+    "nodes": [
+      "District.022"
+    ]
+  },
+  "sd-harbour-3": {
+    "triangles": 824,
+    "meshes": 1,
+    "nodes": [
+      "District.023"
+    ]
+  },
+  "sd-harbour-4": {
+    "triangles": 824,
+    "meshes": 1,
+    "nodes": [
+      "District.024"
+    ]
+  },
+  "sd-turbine-0": {
+    "triangles": 936,
+    "meshes": 1,
+    "nodes": [
+      "District.025"
+    ]
+  },
+  "sd-turbine-1": {
+    "triangles": 936,
+    "meshes": 1,
+    "nodes": [
+      "District.026"
+    ]
+  },
+  "sd-turbine-2": {
+    "triangles": 936,
+    "meshes": 1,
+    "nodes": [
+      "District.027"
+    ]
+  },
+  "sd-turbine-3": {
+    "triangles": 936,
+    "meshes": 1,
+    "nodes": [
+      "District.028"
+    ]
+  },
+  "sd-turbine-4": {
+    "triangles": 936,
+    "meshes": 1,
+    "nodes": [
+      "District.029"
+    ]
+  },
+  "sd-tram-0": {
+    "triangles": 792,
+    "meshes": 1,
+    "nodes": [
+      "District.030"
+    ]
+  },
+  "sd-tram-1": {
+    "triangles": 792,
+    "meshes": 1,
+    "nodes": [
+      "District.031"
+    ]
+  },
+  "sd-tram-2": {
+    "triangles": 792,
+    "meshes": 1,
+    "nodes": [
+      "District.032"
+    ]
+  },
+  "sd-tram-3": {
+    "triangles": 792,
+    "meshes": 1,
+    "nodes": [
+      "District.033"
+    ]
+  },
+  "sd-tram-4": {
+    "triangles": 792,
+    "meshes": 1,
+    "nodes": [
+      "District.034"
+    ]
+  },
+  "sd-garden-0": {
+    "triangles": 724,
+    "meshes": 1,
+    "nodes": [
+      "District.035"
+    ]
+  },
+  "sd-garden-1": {
+    "triangles": 936,
+    "meshes": 1,
+    "nodes": [
+      "District.036"
+    ]
+  },
+  "sd-garden-2": {
+    "triangles": 724,
+    "meshes": 1,
+    "nodes": [
+      "District.037"
+    ]
+  },
+  "sd-garden-3": {
+    "triangles": 936,
+    "meshes": 1,
+    "nodes": [
+      "District.038"
+    ]
+  },
+  "sd-garden-4": {
+    "triangles": 724,
+    "meshes": 1,
+    "nodes": [
+      "District.039"
+    ]
+  },
+  "sd-refinery-0": {
+    "triangles": 1256,
+    "meshes": 1,
+    "nodes": [
+      "District.040"
+    ]
+  },
+  "sd-refinery-1": {
+    "triangles": 1268,
+    "meshes": 1,
+    "nodes": [
+      "District.041"
+    ]
+  },
+  "sd-refinery-2": {
+    "triangles": 1252,
+    "meshes": 1,
+    "nodes": [
+      "District.042"
+    ]
+  },
+  "sd-refinery-3": {
+    "triangles": 1256,
+    "meshes": 1,
+    "nodes": [
+      "District.043"
+    ]
+  },
+  "sd-refinery-4": {
+    "triangles": 1268,
+    "meshes": 1,
+    "nodes": [
+      "District.044"
+    ]
+  },
+  "sd-arcade-0": {
+    "triangles": 704,
+    "meshes": 1,
+    "nodes": [
+      "District.045"
+    ]
+  },
+  "sd-arcade-1": {
+    "triangles": 704,
+    "meshes": 1,
+    "nodes": [
+      "District.046"
+    ]
+  },
+  "sd-arcade-2": {
+    "triangles": 704,
+    "meshes": 1,
+    "nodes": [
+      "District.047"
+    ]
+  },
+  "sd-arcade-3": {
+    "triangles": 704,
+    "meshes": 1,
+    "nodes": [
+      "District.048"
+    ]
+  },
+  "sd-arcade-4": {
+    "triangles": 704,
+    "meshes": 1,
+    "nodes": [
+      "District.049"
+    ]
+  }
+}

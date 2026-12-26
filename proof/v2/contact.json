@@ -1,0 +1,40 @@
+{
+  "game": "175d367c016b747d5cc4982f80eeb138c39e1f185794fd68d677f2321805f1cd",
+  "cases": [
+    "All 100 layouts have a passable side, synchronized contact, a valid variant and a clear jump",
+    "Each equipped kit faces the ten new hazards as leader and as an individual follower",
+    "A second barrel detonates at tick 12 only, with a single reward and no damage from an equipped pulse",
+    "Nine original hazards still stop, interrupt or separate an affected member",
+    "Off-camera member 36 can fall independently and rejoin on a safe roof",
+    "200 nonempty presets respect all three pool ceilings, reduced motion clears the stream"
+  ],
+  "hazards": [
+    "electric",
+    "fan",
+    "steam",
+    "crane",
+    "glass",
+    "drone",
+    "slick",
+    "rotor",
+    "debris",
+    "barrel",
+    "hurdle",
+    "slide",
+    "vault",
+    "sweeper",
+    "fracture",
+    "gap",
+    "bridge",
+    "shuttle",
+    "train"
+  ],
+  "kits": 5,
+  "layouts": 100,
+  "models": 30,
+  "limits": [
+    500,
+    1500,
+    3000
+  ]
+}

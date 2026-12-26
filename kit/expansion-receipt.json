@@ -1,0 +1,118 @@
+{
+  "pin": "2b3e3f85bf61306cba5ce73358c48ad7564c842c",
+  "outputs": {
+    "state": {
+      "hazards": {
+        "files": {
+          "sd-electric-0": "74c69ce7c8685c0223d8e5ce0add2752bd32c916c0db5c02267d9e4a91e52d8e",
+          "sd-electric-1": "4d86eb1035b0de0f56a0763046fa5fc758a99776b902fffba82138657bd67b5e",
+          "sd-electric-2": "9f67988b28528fd3d573f6d0b33937d3462799d80d8fac34f4bb30dac41d389f",
+          "sd-fan-0": "92eab0882a45daa34062c561f8ec8f3884ab37f03ef25961b235ccd28fbd34a6",
+          "sd-fan-1": "18d9a6f47917f16c50a340a38b47cb6d4f3b827e049d1d0dcdadfe6d9f32fae3",
+          "sd-fan-2": "0a8568d23bd96351cd426c04595104335735477c8517689fcbeb850bfea17eda",
+          "sd-steam-0": "f0be4e000c453d6e2eeac23bb75603b8b07c43157ebfb8f18a75f8e2404807bf",
+          "sd-steam-1": "bfaa8272f23ebf3cc2f18ea7f0dfe6fd7fbe8b5ef12f03acbe73b104efd3b7fd",
+          "sd-steam-2": "14a9129e59371a97b62dff54db0f17d03e705bec1765603182f8690d91d38c62",
+          "sd-crane-0": "9a9b34e78f0a5ea8d0e97b0936ac6c6097f1a45393d2bdbe3422906d77b2e653",
+          "sd-crane-1": "e80a3f8a808ca1fdcd100bff24a70c8cafcda8fba26ba120c5f59d8c1b214770",
+          "sd-crane-2": "033894ce97d16772c57a2f403cd40023b73b3b9529780035c6053435e83c14ee",
+          "sd-glass-0": "f96312a82f628936e922b0f492469966902405ab86cf4da8c388cd1204318ee7",
+          "sd-glass-1": "b98f85ff47a909a4450be1670b3aa18ed4405ec7a24d6c1b6160fe55b91e4268",
+          "sd-glass-2": "f8405d48d812e5daa82675932a1c3e3a4cc298774c405453256f5efef48b0e81",
+          "sd-drone-0": "7a0003f92e2a26a36f599b5e9c8448cd9d5947ee743517996da6d1eab7573b68",
+          "sd-drone-1": "8b7a589f363ab55cf169a586d04dd97ed447a1142a8bf523b1193a364e7d432c",
+          "sd-drone-2": "ba12115d350a30b3539ae065df82d6febe75e923504ac914228ae531f376b506",
+          "sd-slick-0": "38c4175d85485135e24b22c40f826d6f8014514d5fac4cd176dedfb138cfd2d3",
+          "sd-slick-1": "d183f3ac2bdeaef45300a323a2e93fadbdf4675f6c9e75fd44389bdf934f52e8",
+          "sd-slick-2": "d353086b1e6c9e8e15916a9d763805ca3f991defe170fef1a40b56604580b072",
+          "sd-rotor-0": "20bda4603c49ea76705f30e03f54506ee6949725a843fadd8c1286d66c0ae7a7",
+          "sd-rotor-1": "65aa1320655989de434d52e44d8ca669cf4ac65319ab355661ca8f22209f509d",
+          "sd-rotor-2": "f926fe90e2a21c35518a89f019733a36c71648a5cf184b638c3cb43626945a1f",
+          "sd-debris-0": "3b20c5762951c223f14762e8a1241013482def66f9a94d9c79ff806cdd120058",
+          "sd-debris-1": "70e556ea29d2a6c905f65e23678ac62cbc429f89ea255b9527fd24df1736020d",
+          "sd-debris-2": "f7431f74d061a42aa254a346e1a65c09a5daab96a4dc6a13a90d37df9a46e6da",
+          "sd-barrel-0": "3c6326d524b0d896c8f456b4e95b3047f805e2337a84d502aeb7811d633fec48",
+          "sd-barrel-1": "7de95e16857233f52eb00816b5a03d20dcaad074783906e625696bec05ce25ff",
+          "sd-barrel-2": "e75a357404d094240712bc46c807339abf9291322908d421546bed9ede43e4e3"
+        },
+        "fingerprint": "4c51ad158cbef4faaa0910b7f4e45c081ab545bcd2ee70500d497187de4c3dcd047ad738d0e6d10d9251521de8dc720a042a04436f4749979de2c4476daf28e1"
+      },
+      "landmarks": {
+        "files": {
+          "sd-pagoda-0": "3da5d1aa3bd4491cfeae4b3e18ff0bc2af78f581f0c007c739dcaa7925de8f90",
+          "sd-pagoda-1": "cf0b2e679bab8b4b4b47e2232f72cfbdc2a6de67c17a448d3174d622e732fb48",
+          "sd-pagoda-2": "b807c84809cc8cce2759ac0b532753d5f7e5d6b3218af046a4f481fdd08a9d13",
+          "sd-pagoda-3": "6b2aa604c6154f0a95c6c67cbc91a39e3608e53125aafe7360919a7d1c1e5665",
+          "sd-pagoda-4": "4a6aa8dda04c140cd6b8a4e9df8362989856f6fea5ab7bbed76498f2fd537469",
+          "sd-orchard-0": "7645250bc0361ecf763bbf550d42073595c5735af447748932950405cfcb5a24",
+          "sd-orchard-1": "99ce279f0699276b59ebb5d575b3c23dac800f6fe83c44df40869f767afda5f7",
+          "sd-orchard-2": "1bea6d14209fb9c979e78dd0aa423b2dc196fdc24bc546995e370817d3b53184",
+          "sd-orchard-3": "08c3a8f120d8fad96aa3cd8ac35a9e372c4882a70a1b0395ce0817eb5500b2e9",
+          "sd-orchard-4": "6e36edfdf1a71fb9185c71e28a2513f81401bc72712ff775562af464d470155d",
+          "sd-transmitter-0": "5177114ad32f203bffdfbbc535360836bf40beda863306c5cab306a3e001bde5",
+          "sd-transmitter-1": "1b960246c24e0da6ce3285e67e68f03fec63b0cef5fb3b17a6315e4fd21b30cd",
+          "sd-transmitter-2": "1b5c3de232520c8ee91ca561b51d3b9b0a86668146970ddc375853dad6fee855",
+          "sd-transmitter-3": "b81eba043afccce94774a10fa6bf091faef5b44ed3a2c5abd0f2de57efe20aab",
+          "sd-transmitter-4": "94d659be8d3e235a6cb9459b8ea9b5c488c812cf436bebb5e73de36630539eab",
+          "sd-observatory-0": "21f3e93af83ff8508222515ae3fcbb5f98734198530d77033b7f1d9a04d40003",
+          "sd-observatory-1": "57aad7f93b816499582756443d425a91772a67cc6e16694fdadda14ae642b0a5",
+          "sd-observatory-2": "7b485677ecc059e4887db4626a3fc9ce33ec03f03fd326d579ff1c08709f68ce",
+          "sd-observatory-3": "652e8e58e3182160fb367de955adf3b95b49a301ff90a3ca6c61ed4bb3421fcc",
+          "sd-observatory-4": "0cac62533d55071baddb0cc460c9f0f25229a0e396b3f5bd62e331ba2ade628c",
+          "sd-harbour-0": "fc1ba1b50dd605daa5f3ec7c6afc8032fd2ba282a377664ea108886c6af80346",
+          "sd-harbour-1": "a3da5c9863104f33371f2225e54178b090379341d5274374a1de2b0a1fe110f1",
+          "sd-harbour-2": "aa914692ee6a30f2a584876bc3c6e09829896ebaaeea0daf36199dcdb216b524",
+          "sd-harbour-3": "a27963d15666be69e15c142e89476351f6c5b2465cbdb6d11b0b2a4657ec48ff",
+          "sd-harbour-4": "f7a0cf7070c2cd91514a81663acd8bc799a491ae6177e87a3768c48813fa698f",
+          "sd-turbine-0": "8a5669913547d0f6617e356d1f3615fad07f6dd8e8370a0b7ee79277eb05238f",
+          "sd-turbine-1": "b52ff92bf7a49e389e6acebc4977d2127bfa2c4ec3b9012114875cda96230532",
+          "sd-turbine-2": "2ec691e36c68f85ef1578500231c8d519eda449b8eba9b9d7de75d9d1250cd9a",
+          "sd-turbine-3": "16a753db8a0cee8639db94c8cdd63e0d7f483bb7a1801a90a290dfc16934fbce",
+          "sd-turbine-4": "84e13b0ed5e6538455526d89ad98b4e5b91dc99c0d6d0df0ad77b6403a937ebd",
+          "sd-tram-0": "52e80b3ad6599af7608d90ba2780c90c14ef21a56e7b87bfe4992bf94f79aec4",
+          "sd-tram-1": "e3756bf65456249ebfd3752184476c45c572804252bcb0e95b32646a5cb7e29d",
+          "sd-tram-2": "6634094499c375d533792f31c910aa7a353606fcb6c0abc32f00ce20f04f9670",
+          "sd-tram-3": "cf9c3688c5b301393454ad7357f309007d21e9ba5a2d68708799bc07123a1ddd",
+          "sd-tram-4": "88ebedc3b9ffeaabb93924d054f5125f91b6cc4b2583883cd988cfec4cd99033",
+          "sd-garden-0": "251e7f46d74186a373de55cfb397999c9d77313850a5fe194a4c0f0725b1b64e",
+          "sd-garden-1": "5f2a38c906bb5c4d58239fdb41a59d67b5f3894f179e60a5ebe3afc64e54befd",
+          "sd-garden-2": "31f1fa10e1c216e14e03ff3156e5cded9e0bb33e59d1520779cc3994b0e6491e",
+          "sd-garden-3": "12a0c83b7fc48c69bee836677ea1387da7acbc152f19b2fe98a3d8f99fa64c05",
+          "sd-garden-4": "8ba4eadc0a1916326c4190320532b2a4021c185d221bcde9b1d601525ba54fbe",
+          "sd-refinery-0": "b68e932cda5cedb4ffe6384d4af4d17e82bb761a9f7747e5b1670e3f3708269b",
+          "sd-refinery-1": "d2b65787d6d0877da3dfa255e859f25957224f7747c1bdfe1e3f29f6e8d3e0f0",
+          "sd-refinery-2": "f608355b67f65ffc3c47d089eccccab50f33927d473457416cb82b8d69b7a231",
+          "sd-refinery-3": "a9d62949b708e3139fcb720f0398d0fc12104dc60d5137857354c663875ab0db",
+          "sd-refinery-4": "66712fac903853d25051d1da39374a9edfd022e61c91097521e99928a8ccbff0",
+          "sd-arcade-0": "5faa12899bbdb084192b9541626b61e837033cf50f17c2e365785661e8b30314",
+          "sd-arcade-1": "c3034e8c5a16e9bb9dab05f9990d501df5d1fe777927c02f5c531517020b2e8e",
+          "sd-arcade-2": "7b5ac2fef4185b94f5ae98f2cc962683fa9eec1e4b95c28cfdc49980b8568d1f",
+          "sd-arcade-3": "23618ef127b62c1ccf02ae7f145a9650eea1e95235eed982e769dbfc2cac86cf",
+          "sd-arcade-4": "11c553e9fa168ce01fd28bc4cf64e4d51176047caa62fe9b337185a46db22b96"
+        },
+        "fingerprint": "0a2afaafbeb0e5955337d3226b16965182b28e13443230e88e489f3d7160f213047ad738d0e6d10d9251521de8dc720a042a04436f4749979de2c4476daf28e1"
+      }
+    }
+  },
+  "receipt": {
+    "schema": "nexusengine.production/1",
+    "id": "skydash-expansion",
+    "version": "1",
+    "lock": "01ce5694fc8edbaa",
+    "inputs": {
+      "state": {}
+    },
+    "output": "fd9beeb9d341bec4",
+    "digest": "67048e30058133f4"
+  },
+  "trace": [
+    {
+      "path": "skydash-expansion/make-hazards#0/make-blender-hazards#0",
+      "action": "execute"
+    },
+    {
+      "path": "skydash-expansion/make-landmarks#0/make-blender-landmarks#0",
+      "action": "execute"
+    }
+  ]
+}

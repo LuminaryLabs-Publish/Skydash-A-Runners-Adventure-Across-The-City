@@ -26,6 +26,7 @@ window.draw=ms=>{
 with sync_playwright() as pw:
  b=browser(pw);p=b.new_page(viewport={'width':390,'height':844},has_touch=True,device_scale_factor=1)
  errors=[];p.on('pageerror',lambda x:errors.append(str(x)))
+ p.on('console',lambda m:errors.append(m.text[:1700]) if m.type=='error' else None)
  p.add_init_script(observe)
  p.goto(path.resolve().as_uri());p.wait_for_function('document.body.dataset.ready',polling=50,timeout=90000)
  def step(t):p.evaluate('n=>step(n)',t)
@@ -51,7 +52,7 @@ with sync_playwright() as pw:
    if j==25:p.keyboard.up('d');p.keyboard.press('Space')
    values.append(p.evaluate('t=>draw(t)',1000/18))
    if j==23:still(name+'-wall')
-  p.keyboard.up('w');record(name,values)
+  p.keyboard.up('w');assert not errors,errors;record(name,values)
   assert int(values[-1][-2])>0 and not errors,errors
   click('pause');click('title');click('accept');step(0)
  b.close()

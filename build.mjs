@@ -6,9 +6,12 @@ process.chdir(import.meta.dirname)
 const read=f=>fs.readFileSync(f,'utf8')
 const hash=f=>createHash('sha256').update(fs.readFileSync(f)).digest('hex')
 const b64=f=>fs.readFileSync(f).toString('base64')
-if(hash('src/engine-runtime.mjs')!=='e0f37a55933707bad12a6af4ea7181c4d8ed2522f9f9483e4bda6c860be11353')throw Error('Unexpected Nexus build')
+const fx=JSON.parse(read('kit/effect-receipt.json')),expansion=JSON.parse(read('kit/expansion-receipt.json'))
+if(fx.pin!=='a671e5427b605448f72f4fadd4411ea7d4c13abf'||hash('src/engine-runtime.mjs')!==fx.runtime||hash('src/effect-atlas.json')!==fx.atlas)throw Error('Unexpected Nexus build')
+for(const [path,sha] of Object.entries(fx.inputs))if(hash(path)!==sha)throw Error('Rebake '+path)
+if(JSON.stringify(JSON.parse(read('kit/Encounters.nexus')).recipes)!==read('src/encounters.json').trim())throw Error('Rebuild with node kit/courses.mjs')
 // The shipped index doubles as the compact GLB archive for source checkouts.
-if ((!fs.existsSync('kit/models/blaze.glb')||!fs.existsSync('kit/models/ui-shoe.glb')) && fs.existsSync('index.html')){
+if ((!fs.existsSync('kit/models/blaze.glb')||!fs.existsSync('kit/models/sd-glass-0.glb')||!fs.existsSync('kit/models/ui-shoe.glb')) && fs.existsSync('index.html')){
  const archive=read('index.html').match(/id="assets">([^<]+)<\/script>/)
  if(!archive)throw Error('Missing embedded model archive')
  const modelData=JSON.parse(gunzipSync(Buffer.from(archive[1],'base64')))
@@ -20,17 +23,17 @@ if ((!fs.existsSync('kit/models/blaze.glb')||!fs.existsSync('kit/models/ui-shoe.
  }
 }
 const receipt=JSON.parse(read('kit/receipt.json')),icons=JSON.parse(read('kit/icons-receipt.json')),assets={}
-for(const [family,info] of Object.entries({...receipt.outputs.state,...icons.outputs.state})){
+for(const [family,info] of Object.entries({...receipt.outputs.state,...icons.outputs.state,...expansion.outputs.state})){
  const records=JSON.parse(read('proof/'+family+'.json'))
  const recipes=JSON.parse(read('kit/factories/'+family+'.nexus')).recipes
- if(hash('kit/factories/'+family+'.nexus')+hash(icons.outputs.state[family]?'kit/icons.py':'kit/model.py')!==info.fingerprint)throw Error('Changed provider '+family)
+ if(hash('kit/factories/'+family+'.nexus')+hash(expansion.outputs.state[family]?'kit/expansion.py':icons.outputs.state[family]?'kit/icons.py':'kit/model.py')!==info.fingerprint)throw Error('Changed provider '+family)
  for(const {id} of recipes){
   const file='kit/models/'+id+'.glb'
   if(assets[id]||hash(file)!==info.files[id]||!records[id]?.triangles)throw Error('Recheck '+id)
   assets[id]=b64(file)
  }
 }
-if(Object.keys(assets).length!==230||fs.readdirSync('kit/models').filter(f=>f.endsWith('.glb')).length!==230)throw Error('Roster mismatch')
+if(Object.keys(assets).length!==310||fs.readdirSync('kit/models').filter(f=>f.endsWith('.glb')).length!==310)throw Error('Roster mismatch')
 const parts=JSON.parse(read('src/runner-parts.json'))
 const crew=JSON.parse(read('kit/factories/crew.nexus')).recipes.filter(r=>r.variant<20)
 if(crew.length!==20||Object.keys(parts).length!==20)throw Error('Mobile runner roster')
@@ -50,8 +53,5 @@ let html=read('src/index.html').replace('/*css*/',()=>read('src/style.css')).rep
  .replace('/*assets*/',()=>gzipSync(JSON.stringify(assets),{level:9}).toString('base64')).replace('/*notices*/',()=>notices)
 fs.writeFileSync('index.html',html)
 const h=hash('index.html')
-fs.writeFileSync('proof/candidate.json',JSON.stringify({game:h,runnerParts:hash('src/runner-parts.json'),engine:hash('src/engine-runtime.mjs'),factories:hash('kit/receipt.json'),iconFactory:hash('kit/icons-receipt.json'),icons:30,glbs:Object.keys(assets).length},null,2))
+fs.writeFileSync('proof/candidate.json',JSON.stringify({game:h,nexus:fx.pin,effects:hash('kit/effect-receipt.json'),courses:hash('src/encounters.json'),expansion:hash('kit/expansion-receipt.json'),runnerParts:hash('src/runner-parts.json'),engine:hash('src/engine-runtime.mjs'),factories:hash('kit/receipt.json'),iconFactory:hash('kit/icons-receipt.json'),icons:30,glbs:Object.keys(assets).length},null,2))
 console.log('Built',h,html.length,'bytes')
-
-
-

@@ -1,0 +1,218 @@
+{
+  "sd-electric-0": {
+    "triangles": 1144,
+    "meshes": 1,
+    "nodes": [
+      "Housing"
+    ]
+  },
+  "sd-electric-1": {
+    "triangles": 1188,
+    "meshes": 1,
+    "nodes": [
+      "Housing.001"
+    ]
+  },
+  "sd-electric-2": {
+    "triangles": 1232,
+    "meshes": 1,
+    "nodes": [
+      "Housing.002"
+    ]
+  },
+  "sd-fan-0": {
+    "triangles": 1520,
+    "meshes": 2,
+    "nodes": [
+      "Blades",
+      "Housing.003"
+    ]
+  },
+  "sd-fan-1": {
+    "triangles": 1608,
+    "meshes": 2,
+    "nodes": [
+      "Blades.001",
+      "Housing.004"
+    ]
+  },
+  "sd-fan-2": {
+    "triangles": 1696,
+    "meshes": 2,
+    "nodes": [
+      "Blades.002",
+      "Housing.005"
+    ]
+  },
+  "sd-steam-0": {
+    "triangles": 1460,
+    "meshes": 1,
+    "nodes": [
+      "Housing.006"
+    ]
+  },
+  "sd-steam-1": {
+    "triangles": 1504,
+    "meshes": 1,
+    "nodes": [
+      "Housing.007"
+    ]
+  },
+  "sd-steam-2": {
+    "triangles": 1548,
+    "meshes": 1,
+    "nodes": [
+      "Housing.008"
+    ]
+  },
+  "sd-crane-0": {
+    "triangles": 968,
+    "meshes": 1,
+    "nodes": [
+      "Housing.009"
+    ]
+  },
+  "sd-crane-1": {
+    "triangles": 1056,
+    "meshes": 1,
+    "nodes": [
+      "Housing.010"
+    ]
+  },
+  "sd-crane-2": {
+    "triangles": 1144,
+    "meshes": 1,
+    "nodes": [
+      "Housing.011"
+    ]
+  },
+  "sd-glass-0": {
+    "triangles": 792,
+    "meshes": 1,
+    "nodes": [
+      "Housing.012"
+    ]
+  },
+  "sd-glass-1": {
+    "triangles": 836,
+    "meshes": 1,
+    "nodes": [
+      "Housing.013"
+    ]
+  },
+  "sd-glass-2": {
+    "triangles": 880,
+    "meshes": 1,
+    "nodes": [
+      "Housing.014"
+    ]
+  },
+  "sd-drone-0": {
+    "triangles": 1884,
+    "meshes": 1,
+    "nodes": [
+      "Housing.015"
+    ]
+  },
+  "sd-drone-1": {
+    "triangles": 1884,
+    "meshes": 1,
+    "nodes": [
+      "Housing.016"
+    ]
+  },
+  "sd-drone-2": {
+    "triangles": 1884,
+    "meshes": 1,
+    "nodes": [
+      "Housing.017"
+    ]
+  },
+  "sd-slick-0": {
+    "triangles": 836,
+    "meshes": 1,
+    "nodes": [
+      "Housing.018"
+    ]
+  },
+  "sd-slick-1": {
+    "triangles": 924,
+    "meshes": 1,
+    "nodes": [
+      "Housing.019"
+    ]
+  },
+  "sd-slick-2": {
+    "triangles": 1012,
+    "meshes": 1,
+    "nodes": [
+      "Housing.020"
+    ]
+  },
+  "sd-rotor-0": {
+    "triangles": 744,
+    "meshes": 2,
+    "nodes": [
+      "Blades.003",
+      "Housing.021"
+    ]
+  },
+  "sd-rotor-1": {
+    "triangles": 832,
+    "meshes": 2,
+    "nodes": [
+      "Blades.004",
+      "Housing.022"
+    ]
+  },
+  "sd-rotor-2": {
+    "triangles": 920,
+    "meshes": 2,
+    "nodes": [
+      "Blades.005",
+      "Housing.023"
+    ]
+  },
+  "sd-debris-0": {
+    "triangles": 308,
+    "meshes": 1,
+    "nodes": [
+      "Housing.024"
+    ]
+  },
+  "sd-debris-1": {
+    "triangles": 352,
+    "meshes": 1,
+    "nodes": [
+      "Housing.025"
+    ]
+  },
+  "sd-debris-2": {
+    "triangles": 396,
+    "meshes": 1,
+    "nodes": [
+      "Housing.026"
+    ]
+  },
+  "sd-barrel-0": {
+    "triangles": 1616,
+    "meshes": 1,
+    "nodes": [
+      "Housing.027"
+    ]
+  },
+  "sd-barrel-1": {
+    "triangles": 1616,
+    "meshes": 1,
+    "nodes": [
+      "Housing.028"
+    ]
+  },
+  "sd-barrel-2": {
+    "triangles": 2384,
+    "meshes": 1,
+    "nodes": [
+      "Housing.029"
+    ]
+  }
+}

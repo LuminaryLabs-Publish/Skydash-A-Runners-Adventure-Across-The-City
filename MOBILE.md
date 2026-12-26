@@ -1,8 +1,10 @@
-# Skydash mobile release
+# Skydash mobile baseline
+
+For the current hazard expansion, see [the new performance comparison and touch run](UPGRADE.md#rendering-evidence). This older report covers the earlier mobile release.
 
 [Play Skydash](https://luminarylabs-publish.github.io/Skydash-A-Runners-Adventure-Across-The-City/) · [Controls and build instructions](README.md) · [Workflow runs](https://github.com/LuminaryLabs-Publish/Skydash-A-Runners-Adventure-Across-The-City/actions/workflows/deploy.yml)
 
-The tested web build starts with SHA-256 `8b335e1c4a4d`. The [build receipt](proof/candidate.json) has the full digest. The comparison build comes from [beb7020](https://github.com/LuminaryLabs-Publish/Skydash-A-Runners-Adventure-Across-The-City/tree/beb702073c43875662a2c4661620bad28e0b91f8).
+The tested web build starts with SHA-256 `8b335e1c4a4d`. The [historical receipt](https://github.com/LuminaryLabs-Publish/Skydash-A-Runners-Adventure-Across-The-City/blob/ab14768230aff733bf4b68985b37382f31e59a94/proof/candidate.json) has the full digest. The comparison build comes from [beb7020](https://github.com/LuminaryLabs-Publish/Skydash-A-Runners-Adventure-Across-The-City/tree/beb702073c43875662a2c4661620bad28e0b91f8).
 
 ## 1. Rendering cost
 

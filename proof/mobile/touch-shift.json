@@ -1,18 +1,18 @@
 {
-  "build": "8b335e1c4a4df181412e6d64cec7c725c621107fe815dcb812848140759a276c",
+  "build": "175d367c016b747d5cc4982f80eeb138c39e1f185794fd68d677f2321805f1cd",
   "environment": "Chromium touch emulation, controlled presentation clock, 360x640",
-  "commands": 303,
+  "commands": 347,
   "checks": 60,
   "saved": {
-    "xp": 1360,
-    "best": 81525,
+    "xp": 1627,
+    "best": 78145,
     "kit": 0,
     "sound": true,
     "shadows": false,
     "reduced": false,
     "runs": 1,
     "wins": 1,
-    "evacuated": 229,
+    "evacuated": 198,
     "record": 9,
     "volume": 75,
     "spatial": true,
@@ -29,12 +29,12 @@
     "bindings": {}
   },
   "afterGcMiBPerMinute": [
-    10.06,
-    13.34,
+    11.62,
     14.12,
-    14.28,
-    14.55,
-    14.65
+    14.56,
+    15.19,
+    15.4,
+    15.5
   ],
   "touchRestart": true,
   "errors": []

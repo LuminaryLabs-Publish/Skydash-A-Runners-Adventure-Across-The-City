@@ -1,3 +1,4 @@
+import {danger} from '../src/hazards.mjs'
 import {makeRun} from '../src/sim.mjs'
 import {fresh,neutral,advance,roof,skills,zone} from '../src/rules.mjs'
 import fs from 'node:fs'
@@ -9,8 +10,10 @@ for(let k=0;k<5;k++){
  const moves=[],events=[],checks=[],seen=new Set(),outings={}
  for(let t=0;t<18000;t+=dt){
   const r=roof(Math.floor(s.z/34)),a=s.z-r.base,i=r.i
-  const side=r.side,wall=i===1||i%7===0||i%9===5||i===2,edge=i%8===6&&!wall,edgeDir=r.weak?-side:side
+  const side=r.side,wall=i===1||i%7===0||i%9===5||i===2,edge=i%8===6&&!wall&&danger(s,r).kind!=='slick',edgeDir=r.weak?-side:side
   let h=0,w=1,j=0,c=0,e=0
+  const risk=danger(s,r)
+  // Stay out of vent plumes and fan jets on the approach to a rail.
   if(wall){
    if(a<17&&!s.kick){
     h=side
@@ -22,11 +25,18 @@ for(let k=0;k<5;k++){
   }else{
    if(edge&&a<15.8){h=Math.abs(s.x-3.8*edgeDir)<.48?0:Math.sign(3.8*edgeDir-s.x)}
    else if(Math.abs(s.x)>.55)h=-Math.sign(s.x)
+   if(a<risk.z-r.base+1.2&&risk.z-r.base<10&&Math.abs(risk.x)<1.9&&['steam','fan','slick'].includes(risk.kind)){
+    h=Math.abs(s.x+Math.sign(risk.x)*2.22)<.42?0:-Math.sign(risk.x)
+   }
    if(a>=9.65&&a<12&&!seen.has('r'+i)){
     if(r.main==='hurdle')j=1
     if(r.main==='slide')c=1
     seen.add('r'+i)
    }
+  }
+  if(!wall&&a>=15.2&&a<20.75&&risk.z-r.base>18&&Math.abs(risk.x)<1.95&&['slick','fan','steam','rotor','barrel','debris','electric'].includes(risk.kind)){
+   const target=-Math.sign(risk.x)*1.05
+   h=Math.abs(s.x-target)<.3?0:Math.sign(target-s.x)
   }
   if(!wall&&a>25&&a<25.9&&r.exit==='moving'&&Math.abs(3.86*Math.sin((s.time+(31.5-a)/s.vz)*1.66+i*1.4))<.34)seen.add('g'+i)
   if(s.h<.05&&a>=26.05&&a<29.2&&r.exit!=='bridge'&&(r.exit!=='pad'||wall)&&!seen.has('g'+i)){
@@ -62,4 +72,3 @@ for(let k=0;k<5;k++){
 }
 fs.writeFileSync('proof/routes.json',JSON.stringify(route))
 fs.writeFileSync('proof/runs.json',JSON.stringify(route.map(r=>r.outcome),null,2))
-

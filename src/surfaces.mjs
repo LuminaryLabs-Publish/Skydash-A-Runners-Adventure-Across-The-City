@@ -1,3 +1,4 @@
+import {bands} from './toon.mjs'
 import * as T from 'three'
 
 // One packed sample carries the linear albedo multiplier, XY normal and occlusion.
@@ -30,9 +31,9 @@ export function makeSurfaces(finish,sun,hemi,scene){
   const kind=base.name
   const m=new T.ShaderMaterial({
    name:kind+(far?' distant':' compact'),vertexColors:base.vertexColors,
-   defines:far?{FAR_TILE:1}:{},
+   defines:{...(far?{FAR_TILE:1}:{}),...(kind==='stone'?{STONE:1}:{})},
    uniforms:{...uniforms,paint:{value:base.color},surface:{value:tile(kind)},orm:{value:base.aoMap},relief:{value:base.normalScale.x},metal:{value:kind==='steel'?.274:kind==='enamel'?.085:.04}},
-   vertexShader:`
+   vertexShader:`${bands}
     uniform vec3 paint,lightDir,sunlight,up,down;
     uniform float metal;
     varying vec3 albedo;
@@ -60,14 +61,14 @@ export function makeSurfaces(finish,sun,hemi,scene){
       facing=normalize(transpose(mat3(viewMatrix))*(normalMatrix*n));eye=cameraPosition-world.xyz;
       tex=uv;depth=-mv.z;
       #ifdef FAR_TILE
-        vec3 f=mix(down,up,.5+.5*facing.y)*.955+sunlight*max(dot(facing,lightDir),0.);
+        float b=cel(facing,lightDir);vec3 f=(mix(down,up,.5+.5*facing.y)*.932+sunlight*b)*tone(b);
         albedo=c*f*(1.-metal)*.945+vec3(.002);
       #else
         albedo=c;
       #endif
       gl_Position=projectionMatrix*mv;
     }`,
-   fragmentShader:`
+   fragmentShader:`${bands}
     varying vec3 albedo,facing,eye;
     varying vec2 tex;
     varying float depth;
@@ -85,14 +86,23 @@ export function makeSurfaces(finish,sun,hemi,scene){
         vec3 tangent=normalize(cross(axis,n));
         vec2 offset=(s.gb*2.-1.)*relief;
         n=normalize(n+offset.x*tangent+offset.y*cross(n,tangent));
-        float light=max(dot(n,lightDir),0.);
+        float light=cel(n,lightDir);
         vec3 base=albedo*s.r;
-        vec3 lit=base*(1.-rm.y)*(mix(down,up,.5+.5*n.y)*s.a+light*sunlight);
+        vec3 lit=base*tone(light)*(1.-rm.y)*(mix(down,up,.5+.5*n.y)*s.a+light*sunlight);
         vec3 halfDir=normalize(normalize(eye)+lightDir);
         float h=max(dot(n,halfDir),0.);
         float a=max(.055,rm.x*rm.x);float a2=a*a;
         float den=(a2-1.)*h*h+1.;
-        lit+=mix(vec3(.04),base,rm.y)*sunlight*light*(.39*a2/max(.001,den*den));
+        lit+=mix(vec3(.04),base,rm.y)*sunlight*light*min(1.6,.39*a2/max(.001,den*den));
+        lit+=vec3(.074,.108,.146)*smoothstep(.74,.91,1.-dot(n,normalize(eye)))*(.32+light);
+      #endif
+      #ifdef STONE
+       vec3 wp=cameraPosition-eye;
+       float edge=abs(wp.x);
+       float shadeEdge=step(wp.x,-2.94+.65*fract(-wp.z*.068))+step(5.54,wp.x);
+       float border=step(5.94,edge)+.42*step(5.64,edge);
+       float joints=1.-step(.023,min(fract(wp.z*.4),fract(wp.x*.356)));
+       lit*=mix(vec3(1.),vec3(.55,.71,.93),clamp(shadeEdge*.71+border*.43+joints*.35,0.,1.));
       #endif
       gl_FragColor=vec4(lit,1.);
       #include <colorspace_fragment>
@@ -108,9 +118,9 @@ export function makeSurfaces(finish,sun,hemi,scene){
   if(!base?.isMeshStandardMaterial||o.userData.fullDetail)return
   if(!o.userData.sourceSurface)o.userData.sourceSurface=base
   const dist=center.setFromMatrixPosition(o.matrixWorld).distanceTo(camera.position)
-  const near=tier===1?13:8,far=tier===1?38:31
+  const near=tier===1?10:7,far=tier===1?34:28
   const detail=tier===2||(dist<near||shadow&&dist<32)&&!o.userData.skyline
-  o.material=detail?base:simplify(base,dist>far)
+  o.material=detail&&(shadow||base.name!=='stone')?base:simplify(base,dist>far)
  }
  return {refresh,choose,simplify}
 }

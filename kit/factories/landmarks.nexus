@@ -1,0 +1,326 @@
+{
+  "id": "landmarks",
+  "kind": "producer",
+  "version": "1",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "make-blender-landmarks",
+      "use": "blender-landmarks",
+      "version": "1",
+      "bind": {
+        "state": "input.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "make-blender-landmarks.state"
+  },
+  "recipes": [
+    {
+      "id": "sd-pagoda-0",
+      "base": "pagoda",
+      "variant": 0,
+      "tint": "07d9ed"
+    },
+    {
+      "id": "sd-pagoda-1",
+      "base": "pagoda",
+      "variant": 1,
+      "tint": "4bdb87"
+    },
+    {
+      "id": "sd-pagoda-2",
+      "base": "pagoda",
+      "variant": 2,
+      "tint": "ff7136"
+    },
+    {
+      "id": "sd-pagoda-3",
+      "base": "pagoda",
+      "variant": 3,
+      "tint": "de57df"
+    },
+    {
+      "id": "sd-pagoda-4",
+      "base": "pagoda",
+      "variant": 4,
+      "tint": "ffe137"
+    },
+    {
+      "id": "sd-orchard-0",
+      "base": "orchard",
+      "variant": 0,
+      "tint": "07d9ed"
+    },
+    {
+      "id": "sd-orchard-1",
+      "base": "orchard",
+      "variant": 1,
+      "tint": "4bdb87"
+    },
+    {
+      "id": "sd-orchard-2",
+      "base": "orchard",
+      "variant": 2,
+      "tint": "ff7136"
+    },
+    {
+      "id": "sd-orchard-3",
+      "base": "orchard",
+      "variant": 3,
+      "tint": "de57df"
+    },
+    {
+      "id": "sd-orchard-4",
+      "base": "orchard",
+      "variant": 4,
+      "tint": "ffe137"
+    },
+    {
+      "id": "sd-transmitter-0",
+      "base": "transmitter",
+      "variant": 0,
+      "tint": "07d9ed"
+    },
+    {
+      "id": "sd-transmitter-1",
+      "base": "transmitter",
+      "variant": 1,
+      "tint": "4bdb87"
+    },
+    {
+      "id": "sd-transmitter-2",
+      "base": "transmitter",
+      "variant": 2,
+      "tint": "ff7136"
+    },
+    {
+      "id": "sd-transmitter-3",
+      "base": "transmitter",
+      "variant": 3,
+      "tint": "de57df"
+    },
+    {
+      "id": "sd-transmitter-4",
+      "base": "transmitter",
+      "variant": 4,
+      "tint": "ffe137"
+    },
+    {
+      "id": "sd-observatory-0",
+      "base": "observatory",
+      "variant": 0,
+      "tint": "07d9ed"
+    },
+    {
+      "id": "sd-observatory-1",
+      "base": "observatory",
+      "variant": 1,
+      "tint": "4bdb87"
+    },
+    {
+      "id": "sd-observatory-2",
+      "base": "observatory",
+      "variant": 2,
+      "tint": "ff7136"
+    },
+    {
+      "id": "sd-observatory-3",
+      "base": "observatory",
+      "variant": 3,
+      "tint": "de57df"
+    },
+    {
+      "id": "sd-observatory-4",
+      "base": "observatory",
+      "variant": 4,
+      "tint": "ffe137"
+    },
+    {
+      "id": "sd-harbour-0",
+      "base": "harbour",
+      "variant": 0,
+      "tint": "07d9ed"
+    },
+    {
+      "id": "sd-harbour-1",
+      "base": "harbour",
+      "variant": 1,
+      "tint": "4bdb87"
+    },
+    {
+      "id": "sd-harbour-2",
+      "base": "harbour",
+      "variant": 2,
+      "tint": "ff7136"
+    },
+    {
+      "id": "sd-harbour-3",
+      "base": "harbour",
+      "variant": 3,
+      "tint": "de57df"
+    },
+    {
+      "id": "sd-harbour-4",
+      "base": "harbour",
+      "variant": 4,
+      "tint": "ffe137"
+    },
+    {
+      "id": "sd-turbine-0",
+      "base": "turbine",
+      "variant": 0,
+      "tint": "07d9ed"
+    },
+    {
+      "id": "sd-turbine-1",
+      "base": "turbine",
+      "variant": 1,
+      "tint": "4bdb87"
+    },
+    {
+      "id": "sd-turbine-2",
+      "base": "turbine",
+      "variant": 2,
+      "tint": "ff7136"
+    },
+    {
+      "id": "sd-turbine-3",
+      "base": "turbine",
+      "variant": 3,
+      "tint": "de57df"
+    },
+    {
+      "id": "sd-turbine-4",
+      "base": "turbine",
+      "variant": 4,
+      "tint": "ffe137"
+    },
+    {
+      "id": "sd-tram-0",
+      "base": "tram",
+      "variant": 0,
+      "tint": "07d9ed"
+    },
+    {
+      "id": "sd-tram-1",
+      "base": "tram",
+      "variant": 1,
+      "tint": "4bdb87"
+    },
+    {
+      "id": "sd-tram-2",
+      "base": "tram",
+      "variant": 2,
+      "tint": "ff7136"
+    },
+    {
+      "id": "sd-tram-3",
+      "base": "tram",
+      "variant": 3,
+      "tint": "de57df"
+    },
+    {
+      "id": "sd-tram-4",
+      "base": "tram",
+      "variant": 4,
+      "tint": "ffe137"
+    },
+    {
+      "id": "sd-garden-0",
+      "base": "garden",
+      "variant": 0,
+      "tint": "07d9ed"
+    },
+    {
+      "id": "sd-garden-1",
+      "base": "garden",
+      "variant": 1,
+      "tint": "4bdb87"
+    },
+    {
+      "id": "sd-garden-2",
+      "base": "garden",
+      "variant": 2,
+      "tint": "ff7136"
+    },
+    {
+      "id": "sd-garden-3",
+      "base": "garden",
+      "variant": 3,
+      "tint": "de57df"
+    },
+    {
+      "id": "sd-garden-4",
+      "base": "garden",
+      "variant": 4,
+      "tint": "ffe137"
+    },
+    {
+      "id": "sd-refinery-0",
+      "base": "refinery",
+      "variant": 0,
+      "tint": "07d9ed"
+    },
+    {
+      "id": "sd-refinery-1",
+      "base": "refinery",
+      "variant": 1,
+      "tint": "4bdb87"
+    },
+    {
+      "id": "sd-refinery-2",
+      "base": "refinery",
+      "variant": 2,
+      "tint": "ff7136"
+    },
+    {
+      "id": "sd-refinery-3",
+      "base": "refinery",
+      "variant": 3,
+      "tint": "de57df"
+    },
+    {
+      "id": "sd-refinery-4",
+      "base": "refinery",
+      "variant": 4,
+      "tint": "ffe137"
+    },
+    {
+      "id": "sd-arcade-0",
+      "base": "arcade",
+      "variant": 0,
+      "tint": "07d9ed"
+    },
+    {
+      "id": "sd-arcade-1",
+      "base": "arcade",
+      "variant": 1,
+      "tint": "4bdb87"
+    },
+    {
+      "id": "sd-arcade-2",
+      "base": "arcade",
+      "variant": 2,
+      "tint": "ff7136"
+    },
+    {
+      "id": "sd-arcade-3",
+      "base": "arcade",
+      "variant": 3,
+      "tint": "de57df"
+    },
+    {
+      "id": "sd-arcade-4",
+      "base": "arcade",
+      "variant": 4,
+      "tint": "ffe137"
+    }
+  ]
+}
