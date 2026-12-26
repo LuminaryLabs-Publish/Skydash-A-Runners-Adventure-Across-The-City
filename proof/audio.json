@@ -1,52 +1,52 @@
 {
-  "candidate": "8b335e1c4a4df181412e6d64cec7c725c621107fe815dcb812848140759a276c",
-  "sfxSource": "b2a5f06f594f9ed9db383b39cf09dcde88e5bf0c93da6b3e7e2e915664ef5986",
+  "candidate": "175d367c016b747d5cc4982f80eeb138c39e1f185794fd68d677f2321805f1cd",
+  "sfxSource": "a10af833013a6019ef68dd2304aa03cb232e273efccb1deda930ebb39cc2f60f",
   "rate": 32000,
   "results": {
     "0": {
       "firstSecond": 0,
       "duration": 300,
-      "eventCount": 771,
-      "onset24ms": 771,
-      "peak": 0.33981388807296753,
-      "rms": 0.013183771632611752,
-      "panned": 190
+      "eventCount": 849,
+      "onset24ms": 849,
+      "peak": 0.734940767288208,
+      "rms": 0.014614520594477654,
+      "panned": 219
     },
     "1": {
       "firstSecond": 15,
       "duration": 9,
-      "eventCount": 22,
-      "onset24ms": 22,
-      "peak": 0.19747933745384216,
-      "rms": 0.008968634530901909,
-      "panned": 7
+      "eventCount": 24,
+      "onset24ms": 24,
+      "peak": 0.1873347908258438,
+      "rms": 0.00955534353852272,
+      "panned": 8
     },
     "2": {
       "firstSecond": 26,
       "duration": 9,
       "eventCount": 15,
       "onset24ms": 15,
-      "peak": 0.19660355150699615,
-      "rms": 0.010884283110499382,
-      "panned": 10
+      "peak": 0.1855696141719818,
+      "rms": 0.01116358581930399,
+      "panned": 9
     },
     "3": {
       "firstSecond": 24,
       "duration": 9,
-      "eventCount": 18,
-      "onset24ms": 18,
-      "peak": 0.43378183245658875,
-      "rms": 0.011872920207679272,
-      "panned": 14
+      "eventCount": 20,
+      "onset24ms": 20,
+      "peak": 0.40448278188705444,
+      "rms": 0.012257061898708344,
+      "panned": 15
     },
     "4": {
       "firstSecond": 24,
       "duration": 9,
-      "eventCount": 17,
-      "onset24ms": 17,
-      "peak": 0.5363584160804749,
-      "rms": 0.01814185455441475,
-      "panned": 12
+      "eventCount": 20,
+      "onset24ms": 20,
+      "peak": 0.6264873147010803,
+      "rms": 0.01946740224957466,
+      "panned": 14
     }
   }
 }

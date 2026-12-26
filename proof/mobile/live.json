@@ -2,7 +2,7 @@
   "url": "https://luminarylabs-publish.github.io/Skydash-A-Runners-Adventure-Across-The-City/",
   "transport": "System HTTPS client, verified response passed to Chromium at the public origin",
   "status": 200,
-  "sha256": "8b335e1c4a4df181412e6d64cec7c725c621107fe815dcb812848140759a276c",
+  "sha256": "175d367c016b747d5cc4982f80eeb138c39e1f185794fd68d677f2321805f1cd",
   "checks": [
     "HTTPS body byte match",
     "Fresh title load",
@@ -12,7 +12,7 @@
     "Pause and resume"
   ],
   "automated": true,
-  "engine": "140.0.7339.0",
+  "engine": "143.0.7499.0",
   "viewport": "390 \u00d7 844 touch emulation",
   "errors": []
 }

@@ -1,5 +1,5 @@
 {
-  "build": "ac0c11907ce1a1fb12e8b5cec1cb84bf685a9c7e5724a34d1be46d9d199d5f58",
+  "build": "175d367c016b747d5cc4982f80eeb138c39e1f185794fd68d677f2321805f1cd",
   "sourceFrames": 720,
   "frameRate": 12,
   "seconds": 60,
@@ -7,26 +7,30 @@
   "result": {
     "kit": "Air dash",
     "ticks": 18000,
-    "safe": 229,
+    "safe": 198,
     "crashes": 1,
-    "score": 81525,
-    "xp": 1360,
+    "score": 78145,
+    "xp": 1627,
     "best": 9,
-    "combo": 156,
+    "combo": 37,
     "mode": "win",
-    "jumps": 109,
+    "lost": 25,
+    "stumbles": 9,
+    "returns": 2,
+    "impacts": 11,
+    "jumps": 106,
     "wallRuns": 23,
     "kicks": 20,
     "slides": 27,
-    "vaults": 13,
-    "gaps": 60,
+    "vaults": 12,
+    "gaps": 58,
     "near": 8,
     "uses": 30,
-    "deliveries": 33,
+    "deliveries": 32,
     "shortcuts": 3,
     "moving": 1,
     "collapses": 0,
-    "blasts": 0
+    "blasts": 2
   },
   "restart": true,
   "cues": 83,
@@ -49,9 +53,12 @@
     }
   ],
   "timeline": [
-    "0\u201312 menu and entrance",
-    "12\u201316 first four seconds",
-    "16\u201356 rest of shift at 7.4x",
-    "56\u201360 results and restart"
-  ]
+    "0–12 menu and entrance",
+    "12–16 first four seconds",
+    "16–56 rest of shift at 7.4x",
+    "56–60 results and restart"
+  ],
+  "digest": "8f841be37aa7f8aef17b85384327832367b7674e7ad3507be27ad8ea6e4977a3",
+  "audioPeak": 0.3543202877044678,
+  "audioRMS": 0.020692648366093636
 }

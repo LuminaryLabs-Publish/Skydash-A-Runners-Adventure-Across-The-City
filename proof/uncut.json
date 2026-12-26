@@ -1,0 +1,47 @@
+{
+  "programs": [],
+  "stream_groups": [],
+  "streams": [
+    {
+      "index": 0,
+      "codec_name": "h264",
+      "width": 800,
+      "height": 450,
+      "duration": "300.000000",
+      "nb_frames": "7200",
+      "side_data_list": [
+        {}
+      ]
+    },
+    {
+      "index": 1,
+      "codec_name": "aac",
+      "sample_rate": "48000",
+      "channels": 2,
+      "duration": "300.000000",
+      "nb_frames": "14064"
+    }
+  ],
+  "format": {
+    "duration": "300.000000",
+    "size": "102059230"
+  },
+  "build": "175d367c016b747d5cc4982f80eeb138c39e1f185794fd68d677f2321805f1cd",
+  "digest": "73b22753e2004a6643555a37becc1ad009ecc6c130e22c7933a52d54e1a34654",
+  "audioPeak": 0.8307479023933411,
+  "audioRMS": 0.016412878409028053,
+  "sampleTimes": [
+    1,
+    7,
+    13,
+    39,
+    66,
+    106,
+    133,
+    148,
+    166,
+    207,
+    267,
+    296
+  ]
+}

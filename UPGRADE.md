@@ -76,6 +76,20 @@ Each link opens a sheet of 20 authored patterns under that district's lighting.
 
 The [baseline](proof/mobile/original.json), [first pass](proof/mobile/pass1.json) and [corrected capture](proof/mobile/final.json) use the same input timeline and 32 samples per orientation. The timing includes a synchronous framebuffer read. A second art pass produced incorrect terrace shading and was rejected. The new profile gate rejects browser console errors. Software rendering is noisy. These samples cannot establish a sustained 30 or 60 FPS on a phone. Validate with a real GPU, repeated runs and a thermal soak before making a mobile FPS claim.
 
+After capture, [a separate unstepped test](proof/perf.json) measured the world draws actually presented over 90 animation-frame intervals per setting in an 800 × 450 viewport. Adaptive graphics stepped down to a 528 × 297 world buffer. SwiftShader presented 8.04 world FPS without dynamic shadows and 4.37 with them. The corresponding browser animation callback rates were 9.28 and 4.57 Hz. This test measured a different view and workload from the orientation comparison above.
+
 ## Reproduction
 
 Follow [the build commands](README.md#build-and-test). Run `npm run courses` after revising the encounter file. For a fresh particle bake, check out the exact Engine commit and provide its path through `NEXUS_ROOT`. Run `npm run effects`, then `npm run build` and `npm test`. Use `python3 tests/gallery.py` for the controlled contact sheets and the browser scripts for interactive behavior. The SHA-256 of this game is `175d367c016b747d5cc4982f80eeb138c39e1f185794fd68d677f2321805f1cd`. Only compare proof files bearing the same game digest. Earlier measurements and legacy contact sheets are historical.
+
+## Published game and recordings
+
+[Game commit](https://github.com/LuminaryLabs-Publish/Skydash-A-Runners-Adventure-Across-The-City/commit/fa29dd0089f428deb83989c109b06599ea314109) · [Release workflow](https://github.com/LuminaryLabs-Publish/Skydash-A-Runners-Adventure-Across-The-City/actions/runs/52005494276) · [Pages deployment](https://github.com/LuminaryLabs-Publish/Skydash-A-Runners-Adventure-Across-The-City/actions/runs/52005589513) · [HTTPS verification](proof/mobile/live.json)
+
+GitHub verified the standalone game and published that exact document. The sandbox also fetched it over HTTPS and matched the entire SHA-256 digest before driving the returned bytes at the public origin in Chromium. The touch test covered the title, preview, animated entrance, recruitment, pause and resume.
+
+![Twelve frames from the menu-to-restart showcase](proof/v2/showcase-frames.jpg)
+
+The [60-second showcase](proof/showcase.json) goes from the menu to a restart with a sped-up middle. The [five-minute run](proof/uncut.json) contains a complete scripted Air Dash shift. The recording tools use a controlled game clock and 12 source frames per second, encoded at 24 FPS. These files do not measure device FPS. The stereo track uses the game's own synthesis functions at the replay event times. Run `python3 tests/release.py --media --live` after producing the recordings, timing report and live verification.
+
+![Twelve decoded samples of the full shift](proof/uncut-frames.jpg)
