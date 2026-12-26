@@ -31,6 +31,18 @@ for(const [family,info] of Object.entries({...receipt.outputs.state,...icons.out
  }
 }
 if(Object.keys(assets).length!==230||fs.readdirSync('kit/models').filter(f=>f.endsWith('.glb')).length!==230)throw Error('Roster mismatch')
+const parts=JSON.parse(read('src/runner-parts.json'))
+const crew=JSON.parse(read('kit/factories/crew.nexus')).recipes.filter(r=>r.variant<20)
+if(crew.length!==20||Object.keys(parts).length!==20)throw Error('Mobile runner roster')
+for(const {id} of crew){
+ const rig=parts[id]
+ for(const key of 'body Head LegL LegR KneeL KneeR ArmL ArmR ElbowL ElbowR'.split(' ')){
+  if(!rig?.[key]?.length)throw Error('Missing pivot '+id+' '+key)
+  for(const [color,...v] of rig[key]){
+   if(!/^[0-9a-f]{6}$/.test(color)||![6,10].includes(v.length)||!v.every(Number.isFinite)||v.slice(3,6).some(s=>s<=0))throw Error('Bad solid '+id)
+  }
+ }
+}
 const out=await esbuild.build({entryPoints:['src/main.mjs'],format:'iife',bundle:true,minify:true,write:false,target:'es2022',legalComments:'inline'})
 const notices=['src/engine-LICENSE','src/three-LICENSE','fonts/body-OFL.txt','fonts/display-OFL.txt'].map(f=>f+'\n'+read(f)).join('\n\n')
 let html=read('src/index.html').replace('/*css*/',()=>read('src/style.css')).replace('BODY_DATA',b64('fonts/body.ttf')).replace('DISPLAY_DATA',b64('fonts/display.ttf'))
@@ -38,7 +50,7 @@ let html=read('src/index.html').replace('/*css*/',()=>read('src/style.css')).rep
  .replace('/*assets*/',()=>gzipSync(JSON.stringify(assets),{level:9}).toString('base64')).replace('/*notices*/',()=>notices)
 fs.writeFileSync('index.html',html)
 const h=hash('index.html')
-fs.writeFileSync('proof/candidate.json',JSON.stringify({game:h,engine:hash('src/engine-runtime.mjs'),factories:hash('kit/receipt.json'),iconFactory:hash('kit/icons-receipt.json'),icons:30,glbs:Object.keys(assets).length},null,2))
+fs.writeFileSync('proof/candidate.json',JSON.stringify({game:h,runnerParts:hash('src/runner-parts.json'),engine:hash('src/engine-runtime.mjs'),factories:hash('kit/receipt.json'),iconFactory:hash('kit/icons-receipt.json'),icons:30,glbs:Object.keys(assets).length},null,2))
 console.log('Built',h,html.length,'bytes')
 
 

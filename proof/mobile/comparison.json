@@ -1,0 +1,67 @@
+{
+  "build": "8b335e1c4a4df181412e6d64cec7c725c621107fe815dcb812848140759a276c",
+  "baseline": "ac0c11907ce1a1fb12e8b5cec1cb84bf685a9c7e5724a34d1be46d9d199d5f58",
+  "sample": "Median of three separate 32-frame trials, same touch viewport and 60 Hz simulation route. Wall time includes readback. Software SwiftShader.",
+  "portrait": {
+    "before": {
+      "fps": 3.97,
+      "medianMs": 236.65,
+      "p95Ms": 352.7,
+      "calls": 342.7,
+      "triangles": 115549,
+      "fpsByTrial": [
+        4.22,
+        2.9,
+        3.97
+      ]
+    },
+    "after": {
+      "fps": 8.94,
+      "medianMs": 92.65,
+      "p95Ms": 239.7,
+      "calls": 147.8,
+      "triangles": 67190,
+      "fpsByTrial": [
+        6.68,
+        10.15,
+        8.94
+      ]
+    },
+    "fpsChangePercent": 125.2,
+    "callsChangePercent": -56.9,
+    "trianglesChangePercent": -41.9,
+    "meanAbsoluteWallRGBDifferenceOf255": 3.758,
+    "hudTimelineMatched": true
+  },
+  "landscape": {
+    "before": {
+      "fps": 3.29,
+      "medianMs": 272.85,
+      "p95Ms": 435.8,
+      "calls": 359.3,
+      "triangles": 127289,
+      "fpsByTrial": [
+        4.17,
+        2.66,
+        3.29
+      ]
+    },
+    "after": {
+      "fps": 5.98,
+      "medianMs": 142.7,
+      "p95Ms": 293.3,
+      "calls": 185.4,
+      "triangles": 90596,
+      "fpsByTrial": [
+        3.6,
+        7.92,
+        5.98
+      ]
+    },
+    "fpsChangePercent": 81.8,
+    "callsChangePercent": -48.4,
+    "trianglesChangePercent": -28.8,
+    "meanAbsoluteWallRGBDifferenceOf255": 4.072,
+    "hudTimelineMatched": true
+  }
+}

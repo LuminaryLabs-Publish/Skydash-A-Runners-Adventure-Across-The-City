@@ -1,5 +1,5 @@
 {
-  "build": "ac0c11907ce1a1fb12e8b5cec1cb84bf685a9c7e5724a34d1be46d9d199d5f58",
+  "build": "8b335e1c4a4df181412e6d64cec7c725c621107fe815dcb812848140759a276c",
   "checks": [
     "Clean load and both fonts",
     "Move list and instructions",
@@ -30,14 +30,14 @@
     "version": "140.0.7339.0",
     "graphics": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
     "initial": {
-      "heapMB": 9.25,
-      "totalMB": 73.61,
+      "heapMB": 9.96,
+      "totalMB": 74.11,
       "nodes": 139
     },
     "afterRestarts": {
-      "heapMB": 10.59,
-      "totalMB": 11.11,
-      "nodes": 163
+      "heapMB": 11.16,
+      "totalMB": 11.86,
+      "nodes": 144
     }
   },
   "browserErrors": []

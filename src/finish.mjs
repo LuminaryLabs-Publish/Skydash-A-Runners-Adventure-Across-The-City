@@ -62,9 +62,16 @@ export function finishKit(){
    side:T.BackSide,depthWrite:false,transparent:true,uniforms:{viewport,impact,contrast,width:{value:thickness},weight:{value:weight}},
    vertexShader:`varying float alpha;attribute vec3 hullNormal; uniform vec2 viewport; uniform float impact,contrast,width,weight;
     void main(){
-     vec4 p=modelViewMatrix*vec4(position,1.);
+     vec4 pos=vec4(position,1.);
+     vec3 axis=hullNormal;
+     #ifdef USE_INSTANCING
+      pos=instanceMatrix*pos;
+      mat3 axes=mat3(instanceMatrix);
+      axis=normalize(axes[0])*axis.x+normalize(axes[1])*axis.y+normalize(axes[2])*axis.z;
+     #endif
+     vec4 p=modelViewMatrix*pos;
      vec4 clip=projectionMatrix*p;
-     vec3 n=normalize(normalMatrix*hullNormal);
+     vec3 n=normalize(normalMatrix*axis);
      vec2 dir=n.xy/max(.32,length(n.xy));
      float range=projectionMatrix[2][3]==0. ? 1. : clamp(20./max(1.,-p.z),.16,1.);
      alpha=projectionMatrix[2][3]==0. ? 1. : 1.-smoothstep(20.,46.,-p.z);

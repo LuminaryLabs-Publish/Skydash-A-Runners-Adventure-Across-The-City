@@ -65,7 +65,7 @@ with sync_playwright() as pw:
     for(const k of taps){key('keydown',k);key('keyup',k)}
    }
    let jpg=''
-   if(cap){ctx.drawImage(view,0,0);ctx.drawImage(ink,0,0);ctx.drawImage(hud,0,0);jpg=can.toDataURL('image/jpeg',.917).split(',')[1]}
+   if(cap){ctx.drawImage(view,0,0,can.width,can.height);ctx.drawImage(ink,0,0,can.width,can.height);ctx.drawImage(hud,0,0);jpg=can.toDataURL('image/jpeg',.917).split(',')[1]}
    return [ink.dataset.safe,ink.dataset.line,ink.dataset.clock,jpg]
  }
 }""")

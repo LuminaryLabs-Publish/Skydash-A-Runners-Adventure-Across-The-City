@@ -1,4 +1,7 @@
 import * as T from 'three'
+import {qualityPlan} from './quality.mjs'
+import {makeSurfaces} from './surfaces.mjs'
+import {makeBatches} from './batches.mjs'
 import {makeBoard} from './district.mjs'
 import {finishKit} from './finish.mjs'
 import {templates} from './mesh.mjs'
@@ -23,7 +26,8 @@ export function makeScene(canvas){
  sun.shadow.normalBias=.036;sun.shadow.bias=-.00016
  scene.fog=new T.FogExp2(0xa4dbf5,.024)
  const sky=scene.background=new T.Color(themes[0][0])
- let quality=true,reduce=false,phase=-1,renderScale=1,chase=1,particlesOn=true
+ renderer.setOpaqueSort((a,b)=>a.groupOrder-b.groupOrder||a.renderOrder-b.renderOrder||a.z-b.z||a.id-b.id)
+ let plan=qualityPlan(),tier=1,quality=true,reduce=false,phase=-1,chase=1,particlesOn=true,drawCount=0
  let inkHit=0,strong=false,uiClock=0
  function syncInk(s,t,events,entry){
   inkHit=reduce||!s||t<uiClock?0:inkHit*Math.exp(-Math.max(0,t-uiClock)*9)
@@ -48,21 +52,40 @@ export function makeScene(canvas){
  }
  function resize(){
   board.reset()
-  const w=canvas.clientWidth,h=canvas.clientHeight
+  const w=Math.max(1,canvas.clientWidth),h=Math.max(1,canvas.clientHeight)
   cam.aspect=w/h;cam.updateProjectionMatrix()
-  renderer.setPixelRatio(Math.min(devicePixelRatio,quality?1.5:1)*renderScale);renderer.setSize(w,h,false)
+  tier=plan.level
+  const native=Math.min(devicePixelRatio,quality||tier===2?1.5:1)
+  const ratio=native*plan.scale
+  if(canvas.width!==Math.floor(w*ratio)||canvas.height!==Math.floor(h*ratio)){
+   renderer.setPixelRatio(ratio);renderer.setSize(w,h,false)
+  }
+  canvas.dataset.tier=tier;canvas.dataset.target=plan.target
+  canvas.dataset.scale=Math.round(plan.scale*100)
+  plan.reset()
  }
  function prefs(q,r,settings={}){
-  renderScale=(settings.scale??100)/100;chase=(settings.distance??100)/100;particlesOn=settings.particles!==false
+  plan=qualityPlan(settings.detail,settings.scale);chase=(settings.distance??100)/100;particlesOn=settings.particles!==false
   reduce=r;quality=q;renderer.shadowMap.enabled=q;resize()
   strong=!!settings.contrast
  }
  window.addEventListener('resize',resize);resize()
+ const remember=id=>{if(!atlas.has(id)){atlas.set(id,true);canvas.dataset.drawn=Array.from(atlas.keys()).join(',')}}
+ const surfaces=makeSurfaces(finish,sun,hemi,scene)
+ const batch=makeBatches(scene,finish,remember)
+ const tmpBox=new T.Box3()
+ function pace(now,dt,force){
+  if(plan.sample(dt))resize()
+  return plan.draw(now,force||dt===0)
+ }
  function put(g,id,x=0,z=0,y=0,scale=1,angle=0){
-  const o=models[id].clone();o.name=id;o.children[0].onBeforeRender=()=>{if(!atlas.has(id)){atlas.set(id,true);canvas.dataset.drawn=Array.from(atlas.keys()).join(',')}};o.position.set(x,y,-z);o.scale.setScalar(scale);o.rotation.y=angle;g.add(o);return o
+  const o=models[id].clone();o.name=id;o.children[0].onBeforeRender=()=>remember(id);o.position.set(x,y,-z);o.scale.setScalar(scale);o.rotation.y=angle;g.add(o);return o
  }
  function mesh(g,geo,mat,x=0,y=0,z=0){
-  let o=new T.Mesh(geo,mat);o.position.set(x,y,z);g.add(o);return o
+  const instanced=geo===cube&&mat.isMeshStandardMaterial&&g!==play
+  const o=instanced?new T.Object3D():new T.Mesh(geo,mat)
+  if(instanced){o.material=mat;g.userData.supports.push(o)}
+  o.position.set(x,y,z);g.add(o);return o
  }
  function disc(g,x,z,y,w,d,mat=shade,geo=dots){
   const o=mesh(g,geo,mat,x,y,-z);o.rotation.x=-Math.PI/2;o.scale.set(w,d,1);return o
@@ -84,6 +107,7 @@ export function makeScene(canvas){
   const spot=new T.Group();root.add(spot)
   const rig=put(spot,engineskin[id]),a=Object.fromEntries(rig.children.map(q=>[q.name,q]))
   for(const d of ['L','R']){pivot(a,'Knee'+d,'Leg'+d);pivot(a,'Elbow'+d,'Arm'+d)}
+  if(role!=='hero')spot.userData.actor={rig,pivots:a}
   const oval=disc(spot,.085,0,.052,.52,.41),foot=(role==='crew'||role==='star')?null:disc(spot,0,0,.092,.94,.94,paint(role==='hero'?0xccff46:0xffca29),ring)
   const mark=role==='recruit'?put(spot,'marker',0,0,2.63,.56):null
   let power=null,glow=[],battery=null
@@ -96,7 +120,9 @@ export function makeScene(canvas){
    }
    const lampR=lamp(power,c);lampR.position.set(0,-.07,.02);glow.push(lampR)
   }
+  if(role==='hero')rig.traverse(o=>{if(o.isMesh)o.userData.fullDetail=true})
   function pose(p,t,moving=true){
+   rig.visible=true
    const wall=p.wall||0,slide=p.duck>0,jump=p.h>.085&&!(p.vault>0),run=moving||jump
    const angle=p.angle??0,v=p.step||0,step=run?Math.sin(v):.064*Math.sin(3*t+id)
    const lean=slide?-1.105:p.dash?.7:jump?.155:run?.205:.018
@@ -125,9 +151,22 @@ export function makeScene(canvas){
   }
   return {spot,rig,pose,id,kit}
  }
+ const cache=new Map()
+ function stash(o,role){
+  if(!o)return
+  o.spot.removeFromParent()
+  const key=role+o.id
+  if(!cache.has(key))cache.set(key,[])
+  if(cache.get(key).length<6)cache.get(key).push(o)
+ }
+ function borrow(parent,skin,role){
+  const available=cache.get(role+skin)?.pop()
+  if(!available)return character(parent,skin,role)
+  parent.add(available.spot);available.spot.visible=true;return available
+ }
  let current=null,hero=null,team=[],blocks=new Map(),particles=[],dust=0
  function streets(i,k){
-  const g=new T.Group();play.add(g)
+  const g=new T.Group();play.add(g);g.userData.supports=[];g.userData.facades=[]
   const r=roof(i),b=r.base,Y=r.y,f=i%10,skin=(k+i)%5
   function place(id,x,z,y=deck(r,b+z),s=1,a=0){return put(g,id,x,b+z,y,s,a)}
   const slab=place('terrace-'+f,0,9,Y)
@@ -171,18 +210,18 @@ export function makeScene(canvas){
   if(r.exit==='moving')shuttleMesh=place('shuttle-'+skin,0,31.5,Y+r.rise)
   if(r.exit==='pad')place('pad-'+skin,0,26.81,Y+r.rise)
   if(r.exit==='gap')for(const d of [-1,1])place('arrow',1.61*d,26.36,Y+r.rise+.04,.87)
-  const recruits=r.people.map(p=>[p,character(g,p.skin,'recruit')])
+  const recruits=r.people.map(p=>[p,borrow(g,p.skin,'recruit')])
   for(let col=0;col<2;col++)for(const side of [-1,1])for(let q=0;q<3;q++){
    const v=i*18+col*6+(side>0?3:0)+q
    const x=side*(14.56+col*11.39+v%4*.51),z=q*11.2+3+v%3
    const y=Y+(col===0?-3-(v*13)%6:col===1?(v*11)%15-5:(v*13)%23-2)
    const obj=place('spire-'+((v*17)%50),x,z,y,1.092)
-   obj.children[0].castShadow=false
+   obj.children[0].castShadow=false;g.userData.facades.push(obj)
    if(col<=1){
     const kind=bits[(v*9)%35],th=(v*17)%50,cap=[1,4,8].includes(Math.floor(th/5))?3.246:[2,3,7,9].includes(Math.floor(th/5))?2.33:.304
     const prop=place(kind,x,z,y+cap,1.08)
     if([3,7].includes(Math.floor(th/5))){prop.position.x+=2.32;prop.position.z-=1.53;prop.position.y=y+.31;prop.scale.setScalar(.63)}
-    prop.children[0].castShadow=false
+    prop.children[0].castShadow=false;g.userData.facades.push(prop)
    }
   }
   blocks.set(i,{g,r,moving,rail,railShadow,bar,gate,shuttleMesh,recruits})
@@ -194,10 +233,12 @@ export function makeScene(canvas){
  const trail=Array.from({length:11},()=>mesh(play,cube,new T.MeshBasicMaterial({color:0x41eff8,transparent:true,depthWrite:false})))
  let zoom=0,sway=0,lastTime=0,camX=0,lift=0,restartValue=0
  function sparks(ev,t,count,range){
+  if(tier===0)count=Math.ceil(count*.56)
   for(let j=0;j<count;j++){
    const a=j*2.41,c=ev.k==='crash'?0xff6948:ev.k==='bank'?[0xb8ff36,0xffdf52,0xf9fff7][j%3]:ev.k==='land'?0xf1edcf:0x55ffff
-   const o=mesh(play,cube,paint(c)),low=ev.k==='land'
-   particles.push({o,t,x:ev.x,y:ev.y+(low?.07:.72),z:ev.z,dx:Math.cos(a)*range,dz:Math.sin(a)*range,dy:low?.83:3+j%5})
+   if(particles.length>=96)break
+   const color=paint(c).color,low=ev.k==='land'
+   particles.push({color,t,x:ev.x,y:ev.y+(low?.07:.72),z:ev.z,dx:Math.cos(a)*range,dz:Math.sin(a)*range,dy:low?.83:3+j%5})
   }
  }
  function render(s,t,events=[],entry=1){
@@ -224,7 +265,7 @@ export function makeScene(canvas){
    for(let i=Math.max(0,index-1);i<=index+2;i++)if(!blocks.has(i))streets(i,stage)
    for(const [i,q] of blocks){
     q.g.visible=q.r.base+34>s.z-13&&q.r.base<s.z+56
-    if(i<index-1||i>index+2){play.remove(q.g);blocks.delete(i);continue}
+    if(i<index-1||i>index+2){for(const [,o] of q.recruits)stash(o,'recruit');play.remove(q.g);blocks.delete(i);continue}
     const {r,moving,rail,railShadow,bar,gate,shuttleMesh,recruits}=q
     moving.position.y=r.y-sink(s,i)
     const age=s.cleared.has(i)?s.time-s.cleared.get(i):0
@@ -249,8 +290,8 @@ export function makeScene(canvas){
    line.forEach((p,j)=>{
     if(j>35)return
     if(team[j]?.id!==p.skin){
-     if(team[j])play.remove(team[j].spot)
-     team[j]=character(play,p.skin,'crew')
+     stash(team[j],'crew')
+     team[j]=borrow(play,p.skin,'crew')
     }
     team[j].spot.visible=true;team[j].pose(p,time,Math.abs(s.vx)+Math.abs(s.vz)>.2)
    })
@@ -259,9 +300,7 @@ export function makeScene(canvas){
    }
    for(let i=particles.length-1;i>=0;i--){
     const p=particles[i],a=t-p.t
-    if(!particlesOn||reduce||a<0||a>.79){play.remove(p.o);particles.splice(i,1);continue}
-    p.o.position.set(p.x+p.dx*a,p.y+p.dy*a-a*a*8.3,-p.z+p.dz*a)
-    p.o.rotation.set(a*9,a*5,0);p.o.scale.set(.087,.223*(1-a),.076)
+    if(!particlesOn||reduce||a<0||a>.79)particles.splice(i,1)
    }
    fx.visible=s.pulse>0
    if(fx.visible){
@@ -304,10 +343,30 @@ export function makeScene(canvas){
    sun.position.set(-16,26,13-s.z);sun.target.position.set(0,0,-s.z-4)
   }
   scene.fog.density=(stage===4?.022:.0188)*Math.min(1,cam.aspect+.31)
+  batch.begin(cam,canvas.height,tier)
+  play.updateMatrixWorld(true)
+  for(const q of blocks.values()){
+   if(!q.g.visible)continue
+   for(const o of q.g.userData.supports)batch.structure(o)
+   for(const o of q.g.userData.facades){
+    const m=o.children[0]
+    if(!m.geometry.boundingBox)m.geometry.computeBoundingBox()
+    tmpBox.copy(m.geometry.boundingBox).applyMatrix4(m.matrixWorld)
+    o.visible=batch.frustum.intersectsBox(tmpBox)
+    m.userData.skyline=true
+    if(o.visible)m.children[0].visible=tier===2||tmpBox.distanceToPoint(cam.position)<(tier===0?27:46)
+   }
+   for(const [,o]of q.recruits)if(o.spot.visible)batch.actor(o.rig,o.spot.userData.actor.pivots)
+  }
+  for(const o of team)if(o.spot.visible)batch.actor(o.rig,o.spot.userData.actor.pivots)
+  for(const p of particles)batch.particle(p,t-p.t)
+  canvas.dataset.pieces=batch.end()
+  canvas.dataset.pose=s.duck?'slide':s.wall?'wall':s.h>0?'jump':'stride'
+  surfaces.refresh()
+  play.traverseVisible(o=>{if(o.isMesh)surfaces.choose(o,cam,tier,quality)})
+  for(const layer of batch.layers)layer.solid.material=quality&&layer.line?layer.surface:surfaces.simplify(layer.surface,!layer.line)
   renderer.render(scene,cam)
+  canvas.dataset.frames=++drawCount
  }
- return {render,prefs,resize,renderer,models,finish}
+ return {render,prefs,resize,renderer,models,finish,pace}
 }
-
-
-

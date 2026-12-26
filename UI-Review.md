@@ -1,5 +1,7 @@
 # Skydash · Interface and materials review
 
+This review describes [the earlier interface build](https://github.com/LuminaryLabs-Publish/Skydash-A-Runners-Adventure-Across-The-City/tree/beb702073c43875662a2c4661620bad28e0b91f8). See [mobile testing](MOBILE.md) for the current release. The earlier video receipt remains in `proof/showcase.json`.
+
 The standalone build passed six automated five-minute shifts, 360 in-game HUD comparisons and 98 rules, browser, settings and interaction checks. The test driver used Chromium 140.0.7339.0 with software WebGL. The phone checks used emulated touch. Physical devices and human playtesting remain outside this review.
 
 ![The folded map lifts and opens a help label](proof/hover.jpg)

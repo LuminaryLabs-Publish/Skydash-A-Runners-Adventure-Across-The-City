@@ -22,7 +22,8 @@ function apply(){
 function cut(){if(!save.reduced)$('cut').animate([{transform:'translateX(-120%) skewX(-24deg)'},{transform:'translateX(800%) skewX(-24deg)'}],{duration:410,easing:'ease-in-out'})}
 const fmt=t=>[Math.floor(Math.ceil(t/60)/60),Math.ceil(t/60)%60].map(a=>String(a).padStart(2,'0')).join(':')
 function button(action,label,cls=''){return '<button class="'+cls+'" data-action="'+action+'">'+label+'</button>'}
-function clear(){if(run)Object.assign(run.input,neutral());pointer=null;$('pad').firstChild.style.transform=''}
+let swipe=null
+function clear(){swipe=null;if(run)Object.assign(run.input,neutral());pointer=null;$('pad').firstChild.style.transform=''}
 function stat(v,t){return '<div><strong>'+v.toLocaleString('en-US')+'</strong>'+t+'</div>'}
 function show(page,focus=''){
  const same=page===menu,prev=same?layer.querySelector('section')?.scrollTop||0:0
@@ -48,7 +49,7 @@ function show(page,focus=''){
   actions=button('play','Start run','go')+button('title','Back')
  }else if(page==='guide'){
   mark='How to play'
-  body='<h2>Lead the <span>line</span></h2><div class="guide"><p><b>Move with '+[bind.up,bind.left,bind.down,bind.right].map(keyName).join(' / ')+' or arrows.</b> Run into gold + signs to recruit. Jump across your own line to avoid a crash.</p><p><b>'+keyName(bind.jump)+'</b> jumps red rails and gaps. Jump beside a teal wall to run along it, then jump again to kick off. Sprint to vault blue crates. <b>'+keyName(bind.slide)+'</b> slides under violet bars.</p><p><b>'+keyName(bind.act)+'</b> uses your ability. Glowing hands and shoes mean ready. On touchscreens use the stick and buttons.</p><p>Deliver your line through green gates or take side exits. Cracked panels drop. <b>P</b> pauses.</p></div>'
+  body='<h2>Lead the <span>line</span></h2><div class="guide"><p><b>Move with '+[bind.up,bind.left,bind.down,bind.right].map(keyName).join(' / ')+' or arrows.</b> Run into gold + signs to recruit. Jump across your own line to avoid a crash.</p><p><b>'+keyName(bind.jump)+'</b> jumps red rails and gaps. Jump beside a teal wall to run along it, then jump again to kick off. Sprint to vault blue crates. <b>'+keyName(bind.slide)+'</b> slides under violet bars.</p><p><b>'+keyName(bind.act)+'</b> uses your ability. Glowing hands and shoes mean ready. Use the stick and buttons on touchscreens. Swipe up on the course to jump or down to slide.</p><p>Deliver your line through green gates or take side exits. Cracked panels drop. <b>P</b> pauses.</p></div>'
   actions=button('play','Start run','go')+button('title','Back')
  }else if(page==='pause'){
   mark='Paused　 /　 '+districts[zone(s)]
@@ -121,6 +122,7 @@ function act(a){
  else if(a==='testSound'){wake();cue('bank',.8);$('audioState').textContent=save.sound&&save.volume?'Rescue sound played.':'Turn on sound and raise the volume to preview.';return}
  else if(a==='reset')resetOptions(save)
  else if(a==='keyReset')save.bindings={}
+ else if(a==='detail'){save.detail=(save.detail+1)%4;save.shadows=save.detail===3}
  else if(a==='buttons')save.buttons=(save.buttons+1)%3
  else if(['sound','spatial','shadows','reduced','swap','contrast','particles','arrival','menuFx'].includes(a))save[a]=!save[a]
  else return
@@ -180,25 +182,61 @@ addEventListener('keydown',e=>{
  if(k){e.preventDefault();run.input[k]=1}
 })
 addEventListener('keyup',e=>{const k=which(e.code);if(run&&k&&!['jump','slide','act'].includes(k))run.input[k]=0})
+let insetTop=0
 const pad=$('pad')
+let padBounds=null
+function viewportChanged(){
+ insetTop=parseFloat(getComputedStyle($('hud')).paddingTop)||0
+ if(pointer!==null||swipe)clear()
+ padBounds=null
+}
+addEventListener('resize',viewportChanged)
+window.visualViewport?.addEventListener('resize',viewportChanged)
+viewportChanged()
 function drag(e){
  if(pointer!==e.pointerId||menu!=='play')return
- const r=pad.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5,m=Math.max(Math.hypot(x,y),.3)
+ const r=padBounds??pad.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5,m=Math.max(Math.hypot(x,y),.3)
  pad.firstChild.style.transform='translate('+x/m*75+'%,'+y/m*75+'%)'
  Object.assign(run.input,{left:+(x/m<-.425),right:+(x/m>.425),up:+(y/m<-.425),down:+(y/m>.425)})
 }
-pad.onpointerdown=e=>{pointer=e.pointerId;pad.setPointerCapture(pointer);drag(e)}
+pad.onpointerdown=e=>{
+ if(menu!=='play'||pointer!==null)return
+ e.preventDefault();pointer=e.pointerId;padBounds=pad.getBoundingClientRect()
+ pad.setPointerCapture(pointer);drag(e)
+}
 pad.onpointermove=drag
-pad.onlostpointercapture=e=>{if(e.pointerId===pointer)clear()}
+function release(e){
+ if(e.pointerId!==pointer)return
+ pointer=null;padBounds=null;pad.firstChild.style.transform=''
+ if(run)Object.assign(run.input,{left:0,right:0,up:0,down:0})
+}
+pad.onpointerup=pad.onpointercancel=pad.onlostpointercapture=release
 document.querySelectorAll('[data-control]').forEach(b=>b.onpointerdown=e=>{e.preventDefault();if(menu==='play')run.input[b.dataset.control]=true})
+// Only a drag started on the course can trigger a swipe. The other thumb can steer.
+view.onpointerdown=e=>{
+ if(menu!=='play'||e.pointerType!=='touch'||swipe)return
+ swipe={id:e.pointerId,x:e.clientX,y:e.clientY,t:e.timeStamp}
+ view.setPointerCapture(e.pointerId)
+}
+function gesture(e){
+ if(e.pointerId!==swipe?.id)return
+ const dx=e.clientX-swipe.x,dy=e.clientY-swipe.y
+ if(menu!=='play'||e.timeStamp-swipe.t>480){swipe=null;return}
+ if(Math.abs(dy)>=34&&Math.abs(dy)>1.4*Math.abs(dx)){
+  run.input[dy<0?'jump':'slide']=true;swipe=null
+ }
+}
+view.onpointermove=gesture
+view.onpointercancel=view.onlostpointercapture=e=>{if(e.pointerId===swipe?.id)swipe=null}
+view.onpointerup=e=>{gesture(e);view.onpointercancel(e)}
 function suspend(){clear();if(menu==='arrival')enter();if(menu==='play')act('pause')}
-addEventListener('blur',suspend);document.addEventListener('visibilitychange',()=>{if(document.hidden)suspend()})
+addEventListener('blur',suspend);addEventListener('pagehide',suspend);addEventListener('pageshow',()=>{viewportChanged();app?.resize()});document.addEventListener('visibilitychange',()=>{if(document.hidden)suspend()})
 
 function hud(s){
- const w=view.width,h=view.height
+ const pixels=Math.min(devicePixelRatio,2),w=Math.round(view.clientWidth*pixels),h=Math.round(view.clientHeight*pixels)
  if(ink.width!==w||ink.height!==h){ink.width=w;ink.height=h}
  ctx.clearRect(0,0,w,h)
- const k=w/view.clientWidth,W=w/k,H=h/k,y=W<580?11:17,u=Math.min((W-108)/208,(W<580?.84:1)*save.hud/100)
+ const k=w/view.clientWidth,W=w/k,H=h/k,y=Math.max(insetTop+7,W<580?11:17),u=Math.min((W-126)/208,(W<580?.84:1)*save.hud/100)
  ctx.save();ctx.scale(k,k);ctx.textAlign='center';ctx.textBaseline='middle'
  function plate(x,y,w,h,c){ctx.fillStyle=c;ctx.beginPath();ctx.roundRect(x,y,w,h,12);ctx.fill()}
  function draw(t,x,y,n,c,font='Relay'){ctx.font=n+'px '+font;ctx.fillStyle=c;ctx.fillText(t,x,y)}
@@ -226,6 +264,7 @@ function hud(s){
 }
 function frame(now){
  if(fatalState)return
+ if(document.hidden&&!run){requestAnimationFrame(frame);return}
  deck?.paint(now)
  if(menu==='arrival'){
   const t=Math.min(1,Math.max(0,(now-intro)/2100))
@@ -250,7 +289,7 @@ function frame(now){
  }
  if(!run||!run.s.ended||events.length||fx!==menu){
   anim=run?run.s.time:now/1000
-  app.render(run?.s,anim,events)
+  if(!run||menu!=='play'||app.pace(now,dt,events.length||fx!==menu))app.render(run?.s,anim,events)
  }
  fx=menu;requestAnimationFrame(frame)
 }
@@ -276,5 +315,3 @@ async function boot(){
  }catch(err){fatal(err)}
 }
 boot()
-
-

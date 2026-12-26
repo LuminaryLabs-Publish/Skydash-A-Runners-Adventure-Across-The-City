@@ -1,5 +1,5 @@
 {
-  "build": "ac0c11907ce1a1fb12e8b5cec1cb84bf685a9c7e5724a34d1be46d9d199d5f58",
+  "build": "8b335e1c4a4df181412e6d64cec7c725c621107fe815dcb812848140759a276c",
   "checks": [
     "Exact browser title and live menu",
     "Start opens the animated rooftop entrance",

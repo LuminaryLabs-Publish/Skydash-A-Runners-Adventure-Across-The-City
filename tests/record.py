@@ -15,7 +15,7 @@ def loop(p,k,full=False,sample=None,tag=None):
  errors=[];p.on('pageerror',lambda e:errors.append(str(e)))
  folder=Path('media')/name
  folder.mkdir(exist_ok=True)
- if not full:p.set_viewport_size({'width':800 if sample else 384,'height':450 if sample else 216});p.evaluate("window.dispatchEvent(new Event('resize'));step(0)")
+ if not full:p.set_viewport_size({'width':800 if sample else 640,'height':450 if sample else 360});p.evaluate("window.dispatchEvent(new Event('resize'));step(0)")
  if k:
   act(p,'locker');act(p,'kit'+str(k))
   if sample:shot(p,'ability-'+str(k))
@@ -34,7 +34,7 @@ def loop(p,k,full=False,sample=None,tag=None):
     for(const k of taps){key('keydown',k);key('keyup',k)}
    }
    let jpg=''
-   if(cap){ctx.drawImage(view,0,0);ctx.drawImage(ink,0,0);jpg=can.toDataURL('image/jpeg',.917).split(',')[1]}
+   if(cap){ctx.drawImage(view,0,0,can.width,can.height);ctx.drawImage(ink,0,0,can.width,can.height);jpg=can.toDataURL('image/jpeg',.917).split(',')[1]}
    return [ink.dataset.safe,ink.dataset.line,ink.dataset.clock,jpg]
  }
 }""")
@@ -68,14 +68,15 @@ def loop(p,k,full=False,sample=None,tag=None):
  saved=p.evaluate("JSON.parse(localStorage.getItem('skydash.v1'))")
  assert saved['kit']==k
  rendered=p.evaluate('view.dataset.drawn.split(",")')
- report={'sha256':digest,'expected':out,'browserResult':result,'checkpoints':pc,'drawn':rendered,'saved':saved,'samples':images,'medianMs':round(statistics.median(times)*1000,2),'browserErrors':errors}
+ report={'sha256':digest,'expected':out,'browserResult':result,'checkpoints':pc,'viewport':p.viewport_size,'touch':p.evaluate("navigator.maxTouchPoints>0"),'drawn':rendered,'saved':saved,'samples':images,'medianMs':round(statistics.median(times)*1000,2),'browserErrors':errors}
  Path('proof/play-'+name+'.json').write_text(json.dumps(report,indent=2))
  print(name,'verified',len(rendered),'assets drawn',saved,flush=True)
  act(p,'title')
  return report
 if __name__=='__main__':
  with sync_playwright() as pw:
-  b=browser(pw);p=openpage(b,width=800,height=450)
+  Path('media').mkdir(exist_ok=True)
+  b=browser(pw);p=openpage(b,width=800,height=450,touch=sys.argv[1]=='verify')
   p.evaluate('step(1340)')
   shot(p,'intro')
   if sys.argv[1]=='full':

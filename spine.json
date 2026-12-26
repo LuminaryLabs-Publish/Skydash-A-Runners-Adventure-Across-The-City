@@ -1,13 +1,14 @@
 {
   "intent": "Skydash: A Runner's Adventure Across The City",
   "goal": "Make a train of rescued people copy every turn, leap and slide. Route them to evacuation arches on a timed 3D rooftop course. Jump across the tail or steer clear. Touch another runner at matching height and break the chain.",
-  "scope": "Five minutes of active play, two minutes of cumulative pause time and 60 rescues. One equipped skill, five abilities, 200 world and character models plus 30 interface models. Orthographic menu and indicators, perspective gameplay, responsive controls and adjustable motion and contrast.",
+  "scope": "Five minutes of active play, two minutes of cumulative pause time and 60 rescues. One equipped skill, five abilities, 200 world and character models plus 30 interface models. Orthographic menu and indicators, perspective gameplay, responsive controls and adjustable motion and contrast. Mobile rendering presets, swipe input, safe touch placement and a deployable Pages artifact.",
   "production": [
     "Build the parkour and follower rules. Replay all five ability routes.",
     "Generate six .nexus families and verify the 200 individual GLBs and editable Blender scene.",
     "Exercise the standalone build in a browser, inspect representative frames and review recovery paths.",
     "Animate the title-to-run transition, persist settings, confirm the byte-identical rebuild and deliver the tested game.",
-    "Generate the three icon families, texture and outline the full roster, then verify the shipped HTML with a clean rebuild, controlled shader probes, browser interaction checks and six complete shifts."
+    "Generate the three icon families, texture and outline the full roster, then verify the shipped HTML with a clean rebuild, controlled shader probes, browser interaction checks and six complete shifts.",
+    "Measure matched frames, optimize the 3D renderer, test phone inputs and run complete shifts. Verify and publish the same standalone HTML through GitHub Pages."
   ],
   "sources": [
     "src/sim.mjs",
@@ -28,7 +29,17 @@
     "UI-Review.md",
     "proof/showcase.json",
     "proof/portable.json",
-    "proof/perf.json"
+    "proof/perf.json",
+    "kit/mobile.py",
+    "src/runner-parts.json",
+    "src/batches.mjs",
+    "src/surfaces.mjs",
+    "src/quality.mjs",
+    "proof/mobile/comparison.json",
+    "proof/mobile/checks.json",
+    "proof/mobile/touch-shift.json",
+    "MOBILE.md",
+    ".github/workflows/deploy.yml"
   ],
   "evidence": [
     {
@@ -155,11 +166,68 @@
       "outcome": "SwiftShader at 800 × 450 averaged 2.62 fps with shadows off and 1.68 fps with shadows on. Automated replay uses a controlled clock. CPU-only rendering was too slow for responsive live play.",
       "next": "Measure real hardware independently. The release notes distinguish these software results from hardware and physical-device testing.",
       "utc": "2026-12-26T13:18:55.696825+00:00"
+    },
+    {
+      "phase": "6",
+      "batch": "Restore and compare",
+      "outcome": "Restored the main branch at beb7020. Preserved the previous standalone digest ac0c1190 to measure the same course and capture matching views. This sandbox has no physical GPU or phone.",
+      "next": "Measure real frames and draw calls before editing gameplay. Check Pages availability.",
+      "utc": "2026-12-26T14:12:01.329138+00:00"
+    },
+    {
+      "phase": "6",
+      "batch": "Mobile baseline",
+      "outcome": "A 32-sample fixed route on the original build measured 4.22 portrait and 4.17 landscape fps. Real 800 × 450 SwiftShader averaged 3.55 fps with shadows off and 2.50 with shadows on. Saved screenshots and wall times under proof/mobile.",
+      "next": "Reduce repeated draw calls while retaining original pivots, full hero meshes and close material maps.",
+      "utc": "2026-12-26T14:16:06.366744+00:00"
+    },
+    {
+      "phase": "6",
+      "batch": "Batch probe",
+      "outcome": "The first batch cut portrait calls from 343 to 148 and triangles from 115,549 to 67,190. The original PBR pass still measured 3.51 fps. Fixed a stale particle reference exposed on the first recruitment.",
+      "next": "Measure reduced fragment work at equal resolution against the original frames.",
+      "utc": "2026-12-26T14:19:20.371584+00:00"
+    },
+    {
+      "phase": "6",
+      "batch": "Compact surfaces",
+      "outcome": "At fixed resolution the second pass measured 4.72 and 5.84 fps on the portrait and landscape probes. Mean wall-run RGB difference in portrait was 1.83 of 255. Full materials retained on the leader. Distance simplified the skyline and subpixel runner detail.",
+      "next": "Check the automatic and fixed graphics tiers, touch targets, resets and phone orientation.",
+      "utc": "2026-12-26T14:21:43.159102+00:00"
+    },
+    {
+      "phase": "6",
+      "batch": "Phone controls and presets",
+      "outcome": "Added single-thumb gestures, simultaneous stick and button input, safe-area margins, a separate caption buffer and four quality presets. Node checks passed for all original rules, material families, preset saves and adaptive recovery. Workflow ddca379 is on main.",
+      "next": "Measure three matched rendering trials, then check complete campaigns and touch input.",
+      "utc": "2026-12-26T14:29:49.237787+00:00"
+    },
+    {
+      "phase": "6",
+      "batch": "Matched benchmarks",
+      "outcome": "Three full-buffer trials per build and orientation retained all HUD checkpoints. With Auto at 800 × 450, the 3D buffer reached 528 × 297. Measured 9.26 drawn frames per second versus 3.55 before, 5.43 versus 2.50 with shadows on. SwiftShader only.",
+      "next": "Check touch insets, full shifts and failure handling. Validate the actual Pages artifact.",
+      "utc": "2026-12-26T14:32:24.490157+00:00"
+    },
+    {
+      "phase": "6",
+      "batch": "Touch, shaders and build integrity",
+      "outcome": "26 phone checks passed, including simulated screen cutouts. Six mobile inputs and rendering paths exercised with the existing HUD. Blender regenerated the same 1,174 colored parts and reopened all 230 portable GLBs with 410 mapped parts. An offline install reproduced the exact game and receipt.",
+      "next": "Finish the six landscape shifts and the separate portrait shift. Confirm the public deployment on the same digest.",
+      "utc": "2026-12-26T14:35:21.457678+00:00"
+    },
+    {
+      "phase": "6",
+      "batch": "Full-game mobile verification",
+      "outcome": "All six landscape shifts, 360 checkpoints and all 200 course models passed. Earned 7,573 XP and 1,261 rescues. All 30 icons, 98 earlier checks, 26 mobile checks and 60 portrait checkpoints on touch commands passed. The portable game and build receipt match. Physical handset performance, battery, heat and human play remain untested.",
+      "next": "Push the exact tree, inspect Actions and verify the public response against the tested SHA-256.",
+      "utc": "2026-12-26T14:38:08.097997+00:00"
     }
   ],
   "priorWork": "The original 200 models and the tested parkour rules carry forward. Model factory IDs are stable across changes to the game title.",
   "build": {
-    "game": "ac0c11907ce1a1fb12e8b5cec1cb84bf685a9c7e5724a34d1be46d9d199d5f58",
+    "game": "8b335e1c4a4df181412e6d64cec7c725c621107fe815dcb812848140759a276c",
+    "runnerParts": "6164b548c3051030ee7776c5d07a10a65ba71f813ba2fa32e608935a02ffea26",
     "engine": "e0f37a55933707bad12a6af4ea7181c4d8ed2522f9f9483e4bda6c860be11353",
     "factories": "176e0ffbafcb448023dc2892e3efe6db1a74377f3ceb4c160d453b51a1e18f55",
     "iconFactory": "84d113d501a133a90ab1740e3f0483fac62fb674d692e2f4077da6026e932d72",

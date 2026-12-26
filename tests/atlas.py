@@ -104,7 +104,7 @@ with sync_playwright() as pw:
  b=browser(pw)
  for k in range(5):
   p=b.new_page(viewport={'width':800,'height':450})
-  p.add_init_script(watch+'\nlocalStorage.setItem("skydash.v1",JSON.stringify('+json.dumps(get('play-4')['saved'])+'))')
+  p.add_init_script(watch+'\nlocalStorage.setItem("skydash.v1",JSON.stringify('+json.dumps(dict(get('play-4')['saved'],detail=3))+'))')
   p.goto(game.resolve().as_uri());p.wait_for_function('document.body.dataset.ready',polling=40);p.evaluate('step(0)')
   act(p,'locker');act(p,'kit'+str(k));act(p,'play')
   p.evaluate(probe,[[n for n in meta if n not in samples]])

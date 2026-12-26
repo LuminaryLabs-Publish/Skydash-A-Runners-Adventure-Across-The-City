@@ -8,12 +8,12 @@ export const skills=[
  ['Shockwave',5000,5,'Knock nearby rails and barriers out of your way.','#ff7648']]
 export const districts=['Breakwater','Jade Heights','Ochre Works','Violet Exchange','Night Market']
 export const engineskin=['blaze','comet','sunny','mint','kiwi','dune','indigo','pop','orbit','fern','chili','salsa','jet','poppy','flash','swift','coral','moss','sam','opal']
-export const freshSave=()=>({xp:0,best:0,kit:0,sound:true,shadows:false,reduced:false,runs:0,wins:0,evacuated:0,record:0,volume:75,spatial:true,menuFx:true,distance:100,contrast:false,scale:100,hud:100,swap:false,buttons:0,particles:true,arrival:true,bindings:{}})
+export const freshSave=()=>({xp:0,best:0,kit:0,sound:true,shadows:false,reduced:false,runs:0,wins:0,evacuated:0,record:0,volume:75,spatial:true,menuFx:true,distance:100,contrast:false,scale:100,detail:0,hud:100,swap:false,buttons:0,particles:true,arrival:true,bindings:{}})
 export function recover(raw){
  const q=freshSave()
  try{const o=JSON.parse(raw)
  for(const k of Object.keys(q))if(typeof o[k]===typeof q[k]&&(typeof q[k]==='boolean'||Number.isSafeInteger(o[k])&&o[k]>=0))q[k]=o[k]
- for(const [k,lo,hi] of [['volume',0,100],['distance',85,125],['hud',85,125],['scale',60,100],['buttons',0,2]])q[k]=Math.min(hi,Math.max(lo,q[k]))
+ for(const [k,lo,hi] of [['volume',0,100],['distance',85,125],['hud',85,125],['scale',60,100],['detail',0,3],['buttons',0,2]])q[k]=Math.min(hi,Math.max(lo,q[k]))
  const used=new Set()
  for(const k of ['up','left','down','right','jump','slide','act']){
   const b=o?.bindings?.[k]
@@ -250,5 +250,3 @@ export function advance(s,seconds,input){
   }
  }
 }
-
-

@@ -26,6 +26,7 @@ const hints={
  sound:['sound','Sound effects','Mute or enable game audio.'],
  menuFx:['sound','Menu sounds','Play a cue when you select an option.'],
  testSound:['resume','Test audio','Preview the rescue sound at your current volume.'],
+ detail:['sun','Graphics','Auto adjusts to sustained frame time. Low targets 30 fps. Medium and High target 60 fps.'],
  scale:['screen','Resolution','Lower the render scale to help slower devices.'],
  distance:['eye','Camera distance','Pull back to see more of your line.'],
  shadows:['sun','Dynamic shadows','Add real-time shadows. This uses more graphics power.'],
@@ -178,6 +179,7 @@ export function makeFloating(models,finish,save){
   paint(performance.now())
  }
  function paint(now){
+  if(!dirty&&!target&&now>lastTime&&now-lastTime<32&&page!=='play'&&strength<.01)return
   const dt=lastTime?Math.max(0,Math.min(.1,(now-lastTime)/1000)):.016
   lastTime=now
   if(!dirty&&(save.reduced||(!target&&strength<.01&&(page==='play'||page==='arrival')&&entries.every(e=>!e.mesh.visible||e.v<.01))))return

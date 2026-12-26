@@ -1,0 +1,24 @@
+{
+  "game": "ac0c11907ce1a1fb12e8b5cec1cb84bf685a9c7e5724a34d1be46d9d199d5f58",
+  "environment": "Chromium / software SwiftShader. Real animation frames. No physical GPU or phone.",
+  "shadow": {
+    "samples": 90,
+    "fps": 2.5,
+    "medianMs": 408.3,
+    "p95Ms": 783.3,
+    "heapAtStartMiB": 21.88,
+    "heapBeforeGCMiB": 11.49,
+    "heapAfterGCMiB": 10.96,
+    "resolution": "800x450"
+  },
+  "lightweight": {
+    "samples": 90,
+    "fps": 3.55,
+    "medianMs": 300.0,
+    "p95Ms": 616.6,
+    "heapAtStartMiB": 18.76,
+    "heapBeforeGCMiB": 12.07,
+    "heapAfterGCMiB": 10.71,
+    "resolution": "800x450"
+  }
+}

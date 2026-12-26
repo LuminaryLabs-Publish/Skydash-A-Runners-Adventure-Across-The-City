@@ -6,9 +6,11 @@ Lead a line of runners across the city. Everyone behind you repeats your turns, 
 
 ## Play
 
+[Open Skydash on GitHub Pages](https://luminarylabs-publish.github.io/Skydash-A-Runners-Adventure-Across-The-City/) · [Mobile test results](MOBILE.md) · [Deployment history](https://github.com/LuminaryLabs-Publish/Skydash-A-Runners-Adventure-Across-The-City/actions/workflows/deploy.yml)
+
 Download the repository ZIP, extract it and open **index.html** in a current browser with WebGL 2 and gzip DecompressionStream support. The HTML contains the entire game, 200 original world and character models, 30 original 3D interface icons, both fonts and the audio effects. You can also download just [index.html](index.html) with GitHub’s Download raw file control.
 
-Use a hardware-accelerated browser. The software WebGL renderer in the test environment ran too slowly for comfortable live play. If the game stutters, turn off shadows and lower Resolution under Settings → Video. See [measured frame times](UI-Review.md#performance-and-recording).
+Start with **Settings → Video → Graphics → Auto**. If your device gets warm, select Low and turn off dynamic shadows. High fixes the resolution and keeps the original runner geometry. Use a hardware-accelerated browser.
 
 For consistent local saves, serve the folder with `python3 -m http.server 8000 --bind 127.0.0.1` and visit http://127.0.0.1:8000/. Each browser and origin has its own records. If local storage is blocked the game keeps the current session in memory.
 
@@ -40,7 +42,7 @@ The skyline menu and floating icons use orthographic cameras. The course uses a 
 | Pause or resume | P or Escape |
 | Skip the entrance | Space, Enter or Skip entrance |
 
-Touch players use the stick and the three action buttons. Under **Settings → Controls**, change the keyboard bindings, show or hide touch controls, or switch hands. Reassigning an occupied key swaps the two actions. The arrow keys and pause controls remain available.
+Steer with the stick and press Jump, Slide or Skill with your other thumb. You can also swipe up on the course to jump or kick, or swipe down to slide. Under **Settings → Controls**, change the keyboard bindings, show or hide touch controls, or switch hands. Reassigning an occupied key swaps the two actions. The arrow keys and pause controls remain available.
 
 ![Wall running above the first rooftop](proof/wall.jpg)
 
@@ -58,7 +60,7 @@ Glowing shoes and gloves indicate readiness. Earn XP by delivering people, chain
 
 ### Settings
 
-- **Video** adjusts the render resolution, camera distance, trails, particles and dynamic shadows. Fullscreen appears in supporting browsers. Dynamic shadows start off to help slower devices.
+- **Video** cycles through Auto, Low, Medium and High and adjusts the render resolution, camera distance, trails, particles and dynamic shadows. Fullscreen appears in supporting browsers. Dynamic shadows start off to help slower devices.
 - **Audio** includes an effects switch, volume, stereo panning, menu sounds and a preview control.
 - **Controls** includes remapping, touch visibility and a left-handed layout.
 - **Access** provides reduced motion, a higher contrast interface, HUD scale and an entrance toggle. Reduced motion skips the arrival, stops icon motion and outline pulses, and limits camera movement. High contrast thickens the outlines.
@@ -72,7 +74,7 @@ An inverted hull draws a dark silhouette behind each model. Hard landings use ve
 
 ![Production materials rendered at three controlled impact strengths](proof/surfaces.jpg)
 
-The [verification report](UI-Review.md) describes the tests, measurements and limits of this release.
+See [mobile performance and testing](MOBILE.md) for the current build and the [earlier art review](UI-Review.md) for the initial interface release.
 
 ## Build and test
 
@@ -89,12 +91,15 @@ The build recovers the individual GLB files into `kit/models` from the compresse
 - `src/main.mjs` owns the menu, settings, entry sequence, inputs, HUD and save lifecycle. `src/options.mjs` contains the settings controls.
 - `src/sim.mjs` registers one simulate system with Nexus Engine. `src/rules.mjs` implements the course, trajectory history, collisions, 60 Hz simulation, rewards and save validation.
 - `src/district.mjs` lays out the rooftop menu, and `src/floating.mjs` aligns the orthographic icons with their accessible controls. `src/finish.mjs` builds the material tiles, welded outline normals and impact shader.
+- `src/quality.mjs` chooses the world resolution and frame pacing. `src/batches.mjs` draws distant runners and repeated parts together. `src/surfaces.mjs` simplifies lighting away from the camera.
 - `src/mesh.mjs` loads the kit’s vertex-color GLBs. `src/scene.mjs` owns the procedural runner poses, camera arc, effects, shadows and district lighting. `src/sound.mjs` contains original Web Audio effects.
 - `kit/Rooftop.nexus` runs six nested producer documents in `kit/factories`. `kit/model.py` constructs geometry and `kit/catalog.py` builds a grouped Blender library. Stable producer IDs identify versions of the model recipes.
 - `kit/Hover.nexus` runs three 10-model producers with `kit/icons.py`. The separate `kit/icons-receipt.json` keeps the existing world model fingerprints intact.
 - `proof/candidate.json` records the exact standalone build digest. `proof/rules.json`, `proof/browser.json` and `proof/menus.json` cover movement and navigation. `proof/ui.json` and `proof/materials.json` list completed checks. `spine.json` records the development and validation sequence.
 
 ### Asset production
+
+Run `blender -b --factory-startup -t 3 --python-exit-code 1 -P kit/mobile.py` after changing the runner factory. This regenerates `src/runner-parts.json` from the same `crew.nexus` recipes and Blender model provider. Commit the regenerated file with the source and rebuilt HTML.
 
 Blender 4.3.2, Python 3, Pillow, DejaVu Sans Bold and a POSIX shell were used for the model batch. The six families contain 30 runners and wearables, 50 buildings, 40 rooftop modules, 30 course obstacles, 35 decorations and 15 moving pieces. The editable scene groups each family into a collection with a named root per asset. The game animates runner pivots in code.
 
@@ -136,13 +141,13 @@ python3 -m pip install playwright pillow numpy
 mkdir -p media
 npm run test:browser
 python3 tests/plates.py
-python3 tests/surfaces.py
 python3 tests/record.py verify
+python3 tests/touch-shift.py
 python3 tests/showcase.py
 npm run test:perf
 ```
 
-`verify` plays six complete shifts on one save. The additional Double Jump shift earns enough XP to reach every unlock without editing the save. `showcase.py` exports a 60-second video of the interface, one complete shift and a restart. The first four seconds on the course run at normal speed. The remaining 296 seconds play at 7.4×, with a selection of the gameplay sound effects timed to the action.
+`verify` plays six complete shifts on one save through keyboard input on a touch-capable landscape viewport. `touch-shift.py` steers with the stick and buttons through a full portrait run and restart using Chromium touch events. The additional Double Jump shift earns enough XP to reach every unlock without editing the save. `showcase.py` exports a 60-second video of the interface, one complete shift and a restart. The first four seconds on the course run at normal speed. The remaining 296 seconds play at 7.4×, with a selection of the gameplay sound effects timed to the action.
 
 To generate the longer recordings and the course contact sheets, use the following optional commands.
 
@@ -155,6 +160,10 @@ python3 tests/movies.py reel full
 ```
 
 The route and recording tests drive keyboard events against a controlled clock. The menu test includes the unskipped entrance. The graphics sampler uses a separate depth-tested model ID pass to locate visible pixels in the original gameplay images. Performance sampling uses real animation frames. The two recordings use stereo effects mixed from the same input timeline and Web Audio source. These are automated checks. Physical devices and human playtesting require separate evaluation.
+
+## Publishing
+
+[The workflow](.github/workflows/deploy.yml) rebuilds the standalone game using the lockfile, runs the simulation, quality and material tests, and compares the result with the checked-in HTML and build receipt. The Pages artifact contains only `index.html`. Select GitHub Actions as the Pages source for a new fork. To deploy manually, choose **Actions → Deploy Skydash → Run workflow** on main.
 
 ## Components and notices
 
