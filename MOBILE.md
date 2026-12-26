@@ -94,4 +94,8 @@ python3 tests/touch-shift.py
 python3 tests/audio.py
 ```
 
-The deployment job uploads only the verified HTML and requests GitHub Pages deployment. See [Actions](https://github.com/LuminaryLabs-Publish/Skydash-A-Runners-Adventure-Across-The-City/actions/workflows/deploy.yml) for the live service status.
+The publish job copies the checked-in HTML after a byte-for-byte rebuild and updates the dedicated `gh-pages` source. The GitHub Pages environment accepts that branch. The workflow requests a native build and checks the public URL against the verified bytes. See [Actions](https://github.com/LuminaryLabs-Publish/Skydash-A-Runners-Adventure-Across-The-City/actions/workflows/deploy.yml) for the live service status.
+
+### Live deployment check
+
+[GitHub Pages published the game](https://github.com/LuminaryLabs-Publish/Skydash-A-Runners-Adventure-Across-The-City/actions/runs/51962611252) from the dedicated branch after the initial direct deployment from main encountered the Pages source policy. The public HTTPS response was 4,290,389 bytes and matched the tested SHA-256. The sandbox browser did not trust the proxy certificate, so the [live check](tests/live.py) used the system HTTPS trust store and passed the verified response to Chromium at the live origin. Touch preview, start, arrival, recruitment, pause and resume passed. [Live response and smoke test](proof/mobile/live.json).

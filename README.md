@@ -163,7 +163,7 @@ The route and recording tests drive keyboard events against a controlled clock. 
 
 ## Publishing
 
-[The workflow](.github/workflows/deploy.yml) rebuilds the standalone game using the lockfile, runs the simulation, quality and material tests, and compares the result with the checked-in HTML and build receipt. The Pages artifact contains only `index.html`. Select GitHub Actions as the Pages source for a new fork. To deploy manually, choose **Actions → Deploy Skydash → Run workflow** on main.
+[The workflow](.github/workflows/deploy.yml) rebuilds the standalone game using the lockfile, runs the simulation, quality and material tests, and compares the result with the checked-in HTML and build receipt. The publish job updates only `index.html` on the dedicated `gh-pages` branch, requests a native Pages build and compares the live response to the checked-in game. For a fork, initialize `gh-pages` with `index.html` and an empty `.nojekyll` file. In Settings → Pages, select **Deploy from a branch → gh-pages → / (root)**. To deploy manually, choose **Actions → Deploy Skydash → Run workflow** on main.
 
 ## Components and notices
 

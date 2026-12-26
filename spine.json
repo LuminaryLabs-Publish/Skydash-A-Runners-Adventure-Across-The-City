@@ -39,7 +39,9 @@
     "proof/mobile/checks.json",
     "proof/mobile/touch-shift.json",
     "MOBILE.md",
-    ".github/workflows/deploy.yml"
+    ".github/workflows/deploy.yml",
+    "proof/mobile/live.json",
+    "tests/live.py"
   ],
   "evidence": [
     {
@@ -222,6 +224,13 @@
       "outcome": "All six landscape shifts, 360 checkpoints and all 200 course models passed. Earned 7,573 XP and 1,261 rescues. All 30 icons, 98 earlier checks, 26 mobile checks and 60 portrait checkpoints on touch commands passed. The portable game and build receipt match. Physical handset performance, battery, heat and human play remain untested.",
       "next": "Push the exact tree, inspect Actions and verify the public response against the tested SHA-256.",
       "utc": "2026-12-26T14:38:08.097997+00:00"
+    },
+    {
+      "phase": "6",
+      "batch": "GitHub Pages",
+      "outcome": "GitHub verified the rebuilt game. The default Pages environment permits gh-pages. The native build published 8405cd9. HTTPS returned 200 with an exact HTML match. Chromium passed preview, entry, recruitment, pause and resume with touch on the fetched page.",
+      "next": "Use the configured publishing branch for future deployments and inspect automatic verification of the public bytes.",
+      "utc": "2026-12-26T14:45:11.873249+00:00"
     }
   ],
   "priorWork": "The original 200 models and the tested parkour rules carry forward. Model factory IDs are stable across changes to the game title.",
@@ -233,5 +242,14 @@
     "iconFactory": "84d113d501a133a90ab1740e3f0483fac62fb674d692e2f4077da6026e932d72",
     "icons": 30,
     "glbs": 230
+  },
+  "publication": {
+    "source": "gh-pages",
+    "workflow": ".github/workflows/deploy.yml",
+    "url": "https://luminarylabs-publish.github.io/Skydash-A-Runners-Adventure-Across-The-City/",
+    "deployedSha256": "8b335e1c4a4df181412e6d64cec7c725c621107fe815dcb812848140759a276c",
+    "gameCommit": "ad634a05b7376171800192dccd78119ad1c74b1f",
+    "pagesCommit": "8405cd9db91a7066d45faac018daa0b4d66b9370",
+    "firstSuccessfulDeployment": 51962611252
   }
 }

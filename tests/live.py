@@ -1,0 +1,46 @@
+"""Verify the published game over HTTPS, then drive the live page as a touch player."""
+from preview import browser,sync_playwright,Path
+import hashlib,time,json,urllib.request
+url='https://luminarylabs-publish.github.io/Skydash-A-Runners-Adventure-Across-The-City/'
+candidate=json.loads(Path('proof/candidate.json').read_text())['game']
+assert hashlib.sha256(Path('index.html').read_bytes()).hexdigest()==candidate
+with sync_playwright() as pw:
+ b=browser(pw);p=b.new_page(viewport={'width':390,'height':844},device_scale_factor=1,is_mobile=True,has_touch=True)
+ errors=[];p.on('pageerror',lambda x:errors.append(str(x)))
+ # The isolated browser may have a different CA store. Fetch the live document
+ # with the system HTTPS client, validate its digest, then serve it to Chromium at
+ # the original origin. Never disable certificate checks or provide a local fallback.
+ target=url+'?verify='+str(time.time_ns())
+ with urllib.request.urlopen(target, timeout=75) as fetched:
+  assert fetched.status==200 and fetched.geturl()==target
+  source=fetched.read()
+  assert hashlib.sha256(source).hexdigest()==candidate
+  content_type=fetched.headers['Content-Type']
+ assert 'text/html' in content_type
+ p.route(target,lambda r:r.fulfill(status=200,body=source,content_type=content_type))
+ response=p.goto(target,wait_until='load',timeout=90000)
+ assert response.status==200,(response.status,p.title())
+ code=response.body()
+ assert hashlib.sha256(code).hexdigest()==candidate
+ p.wait_for_function("document.body.dataset.ready==='true'",timeout=90000);p.evaluate("document.fonts.ready")
+ assert p.title()=="Skydash: A Runner's Adventure Across The City"
+ print('HTTPS, byte match, live title and startup passed',flush=True)
+ p.screenshot(path='proof/mobile/live-menu.jpg',type='jpeg',quality=93)
+ def tap(q):
+  r=p.locator(q).bounding_box()
+  p.touchscreen.tap(r['x']+r['width']/2,r['y']+r['height']/2)
+ tap('.s-play');p.wait_for_selector('#tooltip',state='visible',timeout=20000)
+ tap('.s-play');p.wait_for_selector('#hud',state='visible',timeout=45000)
+ session=p.context.new_cdp_session(p)
+ r=p.locator('#pad').bounding_box()
+ session.send('Input.dispatchTouchEvent',dict(type='touchStart',touchPoints=[dict(x=int(r['x']+r['width']*.5),y=int(r['y']+r['height']*.13),id=3)]))
+ p.wait_for_function("Number(ink.dataset.line)>0",timeout=30000)
+ session.send('Input.dispatchTouchEvent',dict(type='touchEnd',touchPoints=[]))
+ p.screenshot(path='proof/mobile/live-play.jpg',type='jpeg',quality=93)
+ tap('#pause');p.wait_for_selector('.pause',timeout=30000)
+ p.locator('[data-action=resume]').tap(timeout=30000);p.wait_for_selector('#hud',state='visible',timeout=30000)
+ assert not errors,errors
+ result=dict(url=url,transport='System HTTPS client, verified response passed to Chromium at the public origin',status=response.status,sha256=candidate,checks=['HTTPS body byte match','Fresh title load','Touch preview','Start run and wait through arrival','Steer and recruit','Pause and resume'],automated=True,engine=b.version,viewport='390 × 844 touch emulation',errors=errors)
+ Path('proof/mobile/live.json').write_text(json.dumps(result,indent=2))
+ print(result,flush=True)
+ b.close()

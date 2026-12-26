@@ -4,8 +4,14 @@ on:
   push:
     branches: [main]
     paths:
+      - .github/workflows/deploy.yml
       - index.html
       - src/**
+      - kit/factories/**
+      - kit/receipt.json
+      - kit/icons-receipt.json
+      - tests/*.mjs
+      - proof/candidate.json
       - build.mjs
       - package*.json
   workflow_dispatch:
@@ -35,26 +41,52 @@ jobs:
           npm run build
           npm test
           git diff --exit-code -- index.html proof/candidate.json
-          mkdir -p _site
-          cp index.html _site/
-      - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3
-        with:
-          path: _site
 
-  deploy:
+  publish:
     if: github.ref == 'refs/heads/main'
     needs: verify
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
-      contents: read
+      contents: write
       pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5
-      - name: Publish the verified game
-        id: deployment
-        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ github.sha }}
+          path: checked
+          persist-credentials: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: gh-pages
+          path: site
+      - name: Publish the verified HTML to the configured Pages branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(git -C site ls-files)" = "$(printf '.nojekyll\nindex.html')"
+          test -f site/.nojekyll && test ! -L site/index.html
+          test "$(sha256sum checked/index.html | cut -d' ' -f1)" = "$(jq -r .game checked/proof/candidate.json)"
+          cp checked/index.html site/index.html
+          git -C site add index.html
+          if ! git -C site diff --cached --quiet; then
+            git -C site -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m "Publish Skydash ${GITHUB_SHA}"
+            git -C site push origin HEAD:refs/heads/gh-pages
+          fi
+          # Bot pushes do not trigger branch-based Pages builds automatically.
+          # Request the native build, which deploys from gh-pages under its own rules.
+          gh api --method POST "repos/${GITHUB_REPOSITORY}/pages/builds" --silent
+      - name: Confirm the public game matches the verified input
+        run: |
+          set -euo pipefail
+          url='https://luminarylabs-publish.github.io/Skydash-A-Runners-Adventure-Across-The-City/'
+          for try in {1..30}; do
+            if curl --fail --location --silent --show-error --max-time 20 "${url}?build=${GITHUB_SHA}&try=${try}" -o live.html && cmp -s live.html checked/index.html; then
+              echo "[Play Skydash](${url}) · verified ${GITHUB_SHA}" >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+            sleep 8
+          done
+          echo "::error::Pages did not return the verified standalone HTML"
+          exit 1
