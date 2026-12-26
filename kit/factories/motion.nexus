@@ -1,0 +1,131 @@
+{
+  "id": "motion",
+  "kind": "producer",
+  "version": "1",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "make-blender-motion",
+      "use": "blender-motion",
+      "version": "1",
+      "bind": {
+        "state": "input.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "make-blender-motion.state"
+  },
+  "recipes": [
+    {
+      "variant": 0,
+      "tint": "14b8c2",
+      "base": "4a89ad",
+      "style": 0,
+      "id": "shuttle-0"
+    },
+    {
+      "variant": 1,
+      "tint": "7cc879",
+      "base": "488684",
+      "style": 0,
+      "id": "shuttle-1"
+    },
+    {
+      "variant": 2,
+      "tint": "ff923a",
+      "base": "c06947",
+      "style": 0,
+      "id": "shuttle-2"
+    },
+    {
+      "variant": 3,
+      "tint": "9972ff",
+      "base": "7165a2",
+      "style": 0,
+      "id": "shuttle-3"
+    },
+    {
+      "variant": 4,
+      "tint": "f34785",
+      "base": "304375",
+      "style": 0,
+      "id": "shuttle-4"
+    },
+    {
+      "variant": 5,
+      "tint": "14b8c2",
+      "base": "4a89ad",
+      "style": 1,
+      "id": "fracture-0"
+    },
+    {
+      "variant": 6,
+      "tint": "7cc879",
+      "base": "488684",
+      "style": 1,
+      "id": "fracture-1"
+    },
+    {
+      "variant": 7,
+      "tint": "ff923a",
+      "base": "c06947",
+      "style": 1,
+      "id": "fracture-2"
+    },
+    {
+      "variant": 8,
+      "tint": "9972ff",
+      "base": "7165a2",
+      "style": 1,
+      "id": "fracture-3"
+    },
+    {
+      "variant": 9,
+      "tint": "f34785",
+      "base": "304375",
+      "style": 1,
+      "id": "fracture-4"
+    },
+    {
+      "variant": 10,
+      "tint": "14b8c2",
+      "base": "4a89ad",
+      "style": 2,
+      "id": "sweeper-0"
+    },
+    {
+      "variant": 11,
+      "tint": "7cc879",
+      "base": "488684",
+      "style": 2,
+      "id": "sweeper-1"
+    },
+    {
+      "variant": 12,
+      "tint": "ff923a",
+      "base": "c06947",
+      "style": 2,
+      "id": "sweeper-2"
+    },
+    {
+      "variant": 13,
+      "tint": "9972ff",
+      "base": "7165a2",
+      "style": 2,
+      "id": "sweeper-3"
+    },
+    {
+      "variant": 14,
+      "tint": "f34785",
+      "base": "304375",
+      "style": 2,
+      "id": "sweeper-4"
+    }
+  ]
+}

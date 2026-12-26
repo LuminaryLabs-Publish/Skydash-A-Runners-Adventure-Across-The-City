@@ -1,0 +1,64 @@
+{
+  "id": "skyline-relay-v2",
+  "kind": "producer",
+  "version": "1",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "make-crew",
+      "use": "crew",
+      "version": "1",
+      "bind": {
+        "state": "input.state"
+      }
+    },
+    {
+      "id": "make-city",
+      "use": "city",
+      "version": "1",
+      "bind": {
+        "state": "make-crew.state"
+      }
+    },
+    {
+      "id": "make-roofs",
+      "use": "roofs",
+      "version": "1",
+      "bind": {
+        "state": "make-city.state"
+      }
+    },
+    {
+      "id": "make-course",
+      "use": "course",
+      "version": "1",
+      "bind": {
+        "state": "make-roofs.state"
+      }
+    },
+    {
+      "id": "make-props",
+      "use": "props",
+      "version": "1",
+      "bind": {
+        "state": "make-course.state"
+      }
+    },
+    {
+      "id": "make-motion",
+      "use": "motion",
+      "version": "1",
+      "bind": {
+        "state": "make-props.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "make-motion.state"
+  }
+}

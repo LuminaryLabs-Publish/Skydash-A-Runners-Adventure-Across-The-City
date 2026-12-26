@@ -1,0 +1,62 @@
+{
+  "intent": "Skydash: A Runner's Adventure Across The City",
+  "goal": "Make a train of rescued people copy every turn, leap and slide. Route them to evacuation arches on a timed 3D rooftop course. Jump across the tail or steer clear. Touch another runner at matching height and break the chain.",
+  "scope": "Five minutes of active play, a cumulative pause allowance of two minutes and a 60-person evacuation target. Six model families, five unlocks, configurable controls, one active skill and an animated rooftop arrival.",
+  "production": [
+    "Build the parkour and follower rules. Replay all five ability routes.",
+    "Generate six .nexus families and verify the 200 individual GLBs and editable Blender scene.",
+    "Exercise the standalone build in a browser, inspect representative frames and review recovery paths.",
+    "Animate the title-to-run transition, persist settings, confirm the byte-identical rebuild and deliver the tested game."
+  ],
+  "sources": [
+    "src/sim.mjs",
+    "src/rules.mjs",
+    "kit/Engine/pinned-source.json",
+    "kit/Rooftop.nexus",
+    "kit/receipt.json",
+    "proof/candidate.json"
+  ],
+  "evidence": [
+    {
+      "phase": "4",
+      "batch": "Skydash",
+      "outcome": "New game title, animated entry and public source delivery. Preserve the 200 models and parkour rules.",
+      "next": "Test the title flow, options, input and transitions.",
+      "utc": "2026-12-26T12:13:31.732396+00:00"
+    },
+    {
+      "phase": "4",
+      "batch": "Menus and landing",
+      "outcome": "Added a skippable 2.1 s rooftop drop, post-run records, touch and keyboard settings, and a local save migration. Chose lightweight lighting by default after performance measurements. Rechecked rig catalog and all 15 rules groups.",
+      "next": "Recheck five complete routes, menu transitions, layouts, controls, clips and public repository contents.",
+      "utc": "2026-12-26T12:19:31.856203+00:00"
+    },
+    {
+      "phase": "4",
+      "batch": "User interface",
+      "outcome": "30 front-end and 24 browser checks passed for the exact Skydash build. Controlled keys, touch and five viewport sizes cover the menu, animated entry, pause, settings, loss, records and restart.",
+      "next": "Verify the source rebuild and Git tree before pushing.",
+      "utc": "2026-12-26T12:22:33.676389+00:00"
+    },
+    {
+      "phase": "4",
+      "batch": "Reproducible source",
+      "outcome": "The clean build extracted all 200 GLB files from the index and reproduced its SHA-256 digest exactly. The 15 rule groups passed again in a fresh directory.",
+      "next": "Deliver the standalone game, assets and verified source together."
+    },
+    {
+      "phase": "4",
+      "batch": "Five-ability verification",
+      "outcome": "All five loadouts completed in Chromium. The six-shift save earned 7,573 XP and unlocked everything. Renderer coverage reached 200 models. The new settings and browser checks passed on the clean build.",
+      "next": "Retain the input traces and check the delivery tree against local source hashes.",
+      "utc": "2026-12-26T12:26:49.332367+00:00"
+    }
+  ],
+  "priorWork": "The original 200 models and the tested parkour rules carry forward. Model factory IDs are stable across changes to the game title.",
+  "build": {
+    "game": "d74d6735d9bf3d899d961831452bbfd7be5bd7c51176d0d89eae8dd55ffac20e",
+    "engine": "e0f37a55933707bad12a6af4ea7181c4d8ed2522f9f9483e4bda6c860be11353",
+    "factories": "176e0ffbafcb448023dc2892e3efe6db1a74377f3ceb4c160d453b51a1e18f55",
+    "glbs": 200
+  }
+}

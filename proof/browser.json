@@ -1,0 +1,44 @@
+{
+  "build": "d74d6735d9bf3d899d961831452bbfd7be5bd7c51176d0d89eae8dd55ffac20e",
+  "checks": [
+    "Clean load and both fonts",
+    "Move list and instructions",
+    "Four locked abilities on a new save",
+    "Settings restored after reload",
+    "Keyboard wall run and kick with a follower",
+    "Pause freezes active timer",
+    "Pause settings share lease",
+    "Focus loss clears input and lease warns",
+    "Automatic resume",
+    "Pause limit survives another toggle",
+    "Failure at zero",
+    "Clean restart from defeat",
+    "Restart from pause",
+    "Uncleared rail scatters the train",
+    "Train reversal drops unbanked followers",
+    "Return to title",
+    "Portrait stick advances and recruits",
+    "Portrait play with touch controls",
+    "Landscape resize on active run",
+    "No browser exceptions on playable route",
+    "Denied storage uses session only",
+    "Corrupt model pack shows a reload action",
+    "Missing WebGL recovery message",
+    "Context loss offers reload"
+  ],
+  "metrics": {
+    "version": "140.0.7339.0",
+    "graphics": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "initial": {
+      "heapMB": 6.74,
+      "totalMB": 72.61,
+      "nodes": 104
+    },
+    "afterRestarts": {
+      "heapMB": 7.8,
+      "totalMB": 8.61,
+      "nodes": 274
+    }
+  },
+  "browserErrors": []
+}

@@ -1,0 +1,212 @@
+{
+  "hurdle-0": {
+    "triangles": 1188,
+    "meshes": 1,
+    "nodes": [
+      "module"
+    ]
+  },
+  "hurdle-1": {
+    "triangles": 1232,
+    "meshes": 1,
+    "nodes": [
+      "module.001"
+    ]
+  },
+  "hurdle-2": {
+    "triangles": 1276,
+    "meshes": 1,
+    "nodes": [
+      "module.002"
+    ]
+  },
+  "hurdle-3": {
+    "triangles": 1320,
+    "meshes": 1,
+    "nodes": [
+      "module.003"
+    ]
+  },
+  "hurdle-4": {
+    "triangles": 1364,
+    "meshes": 1,
+    "nodes": [
+      "module.004"
+    ]
+  },
+  "slide-0": {
+    "triangles": 1012,
+    "meshes": 1,
+    "nodes": [
+      "module.005"
+    ]
+  },
+  "slide-1": {
+    "triangles": 1056,
+    "meshes": 1,
+    "nodes": [
+      "module.006"
+    ]
+  },
+  "slide-2": {
+    "triangles": 1100,
+    "meshes": 1,
+    "nodes": [
+      "module.007"
+    ]
+  },
+  "slide-3": {
+    "triangles": 1144,
+    "meshes": 1,
+    "nodes": [
+      "module.008"
+    ]
+  },
+  "slide-4": {
+    "triangles": 1188,
+    "meshes": 1,
+    "nodes": [
+      "module.009"
+    ]
+  },
+  "vault-0": {
+    "triangles": 1188,
+    "meshes": 1,
+    "nodes": [
+      "module.010"
+    ]
+  },
+  "vault-1": {
+    "triangles": 1232,
+    "meshes": 1,
+    "nodes": [
+      "module.011"
+    ]
+  },
+  "vault-2": {
+    "triangles": 1276,
+    "meshes": 1,
+    "nodes": [
+      "module.012"
+    ]
+  },
+  "vault-3": {
+    "triangles": 1320,
+    "meshes": 1,
+    "nodes": [
+      "module.013"
+    ]
+  },
+  "vault-4": {
+    "triangles": 1364,
+    "meshes": 1,
+    "nodes": [
+      "module.014"
+    ]
+  },
+  "wall-0": {
+    "triangles": 1012,
+    "meshes": 1,
+    "nodes": [
+      "module.015"
+    ]
+  },
+  "wall-1": {
+    "triangles": 1056,
+    "meshes": 1,
+    "nodes": [
+      "module.016"
+    ]
+  },
+  "wall-2": {
+    "triangles": 1100,
+    "meshes": 1,
+    "nodes": [
+      "module.017"
+    ]
+  },
+  "wall-3": {
+    "triangles": 1144,
+    "meshes": 1,
+    "nodes": [
+      "module.018"
+    ]
+  },
+  "wall-4": {
+    "triangles": 1188,
+    "meshes": 1,
+    "nodes": [
+      "module.019"
+    ]
+  },
+  "gate-0": {
+    "triangles": 1452,
+    "meshes": 1,
+    "nodes": [
+      "module.020"
+    ]
+  },
+  "gate-1": {
+    "triangles": 1540,
+    "meshes": 1,
+    "nodes": [
+      "module.021"
+    ]
+  },
+  "gate-2": {
+    "triangles": 1628,
+    "meshes": 1,
+    "nodes": [
+      "module.022"
+    ]
+  },
+  "gate-3": {
+    "triangles": 1716,
+    "meshes": 1,
+    "nodes": [
+      "module.023"
+    ]
+  },
+  "gate-4": {
+    "triangles": 1804,
+    "meshes": 1,
+    "nodes": [
+      "module.024"
+    ]
+  },
+  "pad-0": {
+    "triangles": 528,
+    "meshes": 1,
+    "nodes": [
+      "module.025"
+    ]
+  },
+  "pad-1": {
+    "triangles": 616,
+    "meshes": 1,
+    "nodes": [
+      "module.026"
+    ]
+  },
+  "pad-2": {
+    "triangles": 704,
+    "meshes": 1,
+    "nodes": [
+      "module.027"
+    ]
+  },
+  "pad-3": {
+    "triangles": 792,
+    "meshes": 1,
+    "nodes": [
+      "module.028"
+    ]
+  },
+  "pad-4": {
+    "triangles": 880,
+    "meshes": 1,
+    "nodes": [
+      "module.029"
+    ]
+  }
+}

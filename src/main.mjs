@@ -1,0 +1,281 @@
+import {makeRun} from './sim.mjs'
+import {recover,settle,neutral,TARGET,LIMIT,skills,pause,zone,districts} from './rules.mjs'
+import {sfx} from './sound.mjs'
+import {makeScene} from './scene.mjs'
+import {makeOptions,resetOptions,keymap,keyName} from './options.mjs'
+const $=id=>document.getElementById(id),view=$('view'),layer=$('overlay'),ink=$('ink'),ctx=ink.getContext('2d')
+const badge=$('arrive'),key='skydash.v1'
+let app=null,run=null,last=0,menu='boot',audio=null,fx=null,pointer=null,stash=true,anim=0,save=recover('{}'),tab=0,listen='',intro=-1,impact=false,confirm='',fatalState=false
+let raw=null
+try{raw=localStorage.getItem(key)||localStorage.getItem('relay.v2');if(raw)save=recover(raw)}catch{stash=false}
+if(!raw&&matchMedia('(prefers-reduced-motion: reduce)').matches)save.reduced=true
+function store(){try{localStorage.setItem(key,JSON.stringify(save))}catch{stash=false}}
+function wake(){if(save.sound)try{audio??=new AudioContext();audio.resume().catch(()=>{})}catch{}}
+function cue(k,pan=0){if(audio&&save.sound&&save.volume)sfx(audio,{k,pan,stage:0},audio.currentTime,save.volume/100,save.spatial)}
+function apply(){
+ const b=document.body
+ b.classList.toggle('reduce',save.reduced);b.classList.toggle('contrast',save.contrast)
+ b.dataset.touch=save.buttons;b.classList.toggle('swap',save.swap)
+ app.prefs(save.shadows,save.reduced,save);fx=null
+}
+function cut(){if(!save.reduced)$('cut').animate([{transform:'translateX(-120%) skewX(-24deg)'},{transform:'translateX(800%) skewX(-24deg)'}],{duration:410,easing:'ease-in-out'})}
+const fmt=t=>[Math.floor(Math.ceil(t/60)/60),Math.ceil(t/60)%60].map(a=>String(a).padStart(2,'0')).join(':')
+function button(action,label,cls=''){return '<button class="'+cls+'" data-action="'+action+'">'+label+'</button>'}
+function clear(){if(run)Object.assign(run.input,neutral());pointer=null;$('pad').firstChild.style.transform=''}
+function stat(v,t){return '<div><strong>'+v.toLocaleString('en-US')+'</strong>'+t+'</div>'}
+function show(page,focus=''){
+ const same=page===menu,prev=same?layer.querySelector('section')?.scrollTop||0:0
+ menu=page
+ const s=run?.s,ready=skills[save.kit],bind=keymap(save)
+ let body='',mark='',actions='',foot=''
+ layer.className='layer'+(page==='title'?' home':' modal')+(same?' same':'')
+ layer.hidden=['play','arrival'].includes(page)
+ $('hud').hidden=page!=='play';ink.hidden=!['play','pause','pausedSettings','confirm'].includes(page)
+ badge.hidden=page!=='arrival'
+ if(layer.hidden){listen='';return}
+ clear()
+ if(page==='title'){
+  mark='Rooftop rescue'
+  const next=skills.find(x=>x[1]>save.xp)
+  body='<h1 aria-label="Skydash">SKY<span>DASH</span></h1><div class="subtitle">A Runner&#39;s Adventure Across The City</div><p>Lead <b>60 runners</b> to safety in five minutes. Jump the gaps, run the walls and stay clear of your own line.</p>'
+  actions=button('play','Start run <i>»</i>','go')+button('locker','Abilities','secondary')+button('guide','How to play','secondary')
+  foot='<div class="profile"><b style="color:'+ready[4]+'">'+ready[0]+'</b><span>'+save.xp.toLocaleString('en-US')+' XP</span><span>Best '+save.best.toLocaleString('en-US')+'</span></div><div class="rail"><i style="width:'+(next?Math.min(100,save.xp/next[1]*100):100)+'%"></i></div><div class="utilities">'+button('records','Records','utility')+button('settings','<svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M2 6h6m4 0h10M2 12h12m4 0h4M2 18h3m4 0h13M8 3v6m8 0v6m-9 0v6" fill="none" stroke="currentColor" stroke-width="2.3"/></svg> Settings','utility')+'</div>'+(!stash?'<div class="warn">Session only · Storage unavailable</div>':'')
+ }else if(page==='records'){
+  mark='Runner profile'
+  body='<h2>City <span>records</span></h2><div class="stats">'+stat(save.best,'BEST SCORE')+stat(save.runs,'SHIFTS')+stat(save.xp,'XP')+'</div><div class="stats">'+stat(save.wins,'WINS')+stat(save.evacuated,'RESCUED')+stat(save.record,'BEST LINE')+'</div><p>Visit five districts in each shift. The final minute doubles delivery points.</p>'
+  actions=button('title','Back')+button('locker','Abilities')+button('play','Start run','go')
+ }else if(page==='locker'){
+  mark='Loadout　 /　 '+save.xp+' XP'
+  body='<h2>Choose <span>one</span></h2>'+skills.map(([name,cost,cd,tip,c],i)=>'<button style="--c:'+c+'" class="wide '+(save.kit===i?'selected':'')+'" data-action="kit'+i+'" '+(save.xp<cost?'disabled':'')+'>'+name+'<span class="cost">'+(save.xp<cost?cost+' XP':save.kit===i?'Equipped':'Equip')+'</span></button>').join('')+'<div class="small"><em>'+ready[0]+'　 /　 '+keyName(bind.act)+'　 /　 '+ready[2]+'s</em><br>'+ready[3]+'<br>Earn XP from rescues, near misses and combos. Finish the shift to keep it.</div>'
+  actions=button('play','Start run','go')+button('title','Back')
+ }else if(page==='guide'){
+  mark='How to play'
+  body='<h2>Lead the <span>line</span></h2><div class="guide"><p><b>Move with '+[bind.up,bind.left,bind.down,bind.right].map(keyName).join(' / ')+' or arrows.</b> Run into gold + signs to recruit. Jump across your own line to avoid a crash.</p><p><b>'+keyName(bind.jump)+'</b> jumps red rails and gaps. Jump beside a teal wall to run along it, then jump again to kick off. Sprint to vault blue crates. <b>'+keyName(bind.slide)+'</b> slides under violet bars.</p><p><b>'+keyName(bind.act)+'</b> uses your ability. Glowing hands and shoes mean ready. On touchscreens use the stick and buttons.</p><p>Deliver your line through green gates or take side exits. Cracked panels drop. <b>P</b> pauses.</p></div>'
+  actions=button('play','Start run','go')+button('title','Back')
+ }else if(page==='pause'){
+  mark='Paused　 /　 '+districts[zone(s)]
+  body='<h2>'+fmt(LIMIT-s.active)+' <span>left</span></h2><p>Pause time left　<em id="lease"></em><br>Play resumes automatically at zero.</p><p>'+s.safe+' rescued　·　'+s.chain.length+' in line　·　'+s.xp+' XP</p><p><em>'+ready[0]+'</em>　'+ready[3]+'</p>'
+  actions=button('resume','Resume','go')+button('settings','Settings')+button('play','Restart')+button('title','Main menu')
+ }else if(page==='confirm'){
+  mark='Paused　 /　 <span id="lease"></span>'
+  body='<h2>'+(confirm==='title'?'Leave':'Restart')+' <span>run?</span></h2><p>You will lose '+s.xp+' XP and the progress from this shift. Your earlier records stay safe.</p>'
+  actions=button('cancel','Keep playing','go')+button('accept',confirm==='title'?'Leave run':'Restart')
+ }else if(page==='settings'||page==='pausedSettings'){
+  mark=page==='settings'?'Preferences':'Paused　<span id="lease"></span> until play resumes'
+  body=makeOptions(save,tab,listen)
+  actions=button('back','Done','go')+button('reset','Restore defaults')
+ }else{
+  mark='Shift complete　 /　 '+skills[s.kit][0]
+  body='<h2>'+(page==='win'?'City <span>safe</span>':'Rescue <span>shortfall</span>')+'</h2><p>'+s.safe+' of '+TARGET+' rescued　·　'+s.crashes+' crash'+(s.crashes===1?'':'es')+'</p><div class="stats">'+stat(s.score,'POINTS')+stat(s.best,'BEST LINE')+stat(s.peak,'COMBO')+'</div><p><em>+'+s.xp+' XP</em>　/　'+save.xp+' total</p>'
+  const gained=skills.filter(([n,c])=>c>save.xp-s.xp&&c<=save.xp),next=skills.find(([n,c])=>c>save.xp)
+  body+='<div class="small">'+(gained.length?'Unlocked '+gained.map(x=>x[0]).join(' • '):next?next[1]-save.xp+' XP to '+next[0]:'Every ability unlocked')+'</div>'
+  actions=button('play','Restart','go')+button('locker','Abilities')+button('title','Main menu')
+ }
+ layer.innerHTML='<section class="'+page+'" aria-label="'+page+'"><div class="flag">'+mark+'</div>'+body+'<div class="actions">'+actions+'</div>'+foot+'</section>'
+ lease()
+ if(focus)layer.querySelector('[data-action="'+focus+'"]')?.focus({preventScroll:true})
+ layer.firstChild.scrollTop=prev
+}
+function lease(){
+ if(!$('lease'))return
+ const n=run.s.lease
+ $('lease').textContent=(n<=600?'Resuming　':'')+fmt(n)
+ $('lease').style.color=n<=600?'#ff9567':'#caff45'
+}
+function enter(){
+ intro=-1;last=performance.now()
+ show('play');hud(run.s)
+}
+function begin(){
+ wake();clear();cut();run=makeRun(save.kit);impact=false
+ if(!save.reduced&&save.arrival){show('arrival');intro=performance.now();badge.querySelector('b').textContent='Ready';app.render(run.s,0,[],0)}
+ else enter()
+}
+function act(a){
+ if(!app||fatalState)return
+ if(menu==='arrival'){if(a==='skip'){enter();app.render(run.s,0)}return}
+ if(a==='play'||a==='title'){
+  if(menu==='pause'&&run.s.active>0){confirm=a;show('confirm');return}
+ }
+ if(a==='accept'&&menu==='confirm'){a=confirm;confirm=''}
+ if(a==='cancel'&&menu==='confirm'){confirm='';a='resume'}
+ if(a==='play'){begin();return}
+ if(a==='pause'||a==='resume'){
+  if(!run||run.s.ended)return
+  if(!run.s.lease){run.s.notice='Pause used up';run.s.ttl=66;return}
+  pause(run.s);show(run.s.mode);return
+ }
+ if(a==='locker'||a==='title'||a==='records'||a==='guide'){run=null;show(a);return}
+ if(a.startsWith('kit')&&menu==='locker'){
+  const n=+a.slice(3);if(skills[n]&&save.xp>=skills[n][1]){save.kit=n;store();show('locker',a)}return
+ }
+ if(a==='settings'){tab=0;listen='';show(run?'pausedSettings':'settings');return}
+ if(a==='back'){listen='';show(run?'pause':'title');return}
+ if(!['settings','pausedSettings'].includes(menu))return
+ listen=''
+ if(/^tab[0-3]$/.test(a))tab=+a[3]
+ else if(a.startsWith('bind-'))listen=a.slice(5)
+ else if(a==='fullscreen'){
+  const change=document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()
+  change.catch(()=>{if(menu.endsWith('ettings'))layer.querySelector('.options p').textContent='Fullscreen is unavailable in this window.'});return
+ }
+ else if(a==='testSound'){wake();cue('bank',.8);$('audioState').textContent=save.sound&&save.volume?'Rescue sound played.':'Turn on sound and raise the volume to preview.';return}
+ else if(a==='reset')resetOptions(save)
+ else if(a==='keyReset')save.bindings={}
+ else if(a==='buttons')save.buttons=(save.buttons+1)%3
+ else if(['sound','spatial','shadows','reduced','swap','contrast','particles','arrival','menuFx'].includes(a))save[a]=!save[a]
+ else return
+ if(!a.startsWith('tab')&&!a.startsWith('bind-')){store();apply();if(a==='sound')wake()}
+ show(menu,a)
+}
+document.addEventListener('fullscreenchange',()=>{if(menu.endsWith('ettings'))show(menu,'fullscreen')})
+document.addEventListener('input',e=>{
+ const k=e.target.dataset.value
+ if(k&&['volume','scale','distance','hud'].includes(k)){
+  save[k]=+e.target.value;e.target.nextElementSibling.value=save[k]+'%'
+  if(k!=='volume')apply()
+  store()
+ }
+})
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-action]');if(!b)return
+ const a=b.dataset.action
+ if(save.sound&&save.menuFx&&a!=='testSound'&&a!=='sound'){wake();cue('select')}
+ act(a)
+})
+function which(code){
+ const fixed={ArrowUp:'up',ArrowLeft:'left',ArrowDown:'down',ArrowRight:'right',ShiftRight:'slide'}
+ if(fixed[code])return fixed[code]
+ const map=keymap(save)
+ return Object.keys(map).find(k=>map[k]===code)??(code==='ShiftLeft'?'slide':null)
+}
+addEventListener('keydown',e=>{
+ if(e.repeat)return
+ if(listen&&menu.endsWith('ettings')){
+  e.preventDefault()
+  if(e.code==='Escape'){listen='';show(menu);return}
+  if(!/^(Key[A-OQ-Z]|Digit[0-9]|Space|ShiftLeft)$/.test(e.code)){
+   $('listen').textContent='Reserved key. Try a letter, digit, Space or left Shift.';return
+  }
+  let bindings=keymap(save)
+  const old=Object.keys(bindings).find(k=>bindings[k]===e.code)
+  if(old)bindings[old]=bindings[listen]
+  bindings[listen]=e.code;save.bindings=bindings;store()
+  const changed=listen;listen='';show(menu,'bind-'+changed);return
+ }
+ if(menu==='arrival'){
+  if(e.code==='Escape'||e.code==='KeyP'){enter();act('pause');e.preventDefault();return}
+  if(['Enter','Space'].includes(e.code)){e.preventDefault();enter();return}
+ }
+ if(e.code==='Escape'||e.code==='KeyP'){
+  if(menu==='play')act('pause')
+  else if(menu==='pause')act('resume')
+  else if(menu==='confirm')show('pause')
+  else if(['settings','pausedSettings','guide','locker','records'].includes(menu))act('back')
+  return
+ }
+ if(e.code==='Enter'&&['title','win','loss'].includes(menu)&&document.activeElement.tagName!=='BUTTON'){e.preventDefault();act('play');return}
+ const k=which(e.code)
+ if(menu==='arrival'&&k&&['up','down','left','right'].includes(k)){run.input[k]=1;e.preventDefault();return}
+ if(menu!=='play')return
+ if(k){e.preventDefault();run.input[k]=1}
+})
+addEventListener('keyup',e=>{const k=which(e.code);if(run&&k&&!['jump','slide','act'].includes(k))run.input[k]=0})
+const pad=$('pad')
+function drag(e){
+ if(pointer!==e.pointerId||menu!=='play')return
+ const r=pad.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5,m=Math.max(Math.hypot(x,y),.3)
+ pad.firstChild.style.transform='translate('+x/m*75+'%,'+y/m*75+'%)'
+ Object.assign(run.input,{left:+(x/m<-.425),right:+(x/m>.425),up:+(y/m<-.425),down:+(y/m>.425)})
+}
+pad.onpointerdown=e=>{pointer=e.pointerId;pad.setPointerCapture(pointer);drag(e)}
+pad.onpointermove=drag
+pad.onlostpointercapture=e=>{if(e.pointerId===pointer)clear()}
+document.querySelectorAll('[data-control]').forEach(b=>b.onpointerdown=e=>{e.preventDefault();if(menu==='play')run.input[b.dataset.control]=true})
+function suspend(){clear();if(menu==='arrival')enter();if(menu==='play')act('pause')}
+addEventListener('blur',suspend);document.addEventListener('visibilitychange',()=>{if(document.hidden)suspend()})
+
+function hud(s){
+ const w=view.width,h=view.height
+ if(ink.width!==w||ink.height!==h){ink.width=w;ink.height=h}
+ ctx.clearRect(0,0,w,h)
+ const k=w/view.clientWidth,W=w/k,H=h/k,y=W<580?11:17,u=Math.min((W-108)/208,(W<580?.84:1)*save.hud/100)
+ ctx.save();ctx.scale(k,k);ctx.textAlign='center';ctx.textBaseline='middle'
+ function plate(x,y,w,h,c){ctx.fillStyle=c;ctx.beginPath();ctx.roundRect(x,y,w,h,12);ctx.fill()}
+ function draw(t,x,y,n,c,font='Relay'){ctx.font=n+'px '+font;ctx.fillStyle=c;ctx.fillText(t,x,y)}
+ const c=save.contrast?'#020716':zone(s)===4?'#ad3325ed':'#0a1732ed'
+ const a=W*.5-104*u
+ plate(a,y,208*u,42*u,c)
+ draw(fmt(LIMIT-s.active),a+46*u,y+21*u,27*u,'#ffffff')
+ draw('✚',a+99*u,y+21*u,15*u,'#caff41','DM')
+ draw(s.safe+' / 60',a+151*u,y+21*u,24*u,'#caff41')
+ plate(W-53,y,39,39,'#0a1732cc')
+ for(let j=0;j<2;j++){ctx.fillStyle='white';ctx.fillRect(W-39+8*j,y+12,4,15)}
+ if(s.ttl){
+  const text=s.notice.toUpperCase(),sz=W<540?18:23
+  ctx.font=sz+'px Relay';const width=ctx.measureText(text).width+37
+  plate((W-width)/2,y+54,width,35,s.restart?'#d73f29ed':'#142440eb')
+  draw(text,W/2,y+71,sz,'#ffffff')
+ }
+ if(s.slow||s.charge){
+  const fade=ctx.createRadialGradient(W/2,H/2,H*.26,W/2,H/2,Math.max(H,W)*.58)
+  fade.addColorStop(0,'#00000000');fade.addColorStop(1,skills[s.kit][4]+'71')
+  ctx.fillStyle=fade;ctx.fillRect(0,0,W,H)
+ }
+ ink.dataset.clock=fmt(LIMIT-s.active);ink.dataset.safe=s.safe;ink.dataset.line=s.chain.length;ink.dataset.xp=s.xp;ink.dataset.mode=s.mode
+ ink.setAttribute('aria-label',fmt(LIMIT-s.active)+' • '+s.safe+' rescued')
+ $('touch').querySelector('[data-control=act]').style.borderColor=s.cd?'#fff4':skills[s.kit][4]
+ ctx.restore();lease()
+}
+function frame(now){
+ if(fatalState)return
+ if(menu==='arrival'){
+  const t=Math.min(1,Math.max(0,(now-intro)/2100))
+  if(!impact&&t>=.52){impact=true;cue('drop')}
+  badge.querySelector('b').textContent=t<.57?'Ready':'Go!'
+  app.render(run.s,0,[],t)
+  if(t>=1){enter();last=now}
+  requestAnimationFrame(frame);return
+ }
+ const dt=Math.max(0,(now-last)/1000);last=Math.max(now,last)
+ let events=[]
+ if(run){
+  const {s}=run
+  if(!s.ended){
+   run.frame(dt);events=s.events.splice(0)
+   if(audio&&save.sound&&save.volume)for(const e of events)sfx(audio,e,audio.currentTime,save.volume/100,save.spatial)
+   if(s.ended){if(settle(s,save))store();show(s.mode)}
+   else if(s.mode==='play'&&menu!=='play')show('play')
+   hud(s)
+  }
+  if(s.mode==='pause'&&fx===menu){requestAnimationFrame(frame);return}
+ }
+ if(!run||!run.s.ended||events.length||fx!==menu){
+  anim=run?run.s.time:now/1000
+  app.render(run?.s,anim,events)
+ }
+ fx=menu;requestAnimationFrame(frame)
+}
+function fatal(err){
+ fatalState=true;badge.hidden=true;document.body.dataset.ready="error"
+ console.error(err)
+ layer.hidden=false;layer.className='layer modal';$('hud').hidden=true
+ layer.innerHTML='<section><h2>Course unavailable</h2><p>Open the complete HTML in a browser with WebGL 2 enabled. If graphics were interrupted, reload to reconnect.</p><div id="error"></div><button class="wide" onclick="location.reload()">Reload</button></section>'
+ $('error').textContent=String(err)
+}
+async function boot(){
+ try{
+  const assets=$('assets')
+  if(!assets||assets.textContent.length<10000)throw Error('Incomplete model pack')
+  const archive=Uint8Array.from(atob(assets.textContent),x=>x.charCodeAt(0))
+  const unpacked=new Blob([archive]).stream().pipeThrough(new DecompressionStream('gzip'))
+  assets.textContent=await new Response(unpacked).text()
+  await document.fonts.ready
+  app=makeScene(view);apply()
+  view.addEventListener('webglcontextlost',e=>{e.preventDefault();suspend();fatal('Graphics context lost')})
+  app.render(null,0)
+  show('title');document.body.dataset.ready='true';requestAnimationFrame(frame)
+ }catch(err){fatal(err)}
+}
+boot()
+

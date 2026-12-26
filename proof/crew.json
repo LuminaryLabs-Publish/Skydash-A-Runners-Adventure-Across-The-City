@@ -1,0 +1,392 @@
+{
+  "blaze": {
+    "triangles": 2904,
+    "meshes": 10,
+    "nodes": [
+      "ArmL",
+      "ArmR",
+      "body",
+      "ElbowL",
+      "ElbowR",
+      "Head",
+      "KneeL",
+      "KneeR",
+      "LegL",
+      "LegR"
+    ]
+  },
+  "comet": {
+    "triangles": 2552,
+    "meshes": 10,
+    "nodes": [
+      "ArmL.001",
+      "ArmR.001",
+      "body.001",
+      "ElbowL.001",
+      "ElbowR.001",
+      "Head.001",
+      "KneeL.001",
+      "KneeR.001",
+      "LegL.001",
+      "LegR.001"
+    ]
+  },
+  "sunny": {
+    "triangles": 2420,
+    "meshes": 10,
+    "nodes": [
+      "ArmL.002",
+      "ArmR.002",
+      "body.002",
+      "ElbowL.002",
+      "ElbowR.002",
+      "Head.002",
+      "KneeL.002",
+      "KneeR.002",
+      "LegL.002",
+      "LegR.002"
+    ]
+  },
+  "mint": {
+    "triangles": 2552,
+    "meshes": 10,
+    "nodes": [
+      "ArmL.003",
+      "ArmR.003",
+      "body.003",
+      "ElbowL.003",
+      "ElbowR.003",
+      "Head.003",
+      "KneeL.003",
+      "KneeR.003",
+      "LegL.003",
+      "LegR.003"
+    ]
+  },
+  "kiwi": {
+    "triangles": 2640,
+    "meshes": 10,
+    "nodes": [
+      "ArmL.004",
+      "ArmR.004",
+      "body.004",
+      "ElbowL.004",
+      "ElbowR.004",
+      "Head.004",
+      "KneeL.004",
+      "KneeR.004",
+      "LegL.004",
+      "LegR.004"
+    ]
+  },
+  "dune": {
+    "triangles": 2728,
+    "meshes": 10,
+    "nodes": [
+      "ArmL.005",
+      "ArmR.005",
+      "body.005",
+      "ElbowL.005",
+      "ElbowR.005",
+      "Head.005",
+      "KneeL.005",
+      "KneeR.005",
+      "LegL.005",
+      "LegR.005"
+    ]
+  },
+  "indigo": {
+    "triangles": 2420,
+    "meshes": 10,
+    "nodes": [
+      "ArmL.006",
+      "ArmR.006",
+      "body.006",
+      "ElbowL.006",
+      "ElbowR.006",
+      "Head.006",
+      "KneeL.006",
+      "KneeR.006",
+      "LegL.006",
+      "LegR.006"
+    ]
+  },
+  "pop": {
+    "triangles": 2596,
+    "meshes": 10,
+    "nodes": [
+      "ArmL.007",
+      "ArmR.007",
+      "body.007",
+      "ElbowL.007",
+      "ElbowR.007",
+      "Head.007",
+      "KneeL.007",
+      "KneeR.007",
+      "LegL.007",
+      "LegR.007"
+    ]
+  },
+  "orbit": {
+    "triangles": 2596,
+    "meshes": 10,
+    "nodes": [
+      "ArmL.008",
+      "ArmR.008",
+      "body.008",
+      "ElbowL.008",
+      "ElbowR.008",
+      "Head.008",
+      "KneeL.008",
+      "KneeR.008",
+      "LegL.008",
+      "LegR.008"
+    ]
+  },
+  "fern": {
+    "triangles": 2508,
+    "meshes": 10,
+    "nodes": [
+      "ArmL.009",
+      "ArmR.009",
+      "body.009",
+      "ElbowL.009",
+      "ElbowR.009",
+      "Head.009",
+      "KneeL.009",
+      "KneeR.009",
+      "LegL.009",
+      "LegR.009"
+    ]
+  },
+  "chili": {
+    "triangles": 2464,
+    "meshes": 10,
+    "nodes": [
+      "ArmL.010",
+      "ArmR.010",
+      "body.010",
+      "ElbowL.010",
+      "ElbowR.010",
+      "Head.010",
+      "KneeL.010",
+      "KneeR.010",
+      "LegL.010",
+      "LegR.010"
+    ]
+  },
+  "salsa": {
+    "triangles": 2772,
+    "meshes": 10,
+    "nodes": [
+      "ArmL.011",
+      "ArmR.011",
+      "body.011",
+      "ElbowL.011",
+      "ElbowR.011",
+      "Head.011",
+      "KneeL.011",
+      "KneeR.011",
+      "LegL.011",
+      "LegR.011"
+    ]
+  },
+  "jet": {
+    "triangles": 2596,
+    "meshes": 10,
+    "nodes": [
+      "ArmL.012",
+      "ArmR.012",
+      "body.012",
+      "ElbowL.012",
+      "ElbowR.012",
+      "Head.012",
+      "KneeL.012",
+      "KneeR.012",
+      "LegL.012",
+      "LegR.012"
+    ]
+  },
+  "poppy": {
+    "triangles": 2552,
+    "meshes": 10,
+    "nodes": [
+      "ArmL.013",
+      "ArmR.013",
+      "body.013",
+      "ElbowL.013",
+      "ElbowR.013",
+      "Head.013",
+      "KneeL.013",
+      "KneeR.013",
+      "LegL.013",
+      "LegR.013"
+    ]
+  },
+  "flash": {
+    "triangles": 2420,
+    "meshes": 10,
+    "nodes": [
+      "ArmL.014",
+      "ArmR.014",
+      "body.014",
+      "ElbowL.014",
+      "ElbowR.014",
+      "Head.014",
+      "KneeL.014",
+      "KneeR.014",
+      "LegL.014",
+      "LegR.014"
+    ]
+  },
+  "swift": {
+    "triangles": 2552,
+    "meshes": 10,
+    "nodes": [
+      "ArmL.015",
+      "ArmR.015",
+      "body.015",
+      "ElbowL.015",
+      "ElbowR.015",
+      "Head.015",
+      "KneeL.015",
+      "KneeR.015",
+      "LegL.015",
+      "LegR.015"
+    ]
+  },
+  "coral": {
+    "triangles": 2640,
+    "meshes": 10,
+    "nodes": [
+      "ArmL.016",
+      "ArmR.016",
+      "body.016",
+      "ElbowL.016",
+      "ElbowR.016",
+      "Head.016",
+      "KneeL.016",
+      "KneeR.016",
+      "LegL.016",
+      "LegR.016"
+    ]
+  },
+  "moss": {
+    "triangles": 2728,
+    "meshes": 10,
+    "nodes": [
+      "ArmL.017",
+      "ArmR.017",
+      "body.017",
+      "ElbowL.017",
+      "ElbowR.017",
+      "Head.017",
+      "KneeL.017",
+      "KneeR.017",
+      "LegL.017",
+      "LegR.017"
+    ]
+  },
+  "sam": {
+    "triangles": 2420,
+    "meshes": 10,
+    "nodes": [
+      "ArmL.018",
+      "ArmR.018",
+      "body.018",
+      "ElbowL.018",
+      "ElbowR.018",
+      "Head.018",
+      "KneeL.018",
+      "KneeR.018",
+      "LegL.018",
+      "LegR.018"
+    ]
+  },
+  "opal": {
+    "triangles": 2596,
+    "meshes": 10,
+    "nodes": [
+      "ArmL.019",
+      "ArmR.019",
+      "body.019",
+      "ElbowL.019",
+      "ElbowR.019",
+      "Head.019",
+      "KneeL.019",
+      "KneeR.019",
+      "LegL.019",
+      "LegR.019"
+    ]
+  },
+  "glove-0": {
+    "triangles": 308,
+    "meshes": 1,
+    "nodes": [
+      "gear"
+    ]
+  },
+  "glove-1": {
+    "triangles": 352,
+    "meshes": 1,
+    "nodes": [
+      "gear.001"
+    ]
+  },
+  "glove-2": {
+    "triangles": 396,
+    "meshes": 1,
+    "nodes": [
+      "gear.002"
+    ]
+  },
+  "glove-3": {
+    "triangles": 440,
+    "meshes": 1,
+    "nodes": [
+      "gear.003"
+    ]
+  },
+  "glove-4": {
+    "triangles": 484,
+    "meshes": 1,
+    "nodes": [
+      "gear.004"
+    ]
+  },
+  "battery-0": {
+    "triangles": 220,
+    "meshes": 1,
+    "nodes": [
+      "gear.005"
+    ]
+  },
+  "battery-1": {
+    "triangles": 352,
+    "meshes": 1,
+    "nodes": [
+      "gear.006"
+    ]
+  },
+  "battery-2": {
+    "triangles": 308,
+    "meshes": 1,
+    "nodes": [
+      "gear.007"
+    ]
+  },
+  "battery-3": {
+    "triangles": 440,
+    "meshes": 1,
+    "nodes": [
+      "gear.008"
+    ]
+  },
+  "battery-4": {
+    "triangles": 396,
+    "meshes": 1,
+    "nodes": [
+      "gear.009"
+    ]
+  }
+}

@@ -1,0 +1,57 @@
+"""Optional Blender model library generated from exported GLBs, never a source of hidden geometry."""
+import bpy,sys,json,hashlib,os,math
+from pathlib import Path
+from mathutils import Vector
+os.chdir(Path(__file__).parent)
+if '--check' in sys.argv:
+ ref=json.load(open('../proof/catalog.json'))
+ for name,stat in ref.items():
+  root=bpy.data.objects.get('Asset • '+name)
+  assert root and root.get('model')==name
+  assert len(root.children)==stat['meshes']
+  assert hashlib.sha256(Path('models/'+name+'.glb').read_bytes()).hexdigest()==root.get('SHA256')
+ print('Catalog reopened',len(ref))
+else:
+ bpy.ops.wm.read_factory_settings(use_empty=True)
+ sc=bpy.context.scene
+ rec=json.load(open('receipt.json'))['outputs']['state']
+ records={}
+ for fam,block in rec.items():
+  coll=bpy.data.collections.new('Kit • '+fam);sc.collection.children.link(coll)
+  info=json.load(open('../proof/'+fam+'.json'))
+  assert set(info.keys())==set(block['files'].keys())
+  for i,(name,h) in enumerate(block['files'].items()):
+   path=Path('models/'+name+'.glb')
+   assert hashlib.sha256(path.read_bytes()).hexdigest()==h
+   assert name not in records
+   root=bpy.data.objects.new('Asset • '+name,None);coll.objects.link(root)
+   root['model']=name;root['SHA256']=h;root['family']=fam
+   before=set(bpy.data.objects);bpy.ops.import_scene.gltf(filepath=str(path.resolve()))
+   meshes=[o for o in bpy.data.objects if o not in before and o.type=='MESH']
+   assert len(meshes)==info[name]['meshes']
+   tris=sum(len(o.data.polygons) for o in meshes)
+   assert tris==info[name]['triangles']
+   assert all(math.isfinite(c) for o in meshes for v in o.data.vertices for c in v.co)
+   if fam=='crew' and i<20:assert set(o.name.split('.')[0] for o in meshes)=={'ArmL','ArmR','LegL','LegR','ElbowL','ElbowR','KneeL','KneeR','body','Head'}
+   pts=[o.matrix_world@Vector(b) for o in meshes for b in o.bound_box]
+   size=[round(max(p[k] for p in pts)-min(p[k] for p in pts),4) for k in range(3)]
+   assert all(s>.001 for s in size)
+   for o in meshes:
+    for owner in list(o.users_collection):owner.objects.unlink(o)
+    coll.objects.link(o);o.parent=root
+   x,y={'crew':((i%10-4.5)*2,-(i//10)*3),'city':((i%10-4.5)*12,150+13*(i//10)),'roofs':((i%10-4.5)*18,18+(i//10)*22),'course':((i%10-4.5)*16,236+(i//10)*25),'props':((i%7-3)*14,349+(i//7)*14),'motion':((i%5-2)*9,306+10*(i//5))}[fam]
+   root.location=(x,y,-min(p.z for p in pts))
+   root.empty_display_size=.125
+   records[name]={'family':fam,'sizeXYZm':size,'meshes':len(meshes),'triangles':tris,'sha256':h}
+ assert len(records)==200 and len(set(x['sha256'] for x in records.values()))==200
+ for screen in bpy.data.screens:
+  for area in screen.areas:
+   if area.type=='VIEW_3D':
+    sp=area.spaces.active
+    sp.shading.color_type='MATERIAL';sp.shading.show_cavity=True
+    sp.region_3d.view_location=(0,-1.5,1)
+    sp.region_3d.view_distance=12;sp.overlay.show_overlays=False
+ bpy.ops.object.select_all(action='DESELECT')
+ bpy.ops.wm.save_as_mainfile(filepath=str(Path('Skydash-Kit.blend').resolve()),compress=True)
+ json.dump(records,open('../proof/catalog.json','w'),indent=2)
+

@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Skydash: A Runner's Adventure Across The City</title><meta name="theme-color" content="#0a1731"><meta name="description" content="Run the walls, evade your own train of followers and rescue 60 people across five city districts.">
+<script>for(const [family,data] of [["Relay","DISPLAY_DATA"],["DM","BODY_DATA"]]){const f=new FontFace(family,Uint8Array.from(atob(data),x=>x.charCodeAt(0))); document.fonts.add(f);f.load()}</script>
+<style>/*css*/</style></head>
+<body>
+<canvas id="view" aria-label="Skydash 3D rooftop course"></canvas>
+<canvas id="ink" aria-live="off"></canvas>
+<div id="hud" hidden>
+<button id="pause" aria-label="Pause" data-action="pause"></button>
+<div id="touch"><div id="pad"><i></i></div><button data-control="act">Skill</button><button data-control="slide">Slide</button><button data-control="jump">Jump</button></div>
+</div>
+<div id="overlay" class="layer boot"><section><h1>SKY<span>DASH</span></h1><p role="status">Preparing the rooftops…</p><i class="loading"></i></section></div>
+<div id="arrive" hidden><div class="district">Breakwater</div><b>Ready</b><button data-action="skip">Skip entrance　›</button></div>
+<div id="cut" aria-hidden="true"></div>
+<noscript>Enable JavaScript and WebGL 2 to run Skydash.</noscript>
+<script type="application/octet-stream" id="assets">/*assets*/</script>
+<script>/*game*/</script>
+<!--
+/*notices*/
+-->
+</body></html>
+

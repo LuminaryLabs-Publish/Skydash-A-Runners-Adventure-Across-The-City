@@ -1,0 +1,236 @@
+{
+  "id": "course",
+  "kind": "producer",
+  "version": "1",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "make-blender-course",
+      "use": "blender-course",
+      "version": "1",
+      "bind": {
+        "state": "input.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "make-blender-course.state"
+  },
+  "recipes": [
+    {
+      "variant": 0,
+      "tint": "14b8c2",
+      "base": "4a89ad",
+      "style": 0,
+      "id": "hurdle-0"
+    },
+    {
+      "variant": 1,
+      "tint": "7cc879",
+      "base": "488684",
+      "style": 0,
+      "id": "hurdle-1"
+    },
+    {
+      "variant": 2,
+      "tint": "ff923a",
+      "base": "c06947",
+      "style": 0,
+      "id": "hurdle-2"
+    },
+    {
+      "variant": 3,
+      "tint": "9972ff",
+      "base": "7165a2",
+      "style": 0,
+      "id": "hurdle-3"
+    },
+    {
+      "variant": 4,
+      "tint": "f34785",
+      "base": "304375",
+      "style": 0,
+      "id": "hurdle-4"
+    },
+    {
+      "variant": 5,
+      "tint": "14b8c2",
+      "base": "4a89ad",
+      "style": 1,
+      "id": "slide-0"
+    },
+    {
+      "variant": 6,
+      "tint": "7cc879",
+      "base": "488684",
+      "style": 1,
+      "id": "slide-1"
+    },
+    {
+      "variant": 7,
+      "tint": "ff923a",
+      "base": "c06947",
+      "style": 1,
+      "id": "slide-2"
+    },
+    {
+      "variant": 8,
+      "tint": "9972ff",
+      "base": "7165a2",
+      "style": 1,
+      "id": "slide-3"
+    },
+    {
+      "variant": 9,
+      "tint": "f34785",
+      "base": "304375",
+      "style": 1,
+      "id": "slide-4"
+    },
+    {
+      "variant": 10,
+      "tint": "14b8c2",
+      "base": "4a89ad",
+      "style": 2,
+      "id": "vault-0"
+    },
+    {
+      "variant": 11,
+      "tint": "7cc879",
+      "base": "488684",
+      "style": 2,
+      "id": "vault-1"
+    },
+    {
+      "variant": 12,
+      "tint": "ff923a",
+      "base": "c06947",
+      "style": 2,
+      "id": "vault-2"
+    },
+    {
+      "variant": 13,
+      "tint": "9972ff",
+      "base": "7165a2",
+      "style": 2,
+      "id": "vault-3"
+    },
+    {
+      "variant": 14,
+      "tint": "f34785",
+      "base": "304375",
+      "style": 2,
+      "id": "vault-4"
+    },
+    {
+      "variant": 15,
+      "tint": "14b8c2",
+      "base": "4a89ad",
+      "style": 3,
+      "id": "wall-0"
+    },
+    {
+      "variant": 16,
+      "tint": "7cc879",
+      "base": "488684",
+      "style": 3,
+      "id": "wall-1"
+    },
+    {
+      "variant": 17,
+      "tint": "ff923a",
+      "base": "c06947",
+      "style": 3,
+      "id": "wall-2"
+    },
+    {
+      "variant": 18,
+      "tint": "9972ff",
+      "base": "7165a2",
+      "style": 3,
+      "id": "wall-3"
+    },
+    {
+      "variant": 19,
+      "tint": "f34785",
+      "base": "304375",
+      "style": 3,
+      "id": "wall-4"
+    },
+    {
+      "variant": 20,
+      "tint": "14b8c2",
+      "base": "4a89ad",
+      "style": 4,
+      "id": "gate-0"
+    },
+    {
+      "variant": 21,
+      "tint": "7cc879",
+      "base": "488684",
+      "style": 4,
+      "id": "gate-1"
+    },
+    {
+      "variant": 22,
+      "tint": "ff923a",
+      "base": "c06947",
+      "style": 4,
+      "id": "gate-2"
+    },
+    {
+      "variant": 23,
+      "tint": "9972ff",
+      "base": "7165a2",
+      "style": 4,
+      "id": "gate-3"
+    },
+    {
+      "variant": 24,
+      "tint": "f34785",
+      "base": "304375",
+      "style": 4,
+      "id": "gate-4"
+    },
+    {
+      "variant": 25,
+      "tint": "14b8c2",
+      "base": "4a89ad",
+      "style": 5,
+      "id": "pad-0"
+    },
+    {
+      "variant": 26,
+      "tint": "7cc879",
+      "base": "488684",
+      "style": 5,
+      "id": "pad-1"
+    },
+    {
+      "variant": 27,
+      "tint": "ff923a",
+      "base": "c06947",
+      "style": 5,
+      "id": "pad-2"
+    },
+    {
+      "variant": 28,
+      "tint": "9972ff",
+      "base": "7165a2",
+      "style": 5,
+      "id": "pad-3"
+    },
+    {
+      "variant": 29,
+      "tint": "f34785",
+      "base": "304375",
+      "style": 5,
+      "id": "pad-4"
+    }
+  ]
+}

@@ -1,0 +1,2202 @@
+{
+  "blaze": {
+    "family": "crew",
+    "sizeXYZm": [
+      0.939,
+      0.9858,
+      2.0805
+    ],
+    "meshes": 10,
+    "triangles": 2904,
+    "sha256": "c9eb3ec2156868d55832928491e546216957920bd059e5abd0cfe7096019467f"
+  },
+  "comet": {
+    "family": "crew",
+    "sizeXYZm": [
+      0.939,
+      0.8639,
+      2.1945
+    ],
+    "meshes": 10,
+    "triangles": 2552,
+    "sha256": "febd14b43165e784de804ef77651a34f4ca72b465b1e87d8d67a847cf9ed0486"
+  },
+  "sunny": {
+    "family": "crew",
+    "sizeXYZm": [
+      0.939,
+      0.8254,
+      2.172
+    ],
+    "meshes": 10,
+    "triangles": 2420,
+    "sha256": "cbb86e81065ad1b7881e3a08902e01341a3feae38fcf737924c8af88a875391c"
+  },
+  "mint": {
+    "family": "crew",
+    "sizeXYZm": [
+      0.939,
+      0.8285,
+      2.077
+    ],
+    "meshes": 10,
+    "triangles": 2552,
+    "sha256": "a56a4df60dc26eecb5a607ad9198a40c412979985df2fac8fe717b00415e1f2a"
+  },
+  "kiwi": {
+    "family": "crew",
+    "sizeXYZm": [
+      0.939,
+      0.9693,
+      2.0805
+    ],
+    "meshes": 10,
+    "triangles": 2640,
+    "sha256": "e215380dc8ae60b2cd1e095f233f89061c649015e3cbd9189a1c8ad0b2ae9cac"
+  },
+  "dune": {
+    "family": "crew",
+    "sizeXYZm": [
+      0.939,
+      0.8639,
+      2.1945
+    ],
+    "meshes": 10,
+    "triangles": 2728,
+    "sha256": "d2c5cd7795c2c9e6820e7a26142d2299ddfb6682cb108b2925ebe25434e5502f"
+  },
+  "indigo": {
+    "family": "crew",
+    "sizeXYZm": [
+      0.939,
+      0.8254,
+      2.172
+    ],
+    "meshes": 10,
+    "triangles": 2420,
+    "sha256": "743cdc4905571004395b2e93191736b0178391d259f5f9de76a24b5143315493"
+  },
+  "pop": {
+    "family": "crew",
+    "sizeXYZm": [
+      0.939,
+      0.8285,
+      2.077
+    ],
+    "meshes": 10,
+    "triangles": 2596,
+    "sha256": "b98df9f3e1db383dec1eaa640aba42848e53e6ccd4ba9f2ab477be879b0f7786"
+  },
+  "orbit": {
+    "family": "crew",
+    "sizeXYZm": [
+      0.939,
+      0.9693,
+      2.0805
+    ],
+    "meshes": 10,
+    "triangles": 2596,
+    "sha256": "43135f76407b190ab604efe85edcce03d66f9298b8b3533bb2b48865c18b81c1"
+  },
+  "fern": {
+    "family": "crew",
+    "sizeXYZm": [
+      0.939,
+      0.8639,
+      2.1945
+    ],
+    "meshes": 10,
+    "triangles": 2508,
+    "sha256": "307f9d4cd13fbd4c2a49d1f0dc1b84ca8d7af1f080b2a74ba053ae32952d3871"
+  },
+  "chili": {
+    "family": "crew",
+    "sizeXYZm": [
+      0.939,
+      0.8254,
+      2.172
+    ],
+    "meshes": 10,
+    "triangles": 2464,
+    "sha256": "3f1ea65b759d666d51482e77063453bd0c4ab7719ff2f8a02826610dbc17db9c"
+  },
+  "salsa": {
+    "family": "crew",
+    "sizeXYZm": [
+      0.939,
+      0.852,
+      2.077
+    ],
+    "meshes": 10,
+    "triangles": 2772,
+    "sha256": "5398f9c319f49bf9d3f58cecf71037f60ab4d883d05c16c05eca35ae29d83910"
+  },
+  "jet": {
+    "family": "crew",
+    "sizeXYZm": [
+      0.939,
+      0.9693,
+      2.0805
+    ],
+    "meshes": 10,
+    "triangles": 2596,
+    "sha256": "5b745add7314adb3c1ac26ee32c7b07f7a7a993ce3eeee579d42e712fd8e3435"
+  },
+  "poppy": {
+    "family": "crew",
+    "sizeXYZm": [
+      0.939,
+      0.8639,
+      2.1945
+    ],
+    "meshes": 10,
+    "triangles": 2552,
+    "sha256": "fe236b8c9bb2a5e584f6bc074c0ef979745884ad21d602bc30bdffb1974af053"
+  },
+  "flash": {
+    "family": "crew",
+    "sizeXYZm": [
+      0.939,
+      0.8254,
+      2.172
+    ],
+    "meshes": 10,
+    "triangles": 2420,
+    "sha256": "4c9137846d6a5d4801548ab6a0ebac92e02fc0a1685ce7670974bd480d97b0af"
+  },
+  "swift": {
+    "family": "crew",
+    "sizeXYZm": [
+      0.939,
+      0.8285,
+      2.077
+    ],
+    "meshes": 10,
+    "triangles": 2552,
+    "sha256": "0c336bc58a7705d00b20ecbaff32e72cdcc9ac8ed53c953274991600b8ef24b9"
+  },
+  "coral": {
+    "family": "crew",
+    "sizeXYZm": [
+      0.939,
+      0.9693,
+      2.0805
+    ],
+    "meshes": 10,
+    "triangles": 2640,
+    "sha256": "c6a6ab51ed9c41b4af5c979f41e11f69920b832d42dc9d68cad5920b72a43492"
+  },
+  "moss": {
+    "family": "crew",
+    "sizeXYZm": [
+      0.939,
+      0.8639,
+      2.1945
+    ],
+    "meshes": 10,
+    "triangles": 2728,
+    "sha256": "36352f7c541e3b409b47def352dfff6a50a0e9765e4c3d8839b5aac36740f08e"
+  },
+  "sam": {
+    "family": "crew",
+    "sizeXYZm": [
+      0.939,
+      0.8254,
+      2.172
+    ],
+    "meshes": 10,
+    "triangles": 2420,
+    "sha256": "417a537c42bc9b03d966f9a97e94b882f413b291f9972371840e3e98d938fa76"
+  },
+  "opal": {
+    "family": "crew",
+    "sizeXYZm": [
+      0.939,
+      0.8285,
+      2.077
+    ],
+    "meshes": 10,
+    "triangles": 2596,
+    "sha256": "e18adb6809d48b136193233d10ac9c7b000e35a92398dd9689201c308f0e7232"
+  },
+  "glove-0": {
+    "family": "crew",
+    "sizeXYZm": [
+      0.298,
+      0.199,
+      0.219
+    ],
+    "meshes": 1,
+    "triangles": 308,
+    "sha256": "0a4f8653f9759c4a408194078ec6e704cf3ce855312e3a51cf47b3559da218da"
+  },
+  "glove-1": {
+    "family": "crew",
+    "sizeXYZm": [
+      0.298,
+      0.199,
+      0.219
+    ],
+    "meshes": 1,
+    "triangles": 352,
+    "sha256": "79379f47bb6fe4e7ad52709a69e040cc9de0a229b8900cba026a6e36fdd83610"
+  },
+  "glove-2": {
+    "family": "crew",
+    "sizeXYZm": [
+      0.298,
+      0.199,
+      0.219
+    ],
+    "meshes": 1,
+    "triangles": 396,
+    "sha256": "0de1e84338ef7b2faa3172ce083bec4e639064f97284f6b6e56521c3bb1d3a25"
+  },
+  "glove-3": {
+    "family": "crew",
+    "sizeXYZm": [
+      0.298,
+      0.199,
+      0.219
+    ],
+    "meshes": 1,
+    "triangles": 440,
+    "sha256": "d935cacd7ea6b11611365e097fb9845d3029c04397e589ce8b4e8f266425f0e8"
+  },
+  "glove-4": {
+    "family": "crew",
+    "sizeXYZm": [
+      0.298,
+      0.199,
+      0.219
+    ],
+    "meshes": 1,
+    "triangles": 484,
+    "sha256": "6b7069d38d45d0b3fae43633bb6b4c10b616d31d31251e027d48ec8a9d9529c6"
+  },
+  "battery-0": {
+    "family": "crew",
+    "sizeXYZm": [
+      0.469,
+      0.1835,
+      0.453
+    ],
+    "meshes": 1,
+    "triangles": 220,
+    "sha256": "19a69af9e55842c7d1f1a3a9e97fb60677b38780f6f9fd471eae62d116f38348"
+  },
+  "battery-1": {
+    "family": "crew",
+    "sizeXYZm": [
+      0.543,
+      0.1835,
+      0.5235
+    ],
+    "meshes": 1,
+    "triangles": 352,
+    "sha256": "a567be1516b5af5d37621c39b759aa1b6f3bec5522b13eaadf5bf8245d64b033"
+  },
+  "battery-2": {
+    "family": "crew",
+    "sizeXYZm": [
+      0.469,
+      0.1835,
+      0.453
+    ],
+    "meshes": 1,
+    "triangles": 308,
+    "sha256": "dce998ba4a2345a3c8bb540d8cfede268977597b2af9f3bfa967751b3d4f44b9"
+  },
+  "battery-3": {
+    "family": "crew",
+    "sizeXYZm": [
+      0.543,
+      0.1835,
+      0.5235
+    ],
+    "meshes": 1,
+    "triangles": 440,
+    "sha256": "353e0ec1571fefddda6ffd6101e422a03f92bbf36d4a072b747d303b34e38fc8"
+  },
+  "battery-4": {
+    "family": "crew",
+    "sizeXYZm": [
+      0.469,
+      0.1835,
+      0.453
+    ],
+    "meshes": 1,
+    "triangles": 396,
+    "sha256": "740c16b8723f9cf4183b08dc459bf831eeddf6d34d3524e3ca9f43e5cbace2f9"
+  },
+  "spire-0": {
+    "family": "city",
+    "sizeXYZm": [
+      7.46,
+      8.06,
+      41.194
+    ],
+    "meshes": 1,
+    "triangles": 536,
+    "sha256": "d340c4bbede09490fbc77ace4fb25d26d646d1e7c962a143b733022befd7d649"
+  },
+  "spire-1": {
+    "family": "city",
+    "sizeXYZm": [
+      8.12,
+      8.298,
+      53.563
+    ],
+    "meshes": 1,
+    "triangles": 828,
+    "sha256": "6160d236cbca91c86016a96182be16ad8796cfbdb6fd4dcaad1a11d3a78febb6"
+  },
+  "spire-2": {
+    "family": "city",
+    "sizeXYZm": [
+      8.78,
+      8.06,
+      48.683
+    ],
+    "meshes": 1,
+    "triangles": 708,
+    "sha256": "8f73a8b1f64db4b7838eff224f9036fd21f7f013be4349d9d62c49d53bab3d70"
+  },
+  "spire-3": {
+    "family": "city",
+    "sizeXYZm": [
+      9.44,
+      8.06,
+      48.514
+    ],
+    "meshes": 1,
+    "triangles": 668,
+    "sha256": "9f0f04bd806c631ab9ddf8ed391a77fca6e972cdf3c55581ad7ddd4e970536a0"
+  },
+  "spire-4": {
+    "family": "city",
+    "sizeXYZm": [
+      7.46,
+      8.06,
+      38.923
+    ],
+    "meshes": 1,
+    "triangles": 516,
+    "sha256": "19bd68bcf86102a608ef048738b0b2c831893f383e9c8bf39bd47d4148e297c5"
+  },
+  "spire-5": {
+    "family": "city",
+    "sizeXYZm": [
+      8.12,
+      8.72,
+      58.695
+    ],
+    "meshes": 1,
+    "triangles": 924,
+    "sha256": "10c271fe72b8a4f335f0036ffc1b78ab81cca3f09fc69394e489375763621391"
+  },
+  "spire-6": {
+    "family": "city",
+    "sizeXYZm": [
+      8.78,
+      8.72,
+      55.834
+    ],
+    "meshes": 1,
+    "triangles": 860,
+    "sha256": "df08474a907629345f23b711964f0c0837302d25db2648a8746f40764a7bcb5e"
+  },
+  "spire-7": {
+    "family": "city",
+    "sizeXYZm": [
+      9.44,
+      8.72,
+      48.935
+    ],
+    "meshes": 1,
+    "triangles": 708,
+    "sha256": "1b0a0a4667f820666d3844722896a61d51470e152c2a2dcd6c254b638fbc75ea"
+  },
+  "spire-8": {
+    "family": "city",
+    "sizeXYZm": [
+      7.46,
+      8.72,
+      44.055
+    ],
+    "meshes": 1,
+    "triangles": 588,
+    "sha256": "284325910a53eaa1d89d87c6ce4956be6e40a6d7d2476e15fe8bd991a63d766a"
+  },
+  "spire-9": {
+    "family": "city",
+    "sizeXYZm": [
+      8.12,
+      8.72,
+      41.194
+    ],
+    "meshes": 1,
+    "triangles": 596,
+    "sha256": "70dd7649276d7364b8d5719995371a5c9bf5c0a8a74e609ad5f9fea77a8c8c2a"
+  },
+  "spire-10": {
+    "family": "city",
+    "sizeXYZm": [
+      8.66,
+      8.0,
+      55.422
+    ],
+    "meshes": 1,
+    "triangles": 812,
+    "sha256": "6cde84b100c577c541003813868d7705ec019f3b83107fb2d0b36e9968d2c24a"
+  },
+  "spire-11": {
+    "family": "city",
+    "sizeXYZm": [
+      9.32,
+      8.0,
+      50.542
+    ],
+    "meshes": 1,
+    "triangles": 740,
+    "sha256": "4669362430ed971cd415a35d4036a947e6abb64e5126a80ab11df6051d312589"
+  },
+  "spire-12": {
+    "family": "city",
+    "sizeXYZm": [
+      7.34,
+      8.0,
+      48.514
+    ],
+    "meshes": 1,
+    "triangles": 724,
+    "sha256": "cbbbffbe108940a4afe43276db0fd812bf89ac5e6fadfa667db81000bbabc82b"
+  },
+  "spire-13": {
+    "family": "city",
+    "sizeXYZm": [
+      8.0,
+      8.268,
+      40.782
+    ],
+    "meshes": 1,
+    "triangles": 620,
+    "sha256": "1b1936d054e73577821543746a966412676f74fe000206258c69edeb2e06944f"
+  },
+  "spire-14": {
+    "family": "city",
+    "sizeXYZm": [
+      8.66,
+      8.0,
+      57.862
+    ],
+    "meshes": 1,
+    "triangles": 860,
+    "sha256": "9000e1684aca2a4a6f921b23ac97facc1dd3919a2d02dab9a0762356b554dedc"
+  },
+  "spire-15": {
+    "family": "city",
+    "sizeXYZm": [
+      9.32,
+      8.0,
+      55.95
+    ],
+    "meshes": 1,
+    "triangles": 776,
+    "sha256": "8fc226a71d0eac65e64f85faf448ce8437ed75f5f02c4607990636931d2ddc90"
+  },
+  "spire-16": {
+    "family": "city",
+    "sizeXYZm": [
+      7.34,
+      8.0,
+      51.07
+    ],
+    "meshes": 1,
+    "triangles": 648,
+    "sha256": "b062c5dd38a0b44d7a17863e1472cf6baded58a915655dac77bcc0195b03fd66"
+  },
+  "spire-17": {
+    "family": "city",
+    "sizeXYZm": [
+      8.0,
+      8.268,
+      46.19
+    ],
+    "meshes": 1,
+    "triangles": 576,
+    "sha256": "3ae22228e24abbc1093ed802b451946360d8b5a71ae2babd8214785c8dc1afd2"
+  },
+  "spire-18": {
+    "family": "city",
+    "sizeXYZm": [
+      8.66,
+      8.0,
+      41.31
+    ],
+    "meshes": 1,
+    "triangles": 560,
+    "sha256": "7ffe1c22b1b39a724908cbd33dfd7b84ba9d833f9a7a3d04dc1da00eddc45f4f"
+  },
+  "spire-19": {
+    "family": "city",
+    "sizeXYZm": [
+      9.32,
+      8.0,
+      58.39
+    ],
+    "meshes": 1,
+    "triangles": 744,
+    "sha256": "a71a729e532ca85e51d9f0c41ea16ee4603f7d64fc9d0f29adb0dfeb7bdb74eb"
+  },
+  "spire-20": {
+    "family": "city",
+    "sizeXYZm": [
+      7.46,
+      8.72,
+      51.375
+    ],
+    "meshes": 1,
+    "triangles": 744,
+    "sha256": "d640faeb8008ae5e69fa741f120837263d41ae4289d0a249039cad7a1038a839"
+  },
+  "spire-21": {
+    "family": "city",
+    "sizeXYZm": [
+      8.12,
+      8.72,
+      48.514
+    ],
+    "meshes": 1,
+    "triangles": 728,
+    "sha256": "99711554eb2265f4b484f5487834e9ed6a4bf73b520ba94b94d671bca63f0429"
+  },
+  "spire-22": {
+    "family": "city",
+    "sizeXYZm": [
+      8.78,
+      8.72,
+      41.615
+    ],
+    "meshes": 1,
+    "triangles": 552,
+    "sha256": "d28f1e275311ffe21ab5ebcbbd3ccad3f4d704e0c0a2013f3f71c40bd4ccff3c"
+  },
+  "spire-23": {
+    "family": "city",
+    "sizeXYZm": [
+      9.44,
+      8.72,
+      58.695
+    ],
+    "meshes": 1,
+    "triangles": 900,
+    "sha256": "f673db6a0dd4f8c3309b27dfee8aea13db008837401c4bd24c75b3c842ebfe28"
+  },
+  "spire-24": {
+    "family": "city",
+    "sizeXYZm": [
+      7.46,
+      8.72,
+      55.834
+    ],
+    "meshes": 1,
+    "triangles": 860,
+    "sha256": "30fc23e178090888949568ef04ff240deda5e87a8bde6613c5edabf2be0aa3bf"
+  },
+  "spire-25": {
+    "family": "city",
+    "sizeXYZm": [
+      8.0,
+      8.268,
+      46.243
+    ],
+    "meshes": 1,
+    "triangles": 684,
+    "sha256": "0c391aa11870c7ab43315fad243b3ca2262e5863e335b8e162e51f93acb5b0a6"
+  },
+  "spire-26": {
+    "family": "city",
+    "sizeXYZm": [
+      8.66,
+      8.0,
+      41.363
+    ],
+    "meshes": 1,
+    "triangles": 564,
+    "sha256": "0c532be80668425fe63053bea078e17d34f4441b003d7827c223aa404bf6ad81"
+  },
+  "spire-27": {
+    "family": "city",
+    "sizeXYZm": [
+      9.32,
+      8.0,
+      41.194
+    ],
+    "meshes": 1,
+    "triangles": 572,
+    "sha256": "0b2d3e0ee859a9d804540d740075cca91748019860bd49abe7586a7c4453a36e"
+  },
+  "spire-28": {
+    "family": "city",
+    "sizeXYZm": [
+      7.34,
+      8.0,
+      53.563
+    ],
+    "meshes": 1,
+    "triangles": 756,
+    "sha256": "92c5f6dfef2793662d2b1684e24dd1764c42ef08888b438891ec968b86a5f69d"
+  },
+  "spire-29": {
+    "family": "city",
+    "sizeXYZm": [
+      8.0,
+      8.268,
+      48.683
+    ],
+    "meshes": 1,
+    "triangles": 708,
+    "sha256": "2315e86181b39deffd23de5305552184bed0fdeba47052e8177ac28216fd0655"
+  },
+  "spire-30": {
+    "family": "city",
+    "sizeXYZm": [
+      8.78,
+      8.72,
+      48.514
+    ],
+    "meshes": 1,
+    "triangles": 668,
+    "sha256": "71f0f7316614d9bd2bbf0b049c69579197744fe2e6ce113e7bba11c77f33250c"
+  },
+  "spire-31": {
+    "family": "city",
+    "sizeXYZm": [
+      9.44,
+      8.72,
+      38.923
+    ],
+    "meshes": 1,
+    "triangles": 516,
+    "sha256": "c121231a795a6e951085fe2c807fee01a8097bf63a07e8562f542e9a87f8b23c"
+  },
+  "spire-32": {
+    "family": "city",
+    "sizeXYZm": [
+      7.46,
+      8.72,
+      56.003
+    ],
+    "meshes": 1,
+    "triangles": 864,
+    "sha256": "f92f955fbe99bc64989afe1247e03d9c8396156bfa52cc652471063e70808a71"
+  },
+  "spire-33": {
+    "family": "city",
+    "sizeXYZm": [
+      8.12,
+      8.72,
+      55.834
+    ],
+    "meshes": 1,
+    "triangles": 848,
+    "sha256": "f186382a364711768a4cd164e46cea04606fe064199c193f402358484c68b271"
+  },
+  "spire-34": {
+    "family": "city",
+    "sizeXYZm": [
+      8.78,
+      8.72,
+      46.243
+    ],
+    "meshes": 1,
+    "triangles": 672,
+    "sha256": "b2a8fb5cae603a62511947a35777e7b142528d92f0b7604572f248bdeeb9c5e8"
+  },
+  "spire-35": {
+    "family": "city",
+    "sizeXYZm": [
+      9.44,
+      8.06,
+      46.19
+    ],
+    "meshes": 1,
+    "triangles": 636,
+    "sha256": "e727795bf00e4e21b4d5200ce34b7813c3f63be24501ccce5abfb8739d8f1ae8"
+  },
+  "spire-36": {
+    "family": "city",
+    "sizeXYZm": [
+      7.46,
+      8.06,
+      41.31
+    ],
+    "meshes": 1,
+    "triangles": 620,
+    "sha256": "bc5d245ce92797a85d8d50e7dab8261b128f0b3486803f11bf1f302a3320c7e1"
+  },
+  "spire-37": {
+    "family": "city",
+    "sizeXYZm": [
+      8.12,
+      8.298,
+      58.39
+    ],
+    "meshes": 1,
+    "triangles": 912,
+    "sha256": "6b59a613473b07dfda6748e19999e3f8fd33eb59d5c396bacca4ab1882e83810"
+  },
+  "spire-38": {
+    "family": "city",
+    "sizeXYZm": [
+      8.78,
+      8.06,
+      53.51
+    ],
+    "meshes": 1,
+    "triangles": 792,
+    "sha256": "a820848808540bb8eb1018600006a4fef48051887a2965cd0eae2bc885191c47"
+  },
+  "spire-39": {
+    "family": "city",
+    "sizeXYZm": [
+      9.44,
+      8.06,
+      48.63
+    ],
+    "meshes": 1,
+    "triangles": 752,
+    "sha256": "6363bf2ca33533ee81c4e7eaf7cd0b23623f8fcce65f9646bda41e3574d232b2"
+  },
+  "spire-40": {
+    "family": "city",
+    "sizeXYZm": [
+      7.34,
+      8.0,
+      41.615
+    ],
+    "meshes": 1,
+    "triangles": 576,
+    "sha256": "db943de6aad82a566320cff107656e8685d9ec7e39c8dba6f1d3baa6894654da"
+  },
+  "spire-41": {
+    "family": "city",
+    "sizeXYZm": [
+      8.0,
+      8.268,
+      58.695
+    ],
+    "meshes": 1,
+    "triangles": 864,
+    "sha256": "bb6a3ce2d82a2e8a4785e04d5eb0a18faea5f27c069ac5b75317fe051d9258b8"
+  },
+  "spire-42": {
+    "family": "city",
+    "sizeXYZm": [
+      8.66,
+      8.0,
+      55.834
+    ],
+    "meshes": 1,
+    "triangles": 824,
+    "sha256": "3d3f712d20b7784db52ed8d8cb3b18cd8d2109376b61a6279d0dc0e9af54783d"
+  },
+  "spire-43": {
+    "family": "city",
+    "sizeXYZm": [
+      9.32,
+      8.0,
+      48.935
+    ],
+    "meshes": 1,
+    "triangles": 696,
+    "sha256": "3b3327fd5e6132aba911b72a690b8bd1061668f9e7e9d91e674daf0e05057156"
+  },
+  "spire-44": {
+    "family": "city",
+    "sizeXYZm": [
+      7.34,
+      8.0,
+      44.055
+    ],
+    "meshes": 1,
+    "triangles": 600,
+    "sha256": "9671ee5bf518c6f7bdff472cec2e5e8e8223c1316d8f82e4f776e5dcb028cf6b"
+  },
+  "spire-45": {
+    "family": "city",
+    "sizeXYZm": [
+      8.12,
+      8.298,
+      41.194
+    ],
+    "meshes": 1,
+    "triangles": 616,
+    "sha256": "e078a23a31af9e7f8799d8781aa625f3112adfc40e64658117a0657ff7f36f98"
+  },
+  "spire-46": {
+    "family": "city",
+    "sizeXYZm": [
+      8.78,
+      8.06,
+      55.422
+    ],
+    "meshes": 1,
+    "triangles": 860,
+    "sha256": "b2dfd596cbac69f4d0d444c6c3674db7cdb6c555316a53e34ee8d2005f7728e4"
+  },
+  "spire-47": {
+    "family": "city",
+    "sizeXYZm": [
+      9.44,
+      8.06,
+      50.542
+    ],
+    "meshes": 1,
+    "triangles": 764,
+    "sha256": "8b6e97cb92fa897b99032ca04e81d3c9423d79b8b9ebd4518233d3a2ed39c394"
+  },
+  "spire-48": {
+    "family": "city",
+    "sizeXYZm": [
+      7.46,
+      8.06,
+      48.514
+    ],
+    "meshes": 1,
+    "triangles": 724,
+    "sha256": "cecd9333e2d78379391613110e3321d6cd1ac4e451ca5d7a47fb672dd15eb973"
+  },
+  "spire-49": {
+    "family": "city",
+    "sizeXYZm": [
+      8.12,
+      8.298,
+      40.782
+    ],
+    "meshes": 1,
+    "triangles": 596,
+    "sha256": "f452ff32cc8bb64bbae13f6a7fe2988c12515dc6f7a091e9b9566291bfee2281"
+  },
+  "terrace-0": {
+    "family": "roofs",
+    "sizeXYZm": [
+      14.19,
+      18.0,
+      0.6495
+    ],
+    "meshes": 1,
+    "triangles": 324,
+    "sha256": "3a9d074d0471d4b0bc661aa46b106e7c56b607bbedd971e951f7576a91671395"
+  },
+  "terrace-1": {
+    "family": "roofs",
+    "sizeXYZm": [
+      14.19,
+      18.0,
+      0.6495
+    ],
+    "meshes": 1,
+    "triangles": 336,
+    "sha256": "18055ecaefab13550c1bf46d1c16def1a3d5d74cd8a9e5861342cfe1d3ed41f0"
+  },
+  "terrace-2": {
+    "family": "roofs",
+    "sizeXYZm": [
+      14.19,
+      18.0,
+      0.6495
+    ],
+    "meshes": 1,
+    "triangles": 348,
+    "sha256": "eeb9485f9d56f0689f3eb7f119766f99a961745af4d8ec50ebdaa8ec84727154"
+  },
+  "terrace-3": {
+    "family": "roofs",
+    "sizeXYZm": [
+      14.19,
+      18.0,
+      0.6495
+    ],
+    "meshes": 1,
+    "triangles": 360,
+    "sha256": "8d81382bd173293aa60f7f9d54399a71afd4cec3efb06ae123aa26d7abe49502"
+  },
+  "terrace-4": {
+    "family": "roofs",
+    "sizeXYZm": [
+      14.19,
+      18.0,
+      0.6495
+    ],
+    "meshes": 1,
+    "triangles": 324,
+    "sha256": "0df3c49eb5d80e0d241886a7173428dfd52794fe2313fdbbfdb5d7ccf109c232"
+  },
+  "terrace-5": {
+    "family": "roofs",
+    "sizeXYZm": [
+      14.19,
+      18.0,
+      0.6495
+    ],
+    "meshes": 1,
+    "triangles": 336,
+    "sha256": "a7e5a13be225930685b639997e8b692f4a23746c5f1fd70781fe81e25b11953e"
+  },
+  "terrace-6": {
+    "family": "roofs",
+    "sizeXYZm": [
+      14.19,
+      18.0,
+      0.6495
+    ],
+    "meshes": 1,
+    "triangles": 348,
+    "sha256": "318f3fa6e6cec6cfe6b90038dbe2a1ba3adf6e85aa05b037eb85e24d3f58b520"
+  },
+  "terrace-7": {
+    "family": "roofs",
+    "sizeXYZm": [
+      14.19,
+      18.0,
+      0.6495
+    ],
+    "meshes": 1,
+    "triangles": 360,
+    "sha256": "c4b50009434212fd38eec175460a6e3870189e6bef9d1c45c241d44422f08cd2"
+  },
+  "terrace-8": {
+    "family": "roofs",
+    "sizeXYZm": [
+      14.19,
+      18.0,
+      0.6495
+    ],
+    "meshes": 1,
+    "triangles": 324,
+    "sha256": "dd866e5e42b99f2532d2564b7bc3541bc2f3c903ca63ffac6cd0ae7515a1b2d9"
+  },
+  "terrace-9": {
+    "family": "roofs",
+    "sizeXYZm": [
+      14.19,
+      18.0,
+      0.6495
+    ],
+    "meshes": 1,
+    "triangles": 336,
+    "sha256": "1cfd83204c6aa68605f7ed43736ad7b94f03d4fb2c0128b51221d3beeffe2cc2"
+  },
+  "ramp-0": {
+    "family": "roofs",
+    "sizeXYZm": [
+      14.11,
+      7.04,
+      0.535
+    ],
+    "meshes": 1,
+    "triangles": 144,
+    "sha256": "9782edae85f7c51478ec89cea3912615730a1ef972b479cbecc050f3650da98c"
+  },
+  "ramp-1": {
+    "family": "roofs",
+    "sizeXYZm": [
+      14.11,
+      7.04,
+      0.535
+    ],
+    "meshes": 1,
+    "triangles": 168,
+    "sha256": "b41c0070918b5baa4cf34e01a099bf0b0e25d2ec09d0ac4c07a5a13050a4df65"
+  },
+  "ramp-2": {
+    "family": "roofs",
+    "sizeXYZm": [
+      14.11,
+      7.04,
+      0.535
+    ],
+    "meshes": 1,
+    "triangles": 192,
+    "sha256": "c7ae22a766bf6c76299930ffc5b9bcc3302e23cc04972df166f2bd89dfff7617"
+  },
+  "ramp-3": {
+    "family": "roofs",
+    "sizeXYZm": [
+      14.11,
+      7.04,
+      0.535
+    ],
+    "meshes": 1,
+    "triangles": 144,
+    "sha256": "402abfc67366befa49b4d2159f527e4d9021f733b2bd18c1bc96b6dd7b14a886"
+  },
+  "ramp-4": {
+    "family": "roofs",
+    "sizeXYZm": [
+      14.11,
+      7.04,
+      0.535
+    ],
+    "meshes": 1,
+    "triangles": 168,
+    "sha256": "8c568c144fe85b306a1ffeab37d7d6dd0a18eb1c317f64e3bc6a144ba35b3a96"
+  },
+  "ramp-5": {
+    "family": "roofs",
+    "sizeXYZm": [
+      14.11,
+      7.04,
+      0.535
+    ],
+    "meshes": 1,
+    "triangles": 192,
+    "sha256": "188d25dfcbf5fe3685722ca4beaad26f827a18293bd3fb8e7abb91f342f2737f"
+  },
+  "ramp-6": {
+    "family": "roofs",
+    "sizeXYZm": [
+      14.11,
+      7.04,
+      0.535
+    ],
+    "meshes": 1,
+    "triangles": 144,
+    "sha256": "37d4cb4c5abfaa6d668df07e9482eba9b810e855dbfdf201859cb53449a10c7a"
+  },
+  "ramp-7": {
+    "family": "roofs",
+    "sizeXYZm": [
+      14.11,
+      7.04,
+      0.535
+    ],
+    "meshes": 1,
+    "triangles": 168,
+    "sha256": "7043ea9a12efef953bfb372f09f62177697b0866b383945f5dd951462b47d1ff"
+  },
+  "ramp-8": {
+    "family": "roofs",
+    "sizeXYZm": [
+      14.11,
+      7.04,
+      0.535
+    ],
+    "meshes": 1,
+    "triangles": 192,
+    "sha256": "a1a88226ec125dc3b900830f21e5d1c6e81bb5efb69a41996dfed79f222edaea"
+  },
+  "ramp-9": {
+    "family": "roofs",
+    "sizeXYZm": [
+      14.11,
+      7.04,
+      0.535
+    ],
+    "meshes": 1,
+    "triangles": 144,
+    "sha256": "141d87ec1d4fe5d497a8582c2732a56cedc44cd9a938c70ccb6c2ca56fe72f69"
+  },
+  "landing-0": {
+    "family": "roofs",
+    "sizeXYZm": [
+      14.13,
+      4.106,
+      0.594
+    ],
+    "meshes": 1,
+    "triangles": 312,
+    "sha256": "d9379bbbfcdd2660662f0ddbaf7e5ae181a69eb40f38eae68cd7feed995f802a"
+  },
+  "landing-1": {
+    "family": "roofs",
+    "sizeXYZm": [
+      14.13,
+      4.106,
+      0.594
+    ],
+    "meshes": 1,
+    "triangles": 336,
+    "sha256": "319cbc4f5f44275ed3dba2827f2e9acddfdd924969ba6b13fc91290cc6bafedd"
+  },
+  "landing-2": {
+    "family": "roofs",
+    "sizeXYZm": [
+      14.13,
+      4.106,
+      0.594
+    ],
+    "meshes": 1,
+    "triangles": 360,
+    "sha256": "cafe278d7eebbc307d535f229e0ec06c727376e028ab165462f3df4c44e21a34"
+  },
+  "landing-3": {
+    "family": "roofs",
+    "sizeXYZm": [
+      14.13,
+      4.106,
+      0.594
+    ],
+    "meshes": 1,
+    "triangles": 312,
+    "sha256": "8fd630ae0c379dc6d4b7896d2e457ac506ab85dbcc0302b67d726c5080626224"
+  },
+  "landing-4": {
+    "family": "roofs",
+    "sizeXYZm": [
+      14.13,
+      4.106,
+      0.594
+    ],
+    "meshes": 1,
+    "triangles": 336,
+    "sha256": "06942c48bd56e070b318be8e2f43a92a92ecb2b240ee600d7b67471f95ee359b"
+  },
+  "landing-5": {
+    "family": "roofs",
+    "sizeXYZm": [
+      14.13,
+      4.106,
+      0.594
+    ],
+    "meshes": 1,
+    "triangles": 360,
+    "sha256": "04d3372e702a9d6be6a02ce343e913f2b18d976a4ddbcd7c03990c640b547d55"
+  },
+  "landing-6": {
+    "family": "roofs",
+    "sizeXYZm": [
+      14.13,
+      4.106,
+      0.594
+    ],
+    "meshes": 1,
+    "triangles": 312,
+    "sha256": "038c4e15dba63cd5fdca6c16b341e26812edf8ee974c21946a83207a8a619c57"
+  },
+  "landing-7": {
+    "family": "roofs",
+    "sizeXYZm": [
+      14.13,
+      4.106,
+      0.594
+    ],
+    "meshes": 1,
+    "triangles": 336,
+    "sha256": "da10fb0bae7b5f2a6fd2daa925bfca65806264930acde5dfdf387b5a3d427115"
+  },
+  "landing-8": {
+    "family": "roofs",
+    "sizeXYZm": [
+      14.13,
+      4.106,
+      0.594
+    ],
+    "meshes": 1,
+    "triangles": 360,
+    "sha256": "7c8dd4e7e46ae6b6210fa463d71a4995230c79b0bebdf39c984231fa3b2e7fb1"
+  },
+  "landing-9": {
+    "family": "roofs",
+    "sizeXYZm": [
+      14.13,
+      4.106,
+      0.594
+    ],
+    "meshes": 1,
+    "triangles": 312,
+    "sha256": "df6d43a8fbc7d527e30b5f35d56adebb5034891a67c4ead7e96938567448aa09"
+  },
+  "bridge-0": {
+    "family": "roofs",
+    "sizeXYZm": [
+      4.707,
+      5.1,
+      1.418
+    ],
+    "meshes": 1,
+    "triangles": 288,
+    "sha256": "67e6eff40dff09e16141071dca67299ecd14cdc6d3a1d5062a518bc8d3c872c3"
+  },
+  "bridge-1": {
+    "family": "roofs",
+    "sizeXYZm": [
+      4.707,
+      5.1,
+      1.418
+    ],
+    "meshes": 1,
+    "triangles": 300,
+    "sha256": "7c486fa0ac04f4798a905bab2082a5d57e9636470a08d45df66ae7fc6557ef53"
+  },
+  "bridge-2": {
+    "family": "roofs",
+    "sizeXYZm": [
+      4.707,
+      5.1,
+      1.418
+    ],
+    "meshes": 1,
+    "triangles": 312,
+    "sha256": "79bf3c1eb0fa1c00394c29c2cbe6935c81c2722a0b5ad23bbe8c59c9b97670f4"
+  },
+  "bridge-3": {
+    "family": "roofs",
+    "sizeXYZm": [
+      4.707,
+      5.1,
+      1.418
+    ],
+    "meshes": 1,
+    "triangles": 324,
+    "sha256": "0b8a41338024c1d82150f26e4a4a2511eceda6bd1113bc83e6087b55c4f9cfc7"
+  },
+  "bridge-4": {
+    "family": "roofs",
+    "sizeXYZm": [
+      4.707,
+      5.1,
+      1.418
+    ],
+    "meshes": 1,
+    "triangles": 288,
+    "sha256": "f678fe65daeea0413829f90c7196ba6f2a353ed911e27e5c29a9bd718990a403"
+  },
+  "bridge-5": {
+    "family": "roofs",
+    "sizeXYZm": [
+      4.707,
+      5.1,
+      1.418
+    ],
+    "meshes": 1,
+    "triangles": 300,
+    "sha256": "04614660599f3b3f34116e485912d60dfa8546e6434ecb9f6481c113c492ef11"
+  },
+  "bridge-6": {
+    "family": "roofs",
+    "sizeXYZm": [
+      4.707,
+      5.1,
+      1.418
+    ],
+    "meshes": 1,
+    "triangles": 312,
+    "sha256": "b89e4c04e5ec19bcabcfad96170faa1d2c1547e6dffd3353df5f093ceac491cc"
+  },
+  "bridge-7": {
+    "family": "roofs",
+    "sizeXYZm": [
+      4.707,
+      5.1,
+      1.418
+    ],
+    "meshes": 1,
+    "triangles": 324,
+    "sha256": "62efd301ed11c72c9692fbc1125b21cbe0fff7c56a11397916847ff69bd3d0a4"
+  },
+  "bridge-8": {
+    "family": "roofs",
+    "sizeXYZm": [
+      4.707,
+      5.1,
+      1.418
+    ],
+    "meshes": 1,
+    "triangles": 288,
+    "sha256": "25f71db6379e1a7bf285cabfa37d8d00f23f5a60ffb65ef17cabe9fce125371a"
+  },
+  "bridge-9": {
+    "family": "roofs",
+    "sizeXYZm": [
+      4.707,
+      5.1,
+      1.418
+    ],
+    "meshes": 1,
+    "triangles": 300,
+    "sha256": "43107dd1985e5e70efaf52c04fef612b1768cb2bdf16b2487f5122677d682537"
+  },
+  "hurdle-0": {
+    "family": "course",
+    "sizeXYZm": [
+      6.85,
+      0.956,
+      1.1555
+    ],
+    "meshes": 1,
+    "triangles": 1188,
+    "sha256": "1c5a024940ef9d29118995772faf3cc08f3d888e517cc1cc8334fb1955e370a5"
+  },
+  "hurdle-1": {
+    "family": "course",
+    "sizeXYZm": [
+      6.85,
+      0.956,
+      1.1555
+    ],
+    "meshes": 1,
+    "triangles": 1232,
+    "sha256": "d69ab4dbd2675a703f1d321434d5f4da82cbe7b573dd0a42f1e99872b19b76dd"
+  },
+  "hurdle-2": {
+    "family": "course",
+    "sizeXYZm": [
+      6.85,
+      0.956,
+      1.1555
+    ],
+    "meshes": 1,
+    "triangles": 1276,
+    "sha256": "61c5326c92ec963b70a3eb75017feac29b994eb13e2eae72a0b415003e65849d"
+  },
+  "hurdle-3": {
+    "family": "course",
+    "sizeXYZm": [
+      6.85,
+      0.956,
+      1.1555
+    ],
+    "meshes": 1,
+    "triangles": 1320,
+    "sha256": "60cbaecbb5ae08d2d5a75190bc6cf1024ebfce888a97b9862e399dc69ea2349e"
+  },
+  "hurdle-4": {
+    "family": "course",
+    "sizeXYZm": [
+      6.85,
+      0.956,
+      1.1555
+    ],
+    "meshes": 1,
+    "triangles": 1364,
+    "sha256": "f4e504445da35bd16c9ad4c421f0057c0611ed5de99517aa9a8f7098d2b5219e"
+  },
+  "slide-0": {
+    "family": "course",
+    "sizeXYZm": [
+      6.85,
+      0.956,
+      2.0915
+    ],
+    "meshes": 1,
+    "triangles": 1012,
+    "sha256": "5b6a953b58df4d0571d02f36b80cbed7e206c35b9628f1455e426f76f4188152"
+  },
+  "slide-1": {
+    "family": "course",
+    "sizeXYZm": [
+      6.85,
+      0.956,
+      2.0915
+    ],
+    "meshes": 1,
+    "triangles": 1056,
+    "sha256": "5ad781d87bedf717995d4bec325bc3001b4f089ff32ff50543968d04b6402f50"
+  },
+  "slide-2": {
+    "family": "course",
+    "sizeXYZm": [
+      6.85,
+      0.956,
+      2.0915
+    ],
+    "meshes": 1,
+    "triangles": 1100,
+    "sha256": "710144795c98f7c154cc21bf19dff49249e40def65b18ed8da0062c01f48555f"
+  },
+  "slide-3": {
+    "family": "course",
+    "sizeXYZm": [
+      6.85,
+      0.956,
+      2.0915
+    ],
+    "meshes": 1,
+    "triangles": 1144,
+    "sha256": "47f58117596d855eb24317688d6bbd0bd0c8ee186814b6ccee13dacab02c21cf"
+  },
+  "slide-4": {
+    "family": "course",
+    "sizeXYZm": [
+      6.85,
+      0.956,
+      2.0915
+    ],
+    "meshes": 1,
+    "triangles": 1188,
+    "sha256": "31145a4257cac50f64892213fd5a70c9b5bafb15552e4ff047523ce5189fb312"
+  },
+  "vault-0": {
+    "family": "course",
+    "sizeXYZm": [
+      6.85,
+      0.956,
+      0.9605
+    ],
+    "meshes": 1,
+    "triangles": 1188,
+    "sha256": "04f0c6fed2ed5a27db9425ecd37b94f36eeb9127b20c31abd0fddbd7d42539c6"
+  },
+  "vault-1": {
+    "family": "course",
+    "sizeXYZm": [
+      6.85,
+      0.956,
+      0.9605
+    ],
+    "meshes": 1,
+    "triangles": 1232,
+    "sha256": "244884feec6246d2ee79a8ad8d2fc143c104afbdd8ef0dd282fec9d5818daf3d"
+  },
+  "vault-2": {
+    "family": "course",
+    "sizeXYZm": [
+      6.85,
+      0.956,
+      0.9605
+    ],
+    "meshes": 1,
+    "triangles": 1276,
+    "sha256": "0d9594fed25675ff3e8b91459138ead016685a33763552d4b99d7444f3de130d"
+  },
+  "vault-3": {
+    "family": "course",
+    "sizeXYZm": [
+      6.85,
+      0.956,
+      0.9605
+    ],
+    "meshes": 1,
+    "triangles": 1320,
+    "sha256": "4a99c3b29d2ef7998cd9debe19797d0f0120a91fcf1411e28fd697da1cc5ff68"
+  },
+  "vault-4": {
+    "family": "course",
+    "sizeXYZm": [
+      6.85,
+      0.956,
+      0.9605
+    ],
+    "meshes": 1,
+    "triangles": 1364,
+    "sha256": "d50b4c28c513372056bfc9e5fb5a8dc23f9c71cee2dbf8ad338409079e79762a"
+  },
+  "wall-0": {
+    "family": "course",
+    "sizeXYZm": [
+      0.839,
+      20.07,
+      4.31
+    ],
+    "meshes": 1,
+    "triangles": 1012,
+    "sha256": "9df913b4b374718b75ef8217f9e68f315b0d2daf58593b29343d081cf11cc6c6"
+  },
+  "wall-1": {
+    "family": "course",
+    "sizeXYZm": [
+      0.839,
+      20.07,
+      4.31
+    ],
+    "meshes": 1,
+    "triangles": 1056,
+    "sha256": "2787dfa4fb681d3a2c1430adf396879363a52a30019b82c20cf3053d0bc9cd3c"
+  },
+  "wall-2": {
+    "family": "course",
+    "sizeXYZm": [
+      0.839,
+      20.07,
+      4.31
+    ],
+    "meshes": 1,
+    "triangles": 1100,
+    "sha256": "340a65ec436955c5a5f45815debdf0a2df286bb6fea12da7f0da62fcfacb1d32"
+  },
+  "wall-3": {
+    "family": "course",
+    "sizeXYZm": [
+      0.839,
+      20.07,
+      4.31
+    ],
+    "meshes": 1,
+    "triangles": 1144,
+    "sha256": "30da2125bd905aa4f32d9f2bba9d556136be7b37a22bc288fc4a9a1146b91a90"
+  },
+  "wall-4": {
+    "family": "course",
+    "sizeXYZm": [
+      0.839,
+      20.07,
+      4.31
+    ],
+    "meshes": 1,
+    "triangles": 1188,
+    "sha256": "f3efb5b0ea21c1857e4dae8105169cbd95245cebd4e70e58d4c95029313fe393"
+  },
+  "gate-0": {
+    "family": "course",
+    "sizeXYZm": [
+      10.79,
+      2.46,
+      4.1625
+    ],
+    "meshes": 1,
+    "triangles": 1452,
+    "sha256": "b522bbcbe17eb54bb68b47983d75cdc26bc49660ead5b74915483cbda097b9c1"
+  },
+  "gate-1": {
+    "family": "course",
+    "sizeXYZm": [
+      10.79,
+      2.46,
+      4.1625
+    ],
+    "meshes": 1,
+    "triangles": 1540,
+    "sha256": "a5e9cf299bb91fa5765592bfd544752e77befc43f86d9e93d6a1ccda3e9ed85c"
+  },
+  "gate-2": {
+    "family": "course",
+    "sizeXYZm": [
+      10.79,
+      2.46,
+      4.1625
+    ],
+    "meshes": 1,
+    "triangles": 1628,
+    "sha256": "0fc3f40a849832a2120c5c19a378be65b18d06661d805ffaa6965e17dee5f105"
+  },
+  "gate-3": {
+    "family": "course",
+    "sizeXYZm": [
+      10.79,
+      2.46,
+      4.1625
+    ],
+    "meshes": 1,
+    "triangles": 1716,
+    "sha256": "a89ebd89b48445c48cb5b26d7b39a15e85d814a48520de5b82b5a5845c5568ca"
+  },
+  "gate-4": {
+    "family": "course",
+    "sizeXYZm": [
+      10.79,
+      2.46,
+      4.1625
+    ],
+    "meshes": 1,
+    "triangles": 1804,
+    "sha256": "0960251489281410ca83cd57b16c951521e2fd46b3ed517e2e35e24d227baa33"
+  },
+  "pad-0": {
+    "family": "course",
+    "sizeXYZm": [
+      4.22,
+      1.84,
+      0.23
+    ],
+    "meshes": 1,
+    "triangles": 528,
+    "sha256": "95a3d3f0bace2df7784b88017a948bc2b750da3512d226c796853c810728bded"
+  },
+  "pad-1": {
+    "family": "course",
+    "sizeXYZm": [
+      4.22,
+      1.84,
+      0.23
+    ],
+    "meshes": 1,
+    "triangles": 616,
+    "sha256": "ad9400b541131177c31a127160a9c42549675c386e05269a10cf91fc79dc7199"
+  },
+  "pad-2": {
+    "family": "course",
+    "sizeXYZm": [
+      4.22,
+      1.84,
+      0.23
+    ],
+    "meshes": 1,
+    "triangles": 704,
+    "sha256": "8cb7d296cd3b71c72fe76a80bac2b55c0ca3b06e0d549267aaf63466f4c2103a"
+  },
+  "pad-3": {
+    "family": "course",
+    "sizeXYZm": [
+      4.22,
+      1.84,
+      0.23
+    ],
+    "meshes": 1,
+    "triangles": 792,
+    "sha256": "7c05b874f5c3138684f3029f678e303e23992e79c4b334f9eafeb320454d402f"
+  },
+  "pad-4": {
+    "family": "course",
+    "sizeXYZm": [
+      4.22,
+      1.84,
+      0.23
+    ],
+    "meshes": 1,
+    "triangles": 880,
+    "sha256": "875400b112fc51c773b492cbc815d5ba777bd327f685ef57cf40cd07887cdf0a"
+  },
+  "hut": {
+    "family": "props",
+    "sizeXYZm": [
+      4.34,
+      2.9041,
+      2.6255
+    ],
+    "meshes": 1,
+    "triangles": 220,
+    "sha256": "a4a0258e463b6e56b6eb77976a3f820a6920267e0f754b134c45fcee23f9825c"
+  },
+  "vent": {
+    "family": "props",
+    "sizeXYZm": [
+      2.92,
+      1.925,
+      1.474
+    ],
+    "meshes": 1,
+    "triangles": 1044,
+    "sha256": "7c605c90d21056e9faeee2e8d11a295919c600cbe612706d987827514fb0d172"
+  },
+  "solar": {
+    "family": "props",
+    "sizeXYZm": [
+      3.92,
+      2.832,
+      1.4274
+    ],
+    "meshes": 1,
+    "triangles": 748,
+    "sha256": "764d9c29d01cf1cf3b51759267c5b9858c467c44f67f5ae2ae607e58ac431008"
+  },
+  "tower": {
+    "family": "props",
+    "sizeXYZm": [
+      3.0,
+      2.7954,
+      8.294
+    ],
+    "meshes": 1,
+    "triangles": 516,
+    "sha256": "c53b73cb623663cc11602a3a7a674eb8666ae4c21a2e371e18b19a2234a67881"
+  },
+  "water": {
+    "family": "props",
+    "sizeXYZm": [
+      3.7125,
+      3.7125,
+      5.446
+    ],
+    "meshes": 1,
+    "triangles": 728,
+    "sha256": "c051ab70150e5d3084adef9c650649008782934a8d0ee05add8e1f82cade5ace"
+  },
+  "wind": {
+    "family": "props",
+    "sizeXYZm": [
+      2.4164,
+      0.7777,
+      3.7208
+    ],
+    "meshes": 1,
+    "triangles": 504,
+    "sha256": "9aa0cfda16e99b1c7603c6a5b84b2da210975c84b785651f57603ab483f74b0b"
+  },
+  "crane": {
+    "family": "props",
+    "sizeXYZm": [
+      10.153,
+      1.55,
+      12.6765
+    ],
+    "meshes": 1,
+    "triangles": 792,
+    "sha256": "6ad937a5962beade7cf4a45b7459004793c6cd919ad5c00b8a7d40b690b7c691"
+  },
+  "sign": {
+    "family": "props",
+    "sizeXYZm": [
+      4.9,
+      0.501,
+      3.75
+    ],
+    "meshes": 1,
+    "triangles": 308,
+    "sha256": "dc193d4dd77d743e41fbd1eef09c56e39f6b88ab0a3bbbc942b59ec643d443a1"
+  },
+  "pipe": {
+    "family": "props",
+    "sizeXYZm": [
+      2.3294,
+      1.8445,
+      2.7467
+    ],
+    "meshes": 1,
+    "triangles": 1016,
+    "sha256": "dd4d2c9101a5a7a12c855433cbc1b6e3e9c06304c709e748b03dfb1ebaf74350"
+  },
+  "palm": {
+    "family": "props",
+    "sizeXYZm": [
+      4.8297,
+      4.8143,
+      4.6274
+    ],
+    "meshes": 1,
+    "triangles": 500,
+    "sha256": "758bbdeecb55069ed211b9321d220a52eff8b81a9c7755f0b90c6fe4e20bdca8"
+  },
+  "umbrella": {
+    "family": "props",
+    "sizeXYZm": [
+      4.327,
+      4.1152,
+      2.9055
+    ],
+    "meshes": 1,
+    "triangles": 332,
+    "sha256": "84b9caec7a215b5a9249f1eeb2668e99a934bd758da5d111e4b4458093d98ee0"
+  },
+  "planter": {
+    "family": "props",
+    "sizeXYZm": [
+      4.0,
+      1.37,
+      2.056
+    ],
+    "meshes": 1,
+    "triangles": 444,
+    "sha256": "9a582978b646e0b6b6519d4b99d72fd92f9ce9a6d072fcbe6fe86172eb3fb7f2"
+  },
+  "tank": {
+    "family": "props",
+    "sizeXYZm": [
+      3.111,
+      3.111,
+      3.365
+    ],
+    "meshes": 1,
+    "triangles": 292,
+    "sha256": "7a2eff2a980df9b7a29f973d7bbb05e2569e7831acb603eafb128c77cd438e31"
+  },
+  "dish": {
+    "family": "props",
+    "sizeXYZm": [
+      3.0508,
+      2.087,
+      3.2753
+    ],
+    "meshes": 1,
+    "triangles": 400,
+    "sha256": "310c2e48b9ecaebe724a91fc3c6fc4e3f9c8992967286293aae99f5da4ba3c4e"
+  },
+  "shop": {
+    "family": "props",
+    "sizeXYZm": [
+      5.74,
+      4.802,
+      2.6255
+    ],
+    "meshes": 1,
+    "triangles": 704,
+    "sha256": "c34d25981af8605412f39c7010168d629ae0495999767a8a0405cd11248e3d7c"
+  },
+  "horn": {
+    "family": "props",
+    "sizeXYZm": [
+      2.8182,
+      1.8445,
+      2.9911
+    ],
+    "meshes": 1,
+    "triangles": 1008,
+    "sha256": "a39e5bbec9126af7d9b381de22061bd8c1afbd310f1dcf3844b6147fb9fc27ee"
+  },
+  "kite": {
+    "family": "props",
+    "sizeXYZm": [
+      2.366,
+      0.134,
+      4.303
+    ],
+    "meshes": 1,
+    "triangles": 132,
+    "sha256": "9d885a0af14b3d61ece30fe2a8a5597f9611db2c3ac1d9b135e96a2a33c34155"
+  },
+  "cargo": {
+    "family": "props",
+    "sizeXYZm": [
+      1.33,
+      1.396,
+      1.3805
+    ],
+    "meshes": 1,
+    "triangles": 572,
+    "sha256": "6551a5700fa01486b11e384ac303c187775c2d003f1729c70abb1300b459a635"
+  },
+  "duct": {
+    "family": "props",
+    "sizeXYZm": [
+      2.323,
+      1.8445,
+      2.667
+    ],
+    "meshes": 1,
+    "triangles": 1008,
+    "sha256": "10253c42a22cce71f27462b501349c92402ad303735b4430b225b9c23e7e63a9"
+  },
+  "lounge": {
+    "family": "props",
+    "sizeXYZm": [
+      3.25,
+      1.3597,
+      1.5776
+    ],
+    "meshes": 1,
+    "triangles": 176,
+    "sha256": "67b4da4ecfcbfb7a95bf0bacf71698c74f4e8873d5e28f4b57f77a83644aa813"
+  },
+  "marker": {
+    "family": "props",
+    "sizeXYZm": [
+      1.369,
+      0.299,
+      1.369
+    ],
+    "meshes": 1,
+    "triangles": 176,
+    "sha256": "d79bf66b74e204f1319634663f64a82e23f89d0508abf9cd482857bb65056614"
+  },
+  "arrow": {
+    "family": "props",
+    "sizeXYZm": [
+      1.7795,
+      1.8164,
+      0.07
+    ],
+    "meshes": 1,
+    "triangles": 132,
+    "sha256": "40a3830ac4e2db99a94a9d79e45e86fcc5e55ae4c01e6b16f1e61636dd8baf3b"
+  },
+  "flag": {
+    "family": "props",
+    "sizeXYZm": [
+      1.3115,
+      0.116,
+      2.5228
+    ],
+    "meshes": 1,
+    "triangles": 132,
+    "sha256": "d643e22e550b5813cb5a89bb3ba3c49607d6ce1f935cf1156115b120f56392b0"
+  },
+  "mast": {
+    "family": "props",
+    "sizeXYZm": [
+      2.16,
+      1.25,
+      7.855
+    ],
+    "meshes": 1,
+    "triangles": 1112,
+    "sha256": "5b3a7f36d528c3134eb828fc2900fd7cbdcafa8c8927b4500a606bb9ada5323c"
+  },
+  "halo": {
+    "family": "props",
+    "sizeXYZm": [
+      2.571,
+      0.361,
+      2.571
+    ],
+    "meshes": 1,
+    "triangles": 704,
+    "sha256": "d6b6697ab2228553c2b1d848081999eca8d5ef1d311243ddda9889cc3a4a98d4"
+  },
+  "rings": {
+    "family": "props",
+    "sizeXYZm": [
+      2.571,
+      0.361,
+      2.571
+    ],
+    "meshes": 1,
+    "triangles": 748,
+    "sha256": "9d9327d31bf920574e8ef83469324856eca0fcbab5b1d3a6f13122f893c098ba"
+  },
+  "pylon": {
+    "family": "props",
+    "sizeXYZm": [
+      0.684,
+      0.684,
+      1.35
+    ],
+    "meshes": 1,
+    "triangles": 324,
+    "sha256": "c28a7decbf2298ca1778ae53904f0861f354c731185b5442edc96491016daa8e"
+  },
+  "ad": {
+    "family": "props",
+    "sizeXYZm": [
+      1.284,
+      0.258,
+      3.5
+    ],
+    "meshes": 1,
+    "triangles": 220,
+    "sha256": "4049ed3c1e1e9adf585dae945a189dcc910dd90874819fa878d2a12f77e97cfd"
+  },
+  "helipad": {
+    "family": "props",
+    "sizeXYZm": [
+      6.22,
+      6.22,
+      0.3525
+    ],
+    "meshes": 1,
+    "triangles": 696,
+    "sha256": "f62db4cf6e3d832474279f74b050061ac183506a22edb69346008e8dee718f36"
+  },
+  "sails": {
+    "family": "props",
+    "sizeXYZm": [
+      3.2576,
+      0.135,
+      4.0
+    ],
+    "meshes": 1,
+    "triangles": 132,
+    "sha256": "e4c7db26ffc6a25eb805fb4a863a9dbf0accf1d833fdfa51911c836ec9550c79"
+  },
+  "hoist": {
+    "family": "props",
+    "sizeXYZm": [
+      3.946,
+      1.55,
+      5.6765
+    ],
+    "meshes": 1,
+    "triangles": 484,
+    "sha256": "81f2884e66c57c1c9924f63dc4792b1534f49ea0a5e2df469f2c6e0560b13db2"
+  },
+  "depot": {
+    "family": "props",
+    "sizeXYZm": [
+      6.94,
+      4.6292,
+      2.6255
+    ],
+    "meshes": 1,
+    "triangles": 484,
+    "sha256": "4397a1f9b21f665e7fb6758c44767ac335c1f03c578ea02f498e28064244267c"
+  },
+  "rotor": {
+    "family": "props",
+    "sizeXYZm": [
+      1.3146,
+      1.3146,
+      1.84
+    ],
+    "meshes": 1,
+    "triangles": 836,
+    "sha256": "cef8dd2a2426b156af3b7ac614fed7086c82b51a45a32d698f4deb87d0ee86c3"
+  },
+  "door": {
+    "family": "props",
+    "sizeXYZm": [
+      2.24,
+      1.5472,
+      2.6255
+    ],
+    "meshes": 1,
+    "triangles": 176,
+    "sha256": "cbb4b2c026f1ddb67235d96cb1a2a92775e552cce3b21d8a73c4e3df9686d50f"
+  },
+  "satellite": {
+    "family": "props",
+    "sizeXYZm": [
+      2.2953,
+      1.8976,
+      2.9884
+    ],
+    "meshes": 1,
+    "triangles": 400,
+    "sha256": "17e4f907c407e5af08e03b0bb8c0939df685fd60ec2d85b47cf42d4b70510aea"
+  },
+  "shuttle-0": {
+    "family": "motion",
+    "sizeXYZm": [
+      3.92,
+      5.22,
+      0.9185
+    ],
+    "meshes": 1,
+    "triangles": 1152,
+    "sha256": "a1c21e3170b059eac2692426f486e9d381d8301063fbe4ad271e3610848f8d3a"
+  },
+  "shuttle-1": {
+    "family": "motion",
+    "sizeXYZm": [
+      3.92,
+      5.22,
+      0.9185
+    ],
+    "meshes": 1,
+    "triangles": 1240,
+    "sha256": "ae12e063bf3e801faf16f7fba2a47e8f9329f9bedfeebdf377c0e5ab1d78ae05"
+  },
+  "shuttle-2": {
+    "family": "motion",
+    "sizeXYZm": [
+      3.92,
+      5.22,
+      0.9185
+    ],
+    "meshes": 1,
+    "triangles": 1328,
+    "sha256": "acec9fc195885e908b899261c502dfae5171271f23f9829bdda809f335bebfe7"
+  },
+  "shuttle-3": {
+    "family": "motion",
+    "sizeXYZm": [
+      3.92,
+      5.22,
+      0.9185
+    ],
+    "meshes": 1,
+    "triangles": 1416,
+    "sha256": "76d19229bcddeafab142af7b0c9b136f98a667d2780eb1a86dc00524f571d61e"
+  },
+  "shuttle-4": {
+    "family": "motion",
+    "sizeXYZm": [
+      3.92,
+      5.22,
+      0.9185
+    ],
+    "meshes": 1,
+    "triangles": 1504,
+    "sha256": "819d28c7e7d94c16a09af31b1c5f95dde0ec79811a882061de53dfb531c27227"
+  },
+  "fracture-0": {
+    "family": "motion",
+    "sizeXYZm": [
+      3.645,
+      8.0,
+      0.417
+    ],
+    "meshes": 1,
+    "triangles": 968,
+    "sha256": "65ae376de627dd864d6d9b699646dca7b8e7936cda229f6c229505d810b9720a"
+  },
+  "fracture-1": {
+    "family": "motion",
+    "sizeXYZm": [
+      3.645,
+      8.0,
+      0.417
+    ],
+    "meshes": 1,
+    "triangles": 1188,
+    "sha256": "ba18766133d5bc826b1570ff7866e0a663eeea6f789db7d3ea75d531fc44588e"
+  },
+  "fracture-2": {
+    "family": "motion",
+    "sizeXYZm": [
+      3.645,
+      8.0,
+      0.417
+    ],
+    "meshes": 1,
+    "triangles": 1408,
+    "sha256": "c0d84df4bec12c83fd42c4626d7d85dea3acb33e70ce7cd48cda278932867fc2"
+  },
+  "fracture-3": {
+    "family": "motion",
+    "sizeXYZm": [
+      3.645,
+      8.0,
+      0.417
+    ],
+    "meshes": 1,
+    "triangles": 1628,
+    "sha256": "c252f1bbab4d1ec21dcf0cbfb11a160c7ac57e12baebaf53e0e656cc0d0021d3"
+  },
+  "fracture-4": {
+    "family": "motion",
+    "sizeXYZm": [
+      3.645,
+      8.0,
+      0.417
+    ],
+    "meshes": 1,
+    "triangles": 1848,
+    "sha256": "8c37fd120277f75ef43fc130e125645808b6c6abb54bb02882d23eeb396d771d"
+  },
+  "sweeper-0": {
+    "family": "motion",
+    "sizeXYZm": [
+      2.13,
+      0.921,
+      1.3825
+    ],
+    "meshes": 1,
+    "triangles": 492,
+    "sha256": "1c69ac016eb1aa5cab887f0d83f9759bc11ab235bdadf68995cb006a093a2b2c"
+  },
+  "sweeper-1": {
+    "family": "motion",
+    "sizeXYZm": [
+      2.13,
+      0.921,
+      1.3825
+    ],
+    "meshes": 1,
+    "triangles": 536,
+    "sha256": "5879c8b8327250833a73ba27f7d8a7a3387890ede3c331cdafad5dd070abc9c6"
+  },
+  "sweeper-2": {
+    "family": "motion",
+    "sizeXYZm": [
+      2.13,
+      0.921,
+      1.3825
+    ],
+    "meshes": 1,
+    "triangles": 580,
+    "sha256": "459d5ba3149c6218b5dedcd111a188df3bd3c73c04b6c7cc4eb4a8988a9f9735"
+  },
+  "sweeper-3": {
+    "family": "motion",
+    "sizeXYZm": [
+      2.13,
+      0.921,
+      1.3825
+    ],
+    "meshes": 1,
+    "triangles": 624,
+    "sha256": "e601c00326db0a9c576a67e53438bb39210538c4b2ae24aeb1f1d0e31cc1bb1a"
+  },
+  "sweeper-4": {
+    "family": "motion",
+    "sizeXYZm": [
+      2.13,
+      0.921,
+      1.3825
+    ],
+    "meshes": 1,
+    "triangles": 668,
+    "sha256": "f56a74d2009b2ac75d343d36d3a5b4628839f189f17e0bf41ba5441026d70255"
+  }
+}
