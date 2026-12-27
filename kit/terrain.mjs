@@ -1,5 +1,6 @@
 // Each authored plate enters the same public ground-query interface as its
 // centre deck. Check both edges, the split and the approach for every recipe.
+import {layout,platform} from '../src/lanes.mjs'
 import fs from 'node:fs'
 import path from 'node:path'
 import {pathToFileURL} from 'node:url'
@@ -18,6 +19,9 @@ const {createEngine}=await use('.'),p=await use('./domains/physics')
 const {n}=createEngine({kits:['Contracts','Body','Shape','Material','Collider','Detection','Queries'].flatMap(k=>p['createPhysics'+k+'Domain']())})
 const inputs={}
 for(const f of ['terrain.mjs','districts.py','build.mjs','city.py','model.py','City.nexus','Terrain.nexus','Vehicles.nexus','Characters.nexus','Architecture.nexus','factories/traversal.nexus','factories/fleet.nexus','factories/rigging.nexus','factories/facades.nexus','factories/gear.nexus'])inputs[f]=sha(f)
+for(const f of ['../src/lanes.mjs','../src/bezier.mjs','playable.py','author-city.py','Playable.nexus',
+ ...['Traffic','Aviation','Building','Lanes','Traversal'].map(k=>k+'.nexus'),
+ ...Object.keys(read('playable-receipt.json').outputs.state).map(k=>'factories/'+k+'.nexus')])inputs[f]=sha(f)
 const rows=read('factories/traversal.nexus').recipes
 assert.equal(rows.length,50)
 const plate=(id,x,z,w,d,y)=>({id,shape:{type:'box',id,halfExtents:[w/2,.25,d/2]},pose:{position:[x,y-.25,z]}})
@@ -35,6 +39,16 @@ for(const t of rows){
   }
  }
 }
+let cityProbes=0
+const s={seed:1234,endless:true}
+for(let i=0;i<100;i++){
+ const {city}=layout(s,{i,base:i*34,y:0,rise:i%3-1,side:i%2?1:-1,people:[]})
+ for(const p of [...city.surfaces,...city.rides.flatMap(a=>[0,.25,.5,.75].map(t=>platform(s,a,t*a.period)))]){
+  const hit=n.physicsGroundQuery.query([plate(p.key,p.x,p.z,p.w,p.d,p.y)],{origin:[p.x,p.y+2,p.z],maxDistance:3})
+  assert(hit&&Math.abs(hit.point[1]-p.y)<1e-5,p.key)
+  cityProbes++
+ }
+}
 fs.writeFileSync('../src/terrain.json',JSON.stringify(rows)+'\n')
-fs.writeFileSync('terrain-receipt.json',JSON.stringify({ref,inputs,probes,sha256:sha('../src/terrain.json')},null,2)+'\n')
-console.log('Nexus ground queries',probes)
+fs.writeFileSync('terrain-receipt.json',JSON.stringify({ref,inputs,probes,cityProbes,sha256:sha('../src/terrain.json')},null,2)+'\n')
+console.log('Nexus ground queries',probes,cityProbes)

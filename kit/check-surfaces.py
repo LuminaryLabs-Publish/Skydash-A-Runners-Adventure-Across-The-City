@@ -24,7 +24,7 @@ for i,(name,item) in enumerate(m['roster'].items()):
    assert any(n.type=='NORMAL_MAP' for n in nodes),name
   parts+=1
  if i%20==19:print('Checked',i+1,'models',parts,'mesh parts',flush=True)
-assert parts==656
+assert parts==971
 report=dict(build=m['build'],blender=bpy.app.version_string,reopened=len(m['roster']),mappedParts=parts,texturePNGs=len(m['textures']))
 (base/'proof/portable.json').write_text(json.dumps(report,indent=2))
 print('Portable library',report)

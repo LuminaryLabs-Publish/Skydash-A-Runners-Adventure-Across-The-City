@@ -1,0 +1,142 @@
+{
+  "beacons-0": {
+    "triangles": 84,
+    "meshes": 1,
+    "nodes": [
+      "deck"
+    ]
+  },
+  "beacons-1": {
+    "triangles": 120,
+    "meshes": 1,
+    "nodes": [
+      "deck.001"
+    ]
+  },
+  "beacons-2": {
+    "triangles": 156,
+    "meshes": 1,
+    "nodes": [
+      "deck.002"
+    ]
+  },
+  "beacons-3": {
+    "triangles": 120,
+    "meshes": 1,
+    "nodes": [
+      "deck.003"
+    ]
+  },
+  "beacons-4": {
+    "triangles": 156,
+    "meshes": 1,
+    "nodes": [
+      "deck.004"
+    ]
+  },
+  "beacons-5": {
+    "triangles": 84,
+    "meshes": 1,
+    "nodes": [
+      "deck.005"
+    ]
+  },
+  "beacons-6": {
+    "triangles": 120,
+    "meshes": 1,
+    "nodes": [
+      "deck.006"
+    ]
+  },
+  "beacons-7": {
+    "triangles": 156,
+    "meshes": 1,
+    "nodes": [
+      "deck.007"
+    ]
+  },
+  "beacons-8": {
+    "triangles": 120,
+    "meshes": 1,
+    "nodes": [
+      "deck.008"
+    ]
+  },
+  "beacons-9": {
+    "triangles": 156,
+    "meshes": 1,
+    "nodes": [
+      "deck.009"
+    ]
+  },
+  "beacons-10": {
+    "triangles": 96,
+    "meshes": 1,
+    "nodes": [
+      "deck.010"
+    ]
+  },
+  "beacons-11": {
+    "triangles": 108,
+    "meshes": 1,
+    "nodes": [
+      "deck.011"
+    ]
+  },
+  "beacons-12": {
+    "triangles": 120,
+    "meshes": 1,
+    "nodes": [
+      "deck.012"
+    ]
+  },
+  "beacons-13": {
+    "triangles": 132,
+    "meshes": 1,
+    "nodes": [
+      "deck.013"
+    ]
+  },
+  "beacons-14": {
+    "triangles": 144,
+    "meshes": 1,
+    "nodes": [
+      "deck.014"
+    ]
+  },
+  "beacons-15": {
+    "triangles": 84,
+    "meshes": 1,
+    "nodes": [
+      "deck.015"
+    ]
+  },
+  "beacons-16": {
+    "triangles": 120,
+    "meshes": 1,
+    "nodes": [
+      "deck.016"
+    ]
+  },
+  "beacons-17": {
+    "triangles": 156,
+    "meshes": 1,
+    "nodes": [
+      "deck.017"
+    ]
+  },
+  "beacons-18": {
+    "triangles": 120,
+    "meshes": 1,
+    "nodes": [
+      "deck.018"
+    ]
+  },
+  "beacons-19": {
+    "triangles": 156,
+    "meshes": 1,
+    "nodes": [
+      "deck.019"
+    ]
+  }
+}

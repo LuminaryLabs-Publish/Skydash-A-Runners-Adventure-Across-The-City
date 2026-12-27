@@ -1,0 +1,247 @@
+{
+  "landings-0": {
+    "triangles": 156,
+    "meshes": 1,
+    "nodes": [
+      "deck"
+    ]
+  },
+  "landings-1": {
+    "triangles": 192,
+    "meshes": 1,
+    "nodes": [
+      "deck.001"
+    ]
+  },
+  "landings-2": {
+    "triangles": 228,
+    "meshes": 1,
+    "nodes": [
+      "deck.002"
+    ]
+  },
+  "landings-3": {
+    "triangles": 264,
+    "meshes": 1,
+    "nodes": [
+      "deck.003"
+    ]
+  },
+  "landings-4": {
+    "triangles": 300,
+    "meshes": 1,
+    "nodes": [
+      "deck.004"
+    ]
+  },
+  "landings-5": {
+    "triangles": 192,
+    "meshes": 1,
+    "nodes": [
+      "deck.005"
+    ]
+  },
+  "landings-6": {
+    "triangles": 216,
+    "meshes": 1,
+    "nodes": [
+      "deck.006"
+    ]
+  },
+  "landings-7": {
+    "triangles": 240,
+    "meshes": 1,
+    "nodes": [
+      "deck.007"
+    ]
+  },
+  "landings-8": {
+    "triangles": 264,
+    "meshes": 1,
+    "nodes": [
+      "deck.008"
+    ]
+  },
+  "landings-9": {
+    "triangles": 288,
+    "meshes": 1,
+    "nodes": [
+      "deck.009"
+    ]
+  },
+  "landings-10": {
+    "triangles": 156,
+    "meshes": 1,
+    "nodes": [
+      "deck.010"
+    ]
+  },
+  "landings-11": {
+    "triangles": 192,
+    "meshes": 1,
+    "nodes": [
+      "deck.011"
+    ]
+  },
+  "landings-12": {
+    "triangles": 228,
+    "meshes": 1,
+    "nodes": [
+      "deck.012"
+    ]
+  },
+  "landings-13": {
+    "triangles": 264,
+    "meshes": 1,
+    "nodes": [
+      "deck.013"
+    ]
+  },
+  "landings-14": {
+    "triangles": 300,
+    "meshes": 1,
+    "nodes": [
+      "deck.014"
+    ]
+  },
+  "landings-15": {
+    "triangles": 204,
+    "meshes": 1,
+    "nodes": [
+      "deck.015"
+    ]
+  },
+  "landings-16": {
+    "triangles": 228,
+    "meshes": 1,
+    "nodes": [
+      "deck.016"
+    ]
+  },
+  "landings-17": {
+    "triangles": 252,
+    "meshes": 1,
+    "nodes": [
+      "deck.017"
+    ]
+  },
+  "landings-18": {
+    "triangles": 276,
+    "meshes": 1,
+    "nodes": [
+      "deck.018"
+    ]
+  },
+  "landings-19": {
+    "triangles": 300,
+    "meshes": 1,
+    "nodes": [
+      "deck.019"
+    ]
+  },
+  "landings-20": {
+    "triangles": 168,
+    "meshes": 1,
+    "nodes": [
+      "deck.020"
+    ]
+  },
+  "landings-21": {
+    "triangles": 204,
+    "meshes": 1,
+    "nodes": [
+      "deck.021"
+    ]
+  },
+  "landings-22": {
+    "triangles": 240,
+    "meshes": 1,
+    "nodes": [
+      "deck.022"
+    ]
+  },
+  "landings-23": {
+    "triangles": 276,
+    "meshes": 1,
+    "nodes": [
+      "deck.023"
+    ]
+  },
+  "landings-24": {
+    "triangles": 312,
+    "meshes": 1,
+    "nodes": [
+      "deck.024"
+    ]
+  },
+  "landings-25": {
+    "triangles": 204,
+    "meshes": 1,
+    "nodes": [
+      "deck.025"
+    ]
+  },
+  "landings-26": {
+    "triangles": 228,
+    "meshes": 1,
+    "nodes": [
+      "deck.026"
+    ]
+  },
+  "landings-27": {
+    "triangles": 252,
+    "meshes": 1,
+    "nodes": [
+      "deck.027"
+    ]
+  },
+  "landings-28": {
+    "triangles": 276,
+    "meshes": 1,
+    "nodes": [
+      "deck.028"
+    ]
+  },
+  "landings-29": {
+    "triangles": 300,
+    "meshes": 1,
+    "nodes": [
+      "deck.029"
+    ]
+  },
+  "landings-30": {
+    "triangles": 168,
+    "meshes": 1,
+    "nodes": [
+      "deck.030"
+    ]
+  },
+  "landings-31": {
+    "triangles": 204,
+    "meshes": 1,
+    "nodes": [
+      "deck.031"
+    ]
+  },
+  "landings-32": {
+    "triangles": 240,
+    "meshes": 1,
+    "nodes": [
+      "deck.032"
+    ]
+  },
+  "landings-33": {
+    "triangles": 276,
+    "meshes": 1,
+    "nodes": [
+      "deck.033"
+    ]
+  },
+  "landings-34": {
+    "triangles": 312,
+    "meshes": 1,
+    "nodes": [
+      "deck.034"
+    ]
+  }
+}

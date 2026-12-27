@@ -1,6 +1,7 @@
 // Record once per moving simulation tick. A single rolling buffer is shared by
 // follower collision, animation and the Nexus trail. A replay snapshot without
 // a head cursor is already in newest-first order.
+import {recordRide} from './platforms.mjs'
 const capacity=850
 export function historyAt(s,age){
  const list=s.history
@@ -18,6 +19,7 @@ export function writeSample(s){
  const head=s.historyHead=(s.historyHead+1)%capacity
  const p=list[head]??={}
  p.x=s.x;p.y=s.y;p.z=s.z;p.h=s.h;p.dist=s.dist;p.angle=s.angle;p.step=s.step
+ recordRide(s,p)
  p.grab=s.grab;p.upper=s.upper;p.wall=s.wall;p.duck=s.duck;p.kick=s.kick;p.vault=s.vault;p.land=s.land
  p.dash=s.dash;p.pulse=s.pulse;p.vz=s.vz;p.flip=s.flip;p.flow=s.flow
  p.rope=s.rope?Object.assign(p.rope||{},s.rope):null

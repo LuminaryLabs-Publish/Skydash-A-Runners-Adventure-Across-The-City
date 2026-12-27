@@ -28,7 +28,7 @@ for k in ['rules','v2/contact','v21/tests','browser','menus','ui','mobile/checks
  assert n,k
  counts[k]=n
 assert proof('v21/calendar')['wins']==366
-assert proof('materials')['coatedMeshes']==656
+assert proof('materials')['coatedMeshes']==971
 assert len(proof('ui')['icons'])==30
 assert all(a<b<c for a,b,c in [row['coverage'] for row in proof('surfaces')['results']])
 assert proof('v22/geometry')['frontFacesRemoved']==0
@@ -53,18 +53,18 @@ assert proof('v22/final-census')['times']['noParticles']
 assert read('proof/v22/live.json')['sha256']==mobile_build
 assert candidate['signal']==digest('kit/signal-receipt.json')
 assert read('kit/signal-receipt.json')['sha256']==digest('src/signal.json')
-assert proof('v30/geometry')['frontFacesRemoved']==0
-assert proof('v30/trace')['saveUnchanged']
-assert proof('v30/parkour')['highLines']==250 and proof('v30/parkour')['pairs']==250
-assert proof('v30/browser-city')['blockedCodec'] and len(proof('v30/browser-city')['tracks'])==5
-assert proof('v30/realtime')['result']=='win'
-assert proof('mobile/final30')['portrait']['samples']==32
-endless=proof('v30/endless')
+assert proof('v31/geometry')['frontFacesRemoved']==0
+assert proof('v31/trace')['saveUnchanged']
+assert proof('v31/parkour')['highLines']==250 and proof('v31/parkour')['pairs']==250
+assert proof('v31/browser-city')['blockedCodec'] and len(proof('v31/browser-city')['tracks'])==5
+assert proof('v31/realtime')['result']=='win'
+assert proof('mobile/final31')['portrait']['samples']==32
+endless=proof('v31/endless')
 assert len(endless['runs'])==6 and all(run['distance']>=7*680 and run['peak']<=3 and not run['failure'] for run in endless['runs'])
-signal=proof('v30/signal')
+signal=proof('v31/signal')
 assert len(signal['images'])>=9 and len(signal['checks'])>=25
 for name,expected in signal['images'].items():
- assert digest('proof/v30/'+name+'.jpg')==expected,name
+ assert digest('proof/v31/'+name+'.jpg')==expected,name
 for name,data in [('endless',endless),('signal',signal)]:counts[name]=len(data['checks'])
 gallery=proof('v2/gallery')
 assert len(gallery['rows'])==100 and len(gallery['drawn'])==80

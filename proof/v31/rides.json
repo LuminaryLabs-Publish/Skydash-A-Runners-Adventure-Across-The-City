@@ -1,0 +1,96 @@
+{
+  "build": "ae77bec21ddf2d2527625990a17188a6199fd1daa2f884e63636501be7ead896",
+  "shots": [
+    {
+      "name": "car",
+      "stage": "board",
+      "surface": "car",
+      "ride": "ride-0",
+      "point": "-12.96,0.19,15.15",
+      "followers": "1",
+      "state": "play"
+    },
+    {
+      "name": "car",
+      "stage": "carry",
+      "surface": "car",
+      "ride": "ride-0",
+      "point": "-14.00,0.21,20.23",
+      "followers": "1",
+      "state": "play"
+    },
+    {
+      "name": "car",
+      "stage": "jump",
+      "surface": "air",
+      "ride": "",
+      "point": "-14.13,2.54,22.67",
+      "followers": "1",
+      "state": "play"
+    },
+    {
+      "name": "car",
+      "stage": "exit",
+      "surface": "roof",
+      "ride": "",
+      "point": "-14.33,0.00,31.58",
+      "followers": "1",
+      "state": "play"
+    },
+    {
+      "name": "heli",
+      "stage": "board",
+      "surface": "heli",
+      "ride": "ride-1",
+      "point": "12.68,1.35,14.13",
+      "followers": "1",
+      "state": "play"
+    },
+    {
+      "name": "heli",
+      "stage": "carry",
+      "surface": "heli",
+      "ride": "ride-1",
+      "point": "13.96,4.79,19.85",
+      "followers": "1",
+      "state": "play"
+    },
+    {
+      "name": "heli",
+      "stage": "jump",
+      "surface": "air",
+      "ride": "",
+      "point": "14.13,7.63,22.08",
+      "followers": "1",
+      "state": "play"
+    },
+    {
+      "name": "heli",
+      "stage": "exit",
+      "surface": "roof",
+      "ride": "",
+      "point": "14.48,0.00,36.84",
+      "followers": "1",
+      "state": "play"
+    },
+    {
+      "name": "tower",
+      "stage": "high",
+      "surface": "tower",
+      "ride": "",
+      "point": "19.01,2.16,1.55",
+      "followers": "0",
+      "state": "play"
+    },
+    {
+      "name": "tower",
+      "stage": "across",
+      "surface": "tower",
+      "ride": "",
+      "point": "19.01,2.97,22.30",
+      "followers": "0",
+      "state": "play"
+    }
+  ],
+  "errors": []
+}

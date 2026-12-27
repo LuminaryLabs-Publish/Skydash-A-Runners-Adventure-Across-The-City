@@ -82,7 +82,7 @@ export function makeCity(scene){
   for(const q of blocks.values()){
    const r=q.r
    if(!q.g.visible)continue
-   if(r.train)rail(r,s,city,t)
+   if(r.train&&!s.endless)rail(r,s,city,t)
    if(s.express&&r.gate&&r.i>=s.extract){
     const y=r.y+r.rise+4.36
     for(const side of [-1,1])box(1.37*side,y+.23*Math.sin(t*4),r.base+25.3,3.1,.41,.36,0xafff46,0,.38*side)
@@ -110,6 +110,7 @@ export function makeCity(scene){
     if(!reduce)box(j*1.21,y+.43+d*.78,s.wave-.58,.8,.31,.69,j%2?dark:amber,t*4,j*t)
    }
   }
+  if(!s.endless){
   for(const [side,offset,v,c,d]of city.cars){
    const z=mod(offset+side*t*v-near,142)-12
    if(z<-9||z>(tier?36:22))continue
@@ -127,6 +128,7 @@ export function makeCity(scene){
    for(const a of [0,Math.PI*.5])box(x,y+1.1,z,5.46,.086,.24,dark,t*16+a)
    for(const n of [-1,1])box(x+n*.63,y-.75,z,.19,.16,2.62,dark)
    box(x,y-.52,z-1.62,.38,.29,.2,amber)
+  }
   }
   if(!reduce&&particles){
    const wet=city.weather==='rain',hot=city.weather==='embers',wind=city.weather==='wind'

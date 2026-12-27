@@ -53,7 +53,7 @@ export function streetBatches(scene,renderer,models,finish,surfaces,frustum,reme
   if(!l){
    const unique=[...new Set(Object.values(models).flatMap(q=>q.children.filter(g=>g.material===src).map(g=>g.geometry)))]
    const total=k=>unique.reduce((n,g)=>n+k(g),0)
-   const batch=new T.BatchedMesh(132,total(g=>g.attributes.position.count),total(g=>g.index.count),surfaces.simplify(src,true))
+   const batch=new T.BatchedMesh(256,total(g=>g.attributes.position.count),total(g=>g.index.count),surfaces.simplify(src,true))
    batch.frustumCulled=false;batch.perObjectFrustumCulled=false;batch.sortObjects=false;scene.add(batch)
    l={batch,cursor:0,ids:new Map(),slots:[]};layers.set(src,l)
   }

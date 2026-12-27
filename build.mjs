@@ -14,7 +14,7 @@ if(fx.pin!=='a671e5427b605448f72f4fadd4411ea7d4c13abf'||hash('src/engine-runtime
 for(const [path,sha] of Object.entries(fx.inputs))if(hash(path)!==sha)throw Error('Rebake '+path)
 if(JSON.stringify(JSON.parse(read('kit/Encounters.nexus')).recipes)!==read('src/encounters.json').trim())throw Error('Rebuild with node kit/courses.mjs')
 // The shipped index doubles as the compact GLB archive for source checkouts.
-if ((!fs.existsSync('kit/models/gear-19.glb')||!fs.existsSync('kit/models/blaze.glb')||!fs.existsSync('kit/models/sd-glass-0.glb')||!fs.existsSync('kit/models/ui-shoe.glb')) && fs.existsSync('index.html')){
+if ((!fs.existsSync('kit/models/blocks-69.glb')||!fs.existsSync('kit/models/gear-19.glb')||!fs.existsSync('kit/models/blaze.glb')||!fs.existsSync('kit/models/sd-glass-0.glb')||!fs.existsSync('kit/models/ui-shoe.glb')) && fs.existsSync('index.html')){
  const archive=read('index.html').match(/id="assets">([^<]+)<\/script>/)
  if(!archive)throw Error('Missing embedded model archive')
  const modelData=JSON.parse(gunzipSync(Buffer.from(archive[1],'base64')))
@@ -25,21 +25,22 @@ if ((!fs.existsSync('kit/models/gear-19.glb')||!fs.existsSync('kit/models/blaze.
   if(!fs.existsSync(dest))fs.writeFileSync(dest,Buffer.from(value,'base64'))
  }
 }
+const playable=JSON.parse(read('kit/playable-receipt.json'))
 const city=JSON.parse(read('kit/city-receipt.json')),terrain=JSON.parse(read('kit/terrain-receipt.json'))
 for(const [file,h] of Object.entries(terrain.inputs))if(hash('kit/'+file)!==h)throw Error('Rebuild terrain '+file)
-if(terrain.ref!==fx.pin||terrain.sha256!==hash('src/terrain.json')||city.pin!==express.pin)throw Error('Stale city')
+if(terrain.ref!==fx.pin||terrain.sha256!==hash('src/terrain.json')||playable.pin!==express.pin||city.pin!==express.pin)throw Error('Stale city')
 const receipt=JSON.parse(read('kit/receipt.json')),icons=JSON.parse(read('kit/icons-receipt.json')),assets={}
-for(const [family,info] of Object.entries({...receipt.outputs.state,...icons.outputs.state,...expansion.outputs.state,...city.outputs.state})){
+for(const [family,info] of Object.entries({...receipt.outputs.state,...icons.outputs.state,...expansion.outputs.state,...city.outputs.state,...playable.outputs.state})){
  const records=JSON.parse(read('proof/'+family+'.json'))
  const recipes=JSON.parse(read('kit/factories/'+family+'.nexus')).recipes
- if(hash('kit/factories/'+family+'.nexus')+(city.outputs.state[family]?hash('kit/city.py')+hash('kit/model.py'):hash(expansion.outputs.state[family]?'kit/expansion.py':icons.outputs.state[family]?'kit/icons.py':'kit/model.py'))!==info.fingerprint)throw Error('Changed provider '+family)
+ if(hash('kit/factories/'+family+'.nexus')+(playable.outputs.state[family]?hash('kit/playable.py')+hash('kit/model.py'):city.outputs.state[family]?hash('kit/city.py')+hash('kit/model.py'):hash(expansion.outputs.state[family]?'kit/expansion.py':icons.outputs.state[family]?'kit/icons.py':'kit/model.py'))!==info.fingerprint)throw Error('Changed provider '+family)
  for(const {id} of recipes){
   const file='kit/models/'+id+'.glb'
   if(assets[id]||hash(file)!==info.files[id]||!records[id]?.triangles)throw Error('Recheck '+id)
   assets[id]=b64(file)
  }
 }
-if(Object.keys(assets).length!==470||fs.readdirSync('kit/models').filter(f=>f.endsWith('.glb')).length!==470)throw Error('Roster mismatch')
+if(Object.keys(assets).length!==770||fs.readdirSync('kit/models').filter(f=>f.endsWith('.glb')).length!==770)throw Error('Roster mismatch')
 const signal=JSON.parse(read('kit/signal-receipt.json'))
 for(const [file,value] of Object.entries(signal.inputs))if(hash('kit/'+file)!==value)throw Error('Run npm run signal after editing '+file)
 if(signal.pin!==express.pin||hash('src/signal.json')!==signal.sha256)throw Error('Regenerate the signal pack')
@@ -69,5 +70,5 @@ let html=read('src/index.html').replace('<!--score-->',()=>music).replace('/*css
  .replace('/*assets*/',()=>gzipSync(JSON.stringify(assets),{level:9}).toString('base64')).replace('/*notices*/',()=>notices)
 fs.writeFileSync('index.html',html)
 const h=hash('index.html')
-fs.writeFileSync('proof/candidate.json',JSON.stringify({game:h,music:score.map(t=>hash(t.file)),signal:hash('kit/signal-receipt.json'),mobile:hash('kit/mobile-receipt.json'),express:hash('kit/express-receipt.json'),nexus:fx.pin,effects:hash('kit/effect-receipt.json'),courses:hash('src/encounters.json'),expansion:hash('kit/expansion-receipt.json'),runnerParts:hash('src/runner-parts.json'),engine:hash('src/engine-runtime.mjs'),factories:hash('kit/receipt.json'),iconFactory:hash('kit/icons-receipt.json'),city:hash('kit/city-receipt.json'),terrain:hash('kit/terrain-receipt.json'),icons:30,glbs:Object.keys(assets).length},null,2))
-console.log('Built',h,html.length,'bytes')
+fs.writeFileSync('proof/candidate.json',JSON.stringify({game:h,music:score.map(t=>hash(t.file)),signal:hash('kit/signal-receipt.json'),mobile:hash('kit/mobile-receipt.json'),express:hash('kit/express-receipt.json'),nexus:fx.pin,effects:hash('kit/effect-receipt.json'),courses:hash('src/encounters.json'),expansion:hash('kit/expansion-receipt.json'),runnerParts:hash('src/runner-parts.json'),engine:hash('src/engine-runtime.mjs'),factories:hash('kit/receipt.json'),iconFactory:hash('kit/icons-receipt.json'),playable:hash('kit/playable-receipt.json'),city:hash('kit/city-receipt.json'),terrain:hash('kit/terrain-receipt.json'),icons:30,glbs:Object.keys(assets).length},null,2))
+console.log('Built',h,Buffer.byteLength(html),'bytes')

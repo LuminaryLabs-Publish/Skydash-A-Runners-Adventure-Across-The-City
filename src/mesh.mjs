@@ -3,7 +3,7 @@ import * as T from 'three'
 import {engineskin} from './rules.mjs'
 export function templates(finish){
  const data=JSON.parse(document.getElementById('assets').textContent)
- if(Object.keys(data).length!==470)throw Error('Incomplete model pack')
+ if(Object.keys(data).length!==770)throw Error('Incomplete model pack')
  const models={},mat=new T.MeshLambertMaterial({vertexColors:true})
  for(const [name,raw] of Object.entries(data)){
   const buf=Uint8Array.from(atob(raw),c=>c.charCodeAt(0)).buffer,dv=new DataView(buf)

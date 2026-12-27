@@ -1,0 +1,186 @@
+{
+  "id": "beacons",
+  "kind": "producer",
+  "version": "1",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "make-0",
+      "use": "blender-beacons",
+      "version": "1",
+      "bind": {
+        "state": "input.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "make-0.state"
+  },
+  "recipes": [
+    {
+      "id": "beacons-0",
+      "form": "arrow",
+      "variant": 0,
+      "series": 0,
+      "tint": "ff5549",
+      "pivot": "base"
+    },
+    {
+      "id": "beacons-1",
+      "form": "arrow",
+      "variant": 1,
+      "series": 0,
+      "tint": "a07afd",
+      "pivot": "base"
+    },
+    {
+      "id": "beacons-2",
+      "form": "arrow",
+      "variant": 2,
+      "series": 0,
+      "tint": "f84b90",
+      "pivot": "base"
+    },
+    {
+      "id": "beacons-3",
+      "form": "arrow",
+      "variant": 3,
+      "series": 0,
+      "tint": "ffa928",
+      "pivot": "base"
+    },
+    {
+      "id": "beacons-4",
+      "form": "arrow",
+      "variant": 4,
+      "series": 0,
+      "tint": "92d934",
+      "pivot": "base"
+    },
+    {
+      "id": "beacons-5",
+      "form": "cross",
+      "variant": 0,
+      "series": 1,
+      "tint": "13dbcf",
+      "pivot": "base"
+    },
+    {
+      "id": "beacons-6",
+      "form": "cross",
+      "variant": 1,
+      "series": 1,
+      "tint": "237fe9",
+      "pivot": "base"
+    },
+    {
+      "id": "beacons-7",
+      "form": "cross",
+      "variant": 2,
+      "series": 1,
+      "tint": "ff5549",
+      "pivot": "base"
+    },
+    {
+      "id": "beacons-8",
+      "form": "cross",
+      "variant": 3,
+      "series": 1,
+      "tint": "a07afd",
+      "pivot": "base"
+    },
+    {
+      "id": "beacons-9",
+      "form": "cross",
+      "variant": 4,
+      "series": 1,
+      "tint": "f84b90",
+      "pivot": "base"
+    },
+    {
+      "id": "beacons-10",
+      "form": "lift",
+      "variant": 0,
+      "series": 2,
+      "tint": "ffa928",
+      "pivot": "base"
+    },
+    {
+      "id": "beacons-11",
+      "form": "lift",
+      "variant": 1,
+      "series": 2,
+      "tint": "92d934",
+      "pivot": "base"
+    },
+    {
+      "id": "beacons-12",
+      "form": "lift",
+      "variant": 2,
+      "series": 2,
+      "tint": "13dbcf",
+      "pivot": "base"
+    },
+    {
+      "id": "beacons-13",
+      "form": "lift",
+      "variant": 3,
+      "series": 2,
+      "tint": "237fe9",
+      "pivot": "base"
+    },
+    {
+      "id": "beacons-14",
+      "form": "lift",
+      "variant": 4,
+      "series": 2,
+      "tint": "ff5549",
+      "pivot": "base"
+    },
+    {
+      "id": "beacons-15",
+      "form": "exit",
+      "variant": 0,
+      "series": 3,
+      "tint": "a07afd",
+      "pivot": "base"
+    },
+    {
+      "id": "beacons-16",
+      "form": "exit",
+      "variant": 1,
+      "series": 3,
+      "tint": "f84b90",
+      "pivot": "base"
+    },
+    {
+      "id": "beacons-17",
+      "form": "exit",
+      "variant": 2,
+      "series": 3,
+      "tint": "ffa928",
+      "pivot": "base"
+    },
+    {
+      "id": "beacons-18",
+      "form": "exit",
+      "variant": 3,
+      "series": 3,
+      "tint": "92d934",
+      "pivot": "base"
+    },
+    {
+      "id": "beacons-19",
+      "form": "exit",
+      "variant": 4,
+      "series": 3,
+      "tint": "13dbcf",
+      "pivot": "base"
+    }
+  ]
+}

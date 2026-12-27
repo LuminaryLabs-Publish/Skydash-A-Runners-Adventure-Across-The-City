@@ -21,7 +21,7 @@ with tempfile.TemporaryDirectory() as tmp:
  run('npm','ci','--offline','--no-audit','--no-fund')
  run('npm','run','build')
  count=len(list((t/'kit/models').glob('*.glb')))
- assert count==470
+ assert count==770
  run('npm','run','terrain')
  run('npm','run','express')
  run('npm','run','courses')

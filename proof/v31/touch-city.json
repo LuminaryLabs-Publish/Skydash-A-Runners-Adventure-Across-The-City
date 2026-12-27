@@ -1,0 +1,51 @@
+{
+  "build": "ae77bec21ddf2d2527625990a17188a6199fd1daa2f884e63636501be7ead896",
+  "method": "Chromium touch emulation at DPR 1 with controlled RAF.",
+  "runs": [
+    {
+      "name": "car",
+      "kind": "ride",
+      "width": 390,
+      "height": 844,
+      "surface": "car",
+      "ride": "ride-0",
+      "position": "-14.00,0.21,20.23",
+      "followers": "1",
+      "mode": "play"
+    },
+    {
+      "name": "car",
+      "kind": "roof",
+      "width": 390,
+      "height": 844,
+      "surface": "roof",
+      "ride": "",
+      "position": "-14.33,0.00,31.58",
+      "followers": "1",
+      "mode": "play"
+    },
+    {
+      "name": "heli",
+      "kind": "ride",
+      "width": 844,
+      "height": 390,
+      "surface": "heli",
+      "ride": "ride-1",
+      "position": "13.96,4.79,19.85",
+      "followers": "1",
+      "mode": "play"
+    },
+    {
+      "name": "heli",
+      "kind": "roof",
+      "width": 844,
+      "height": 390,
+      "surface": "roof",
+      "ride": "",
+      "position": "14.48,0.00,36.84",
+      "followers": "1",
+      "mode": "play"
+    }
+  ],
+  "errors": []
+}

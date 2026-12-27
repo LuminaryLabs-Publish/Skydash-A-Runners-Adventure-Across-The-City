@@ -53,7 +53,7 @@ for(const model of Object.values(models)){
   }
  }
 }
-assert.equal(nodes,656);assert.ok(hulls>100000&&rejected>300000)
+assert.equal(nodes,971);assert.ok(hulls>100000&&rejected>300000)
 const s={history:[]}
 for(let i=0;i<2600;i++){s.dist=i;writeSample(s)}
 assert.equal(s.history.length,850)
@@ -70,6 +70,6 @@ for(const hz of [7,60,90,120]){
  for(const name of ['safe','xp','score','crashes'])assert.equal(run.s[name],route.outcome[name])
 }
 const result={build:createHash('sha256').update(html).digest('hex'),models:Object.keys(models).length,nodes,weldedCorners:hulls,triangleChecks:inputs,rejected,frontFacesRemoved:0,historyWraps:3,benchmarkHz:[7,60,90,120]}
-fs.mkdirSync('proof/v30',{recursive:true})
-fs.writeFileSync('proof/v30/geometry.json',JSON.stringify(result,null,2)+'\n')
+fs.mkdirSync('proof/v31',{recursive:true})
+fs.writeFileSync('proof/v31/geometry.json',JSON.stringify(result,null,2)+'\n')
 console.log('PASS',result)

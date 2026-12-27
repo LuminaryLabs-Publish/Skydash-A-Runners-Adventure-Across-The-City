@@ -4,13 +4,20 @@ Run after npm run build. Supply the baseline index.html as the first argument.
 from preview import *
 from PIL import Image,ImageChops,ImageStat
 import hashlib,json,math,statistics
-upgrade='--v30' in sys.argv
-dst=Path('proof/v30' if upgrade else 'proof/v22');dst.mkdir(exist_ok=True)
+version='v31' if '--v31' in sys.argv else 'v30'
+upgrade='--'+version in sys.argv
+dst=Path('proof/'+version if upgrade else 'proof/v22');dst.mkdir(exist_ok=True)
+city='--city' in sys.argv
+if city:
+ assert upgrade and version=='v31'
+ dst=dst/'city'
+ dst.mkdir(exist_ok=True)
 digest=lambda path:hashlib.sha256(path.read_bytes()).hexdigest()
 paths=[Path(sys.argv[1]),Path('index.html')]
-assert digest(paths[0])==(json.load(open('spine.json'))['v30']['baselineHtml'] if upgrade else '10990d3d702d647dec4d4d969b1a8a2ef994ba93678ec251e6ea92e1deb3072d')
+assert digest(paths[0])==(json.load(open('spine.json'))[version]['baselineHtml'] if upgrade else '10990d3d702d647dec4d4d969b1a8a2ef994ba93678ec251e6ea92e1deb3072d')
 assert digest(paths[1])==json.load(open('proof/candidate.json'))['game']
 report=dict(before=digest(paths[0]),after=digest(paths[1]),method='Alternating first draw per input. 32 samples per build per orientation. Identical touch viewport, DPR 1, 18 Hz input delivery, 60 Hz fixed simulation, readPixels wall time, forced SwiftShader, audio disabled on both builds. No phone data.',runs={},images={})
+report['mode']='Endless district one, seed 1234' if city else 'Five-minute shift'
 observe=Path('tests/profile.py').read_text().split('observe="""')[1].split('"""')[0]
 observe+="""
 localStorage.setItem("skydash.v1",JSON.stringify({sound:false}))
@@ -42,7 +49,7 @@ def save(name):
  report['images'][name]=dict(size=a.size,meanAbsoluteChannelError=round(mae,6),fractionWithErrorAbove8=round(frac,7),peak=max(q[1] for q in stat.extrema))
  print(name,report['images'][name],flush=True)
  if upgrade:
-  # The 3.0 art, course camera and layout intentionally differ. Check rendered content and input parity.
+  # The upgraded art, course camera and layout intentionally differ. Check rendered content and input parity.
   for frame in (a,b):assert min(ImageStat.Stat(frame).stddev)>16
  else:assert mae<.2 and frac<.002,(name,mae,frac)
 with sync_playwright() as pw:
@@ -55,13 +62,16 @@ with sync_playwright() as pw:
   p.add_init_script(observe);p.goto(path.resolve().as_uri(),timeout=120000)
   p.wait_for_function("document.body.dataset.ready",polling=50,timeout=180000)
   assert not errors,errors
-  p.evaluate("step(600)");pages.append(p)
+  p.evaluate('active=>{window.useCity=active;step(600)}',city);pages.append(p)
  save('title')
  for name,w,h in [('portrait',390,844),('landscape',844,390)]:
   for p in pages:
    p.set_viewport_size({'width':w,'height':h})
    p.evaluate("""dispatchEvent(new Event('resize'));step(0)
-    document.querySelector('[data-action=play]').click()
+    const rand=Math.random
+    const action=window.useCity?'endless':'play'
+    if(window.useCity)Math.random=()=>1234/4294967296
+    try{document.querySelector('[data-action='+action+']').click()}finally{Math.random=rand}
     if(!arrive.hidden)document.querySelector('[data-action=skip]').click()
     step(0);step(0);step(0)""")
   save(name)
@@ -69,9 +79,12 @@ with sync_playwright() as pw:
   for i in range(32):
    for j in [i%2,1-i%2]:
     rows[j].append(pages[j].evaluate('i=>sample(i)',i))
-   assert rows[0][-1][3:]==rows[1][-1][3:] and rows[0][-1][3:5]==[w,h]
+   assert all(r[-1][3:5]==[w,h] for r in rows)
+   if city:assert all(r[-1][-1].endswith('m') for r in rows)
+   else:assert rows[0][-1][5:]==rows[1][-1][5:]
+   # Compare identical inputs. Changes in the course layout can change the point of contact.
    if i==23:save(name+'-wall')
-  assert int(rows[0][-1][-2])>0 and not errors,errors
+  assert all(int(r[-1][-2])>0 for r in rows) and not errors,errors
   a,c=map(stats,rows)
   report['runs'][name]=dict(before=a,after=c,triangleReductionPct=round(100*(1-c['triangles']/a['triangles']),1),drawReductionPct=round(100*(1-c['draws']/a['draws']),1))
   if not upgrade:assert c['triangles']<a['triangles']*.8 and c['draws']<a['draws']

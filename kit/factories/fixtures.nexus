@@ -1,0 +1,226 @@
+{
+  "id": "fixtures",
+  "kind": "producer",
+  "version": "1",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "make-0",
+      "use": "blender-fixtures",
+      "version": "1",
+      "bind": {
+        "state": "input.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "make-0.state"
+  },
+  "recipes": [
+    {
+      "id": "fixtures-0",
+      "form": "chimney",
+      "variant": 0,
+      "series": 0,
+      "tint": "ff5549",
+      "pivot": "top"
+    },
+    {
+      "id": "fixtures-1",
+      "form": "chimney",
+      "variant": 1,
+      "series": 0,
+      "tint": "a07afd",
+      "pivot": "top"
+    },
+    {
+      "id": "fixtures-2",
+      "form": "chimney",
+      "variant": 2,
+      "series": 0,
+      "tint": "f84b90",
+      "pivot": "top"
+    },
+    {
+      "id": "fixtures-3",
+      "form": "chimney",
+      "variant": 3,
+      "series": 0,
+      "tint": "ffa928",
+      "pivot": "top"
+    },
+    {
+      "id": "fixtures-4",
+      "form": "chimney",
+      "variant": 4,
+      "series": 0,
+      "tint": "92d934",
+      "pivot": "top"
+    },
+    {
+      "id": "fixtures-5",
+      "form": "vent",
+      "variant": 0,
+      "series": 1,
+      "tint": "13dbcf",
+      "pivot": "top"
+    },
+    {
+      "id": "fixtures-6",
+      "form": "vent",
+      "variant": 1,
+      "series": 1,
+      "tint": "237fe9",
+      "pivot": "top"
+    },
+    {
+      "id": "fixtures-7",
+      "form": "vent",
+      "variant": 2,
+      "series": 1,
+      "tint": "ff5549",
+      "pivot": "top"
+    },
+    {
+      "id": "fixtures-8",
+      "form": "vent",
+      "variant": 3,
+      "series": 1,
+      "tint": "a07afd",
+      "pivot": "top"
+    },
+    {
+      "id": "fixtures-9",
+      "form": "vent",
+      "variant": 4,
+      "series": 1,
+      "tint": "f84b90",
+      "pivot": "top"
+    },
+    {
+      "id": "fixtures-10",
+      "form": "locker",
+      "variant": 0,
+      "series": 2,
+      "tint": "ffa928",
+      "pivot": "top"
+    },
+    {
+      "id": "fixtures-11",
+      "form": "locker",
+      "variant": 1,
+      "series": 2,
+      "tint": "92d934",
+      "pivot": "top"
+    },
+    {
+      "id": "fixtures-12",
+      "form": "locker",
+      "variant": 2,
+      "series": 2,
+      "tint": "13dbcf",
+      "pivot": "top"
+    },
+    {
+      "id": "fixtures-13",
+      "form": "locker",
+      "variant": 3,
+      "series": 2,
+      "tint": "237fe9",
+      "pivot": "top"
+    },
+    {
+      "id": "fixtures-14",
+      "form": "locker",
+      "variant": 4,
+      "series": 2,
+      "tint": "ff5549",
+      "pivot": "top"
+    },
+    {
+      "id": "fixtures-15",
+      "form": "booster",
+      "variant": 0,
+      "series": 3,
+      "tint": "a07afd",
+      "pivot": "top"
+    },
+    {
+      "id": "fixtures-16",
+      "form": "booster",
+      "variant": 1,
+      "series": 3,
+      "tint": "f84b90",
+      "pivot": "top"
+    },
+    {
+      "id": "fixtures-17",
+      "form": "booster",
+      "variant": 2,
+      "series": 3,
+      "tint": "ffa928",
+      "pivot": "top"
+    },
+    {
+      "id": "fixtures-18",
+      "form": "booster",
+      "variant": 3,
+      "series": 3,
+      "tint": "92d934",
+      "pivot": "top"
+    },
+    {
+      "id": "fixtures-19",
+      "form": "booster",
+      "variant": 4,
+      "series": 3,
+      "tint": "13dbcf",
+      "pivot": "top"
+    },
+    {
+      "id": "fixtures-20",
+      "form": "duct",
+      "variant": 0,
+      "series": 4,
+      "tint": "237fe9",
+      "pivot": "top"
+    },
+    {
+      "id": "fixtures-21",
+      "form": "duct",
+      "variant": 1,
+      "series": 4,
+      "tint": "ff5549",
+      "pivot": "top"
+    },
+    {
+      "id": "fixtures-22",
+      "form": "duct",
+      "variant": 2,
+      "series": 4,
+      "tint": "a07afd",
+      "pivot": "top"
+    },
+    {
+      "id": "fixtures-23",
+      "form": "duct",
+      "variant": 3,
+      "series": 4,
+      "tint": "f84b90",
+      "pivot": "top"
+    },
+    {
+      "id": "fixtures-24",
+      "form": "duct",
+      "variant": 4,
+      "series": 4,
+      "tint": "ffa928",
+      "pivot": "top"
+    }
+  ]
+}

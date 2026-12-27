@@ -1,5 +1,5 @@
 {
-  "build": "8bd3f1c061a93fc87602f41a9c24cd9cc93b0b1999ab0c0a46c6a5283ced50f7",
+  "build": "ae77bec21ddf2d2527625990a17188a6199fd1daa2f884e63636501be7ead896",
   "environment": "Chromium touch emulation, controlled presentation clock, 360x640",
   "commands": 342,
   "checks": 60,
@@ -43,12 +43,12 @@
     "bindings": {}
   },
   "afterGcMiBPerMinute": [
-    14.72,
-    19.02,
-    19.96,
-    20.73,
-    21.37,
-    21.53
+    16.77,
+    21.13,
+    22.2,
+    22.89,
+    23.54,
+    23.69
   ],
   "touchRestart": true,
   "errors": []

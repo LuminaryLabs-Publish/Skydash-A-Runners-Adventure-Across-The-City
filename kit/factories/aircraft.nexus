@@ -1,0 +1,146 @@
+{
+  "id": "aircraft",
+  "kind": "producer",
+  "version": "1",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "make-0",
+      "use": "blender-aircraft",
+      "version": "1",
+      "bind": {
+        "state": "input.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "make-0.state"
+  },
+  "recipes": [
+    {
+      "id": "aircraft-0",
+      "form": "rescue",
+      "variant": 0,
+      "series": 0,
+      "tint": "ff5549",
+      "pivot": "top"
+    },
+    {
+      "id": "aircraft-1",
+      "form": "rescue",
+      "variant": 1,
+      "series": 0,
+      "tint": "a07afd",
+      "pivot": "top"
+    },
+    {
+      "id": "aircraft-2",
+      "form": "rescue",
+      "variant": 2,
+      "series": 0,
+      "tint": "f84b90",
+      "pivot": "top"
+    },
+    {
+      "id": "aircraft-3",
+      "form": "rescue",
+      "variant": 3,
+      "series": 0,
+      "tint": "ffa928",
+      "pivot": "top"
+    },
+    {
+      "id": "aircraft-4",
+      "form": "rescue",
+      "variant": 4,
+      "series": 0,
+      "tint": "92d934",
+      "pivot": "top"
+    },
+    {
+      "id": "aircraft-5",
+      "form": "patrol",
+      "variant": 0,
+      "series": 1,
+      "tint": "13dbcf",
+      "pivot": "top"
+    },
+    {
+      "id": "aircraft-6",
+      "form": "patrol",
+      "variant": 1,
+      "series": 1,
+      "tint": "237fe9",
+      "pivot": "top"
+    },
+    {
+      "id": "aircraft-7",
+      "form": "patrol",
+      "variant": 2,
+      "series": 1,
+      "tint": "ff5549",
+      "pivot": "top"
+    },
+    {
+      "id": "aircraft-8",
+      "form": "patrol",
+      "variant": 3,
+      "series": 1,
+      "tint": "a07afd",
+      "pivot": "top"
+    },
+    {
+      "id": "aircraft-9",
+      "form": "patrol",
+      "variant": 4,
+      "series": 1,
+      "tint": "f84b90",
+      "pivot": "top"
+    },
+    {
+      "id": "aircraft-10",
+      "form": "cargo",
+      "variant": 0,
+      "series": 2,
+      "tint": "ffa928",
+      "pivot": "top"
+    },
+    {
+      "id": "aircraft-11",
+      "form": "cargo",
+      "variant": 1,
+      "series": 2,
+      "tint": "92d934",
+      "pivot": "top"
+    },
+    {
+      "id": "aircraft-12",
+      "form": "cargo",
+      "variant": 2,
+      "series": 2,
+      "tint": "13dbcf",
+      "pivot": "top"
+    },
+    {
+      "id": "aircraft-13",
+      "form": "cargo",
+      "variant": 3,
+      "series": 2,
+      "tint": "237fe9",
+      "pivot": "top"
+    },
+    {
+      "id": "aircraft-14",
+      "form": "cargo",
+      "variant": 4,
+      "series": 2,
+      "tint": "ff5549",
+      "pivot": "top"
+    }
+  ]
+}

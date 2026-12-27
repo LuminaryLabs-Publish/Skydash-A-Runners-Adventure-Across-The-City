@@ -1,0 +1,306 @@
+{
+  "id": "motors",
+  "kind": "producer",
+  "version": "1",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "make-0",
+      "use": "blender-motors",
+      "version": "1",
+      "bind": {
+        "state": "input.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "make-0.state"
+  },
+  "recipes": [
+    {
+      "id": "motors-0",
+      "form": "coupe",
+      "variant": 0,
+      "series": 0,
+      "tint": "ff5549",
+      "pivot": "top"
+    },
+    {
+      "id": "motors-1",
+      "form": "coupe",
+      "variant": 1,
+      "series": 0,
+      "tint": "a07afd",
+      "pivot": "top"
+    },
+    {
+      "id": "motors-2",
+      "form": "coupe",
+      "variant": 2,
+      "series": 0,
+      "tint": "f84b90",
+      "pivot": "top"
+    },
+    {
+      "id": "motors-3",
+      "form": "coupe",
+      "variant": 3,
+      "series": 0,
+      "tint": "ffa928",
+      "pivot": "top"
+    },
+    {
+      "id": "motors-4",
+      "form": "coupe",
+      "variant": 4,
+      "series": 0,
+      "tint": "92d934",
+      "pivot": "top"
+    },
+    {
+      "id": "motors-5",
+      "form": "cab",
+      "variant": 0,
+      "series": 1,
+      "tint": "13dbcf",
+      "pivot": "top"
+    },
+    {
+      "id": "motors-6",
+      "form": "cab",
+      "variant": 1,
+      "series": 1,
+      "tint": "237fe9",
+      "pivot": "top"
+    },
+    {
+      "id": "motors-7",
+      "form": "cab",
+      "variant": 2,
+      "series": 1,
+      "tint": "ff5549",
+      "pivot": "top"
+    },
+    {
+      "id": "motors-8",
+      "form": "cab",
+      "variant": 3,
+      "series": 1,
+      "tint": "a07afd",
+      "pivot": "top"
+    },
+    {
+      "id": "motors-9",
+      "form": "cab",
+      "variant": 4,
+      "series": 1,
+      "tint": "f84b90",
+      "pivot": "top"
+    },
+    {
+      "id": "motors-10",
+      "form": "van",
+      "variant": 0,
+      "series": 2,
+      "tint": "ffa928",
+      "pivot": "top"
+    },
+    {
+      "id": "motors-11",
+      "form": "van",
+      "variant": 1,
+      "series": 2,
+      "tint": "92d934",
+      "pivot": "top"
+    },
+    {
+      "id": "motors-12",
+      "form": "van",
+      "variant": 2,
+      "series": 2,
+      "tint": "13dbcf",
+      "pivot": "top"
+    },
+    {
+      "id": "motors-13",
+      "form": "van",
+      "variant": 3,
+      "series": 2,
+      "tint": "237fe9",
+      "pivot": "top"
+    },
+    {
+      "id": "motors-14",
+      "form": "van",
+      "variant": 4,
+      "series": 2,
+      "tint": "ff5549",
+      "pivot": "top"
+    },
+    {
+      "id": "motors-15",
+      "form": "haul",
+      "variant": 0,
+      "series": 3,
+      "tint": "a07afd",
+      "pivot": "top"
+    },
+    {
+      "id": "motors-16",
+      "form": "haul",
+      "variant": 1,
+      "series": 3,
+      "tint": "f84b90",
+      "pivot": "top"
+    },
+    {
+      "id": "motors-17",
+      "form": "haul",
+      "variant": 2,
+      "series": 3,
+      "tint": "ffa928",
+      "pivot": "top"
+    },
+    {
+      "id": "motors-18",
+      "form": "haul",
+      "variant": 3,
+      "series": 3,
+      "tint": "92d934",
+      "pivot": "top"
+    },
+    {
+      "id": "motors-19",
+      "form": "haul",
+      "variant": 4,
+      "series": 3,
+      "tint": "13dbcf",
+      "pivot": "top"
+    },
+    {
+      "id": "motors-20",
+      "form": "flatbed",
+      "variant": 0,
+      "series": 4,
+      "tint": "237fe9",
+      "pivot": "top"
+    },
+    {
+      "id": "motors-21",
+      "form": "flatbed",
+      "variant": 1,
+      "series": 4,
+      "tint": "ff5549",
+      "pivot": "top"
+    },
+    {
+      "id": "motors-22",
+      "form": "flatbed",
+      "variant": 2,
+      "series": 4,
+      "tint": "a07afd",
+      "pivot": "top"
+    },
+    {
+      "id": "motors-23",
+      "form": "flatbed",
+      "variant": 3,
+      "series": 4,
+      "tint": "f84b90",
+      "pivot": "top"
+    },
+    {
+      "id": "motors-24",
+      "form": "flatbed",
+      "variant": 4,
+      "series": 4,
+      "tint": "ffa928",
+      "pivot": "top"
+    },
+    {
+      "id": "motors-25",
+      "form": "bus",
+      "variant": 0,
+      "series": 5,
+      "tint": "92d934",
+      "pivot": "top"
+    },
+    {
+      "id": "motors-26",
+      "form": "bus",
+      "variant": 1,
+      "series": 5,
+      "tint": "13dbcf",
+      "pivot": "top"
+    },
+    {
+      "id": "motors-27",
+      "form": "bus",
+      "variant": 2,
+      "series": 5,
+      "tint": "237fe9",
+      "pivot": "top"
+    },
+    {
+      "id": "motors-28",
+      "form": "bus",
+      "variant": 3,
+      "series": 5,
+      "tint": "ff5549",
+      "pivot": "top"
+    },
+    {
+      "id": "motors-29",
+      "form": "bus",
+      "variant": 4,
+      "series": 5,
+      "tint": "a07afd",
+      "pivot": "top"
+    },
+    {
+      "id": "motors-30",
+      "form": "coach",
+      "variant": 0,
+      "series": 6,
+      "tint": "f84b90",
+      "pivot": "top"
+    },
+    {
+      "id": "motors-31",
+      "form": "coach",
+      "variant": 1,
+      "series": 6,
+      "tint": "ffa928",
+      "pivot": "top"
+    },
+    {
+      "id": "motors-32",
+      "form": "coach",
+      "variant": 2,
+      "series": 6,
+      "tint": "92d934",
+      "pivot": "top"
+    },
+    {
+      "id": "motors-33",
+      "form": "coach",
+      "variant": 3,
+      "series": 6,
+      "tint": "13dbcf",
+      "pivot": "top"
+    },
+    {
+      "id": "motors-34",
+      "form": "coach",
+      "variant": 4,
+      "series": 6,
+      "tint": "237fe9",
+      "pivot": "top"
+    }
+  ]
+}

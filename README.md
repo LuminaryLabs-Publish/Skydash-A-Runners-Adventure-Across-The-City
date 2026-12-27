@@ -6,7 +6,7 @@ Lead a line of runners across the city. Everyone behind you repeats your turns, 
 
 ## Play
 
-[Open Skydash on GitHub Pages](https://luminarylabs-publish.github.io/Skydash-A-Runners-Adventure-Across-The-City/) · [3.0 routes, factory batches and tests](SKYDASH-30.md) · [2.3 changes and validation](SIGNAL-23.md) · [2.2 mobile results](MOBILE-22.md) · [Sky Escape and 2.1 test results](SKY-ESCAPE.md) · [Previous mobile tests](MOBILE.md) · [Deployment history](https://github.com/LuminaryLabs-Publish/Skydash-A-Runners-Adventure-Across-The-City/actions/workflows/deploy.yml)
+[Open Skydash on GitHub Pages](https://luminarylabs-publish.github.io/Skydash-A-Runners-Adventure-Across-The-City/) · [3.1 playable city](SKYDASH-31.md) · [3.0 routes, factory batches and tests](SKYDASH-30.md) · [2.3 changes and validation](SIGNAL-23.md) · [2.2 mobile results](MOBILE-22.md) · [Sky Escape and 2.1 test results](SKY-ESCAPE.md) · [Previous mobile tests](MOBILE.md) · [Deployment history](https://github.com/LuminaryLabs-Publish/Skydash-A-Runners-Adventure-Across-The-City/actions/workflows/deploy.yml)
 
 For offline play, download the repository ZIP, extract it and open **index.html** in a current browser with WebGL 2 and gzip DecompressionStream support. The HTML contains the entire game, 440 course and character models, 30 interface icons, both fonts, ten original music loops and the sound effects. You can also download just [index.html](index.html) with GitHub’s Download raw file control.
 
@@ -19,6 +19,10 @@ For consistent local saves, serve the folder with `python3 -m http.server 8000 -
 Choose **Endless** on the center roof or press Enter from the title. Tap **Endless skill** at the top right to cycle through all five abilities. They are immediately available in Endless. The **Abilities** locker handles unlocks for timed routes.
 
 One crash ends an Endless run. Keep the line together and turn in recruits at green gates. Every 680 m the skyline changes and the next district gets harder. Your distance is the furthest point reached. Only your best distance carries over from Endless. Settings, outfits and timed records remain available. Use **Records** to see your best distance.
+
+The three curves are guides. You can steer freely across them. Cross the opening bridge to the left for a car or right for a helicopter. Recruit the runner on the side roof. Jump at the lip, land on the car roof or the **H** deck and release movement to ride. The rotors can hit you. Jump forward onto the next roof or climb outward using a balcony. Return across a painted bridge to deliver the line.
+
+![On the helicopter with a rescued runner](proof/v31/rides-heli-carry.jpg)
 
 For the upper route, aim at the outside wall before a divided roof, jump and hold forward. Cross to the brightly edged ledge while you are running on the wall. A close miss can trigger a grab. The central roof stays open if you would rather stay low.
 
@@ -133,7 +137,7 @@ The build recovers the individual GLB files into `kit/models` from the compresse
 
 The [Express factory](kit/Express.nexus) runs the rooftop, city and daily route producers. To change their data, edit the recipes under `kit/factories`, run `npm run express`, then rebuild. Run `npm run test:calendar` for all 366 daily seeds. See the [release checks](SKY-ESCAPE.md#reproduce-the-checks) for the recording and browser tests.
 
-[Mobile.nexus](kit/Mobile.nexus) generates conservative face sets, outline index sharing and the runtime visibility pack across the 470 Blender models. Run `npm run mobile` after changing a model or the mobile recipes. The checked-in pack is verified on every build.
+[Mobile.nexus](kit/Mobile.nexus) generates conservative face sets, outline index sharing and the runtime visibility pack across the 770 Blender models. Run `npm run mobile` after changing a model or the mobile recipes. The checked-in pack is verified on every build.
 
 ### Asset production
 
@@ -152,8 +156,12 @@ SHEETS=1 node build.mjs ui
 SHEETS=1 node build.mjs expansion
 python3 districts.py
 SHEETS=1 node build.mjs city3
+python3 author-city.py
+SHEETS=1 node build.mjs playable
 node terrain.mjs
 node courses.mjs
+blender -b --factory-startup -t 4 --python-exit-code 1 -P catalog.py -- --playable
+blender -b Skydash-Playable.blend -t 4 --python-exit-code 1 -P catalog.py -- --playable --check
 blender -b --factory-startup -t 4 --python-exit-code 1 -P catalog.py -- --city3
 blender -b Skydash-City.blend -t 4 --python-exit-code 1 -P catalog.py -- --city3 --check
 blender -b --factory-startup -t 4 --python-exit-code 1 -P catalog.py -- --expansion
@@ -176,7 +184,7 @@ The expansion adds [30 hazard variants](renders/hazards.jpg) and [50 skyline pro
 
 ### Portable shaded GLBs
 
-Build the game first. The following commands export all 470 models from the verified game with their projected UVs, vertex colors and three embedded PBR textures. They also write the 15 standalone surface PNGs. Blender reopens every model and checks that the images and normal-map nodes are present. The final step creates a portable ZIP with the game and the models.
+Build the game first. The following commands export all 770 models from the verified game with their projected UVs, vertex colors and three embedded PBR textures. They also write the 15 standalone surface PNGs. Blender reopens every model and checks that the images and normal-map nodes are present. The final step creates a portable ZIP with the game and the models.
 
 ```sh
 node kit/export-surfaces.mjs
@@ -200,6 +208,9 @@ npm run test:escape
 python3 tests/plates.py
 python3 tests/gallery.py
 python3 tests/city-gallery.py
+python3 tests/playable-gallery.py
+python3 tests/boarding.py
+python3 tests/touch-city.py
 python3 tests/city.py
 python3 tests/record.py verify
 python3 tests/touch-shift.py

@@ -1,0 +1,247 @@
+{
+  "motors-0": {
+    "triangles": 880,
+    "meshes": 1,
+    "nodes": [
+      "deck"
+    ]
+  },
+  "motors-1": {
+    "triangles": 904,
+    "meshes": 1,
+    "nodes": [
+      "deck.001"
+    ]
+  },
+  "motors-2": {
+    "triangles": 928,
+    "meshes": 1,
+    "nodes": [
+      "deck.002"
+    ]
+  },
+  "motors-3": {
+    "triangles": 952,
+    "meshes": 1,
+    "nodes": [
+      "deck.003"
+    ]
+  },
+  "motors-4": {
+    "triangles": 976,
+    "meshes": 1,
+    "nodes": [
+      "deck.004"
+    ]
+  },
+  "motors-5": {
+    "triangles": 856,
+    "meshes": 1,
+    "nodes": [
+      "deck.005"
+    ]
+  },
+  "motors-6": {
+    "triangles": 880,
+    "meshes": 1,
+    "nodes": [
+      "deck.006"
+    ]
+  },
+  "motors-7": {
+    "triangles": 904,
+    "meshes": 1,
+    "nodes": [
+      "deck.007"
+    ]
+  },
+  "motors-8": {
+    "triangles": 928,
+    "meshes": 1,
+    "nodes": [
+      "deck.008"
+    ]
+  },
+  "motors-9": {
+    "triangles": 952,
+    "meshes": 1,
+    "nodes": [
+      "deck.009"
+    ]
+  },
+  "motors-10": {
+    "triangles": 484,
+    "meshes": 1,
+    "nodes": [
+      "deck.010"
+    ]
+  },
+  "motors-11": {
+    "triangles": 532,
+    "meshes": 1,
+    "nodes": [
+      "deck.011"
+    ]
+  },
+  "motors-12": {
+    "triangles": 580,
+    "meshes": 1,
+    "nodes": [
+      "deck.012"
+    ]
+  },
+  "motors-13": {
+    "triangles": 484,
+    "meshes": 1,
+    "nodes": [
+      "deck.013"
+    ]
+  },
+  "motors-14": {
+    "triangles": 532,
+    "meshes": 1,
+    "nodes": [
+      "deck.014"
+    ]
+  },
+  "motors-15": {
+    "triangles": 568,
+    "meshes": 1,
+    "nodes": [
+      "deck.015"
+    ]
+  },
+  "motors-16": {
+    "triangles": 628,
+    "meshes": 1,
+    "nodes": [
+      "deck.016"
+    ]
+  },
+  "motors-17": {
+    "triangles": 688,
+    "meshes": 1,
+    "nodes": [
+      "deck.017"
+    ]
+  },
+  "motors-18": {
+    "triangles": 604,
+    "meshes": 1,
+    "nodes": [
+      "deck.018"
+    ]
+  },
+  "motors-19": {
+    "triangles": 664,
+    "meshes": 1,
+    "nodes": [
+      "deck.019"
+    ]
+  },
+  "motors-20": {
+    "triangles": 544,
+    "meshes": 1,
+    "nodes": [
+      "deck.020"
+    ]
+  },
+  "motors-21": {
+    "triangles": 604,
+    "meshes": 1,
+    "nodes": [
+      "deck.021"
+    ]
+  },
+  "motors-22": {
+    "triangles": 664,
+    "meshes": 1,
+    "nodes": [
+      "deck.022"
+    ]
+  },
+  "motors-23": {
+    "triangles": 580,
+    "meshes": 1,
+    "nodes": [
+      "deck.023"
+    ]
+  },
+  "motors-24": {
+    "triangles": 640,
+    "meshes": 1,
+    "nodes": [
+      "deck.024"
+    ]
+  },
+  "motors-25": {
+    "triangles": 508,
+    "meshes": 1,
+    "nodes": [
+      "deck.025"
+    ]
+  },
+  "motors-26": {
+    "triangles": 556,
+    "meshes": 1,
+    "nodes": [
+      "deck.026"
+    ]
+  },
+  "motors-27": {
+    "triangles": 604,
+    "meshes": 1,
+    "nodes": [
+      "deck.027"
+    ]
+  },
+  "motors-28": {
+    "triangles": 508,
+    "meshes": 1,
+    "nodes": [
+      "deck.028"
+    ]
+  },
+  "motors-29": {
+    "triangles": 556,
+    "meshes": 1,
+    "nodes": [
+      "deck.029"
+    ]
+  },
+  "motors-30": {
+    "triangles": 532,
+    "meshes": 1,
+    "nodes": [
+      "deck.030"
+    ]
+  },
+  "motors-31": {
+    "triangles": 580,
+    "meshes": 1,
+    "nodes": [
+      "deck.031"
+    ]
+  },
+  "motors-32": {
+    "triangles": 628,
+    "meshes": 1,
+    "nodes": [
+      "deck.032"
+    ]
+  },
+  "motors-33": {
+    "triangles": 532,
+    "meshes": 1,
+    "nodes": [
+      "deck.033"
+    ]
+  },
+  "motors-34": {
+    "triangles": 580,
+    "meshes": 1,
+    "nodes": [
+      "deck.034"
+    ]
+  }
+}

@@ -36,5 +36,5 @@ with sync_playwright() as pw:
   print(w,h,len(out['errors']),flush=True)
  b.close()
 assert not out['errors'],out['errors'][:10]
-Path('proof/v30/wedge.json').write_text(json.dumps(out,indent=2)+'\n')
+Path('proof/v31/wedge.json').write_text(json.dumps(out,indent=2)+'\n')
 print('PASS',len(out['checks']),'focused layouts')

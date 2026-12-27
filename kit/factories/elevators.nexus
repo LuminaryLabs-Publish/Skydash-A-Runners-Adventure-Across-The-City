@@ -1,0 +1,186 @@
+{
+  "id": "elevators",
+  "kind": "producer",
+  "version": "1",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "make-0",
+      "use": "blender-elevators",
+      "version": "1",
+      "bind": {
+        "state": "input.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "make-0.state"
+  },
+  "recipes": [
+    {
+      "id": "elevators-0",
+      "form": "platform",
+      "variant": 0,
+      "series": 0,
+      "tint": "ff5549",
+      "pivot": "top"
+    },
+    {
+      "id": "elevators-1",
+      "form": "platform",
+      "variant": 1,
+      "series": 0,
+      "tint": "a07afd",
+      "pivot": "top"
+    },
+    {
+      "id": "elevators-2",
+      "form": "platform",
+      "variant": 2,
+      "series": 0,
+      "tint": "f84b90",
+      "pivot": "top"
+    },
+    {
+      "id": "elevators-3",
+      "form": "platform",
+      "variant": 3,
+      "series": 0,
+      "tint": "ffa928",
+      "pivot": "top"
+    },
+    {
+      "id": "elevators-4",
+      "form": "platform",
+      "variant": 4,
+      "series": 0,
+      "tint": "92d934",
+      "pivot": "top"
+    },
+    {
+      "id": "elevators-5",
+      "form": "scissor",
+      "variant": 0,
+      "series": 1,
+      "tint": "13dbcf",
+      "pivot": "top"
+    },
+    {
+      "id": "elevators-6",
+      "form": "scissor",
+      "variant": 1,
+      "series": 1,
+      "tint": "237fe9",
+      "pivot": "top"
+    },
+    {
+      "id": "elevators-7",
+      "form": "scissor",
+      "variant": 2,
+      "series": 1,
+      "tint": "ff5549",
+      "pivot": "top"
+    },
+    {
+      "id": "elevators-8",
+      "form": "scissor",
+      "variant": 3,
+      "series": 1,
+      "tint": "a07afd",
+      "pivot": "top"
+    },
+    {
+      "id": "elevators-9",
+      "form": "scissor",
+      "variant": 4,
+      "series": 1,
+      "tint": "f84b90",
+      "pivot": "top"
+    },
+    {
+      "id": "elevators-10",
+      "form": "container",
+      "variant": 0,
+      "series": 2,
+      "tint": "ffa928",
+      "pivot": "top"
+    },
+    {
+      "id": "elevators-11",
+      "form": "container",
+      "variant": 1,
+      "series": 2,
+      "tint": "92d934",
+      "pivot": "top"
+    },
+    {
+      "id": "elevators-12",
+      "form": "container",
+      "variant": 2,
+      "series": 2,
+      "tint": "13dbcf",
+      "pivot": "top"
+    },
+    {
+      "id": "elevators-13",
+      "form": "container",
+      "variant": 3,
+      "series": 2,
+      "tint": "237fe9",
+      "pivot": "top"
+    },
+    {
+      "id": "elevators-14",
+      "form": "container",
+      "variant": 4,
+      "series": 2,
+      "tint": "ff5549",
+      "pivot": "top"
+    },
+    {
+      "id": "elevators-15",
+      "form": "cable",
+      "variant": 0,
+      "series": 3,
+      "tint": "a07afd",
+      "pivot": "top"
+    },
+    {
+      "id": "elevators-16",
+      "form": "cable",
+      "variant": 1,
+      "series": 3,
+      "tint": "f84b90",
+      "pivot": "top"
+    },
+    {
+      "id": "elevators-17",
+      "form": "cable",
+      "variant": 2,
+      "series": 3,
+      "tint": "ffa928",
+      "pivot": "top"
+    },
+    {
+      "id": "elevators-18",
+      "form": "cable",
+      "variant": 3,
+      "series": 3,
+      "tint": "92d934",
+      "pivot": "top"
+    },
+    {
+      "id": "elevators-19",
+      "form": "cable",
+      "variant": 4,
+      "series": 3,
+      "tint": "13dbcf",
+      "pivot": "top"
+    }
+  ]
+}

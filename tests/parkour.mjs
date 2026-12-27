@@ -20,9 +20,9 @@ test('Nexus descriptors and sustained speed, lateral stability, boost, 60-tick h
  assert.equal(lens(s).target,65)
  for(let i=0;i<10;i++){s.vx=i%2?7:-7;assert.equal(lens(s).target,65)}
  s.combo=8;assert.equal(lens(s).target,70)
- s.flow=3;assert.equal(lens(s).target,75)
+ s.flow=3;assert.equal(lens(s).target,70)
  s.flow=s.vz=s.vx=0
- for(let i=0;i<60;i++)assert.equal(lens(s).target,75)
+ for(let i=0;i<60;i++)assert.equal(lens(s).target,70)
  const f=s.lens.fov;assert.equal(lens(s).target,52);assert.ok(s.lens.fov<f&&s.lens.fov>52)
 })
 test('All 50 routes connect in both directions, in three resident regions',()=>{
@@ -122,6 +122,6 @@ test('Pilot keyboard route covers a full seeded 680 m without resets',()=>{
  }
  assert.ok(s.meters>=680&&!s.crashes,s.fail)
  marks.push([s.active,s.meters,s.safe])
- fs.writeFileSync('proof/v30/keyboard.json',JSON.stringify({build,seed:s.seed,moves,marks},null,2))
+ fs.writeFileSync('proof/v31/keyboard.json',JSON.stringify({build,seed:s.seed,moves,marks},null,2))
 })
-fs.writeFileSync('proof/v30/parkour.json',JSON.stringify({build,checks,pairs,highLines},null,2))
+fs.writeFileSync('proof/v31/parkour.json',JSON.stringify({build,checks,pairs,highLines},null,2))

@@ -1,0 +1,83 @@
+{
+  "game": "ae77bec21ddf2d2527625990a17188a6199fd1daa2f884e63636501be7ead896",
+  "baseline": "8bd3f1c061a93fc87602f41a9c24cd9cc93b0b1999ab0c0a46c6a5283ced50f7",
+  "method": "One warmup each then alternating full air dash shifts. CPU user + system time at 60 simulation ticks per second. JS heap after explicit GC with run alive. No rendering, DOM or sound. Node v24.24.0",
+  "old": [
+    {
+      "cpuMs": 1896.05,
+      "cpuUsPerTick": 105.34,
+      "liveHeapMiB": 15.91,
+      "samples": 850
+    },
+    {
+      "cpuMs": 829.68,
+      "cpuUsPerTick": 46.09,
+      "liveHeapMiB": 16.09,
+      "samples": 850
+    },
+    {
+      "cpuMs": 1399.92,
+      "cpuUsPerTick": 77.77,
+      "liveHeapMiB": 15.97,
+      "samples": 850
+    },
+    {
+      "cpuMs": 831.7,
+      "cpuUsPerTick": 46.21,
+      "liveHeapMiB": 16.48,
+      "samples": 850
+    },
+    {
+      "cpuMs": 518.84,
+      "cpuUsPerTick": 28.82,
+      "liveHeapMiB": 16.61,
+      "samples": 850
+    },
+    {
+      "cpuMs": 553.55,
+      "cpuUsPerTick": 30.75,
+      "liveHeapMiB": 16.22,
+      "samples": 850
+    }
+  ],
+  "current": [
+    {
+      "cpuMs": 1344.32,
+      "cpuUsPerTick": 74.68,
+      "liveHeapMiB": 16.49,
+      "samples": 850
+    },
+    {
+      "cpuMs": 799.35,
+      "cpuUsPerTick": 44.41,
+      "liveHeapMiB": 16.39,
+      "samples": 850
+    },
+    {
+      "cpuMs": 1046.99,
+      "cpuUsPerTick": 58.17,
+      "liveHeapMiB": 16.18,
+      "samples": 850
+    },
+    {
+      "cpuMs": 1062.11,
+      "cpuUsPerTick": 59.01,
+      "liveHeapMiB": 16.4,
+      "samples": 850
+    },
+    {
+      "cpuMs": 664.76,
+      "cpuUsPerTick": 36.93,
+      "liveHeapMiB": 16.18,
+      "samples": 850
+    },
+    {
+      "cpuMs": 549.63,
+      "cpuUsPerTick": 30.54,
+      "liveHeapMiB": 16.38,
+      "samples": 850
+    }
+  ],
+  "oldMedianUs": 46.15,
+  "currentMedianUs": 51.29
+}

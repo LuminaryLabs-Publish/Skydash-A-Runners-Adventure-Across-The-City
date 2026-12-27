@@ -1,0 +1,142 @@
+{
+  "elevators-0": {
+    "triangles": 192,
+    "meshes": 1,
+    "nodes": [
+      "deck"
+    ]
+  },
+  "elevators-1": {
+    "triangles": 216,
+    "meshes": 1,
+    "nodes": [
+      "deck.001"
+    ]
+  },
+  "elevators-2": {
+    "triangles": 240,
+    "meshes": 1,
+    "nodes": [
+      "deck.002"
+    ]
+  },
+  "elevators-3": {
+    "triangles": 264,
+    "meshes": 1,
+    "nodes": [
+      "deck.003"
+    ]
+  },
+  "elevators-4": {
+    "triangles": 288,
+    "meshes": 1,
+    "nodes": [
+      "deck.004"
+    ]
+  },
+  "elevators-5": {
+    "triangles": 192,
+    "meshes": 1,
+    "nodes": [
+      "deck.005"
+    ]
+  },
+  "elevators-6": {
+    "triangles": 216,
+    "meshes": 1,
+    "nodes": [
+      "deck.006"
+    ]
+  },
+  "elevators-7": {
+    "triangles": 240,
+    "meshes": 1,
+    "nodes": [
+      "deck.007"
+    ]
+  },
+  "elevators-8": {
+    "triangles": 264,
+    "meshes": 1,
+    "nodes": [
+      "deck.008"
+    ]
+  },
+  "elevators-9": {
+    "triangles": 288,
+    "meshes": 1,
+    "nodes": [
+      "deck.009"
+    ]
+  },
+  "elevators-10": {
+    "triangles": 192,
+    "meshes": 1,
+    "nodes": [
+      "deck.010"
+    ]
+  },
+  "elevators-11": {
+    "triangles": 216,
+    "meshes": 1,
+    "nodes": [
+      "deck.011"
+    ]
+  },
+  "elevators-12": {
+    "triangles": 240,
+    "meshes": 1,
+    "nodes": [
+      "deck.012"
+    ]
+  },
+  "elevators-13": {
+    "triangles": 264,
+    "meshes": 1,
+    "nodes": [
+      "deck.013"
+    ]
+  },
+  "elevators-14": {
+    "triangles": 288,
+    "meshes": 1,
+    "nodes": [
+      "deck.014"
+    ]
+  },
+  "elevators-15": {
+    "triangles": 192,
+    "meshes": 1,
+    "nodes": [
+      "deck.015"
+    ]
+  },
+  "elevators-16": {
+    "triangles": 216,
+    "meshes": 1,
+    "nodes": [
+      "deck.016"
+    ]
+  },
+  "elevators-17": {
+    "triangles": 240,
+    "meshes": 1,
+    "nodes": [
+      "deck.017"
+    ]
+  },
+  "elevators-18": {
+    "triangles": 264,
+    "meshes": 1,
+    "nodes": [
+      "deck.018"
+    ]
+  },
+  "elevators-19": {
+    "triangles": 288,
+    "meshes": 1,
+    "nodes": [
+      "deck.019"
+    ]
+  }
+}

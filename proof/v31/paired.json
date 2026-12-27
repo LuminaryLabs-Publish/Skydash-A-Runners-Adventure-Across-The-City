@@ -1,0 +1,227 @@
+{
+  "before": "8bd3f1c061a93fc87602f41a9c24cd9cc93b0b1999ab0c0a46c6a5283ced50f7",
+  "after": "ae77bec21ddf2d2527625990a17188a6199fd1daa2f884e63636501be7ead896",
+  "method": "Alternating first draw per input. 32 samples per build per orientation. Identical touch viewport, DPR 1, 18 Hz input delivery, 60 Hz fixed simulation, readPixels wall time, forced SwiftShader, audio disabled on both builds. No phone data.",
+  "runs": {
+    "portrait": {
+      "before": {
+        "fps": 11.92,
+        "p50ms": 74.95,
+        "p95ms": 143.1,
+        "draws": 88.7,
+        "triangles": 53326,
+        "rawMs": [
+          64.6,
+          64.1,
+          69.1,
+          56.8,
+          56.1,
+          61.7,
+          56.9,
+          133.6,
+          80.9,
+          69.1,
+          79.2,
+          73.5,
+          77.3,
+          62.1,
+          60.8,
+          76.4,
+          122.6,
+          55.8,
+          67.6,
+          76.9,
+          85.6,
+          54,
+          92.4,
+          67.6,
+          81.7,
+          112.6,
+          178.7,
+          143.1,
+          103.3,
+          142.2,
+          71.1,
+          87.8
+        ]
+      },
+      "after": {
+        "fps": 11.92,
+        "p50ms": 74.95,
+        "p95ms": 151,
+        "draws": 90.2,
+        "triangles": 51112,
+        "rawMs": [
+          77.9,
+          65.3,
+          62.8,
+          62.6,
+          63.5,
+          56.6,
+          54.7,
+          63.6,
+          85.2,
+          71.9,
+          90.8,
+          151,
+          104.5,
+          105,
+          79.3,
+          59.8,
+          86.9,
+          54.1,
+          57.9,
+          72,
+          145.3,
+          54.7,
+          59,
+          61.4,
+          121.3,
+          113.4,
+          101.8,
+          151.3,
+          81.9,
+          68.6,
+          108.6,
+          91.1
+        ]
+      },
+      "triangleReductionPct": 4.2,
+      "drawReductionPct": -1.7
+    },
+    "landscape": {
+      "before": {
+        "fps": 10.26,
+        "p50ms": 88.7,
+        "p95ms": 158,
+        "draws": 106.0,
+        "triangles": 71022,
+        "rawMs": [
+          84.2,
+          121,
+          103.5,
+          87.5,
+          93.6,
+          93.7,
+          89.4,
+          93.1,
+          81,
+          80.7,
+          74.8,
+          137.9,
+          88,
+          158,
+          105,
+          171.4,
+          107.6,
+          71.4,
+          72.8,
+          69.6,
+          68.2,
+          71.7,
+          80.5,
+          116.4,
+          70.8,
+          82.5,
+          142.2,
+          86.9,
+          115.7,
+          82.2,
+          99.6,
+          117.2
+        ]
+      },
+      "after": {
+        "fps": 11.51,
+        "p50ms": 76.3,
+        "p95ms": 152.4,
+        "draws": 105.4,
+        "triangles": 71417,
+        "rawMs": [
+          76,
+          98.4,
+          69.3,
+          71.8,
+          84.8,
+          117.5,
+          76.6,
+          88,
+          69.9,
+          67.9,
+          75.1,
+          79.5,
+          122.7,
+          129.1,
+          94.8,
+          93.5,
+          74,
+          60.7,
+          68.7,
+          68.1,
+          65.9,
+          74.9,
+          168.5,
+          152.4,
+          88.1,
+          73.5,
+          86.4,
+          68,
+          75.6,
+          66.7,
+          90.1,
+          82.6
+        ]
+      },
+      "triangleReductionPct": -0.6,
+      "drawReductionPct": 0.6
+    }
+  },
+  "images": {
+    "title": {
+      "size": [
+        390,
+        844
+      ],
+      "meanAbsoluteChannelError": 0.0,
+      "fractionWithErrorAbove8": 0.0,
+      "peak": 0
+    },
+    "portrait": {
+      "size": [
+        390,
+        844
+      ],
+      "meanAbsoluteChannelError": 42.345314,
+      "fractionWithErrorAbove8": 0.779475,
+      "peak": 246
+    },
+    "portrait-wall": {
+      "size": [
+        390,
+        844
+      ],
+      "meanAbsoluteChannelError": 39.239993,
+      "fractionWithErrorAbove8": 0.6730952,
+      "peak": 246
+    },
+    "landscape": {
+      "size": [
+        844,
+        390
+      ],
+      "meanAbsoluteChannelError": 34.086883,
+      "fractionWithErrorAbove8": 0.6886256,
+      "peak": 246
+    },
+    "landscape-wall": {
+      "size": [
+        844,
+        390
+      ],
+      "meanAbsoluteChannelError": 37.520633,
+      "fractionWithErrorAbove8": 0.6721473,
+      "peak": 252
+    }
+  },
+  "browser": "138.0.7204.0"
+}

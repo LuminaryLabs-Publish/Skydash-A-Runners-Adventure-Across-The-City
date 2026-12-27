@@ -1,0 +1,56 @@
+{
+  "id": "playable-city",
+  "kind": "producer",
+  "version": "1",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "make-0",
+      "use": "play-traffic",
+      "version": "1",
+      "bind": {
+        "state": "input.state"
+      }
+    },
+    {
+      "id": "make-1",
+      "use": "play-aviation",
+      "version": "1",
+      "bind": {
+        "state": "make-0.state"
+      }
+    },
+    {
+      "id": "make-2",
+      "use": "play-building",
+      "version": "1",
+      "bind": {
+        "state": "make-1.state"
+      }
+    },
+    {
+      "id": "make-3",
+      "use": "play-lanes",
+      "version": "1",
+      "bind": {
+        "state": "make-2.state"
+      }
+    },
+    {
+      "id": "make-4",
+      "use": "play-traversal",
+      "version": "1",
+      "bind": {
+        "state": "make-3.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "make-4.state"
+  }
+}

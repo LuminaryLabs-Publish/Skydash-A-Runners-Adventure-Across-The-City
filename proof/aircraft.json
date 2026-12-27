@@ -1,0 +1,122 @@
+{
+  "aircraft-0": {
+    "triangles": 652,
+    "meshes": 2,
+    "nodes": [
+      "deck",
+      "Rotor"
+    ]
+  },
+  "aircraft-1": {
+    "triangles": 676,
+    "meshes": 2,
+    "nodes": [
+      "deck.001",
+      "Rotor.001"
+    ]
+  },
+  "aircraft-2": {
+    "triangles": 700,
+    "meshes": 2,
+    "nodes": [
+      "deck.002",
+      "Rotor.002"
+    ]
+  },
+  "aircraft-3": {
+    "triangles": 724,
+    "meshes": 2,
+    "nodes": [
+      "deck.003",
+      "Rotor.003"
+    ]
+  },
+  "aircraft-4": {
+    "triangles": 748,
+    "meshes": 2,
+    "nodes": [
+      "deck.004",
+      "Rotor.004"
+    ]
+  },
+  "aircraft-5": {
+    "triangles": 680,
+    "meshes": 2,
+    "nodes": [
+      "deck.005",
+      "Rotor.005"
+    ]
+  },
+  "aircraft-6": {
+    "triangles": 704,
+    "meshes": 2,
+    "nodes": [
+      "deck.006",
+      "Rotor.006"
+    ]
+  },
+  "aircraft-7": {
+    "triangles": 728,
+    "meshes": 2,
+    "nodes": [
+      "deck.007",
+      "Rotor.007"
+    ]
+  },
+  "aircraft-8": {
+    "triangles": 752,
+    "meshes": 2,
+    "nodes": [
+      "deck.008",
+      "Rotor.008"
+    ]
+  },
+  "aircraft-9": {
+    "triangles": 776,
+    "meshes": 2,
+    "nodes": [
+      "deck.009",
+      "Rotor.009"
+    ]
+  },
+  "aircraft-10": {
+    "triangles": 736,
+    "meshes": 2,
+    "nodes": [
+      "deck.010",
+      "Rotor.010"
+    ]
+  },
+  "aircraft-11": {
+    "triangles": 760,
+    "meshes": 2,
+    "nodes": [
+      "deck.011",
+      "Rotor.011"
+    ]
+  },
+  "aircraft-12": {
+    "triangles": 784,
+    "meshes": 2,
+    "nodes": [
+      "deck.012",
+      "Rotor.012"
+    ]
+  },
+  "aircraft-13": {
+    "triangles": 808,
+    "meshes": 2,
+    "nodes": [
+      "deck.013",
+      "Rotor.013"
+    ]
+  },
+  "aircraft-14": {
+    "triangles": 832,
+    "meshes": 2,
+    "nodes": [
+      "deck.014",
+      "Rotor.014"
+    ]
+  }
+}

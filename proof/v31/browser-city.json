@@ -1,0 +1,70 @@
+{
+  "build": "ae77bec21ddf2d2527625990a17188a6199fd1daa2f884e63636501be7ead896",
+  "checkpoints": [
+    [
+      0,
+      0,
+      1,
+      "line-spire-steps"
+    ],
+    [
+      88,
+      0,
+      1,
+      "line-delta"
+    ],
+    [
+      178,
+      9,
+      1,
+      "line-kite-crossing"
+    ],
+    [
+      266,
+      21,
+      1,
+      "line-beacon-cut"
+    ],
+    [
+      356,
+      21,
+      1,
+      "line-south-hook"
+    ],
+    [
+      446,
+      33,
+      1,
+      "line-sail-turn"
+    ],
+    [
+      535,
+      45,
+      1,
+      "line-ferry-bend"
+    ],
+    [
+      624,
+      45,
+      1,
+      "line-ferry-bend"
+    ],
+    [
+      684,
+      60,
+      2,
+      "line-night-train"
+    ]
+  ],
+  "tracks": [
+    "Salt Light",
+    "Rooftop Garden",
+    "Brass Lift",
+    "Violet Circuit",
+    "Afterglow"
+  ],
+  "errors": [],
+  "mixerReload": true,
+  "blockedCodec": true,
+  "method": "Playwright keyboard, seeded course draw and manual RAF clock. No live state overrides."
+}

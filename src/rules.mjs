@@ -1,5 +1,7 @@
+import {support,rotor} from './lanes.mjs'
+import {carry,launch,outside,followRide} from './platforms.mjs'
 import {heading,climb} from './movement.mjs'
-import {lens} from './camera.mjs'
+import {lens,snapshot} from './camera.mjs'
 import {lane,ledge} from './routes.mjs'
 import {respond,action} from './followers.mjs'
 import {journey,advanceJourney,streamRoof} from './endless.mjs'
@@ -67,7 +69,7 @@ export function sink(s,i){const x=s.broken.get(i);return x===undefined?0:Math.mi
 export function fresh(kit=0,course="shift",day){return {...routeState(course,day),...(course==='endless'?journey():{}),doubleSpent:false,kit,active:0,wallTime:0,lease:LEASE,mode:'play',ended:false,settled:false,fraction:0,time:0,sub:0,
  x:0,z:1.55,y:0,h:0,vy:0,vx:0,vz:0,angle:Math.PI,dist:0,step:0,wall:0,hang:0,kick:0,vault:0,duck:0,fall:0,land:0,coyote:0,dash:0,rope:null,slow:0,cd:0,pulse:0,charge:0,
  safe:0,score:0,xp:0,combo:0,peak:0,since:0,crashes:0,best:0,restart:0,fail:'',tick:0,clean:true,dropped:false,lastSafe:0,wind:0,skid:0,stun:0,cool:new Map(),stranded:new Map(),entered:new Map(),aim:new Map(),taught:new Set(),destroyed:new Map(),blasts:[],chain:[],history:[],taken:new Set(),rewarded:new Set(),broken:new Map(),cleared:new Map(),events:[],notice:'',ttl:0,
- falls:[],stats:{fatal:0,evades:0,grabs:0,climbs:0,catches:0,rides:0,transfers:0,precision:0,tricks:0,escapes:0,lost:0,stumbles:0,returns:0,impacts:0,jumps:0,wallRuns:0,kicks:0,slides:0,vaults:0,gaps:0,near:0,uses:0,deliveries:0,shortcuts:0,moving:0,collapses:0,blasts:0}}}
+ falls:[],stats:{boardings:0,airlifts:0,fatal:0,evades:0,grabs:0,climbs:0,catches:0,rides:0,transfers:0,precision:0,tricks:0,escapes:0,lost:0,stumbles:0,returns:0,impacts:0,jumps:0,wallRuns:0,kicks:0,slides:0,vaults:0,gaps:0,near:0,uses:0,deliveries:0,shortcuts:0,moving:0,collapses:0,blasts:0}}}
 export function pause(s){
  if(s.mode==='pause')s.mode='play'
  else if(s.mode==='play'&&s.lease>0)s.mode='pause'
@@ -103,6 +105,7 @@ function crash(s,c){
 }
 export function supported(s,r,x,z){
  const a=z-r.base
+ if(r.city&&Math.abs(x)>7.02)return !!support(s,r,x,z)
  if(Math.abs(x)>7.06||s.express&&z<s.wave)return false
  if(a>29.05){
   if(r.exit==='bridge')return Math.abs(x)<2.36
@@ -129,6 +132,9 @@ export function followers(s,animate=true,tail=[]){
   const pose=tail[count]??={}
   Object.assign(pose,sample)
   pose.skin=a.skin;pose.key=a.key;pose.stumble=a.stumble||0;pose.rejoining=0
+  pose.missedRide=false
+  if(pose.ride)followRide(s,courseRoof(s,Math.floor(pose.z/SPAN)),pose,animate?{...a}:a,k)
+  else if(!animate)a.onboard=a.seatX=a.seatZ=undefined
   action(s,a,pose)
   if(animate&&a.rejoin){
    const t=Math.min(1,(s.tick-a.rejoin.tick)/24)
@@ -144,6 +150,11 @@ export function followers(s,animate=true,tail=[]){
 }
 function safeSpot(s,p){
  const r=courseRoof(s,Math.floor(p.z/SPAN)),z=p.z-r.base
+ if(r.city&&Math.abs(p.x)>7.02){
+  const q=support(s,r,p.x,p.z)
+  if(q&&!q.ride)return {x:p.x,y:q.y,z:p.z}
+  return {x:Math.sign(p.x)*12.7,y:r.y,z:r.base+7}
+ }
  if(s.express&&p.z<s.wave+3){const end=courseRoof(s,Math.ceil((s.wave+4)/SPAN));return {x:0,z:end.base+4,y:end.y}}
  if(z>28.92||!supported(s,r,p.x,p.z)||r.weak&&p.x*r.side>=3.35&&z>10&&z<18)
   return {x:Math.sign(p.x)*1.5,z:r.base+26.4,y:r.y+r.rise}
@@ -179,12 +190,14 @@ export function trainStep(s,travel){
  for(let j=0;j<poses.length;j++){
   const p=poses[j],a=s.chain[j],r=courseRoof(s,Math.floor(p.z/SPAN)),z=p.z-r.base
   if(a.cool>s.tick)continue
+  if(p.missedRide){strand(s,a,p,'shuttle');lost.add(a.key);continue}
   let n=0
   while(n<numRisks&&w.risks[n].key!==r.i)n++
   const dangerHere=w.risks[n]??={}
   if(n===numRisks){danger(s,r,dangerHere);numRisks++}
-  respond(s,a,p,r,dangerHere)
+  if(!r.city||Math.abs(p.x)<=7)respond(s,a,p,r,dangerHere)
   let hit=contact(dangerHere,p),cause=dangerHere.kind
+  if(rotor(s,r,p)){hit='hit';cause='rotor'}
   if(hit==='shatter'){destroy(s,dangerHere,false);hit=''}
   if(closeBlast(s,p)){hit='hit';cause='barrel'}
   if(!s.cleared.has(r.i)&&!p.rope){
@@ -196,7 +209,7 @@ export function trainStep(s,travel){
    if(!r.gate&&zone(s)>=1&&Math.abs(z-22)<.44&&Math.abs(p.x-sweeper(s,r))<1.09&&p.h<1.14){hit='hit';cause='sweeper'}
   }
   if(!p.wall&&!p.rope&&p.h<.01){
-   if(r.weak&&p.x*r.side>=3.35&&z>10&&z<18&&!s.broken.has(r.i))s.broken.set(r.i,s.time)
+   if(r.weak&&Math.abs(p.x)<7.02&&p.x*r.side>=3.35&&z>10&&z<18&&!s.broken.has(r.i))s.broken.set(r.i,s.time)
    a.miss=supported(s,r,p.x,p.z)?0:(a.miss||0)+1
    if(a.miss>5){hit='hit';cause=z<29?'fracture':r.exit==='moving'?'shuttle':r.exit==='bridge'?'bridge':'gap'}
   }else a.miss=0
@@ -259,6 +272,7 @@ function use(s,input){
  }else if(k===2)s.slow=180
  else if(k===3){
   s.wall=s.duck=s.kick=s.dash=0
+  s.ride=null;s.airX=s.airZ=s.liftOff=0
   s.rope={x:s.x,z:s.z+6,y:s.y+7.8,age:0,start:s.y}
  }else{
   s.pulse=33
@@ -300,9 +314,11 @@ function step(s,input){
   if(!s.kick)s.vx=toward(s.vx,intent.x*8.76,s.skid&&on?.115:on?.97:.64)
   if(s.wind){s.vx+=Math.sign(s.wind)*1.02;s.wind-=Math.sign(s.wind)}
  }
+ if(s.ride)carry(s,r0,input.jump)
  if(s.skid)s.skid--
  if(input.jump&&!s.rope&&!s.grab){
   if(s.wall){
+   s.facade=false
    const cross=dx===-s.wall
    s.lastWall=s.wall;s.crossTime=cross?60:0
    s.vx=-s.wall*(cross?15.8:9.35)+(s.endless?dx*.9:0);s.vz=Math.max(s.vz,8.5);s.vy=cross?6.3:8.6;s.wall=0;s.kick=cross?39:24;s.stats.kicks++;emit(s,'kick');award(s,'kick'+r0.i,12);prize(s,'chainWall'+r0.i,100,'Wall chain')
@@ -320,7 +336,10 @@ function step(s,input){
   const a=s.rope,t=++a.age/72
   // Hook follows a 12 m swing. The first third reels the cable in, then releases.
   const w=.5-.5*Math.cos(Math.PI*t)
-  s.z=a.z-6+12*w;s.y=a.start+3.8*Math.sin(Math.PI*t)+(ground(a.z+6)-a.start)*t
+  s.z=a.z-6+12*w;
+  const end=a.z+6
+  const destination=s.endless&&Math.abs(a.x)>7.02?support(s,courseRoof(s,Math.floor(end/SPAN)),a.x,end)?.y:undefined
+  s.y=a.start+3.8*Math.sin(Math.PI*t)+((destination??ground(end))-a.start)*t
   s.x=a.x;s.vz=8.7;s.vx=0;s.vy=0;s.angle=Math.PI
   if(t>=1){s.rope=null;s.land=9;emit(s,'land',s.x,.65)}
  }else{
@@ -328,17 +347,26 @@ function step(s,input){
   s.z=Math.max(.52,s.z+s.vz/60);s.x+=s.vx/60
   if(Math.hypot(s.vx,s.vz)>.42)s.angle=Math.atan2(s.vx,-s.vz)
  }
+ if(s.endless&&!s.rope)launch(s)
  if(s.endless&&advanceJourney(s,roof)){
   emit(s,'sector',s.x,.45,'rush');popup(s,'District '+(s.section+1)+'  /  '+s.meters+' m',95)
  }
- const r=courseRoof(s,Math.floor(s.z/SPAN)),z=s.z-r.base,base=deck(r,s.z),floor=r.path&&!s.rope?climb(s,r,base,prev,dx):base
+ const r=courseRoof(s,Math.floor(s.z/SPAN)),z=s.z-r.base,base=deck(r,s.z),isSide=r.city&&Math.abs(s.x)>7.02,floor=!isSide&&r.path&&!s.rope?climb(s,r,base,prev,dx):base
  if(!s.entered.has(r.i))s.entered.set(r.i,r.level??zone(s))
+ if(isSide&&!s.rope){
+  outside(s,r,{x:oldx,z:prev,y:s.y},on,dx,emit,prize)
+  if(s.y<base-6.2)return crash(s,'Missed the roof')
+  if(rotor(s,r,s))return crash(s,'Rotor strike')
+ }else{
  if(!s.rope){
+  if(!isSide&&s.surface){s.surface='';s.ride=null;s.grip=null;s.grab=0;s.facade=false;s.wall=0}
   const face=railFace(s,r)
-  if(z>=2&&z<=22&&Math.abs(s.x)>face+.05){
+  const wallZone=!r.city||z>=5.4&&z<=20.8
+  const inner=!r.city||Math.abs(oldx)<=face+.18||!!s.wall
+  if(wallZone&&inner&&z>=2&&z<=22&&Math.abs(s.x)>face+.05){
    s.x=Math.sign(s.x)*(face+.05);s.vx=0
   }
-  if(!s.wall&&!s.kick&&!s.grab&&!s.dash&&z>=2&&z<20.5&&Math.abs(s.x)>=face-(s.endless?.84:.59)&&(s.h>.22||s.vy>1)&&s.vz>2){
+  if(wallZone&&inner&&!s.wall&&!s.kick&&!s.grab&&!s.dash&&z>=2&&z<20.5&&Math.abs(s.x)>=face-(s.endless?.84:.59)&&(s.h>.22||s.vy>1)&&s.vz>2){
    s.wall=Math.sign(s.x)
    if(s.endless&&s.corner===s.wall&&s.cornerUntil>s.tick&&s.cornerRoof!==r.i){
     s.flow=82;s.stats.transfers++;prize(s,'round'+r.i,210,'Corner link');s.corner=0
@@ -406,6 +434,8 @@ function step(s,input){
  if(!r.gate&&Math.abs(z-22)<.44&&Math.abs(s.x-sw)<1.09&&s.h<1.14&&zone(s)>=1&&!s.cleared.has(r.i))return crash(s,'Moving barrier')
  if(prev<r.base+22&&z>=22&&zone(s)>=1&&!r.gate&&Math.abs(s.x-sw)<1.8)award(s,'sweep'+r.i,14,true)
  playerHazard(s,danger(s,r,workspace(s).player),prev)
+ if(!s.h&&!s.ride)s.airX=s.airZ=s.liftOff=0
+ }
  const travel=Math.hypot(s.x-oldx,s.z-prev)
  remember(s,travel)
  for(const p of trainStep(s,travel)){
@@ -413,7 +443,7 @@ function step(s,input){
  }
  for(const a of r.people){
   if(s.taken.has(a.key)||s.chain.length>=36)continue
-  if(Math.hypot(s.x-a.x,s.z-a.z)<1.36&&Math.abs(s.h-(a.high?1.25:.66))<1.87){
+  if((a.y===undefined||Math.abs(a.y-s.y)<1.8)&&Math.hypot(s.x-a.x,s.z-a.z)<1.36&&Math.abs(s.h-(a.high?1.25:.66))<1.87){
    s.taken.add(a.key);s.chain.push({...a});s.best=Math.max(s.best,s.chain.length);emit(s,'join',a.x)
   }
  }
@@ -443,11 +473,12 @@ export function advance(s,seconds,input,readInput){
    s.active++;if(!s.endless&&s.active===14400){emit(s,'warning');popup(s,'Final minute  /  2× points',100)}
    if(s.ttl>0)s.ttl--
    if(s.cd>0&&(!s.doubleSpent||s.cd>1))s.cd--
-   s.sub+=s.slow>0?.4:s.focus>0?.54:1
+   s.rate=s.slow>0?.4:s.focus>0?.54:1
+   s.sub+=s.rate
    if(s.focus)s.focus--;if(s.focusDelay)s.focusDelay--
    if(s.slow)s.slow--
    if(s.sub>=.999999){
-    s.sub-=1;s.time+=1/60
+    snapshot(s);s.sub=Math.max(0,s.sub-1);s.time+=1/60
     step(s,input);input.jump=input.slide=input.act=false
    }
   }

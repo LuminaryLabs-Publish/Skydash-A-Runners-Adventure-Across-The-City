@@ -1,0 +1,346 @@
+{
+  "id": "roadbeds",
+  "kind": "producer",
+  "version": "1",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "make-0",
+      "use": "blender-roadbeds",
+      "version": "1",
+      "bind": {
+        "state": "input.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "make-0.state"
+  },
+  "recipes": [
+    {
+      "id": "roadbeds-0",
+      "form": "road",
+      "variant": 0,
+      "series": 0,
+      "tint": "ff5549",
+      "pivot": "top"
+    },
+    {
+      "id": "roadbeds-1",
+      "form": "road",
+      "variant": 1,
+      "series": 0,
+      "tint": "a07afd",
+      "pivot": "top"
+    },
+    {
+      "id": "roadbeds-2",
+      "form": "road",
+      "variant": 2,
+      "series": 0,
+      "tint": "f84b90",
+      "pivot": "top"
+    },
+    {
+      "id": "roadbeds-3",
+      "form": "road",
+      "variant": 3,
+      "series": 0,
+      "tint": "ffa928",
+      "pivot": "top"
+    },
+    {
+      "id": "roadbeds-4",
+      "form": "road",
+      "variant": 4,
+      "series": 0,
+      "tint": "92d934",
+      "pivot": "top"
+    },
+    {
+      "id": "roadbeds-5",
+      "form": "race",
+      "variant": 0,
+      "series": 1,
+      "tint": "13dbcf",
+      "pivot": "top"
+    },
+    {
+      "id": "roadbeds-6",
+      "form": "race",
+      "variant": 1,
+      "series": 1,
+      "tint": "237fe9",
+      "pivot": "top"
+    },
+    {
+      "id": "roadbeds-7",
+      "form": "race",
+      "variant": 2,
+      "series": 1,
+      "tint": "ff5549",
+      "pivot": "top"
+    },
+    {
+      "id": "roadbeds-8",
+      "form": "race",
+      "variant": 3,
+      "series": 1,
+      "tint": "a07afd",
+      "pivot": "top"
+    },
+    {
+      "id": "roadbeds-9",
+      "form": "race",
+      "variant": 4,
+      "series": 1,
+      "tint": "f84b90",
+      "pivot": "top"
+    },
+    {
+      "id": "roadbeds-10",
+      "form": "dock",
+      "variant": 0,
+      "series": 2,
+      "tint": "ffa928",
+      "pivot": "top"
+    },
+    {
+      "id": "roadbeds-11",
+      "form": "dock",
+      "variant": 1,
+      "series": 2,
+      "tint": "92d934",
+      "pivot": "top"
+    },
+    {
+      "id": "roadbeds-12",
+      "form": "dock",
+      "variant": 2,
+      "series": 2,
+      "tint": "13dbcf",
+      "pivot": "top"
+    },
+    {
+      "id": "roadbeds-13",
+      "form": "dock",
+      "variant": 3,
+      "series": 2,
+      "tint": "237fe9",
+      "pivot": "top"
+    },
+    {
+      "id": "roadbeds-14",
+      "form": "dock",
+      "variant": 4,
+      "series": 2,
+      "tint": "ff5549",
+      "pivot": "top"
+    },
+    {
+      "id": "roadbeds-15",
+      "form": "switch",
+      "variant": 0,
+      "series": 3,
+      "tint": "a07afd",
+      "pivot": "top"
+    },
+    {
+      "id": "roadbeds-16",
+      "form": "switch",
+      "variant": 1,
+      "series": 3,
+      "tint": "f84b90",
+      "pivot": "top"
+    },
+    {
+      "id": "roadbeds-17",
+      "form": "switch",
+      "variant": 2,
+      "series": 3,
+      "tint": "ffa928",
+      "pivot": "top"
+    },
+    {
+      "id": "roadbeds-18",
+      "form": "switch",
+      "variant": 3,
+      "series": 3,
+      "tint": "92d934",
+      "pivot": "top"
+    },
+    {
+      "id": "roadbeds-19",
+      "form": "switch",
+      "variant": 4,
+      "series": 3,
+      "tint": "13dbcf",
+      "pivot": "top"
+    },
+    {
+      "id": "roadbeds-20",
+      "form": "freight",
+      "variant": 0,
+      "series": 4,
+      "tint": "237fe9",
+      "pivot": "top"
+    },
+    {
+      "id": "roadbeds-21",
+      "form": "freight",
+      "variant": 1,
+      "series": 4,
+      "tint": "ff5549",
+      "pivot": "top"
+    },
+    {
+      "id": "roadbeds-22",
+      "form": "freight",
+      "variant": 2,
+      "series": 4,
+      "tint": "a07afd",
+      "pivot": "top"
+    },
+    {
+      "id": "roadbeds-23",
+      "form": "freight",
+      "variant": 3,
+      "series": 4,
+      "tint": "f84b90",
+      "pivot": "top"
+    },
+    {
+      "id": "roadbeds-24",
+      "form": "freight",
+      "variant": 4,
+      "series": 4,
+      "tint": "ffa928",
+      "pivot": "top"
+    },
+    {
+      "id": "roadbeds-25",
+      "form": "strip",
+      "variant": 0,
+      "series": 5,
+      "tint": "92d934",
+      "pivot": "top"
+    },
+    {
+      "id": "roadbeds-26",
+      "form": "strip",
+      "variant": 1,
+      "series": 5,
+      "tint": "13dbcf",
+      "pivot": "top"
+    },
+    {
+      "id": "roadbeds-27",
+      "form": "strip",
+      "variant": 2,
+      "series": 5,
+      "tint": "237fe9",
+      "pivot": "top"
+    },
+    {
+      "id": "roadbeds-28",
+      "form": "strip",
+      "variant": 3,
+      "series": 5,
+      "tint": "ff5549",
+      "pivot": "top"
+    },
+    {
+      "id": "roadbeds-29",
+      "form": "strip",
+      "variant": 4,
+      "series": 5,
+      "tint": "a07afd",
+      "pivot": "top"
+    },
+    {
+      "id": "roadbeds-30",
+      "form": "coast",
+      "variant": 0,
+      "series": 6,
+      "tint": "f84b90",
+      "pivot": "top"
+    },
+    {
+      "id": "roadbeds-31",
+      "form": "coast",
+      "variant": 1,
+      "series": 6,
+      "tint": "ffa928",
+      "pivot": "top"
+    },
+    {
+      "id": "roadbeds-32",
+      "form": "coast",
+      "variant": 2,
+      "series": 6,
+      "tint": "92d934",
+      "pivot": "top"
+    },
+    {
+      "id": "roadbeds-33",
+      "form": "coast",
+      "variant": 3,
+      "series": 6,
+      "tint": "13dbcf",
+      "pivot": "top"
+    },
+    {
+      "id": "roadbeds-34",
+      "form": "coast",
+      "variant": 4,
+      "series": 6,
+      "tint": "237fe9",
+      "pivot": "top"
+    },
+    {
+      "id": "roadbeds-35",
+      "form": "metro",
+      "variant": 0,
+      "series": 7,
+      "tint": "ff5549",
+      "pivot": "top"
+    },
+    {
+      "id": "roadbeds-36",
+      "form": "metro",
+      "variant": 1,
+      "series": 7,
+      "tint": "a07afd",
+      "pivot": "top"
+    },
+    {
+      "id": "roadbeds-37",
+      "form": "metro",
+      "variant": 2,
+      "series": 7,
+      "tint": "f84b90",
+      "pivot": "top"
+    },
+    {
+      "id": "roadbeds-38",
+      "form": "metro",
+      "variant": 3,
+      "series": 7,
+      "tint": "ffa928",
+      "pivot": "top"
+    },
+    {
+      "id": "roadbeds-39",
+      "form": "metro",
+      "variant": 4,
+      "series": 7,
+      "tint": "92d934",
+      "pivot": "top"
+    }
+  ]
+}

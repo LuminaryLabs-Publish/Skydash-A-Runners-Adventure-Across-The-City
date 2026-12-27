@@ -117,8 +117,8 @@ test('Six automated seeded routes continue past both timed caps',()=>{
  assert.deepEqual(traverse(1,1),runs[1])
 })
 const build=createHash('sha256').update(fs.readFileSync('index.html')).digest('hex')
-fs.mkdirSync('proof/v30',{recursive:true})
-fs.writeFileSync('proof/v30/endless.json',JSON.stringify({build,checks,runs,method:'Automated fixed-step simulation. Forward movement, recentering, jump and slide inputs. No equipped abilities used during the six long routes.'},null,2)+'\n')
+fs.mkdirSync('proof/v31',{recursive:true})
+fs.writeFileSync('proof/v31/endless.json',JSON.stringify({build,checks,runs,method:'Automated fixed-step simulation. Forward movement, recentering, jump and slide inputs. No equipped abilities used during the six long routes.'},null,2)+'\n')
 
 if(process.argv.includes('--soak')){
  const samples=[]
@@ -128,6 +128,6 @@ if(process.argv.includes('--soak')){
   assert.ok(r.distance>=7*680&&r.peak<=3&&r.track===0&&r.active===28000&&r.enter===r.section,JSON.stringify(r))
   samples.push(r)
  }
- fs.writeFileSync('proof/v30/soak.json',JSON.stringify({build,method:'64 distinct seeds. Central line using jump, slide and recentering, no active ability. 28,000 ticks per run.',samples},null,2)+'\n')
+ fs.writeFileSync('proof/v31/soak.json',JSON.stringify({build,method:'64 distinct seeds. Central line using jump, slide and recentering, no active ability. 28,000 ticks per run.',samples},null,2)+'\n')
  console.log('PASS 64 seeded routes',samples.reduce((n,s)=>n+s.distance,0),'metres')
 }

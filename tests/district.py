@@ -1,7 +1,7 @@
 """Pilot and final build, with ordinary keyboard input and controlled RAF."""
 from preview import *
 import json,hashlib
-dst=Path('proof/v30')
+dst=Path('proof/v31')
 tag=sys.argv[1]
 report={'sha256':hashlib.sha256(Path('index.html').read_bytes()).hexdigest(),'frames':[]}
 with sync_playwright() as pw:

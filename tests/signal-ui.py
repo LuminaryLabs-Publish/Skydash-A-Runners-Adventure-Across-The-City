@@ -1,7 +1,7 @@
 """Drive real keys, pointer and touch on the shipped HTML. Only the presentation clock is stepped."""
 from preview import *
 import json,hashlib
-dst=Path('proof/v30')
+dst=Path('proof/v31')
 dst.mkdir(exist_ok=True)
 digest=hashlib.sha256(Path('index.html').read_bytes()).hexdigest()
 assert digest==json.loads(Path('proof/candidate.json').read_text())['game']

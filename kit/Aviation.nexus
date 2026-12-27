@@ -1,0 +1,32 @@
+{
+  "id": "play-aviation",
+  "kind": "producer",
+  "version": "1",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "make-0",
+      "use": "aircraft",
+      "version": "1",
+      "bind": {
+        "state": "input.state"
+      }
+    },
+    {
+      "id": "make-1",
+      "use": "elevators",
+      "version": "1",
+      "bind": {
+        "state": "make-0.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "make-1.state"
+  }
+}

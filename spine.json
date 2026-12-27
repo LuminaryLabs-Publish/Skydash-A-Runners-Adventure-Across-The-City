@@ -1,7 +1,7 @@
 {
   "intent": "Skydash: A Runner's Adventure Across The City",
   "goal": "Make a train of rescued people copy every turn, leap and slide. Route them to evacuation arches in an endless city or on a timed 3D rooftop course. Jump across the tail or steer clear. Touch another runner at matching height and break the chain. A follower can stumble, lag behind, or wait at an impact site or the nearest stable landing until rescued again. In Endless, climb an outside wall onto an upper route. Runners try to avoid danger and can catch a ledge or fall out of the line permanently.",
-  "scope": "Endless starts at the center roof. One crash ends the run. Only best distance persists, and seeded districts change every 680 m. All five skills are available immediately in Endless. Timed options remain available. Five minutes of active play, two minutes of cumulative pause time and 60 rescues. One equipped skill, five abilities, 200 world and character models plus 30 interface models, 30 hazards, 50 landmarks, 50 traversal modules, 25 vehicles, 25 rigs, 40 facades and 20 wearables. Orthographic menu and indicators, perspective gameplay, responsive controls and adjustable motion and contrast. Mobile rendering presets, swipe input, safe touch placement and a deployable Pages artifact. Ten new hazard families join the original nine. One hundred variations and 200 effect presets support five timed districts. Sky Escape and the daily course add a one-minute challenge. Save 12 people and reach the lift. Five lighting and weather phases follow the same clock as the full shift.",
+  "scope": "Endless starts at the center roof. One crash ends the run. Only best distance persists, and seeded districts change every 680 m. All five skills are available immediately in Endless. Timed options remain available. Five minutes of active play, two minutes of cumulative pause time and 60 rescues. One equipped skill, five abilities, 200 world and character models plus 30 interface models, 30 hazards, 50 landmarks, 50 traversal modules, 25 vehicles, 25 rigs, 40 facades and 20 wearables. Orthographic menu and indicators, perspective gameplay, responsive controls and adjustable motion and contrast. Mobile rendering presets, swipe input, safe touch placement and a deployable Pages artifact. Ten new hazard families join the original nine. One hundred variations and 200 effect presets support five timed districts. Sky Escape and the daily course add a one-minute challenge. Save 12 people and reach the lift. Five lighting and weather phases follow the same clock as the full shift. Endless now has three free-running Bézier routes, building ledges and vehicle decks. Timed modes keep their original routes. There are 300 new models across ten families.",
   "production": [
     "Build the parkour and follower rules. Replay all five ability routes.",
     "Generate six .nexus families and verify the 200 individual GLBs and editable Blender scene.",
@@ -22,7 +22,8 @@
     "Rebuild in a clean checkout, inspect browser captures and verify the exact release bytes.",
     "2.2 • profile, bake conservative geometry, consolidate shading, reuse simulation storage, check paired frames and validate the release.",
     "2.3 • Build three producers for 1,920 roof choices, eight 32 by 48 panel frames and a four-octave noise map. Keep a single simulation clock. Check all inputs, saves and route types before release.",
-    "3.0. Prove the 680 m pilot. Batch 50 routes and 110 city parts, refresh 310 assets, and verify the timed and Endless routes against the same standalone game."
+    "3.0. Prove the 680 m pilot. Batch 50 routes and 110 city parts, refresh 310 assets, and verify the timed and Endless routes against the same standalone game.",
+    "3.1. Prove the camera and first district. Check connected lanes, deck contacts, follower timing, final model placement, all timed modes and the deployment digest."
   ],
   "sources": [
     "src/sim.mjs",
@@ -737,7 +738,7 @@
   ],
   "priorWork": "The original 200 models and the tested parkour rules carry forward. Model factory IDs are stable across changes to the game title.",
   "build": {
-    "game": "8bd3f1c061a93fc87602f41a9c24cd9cc93b0b1999ab0c0a46c6a5283ced50f7",
+    "game": "ae77bec21ddf2d2527625990a17188a6199fd1daa2f884e63636501be7ead896",
     "music": [
       "9f69a5f6cb3b6af2e1a14bc202394368344ce2671da5683cb4324891b883e221",
       "dc230b48e19e6a8b47b5b899f969ddee6138251ec466c9cea2078c484e3a6adc",
@@ -751,20 +752,21 @@
       "df228c7e281c14ca49bb912db5e2f532684a1233c2c33216fbcecd0162d4594c"
     ],
     "signal": "08bd9dc7b3893baeef49ee42fda5dbdab1f225ebe5b1b31ddfc4156d55d8c371",
-    "mobile": "705c5cf41e223679ac781b6413e6003334481c7542501629cfb202bfa986d459",
+    "mobile": "c1669f61a58c17d8e1de709e8a18de535c6a166a69f18c2adba6060ba00facc3",
     "express": "4eef2899dd5158911cb732ba899f38ade50b6c98e34c2c41740b0dca40b9c9f2",
     "nexus": "a671e5427b605448f72f4fadd4411ea7d4c13abf",
-    "effects": "efbef63daeccaa7c93c0e3b5ed3afe2385ee4e75d0c49a1a19fdc5de62b5d93a",
+    "effects": "7ccbf4a5facc7f73a37d750545b6be28b2d26ecf84d0f00fdb35e7c8e96c4165",
     "courses": "909bdd244f7d55712fb9cfb8fc2b7624c110cbd14bf84dc7ae83d88f5d4b001e",
     "expansion": "0c5affd46cf4aad81636ec7aeacaca64b57e399487b1527e7d79b5835c38c2ff",
     "runnerParts": "cecf25db6189ec224f7b2df8745d5ff3892de28e82109d0f0e21464be60c9216",
-    "engine": "c93b90700a1d258f6bd6ca0c37304932cfa04253a33924324bf88fa447872b92",
+    "engine": "f6539af64c134f03f4c97309ea597a49fd9d3dac4f75f06a8d422b5b62d01f97",
     "factories": "e3acaecf836f130d123f1fbddeba887e9876bc539c9f60642a82c333b5885b86",
     "iconFactory": "6d6fa6dae636f09cfb733df8b2e1c042075c19b82d93bcc835e8353ec0339778",
+    "playable": "b1b4536b1673d04db64bfe1a676687bfb08cde97b7b794bad51b6e6784898967",
     "city": "165397a8f5c5826970990fc72f426b7e61f3a5c7b2206f6d2dfc797c383ba1a6",
-    "terrain": "bb9915da44f0433b85c8c1ba4f2f26a6bd544d50d0b3051c6bc96dfa9411893f",
+    "terrain": "050d1f59a62dcdebfb655175a33e409903ea011132a006d40adb7bc2ddc110a4",
     "icons": 30,
-    "glbs": 470
+    "glbs": 770
   },
   "publication": {
     "source": "gh-pages",
@@ -1358,5 +1360,174 @@
         "hands-on feedback"
       ]
     }
+  },
+  "v31": {
+    "base": "7af89547fd1132d3f12bfdc5771220fef481bbb6",
+    "baselineHtml": "8bd3f1c061a93fc87602f41a9c24cd9cc93b0b1999ab0c0a46c6a5283ced50f7",
+    "engine": "a671e5427b605448f72f4fadd4411ea7d4c13abf",
+    "active": "Verified candidate. Awaiting source push and Pages byte comparison.",
+    "phases": [
+      "Engine",
+      "Camera",
+      "Bézier lanes",
+      "Buildings",
+      "Vehicles",
+      "Parkour",
+      "Followers",
+      "Clarity",
+      "Factory batches",
+      "Districts",
+      "Validation and publication"
+    ],
+    "reports": [
+      {
+        "n": 1,
+        "verified": "Current main matches the prior deployment receipt."
+      },
+      {
+        "n": 2,
+        "verified": "Clean checkout. Public camera, motion, physics and factory APIs under the existing Engine pin."
+      },
+      {
+        "n": 3,
+        "verified": "Baseline, 32 synchronous readbacks on sandbox SwiftShader per orientation.",
+        "portrait": 15.19,
+        "landscape": 13.0
+      },
+      {
+        "n": 4,
+        "verified": "A 60-tick lens hold, the central route, and 250 wall entries passed."
+      },
+      {
+        "n": 5,
+        "verified": "The first 684 m pilot rescued 60. Boarding worked on both sides. The first departure replay exposed a crew collision. Preserve the crew seat until their own takeoff."
+      },
+      {
+        "n": 6,
+        "verified": "Side bridge, vehicle takeoff, 684 m seeded crossing and audio checks passed on pilot.",
+        "portrait": 14.54,
+        "landscape": 10.99,
+        "proof": "proof/v31/pilot.json",
+        "build": "bc403b02c2847f9b40cb150d6e583539b5c465304aab36c2d14620bebc3633be"
+      },
+      {
+        "n": 7,
+        "verified": "First production pass. Review identified duplicate vehicle geometry and the need for independent rotor pivots."
+      },
+      {
+        "n": 8,
+        "verified": "Rebuilt the colliding designs. Blender reopened 300 unique GLBs, mobile pack contains 770 models and 971 mapped parts.",
+        "proof": "proof/playable-catalog.json"
+      },
+      {
+        "n": 9,
+        "verified": "Build contract checks activated for all 770 models."
+      },
+      {
+        "n": 10,
+        "verified": "Car and helicopter with a follower, takeoff, rooftop landing. 3,800 new ground queries. 684 m keyboard run, 60 rescued. Pre-final integration.",
+        "build": "d99eb343b9aca1ee8cfb9b32aef67cb46b3a8c4b7a3beebb112a32cdb9f9c3be"
+      },
+      {
+        "n": 11,
+        "verified": "Upper tower catch, jump to the second roof, keyboard district crossing, 60 rescues and one follower on both opening vehicles.",
+        "proof": "proof/v31/rides.json"
+      },
+      {
+        "n": 12,
+        "verified": "366 daily wins. Three lanes across 1,800 joins, 31,200 static surfaces, 3,600 moving platform sweeps. Identical camera pose at 30, 60 and 120 Hz.",
+        "proof": "proof/v31/playable.json"
+      },
+      {
+        "n": 13,
+        "verified": "Staged browser draws of all 300 additions and all 160 prior city assets. 328,191 m across 64 seeds. Five-minute touch replay passed 60 checkpoints and restart.",
+        "proof": "proof/v31/playable-gallery.json"
+      },
+      {
+        "n": 14,
+        "verified": "Touch-only boarding and roof exits at 390×844 and 844×390. Real-time shift reached 193 rescued in 18,000 active ticks.",
+        "proof": "proof/v31/touch-city.json",
+        "softwareFps": 3.01,
+        "device": "SwiftShader with concurrent validation"
+      },
+      {
+        "n": 15,
+        "verified": "First impact readback on both builds. 80,716 changed center pixels on the baseline and zero on the new build at the same resolution.",
+        "proof": "proof/v31/clarity.json"
+      },
+      {
+        "n": 16,
+        "verified": "Clean rebuild matched 14 files. Separate CI rehearsal matched standalone, model pack, signal and proof. 40 wedge menu cases passed.",
+        "proof": "proof/rebuild.json"
+      },
+      {
+        "n": 17,
+        "verified": "Six full automated browser shifts passed. Fixed PNG signature and glTF buffer targets. Blender reopened all 770 portable GLBs including 971 mapped parts.",
+        "proof": "proof/portable.json"
+      },
+      {
+        "n": 18,
+        "verified": "Release checks on final standalone. Alternating 32-sample touch-size SwiftShader readbacks per orientation. Higher draw count in Endless. No physical GPU measurements.",
+        "portrait": [
+          11.31,
+          11.82
+        ],
+        "landscape": [
+          12.21,
+          14.67
+        ],
+        "proof": "proof/v31/city/paired.json"
+      }
+    ],
+    "candidate": "ae77bec21ddf2d2527625990a17188a6199fd1daa2f884e63636501be7ead896",
+    "tests": [
+      "proof/v31/playable.json",
+      "proof/v31/rides.json",
+      "proof/v31/touch-city.json",
+      "proof/v31/browser-city.json",
+      "proof/v31/playable-gallery.json",
+      "proof/v31/soak.json",
+      "proof/v31/realtime.json",
+      "proof/v31/clarity.json",
+      "proof/v31/city/paired.json",
+      "proof/v31/paired.json",
+      "proof/v31/trace.json",
+      "proof/portable.json",
+      "proof/rebuild.json"
+    ],
+    "validation": {
+      "automated": true,
+      "hardware60HzVerified": false,
+      "humanPlaytest": false,
+      "report": "SKYDASH-31.md",
+      "coverage": "Three routes in Endless. Original timed courses retained. One complete district by keyboard. Local bridge and vehicle tests by keyboard and touch. Staged browser coverage for 300 additions. 64 long route samples on the center course."
+    },
+    "implementation": [
+      "src/bezier.mjs",
+      "src/camera.mjs",
+      "src/lanes.mjs",
+      "src/platforms.mjs",
+      "src/city-view.mjs",
+      "src/rules.mjs",
+      "src/scene.mjs",
+      "src/history.mjs",
+      "src/interference.mjs",
+      "kit/Playable.nexus",
+      "kit/playable.py",
+      "kit/terrain.mjs"
+    ],
+    "production": {
+      "families": 10,
+      "added": 300,
+      "models": 770,
+      "parts": 971,
+      "lightingBands": 6,
+      "receipt": "kit/playable-receipt.json"
+    },
+    "limits": [
+      "Engine identity verified at original Nexus 0.0.7 commit. Separate Monarch build unverified.",
+      "New routes apply to the streamed Endless course. Timed modes preserve existing geometry and rescue timing.",
+      "The full text of the pasted plan was unavailable in the sandbox. Coverage follows the eleven tracked phases and visible requests."
+    ]
   }
 }

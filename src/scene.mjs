@@ -1,5 +1,7 @@
+import {cityBlock} from './city-view.mjs'
+import {support} from './lanes.mjs'
 import {fallingCrew} from './ragdolls.mjs'
-import {chaseCamera} from './camera.mjs'
+import {chaseCamera,animated} from './camera.mjs'
 import {offset,liftHeight,ledge} from './routes.mjs'
 import {makeInterference} from './interference.mjs'
 import {viewCuts} from './visibility.mjs'
@@ -122,7 +124,7 @@ export function makeScene(canvas,pack){
     part.children[0].visible=true
    }
   }
-  o.position.set(x,y,-z);o.scale.setScalar(scale);o.rotation.set(0,angle,0);g.add(o);return o
+  o.matrixAutoUpdate=true;o.position.set(x,y,-z);o.scale.setScalar(scale);o.rotation.set(0,angle,0);g.add(o);return o
  }
  function mesh(g,geo,mat,x=0,y=0,z=0){
   const instanced=geo===cube&&mat.isMeshStandardMaterial&&g!==play
@@ -172,7 +174,8 @@ export function makeScene(canvas,pack){
    const lean=p.stumble?(current?.presentation?.poses.stagger??.79):p.stun?.55:slide?-1.105:p.dash?.7:jump?.155:run?.205:.018
    rig.rotation.order='YXZ';rig.rotation.set(lean,angle+(p.flip&&!reduce?Math.PI*2*(1-p.flip/29):0),-wall*.72+(p.kick?.148:0),'YXZ')
    const branch=current?.endless?courseRoof(current,Math.floor(p.z/34)):null
-   const above=branch&&p.z-branch.base>=10&&p.z-branch.base<=18?ledge(current,branch,p.x,p.z):0
+   const below=branch?.city&&Math.abs(p.x)>7.02?support(current,branch,p.x,p.z,(p.y??100)+.13):null
+   const above=below?below.y-ground(p.z):branch&&p.z-branch.base>=10&&p.z-branch.base<=18?ledge(current,branch,p.x,p.z):0
    spot.position.set(p.x+(spot.parent===play?offset(current,p.z):0),ground(p.z)+above+.035,-p.z)
    const slope=roof(Math.floor(p.z/34));oval.rotation.x=-Math.PI/2+((p.z-slope.base>=18&&p.z-slope.base<=25)?Math.atan2(slope.rise,7):0);if(foot)foot.rotation.x=oval.rotation.x
    const y=p.y===undefined?0:p.y-ground(p.z)-above
@@ -301,7 +304,8 @@ export function makeScene(canvas,pack){
   
   for(const d of [-1,1]){
    const wall=place('wall-'+skin,6.69*d,12,Y)
-   wall.visible=!r.train;wall.scale.x=d;wall.children[0].castShadow=false
+   if(r.city){wall.scale.z=.74;wall.position.z=-b-13.1}
+   wall.visible=!!r.city||!r.train;wall.scale.x=d;wall.children[0].castShadow=false
    place('flag',6.58*d,28.2,undefined,.72,d===1?Math.PI:0)
    const marker=place('arrow',5.22*d,3.42,Y+.04,.78,d<0?.52:-.52)
    marker.children[0].castShadow=false
@@ -318,19 +322,13 @@ export function makeScene(canvas,pack){
   if(r.exit==='moving')shuttleMesh=place('shuttle-'+skin,0,31.5,Y+r.rise)
   if(r.exit==='pad')place('pad-'+skin,0,26.81,Y+r.rise)
   if(r.exit==='gap')for(const d of [-1,1])place('arrow',1.61*d,26.36,Y+r.rise+.04,.87)
-  let traffic
   if(r.path){
-   const prop=place('facades-'+(i%40),-r.side*13.9,18,Y+1.21,1.43)
-   g.userData.facades.push(prop)
-   const rig=place('rigging-'+(r.sling?i%5:i%25),r.side*8.7,15,Y-.21,1.22,r.side===1?0:Math.PI)
-   g.userData.facades.push(rig)
-   traffic=place('fleet-'+(i%25),-r.side*9.1,0,Y-2.23,.84,i%2?Math.PI:0)
-   g.userData.facades.push(traffic)
-   const track=mesh(g,cube,paint(0x274675),-r.side*9.1,Y-2.42,-b-17)
-   track.scale.set(3.4,.36,34)
+   const prop=place('facades-'+(i%40),-r.side*18.8,16.5,Y-.2,.75)
+   const rig=place('rigging-'+(r.sling?i%5:i%25),r.side*8.45,15,Y-.21,.72,r.side===1?0:Math.PI)
+   g.userData.facades.push(prop,rig)
   }
   const recruits=r.people.map(p=>[p,borrow(g,p.skin,'recruit')])
-  for(let col=0;col<2;col++)for(const side of [-1,1])for(let q=0;q<3;q++){
+  if(!r.city)for(let col=0;col<2;col++)for(const side of [-1,1])for(let q=0;q<3;q++){
    const v=i*18+col*6+(side>0?3:0)+q
    const x=side*(14.56+col*11.39+v%4*.51),z=q*11.2+3+v%3
    const y=Y+(col===0?-3-(v*13)%6:col===1?(v*11)%15-5:(v*13)%23-2)
@@ -348,14 +346,15 @@ export function makeScene(canvas,pack){
    }
   }
   const target=disc(g,0,0,0,1,1,signals[0],ring),ray=mesh(g,cube,signals[0])
-  blocks.set(i,{g,r,traffic,risk:{},target,ray,moving,rail,railShadow,bar,gate,shuttleMesh,recruits})
+  const transit=r.city?cityBlock(current,r,g,put):null
+  blocks.set(i,{g,r,transit,risk:{},target,ray,moving,rail,railShadow,bar,gate,shuttleMesh,recruits})
  }
 
  const fx=mesh(play,new T.RingGeometry(.91,1,64),new T.MeshBasicMaterial({color:0xff692b,transparent:true,side:T.DoubleSide,depthWrite:false}))
  const tether=mesh(play,cube,paint(0xffd43b)),hook=put(play,'rings',0,0,0,.37)
  fx.rotation.x=-Math.PI/2
  const line=[],risks=[],start=new T.Vector3(),anchor=new T.Vector3()
- let zoom=0,sway=0,lastTime=0,camX=0,lift=0,restartValue=0
+ let restartValue=0
  function render(s,t,events=[],entry=1){
   if(!s){falling(null,0,true,0);if(canvas.dataset.crt==='on')canvas.dataset.crt='off';board.draw();return}
   board.reset()
@@ -380,17 +379,17 @@ export function makeScene(canvas,pack){
     if(hero)play.remove(hero.spot)
     hero=character(play,s.look,'hero',s.kit)
    }
-   const index=Math.max(0,Math.floor(s.z/34)),dt=Math.max(0,t-lastTime)
-   if(t<.21||t<lastTime){camX=s.x*.37;zoom=sway=0;lift=ground(s.z);restartValue=0}
-   lastTime=t
+   const index=Math.max(0,Math.floor(s.z/34))
+   if(t<.21)restartValue=0
    for(let i=Math.max(0,index-1);i<=index+2;i++)if(!blocks.has(i))streets(i,stage)
+   const visual=animated(s)
    risks.length=0
    for(const [i,q] of blocks)if(i<index-1||i>index+2){recycle(q);blocks.delete(i)}
    for(const [i,q] of blocks){
     q.g.visible=q.r.base+34>s.z-13&&q.r.base<s.z+(tier===0?45:56)
     const {r,moving,rail,railShadow,bar,gate,shuttleMesh,recruits}=q
     q.g.position.y=r.tower?-Math.min(40,Math.max(0,s.wave-r.base-29)**2*.44):0
-    if(q.traffic)q.traffic.position.z=-r.base-((reduce?12:s.time*(i%2?8:-8))+i*11+340000)%34
+    if(q.transit)q.transit(visual.time,reduce)
     const d=danger(s,r,q.risk);riskView(q,d,s);risks.push(d)
     moving.position.y=r.y-sink(s,i)+(r.path?liftHeight(s,r):0)
     const age=s.cleared.has(i)?s.time-s.cleared.get(i):0
@@ -415,7 +414,7 @@ export function makeScene(canvas,pack){
     if(!lost.has(key))lost.set(key,borrow(play,p.skin,'recruit'))
     const o=lost.get(key);o.pose(p,time,false);o.rig.rotation.z=.09*Math.sin(time*5)
    }
-   hero.pose(s,time,!!(Math.abs(s.vz)+Math.abs(s.vx)>.27||s.wall))
+   hero.pose(visual,time,!!(Math.abs(s.vz)+Math.abs(s.vx)>.27||s.wall))
    if(s.restart&&!reduce){
     const age=(59-s.restart)/60,fall=s.fail==='Missed the roof'
     hero.rig.rotation.z=age*(fall?3.9:1.47)
@@ -447,30 +446,26 @@ export function makeScene(canvas,pack){
     const p=start.set(s.x+offset(s,s.z),s.y+1.72,-s.z),a=anchor.set(s.rope.x+offset(s,s.rope.z),s.rope.y,-s.rope.z)
     hook.position.copy(a);tether.position.lerpVectors(p,a,.5);tether.scale.set(.065,.065,p.distanceTo(a));tether.lookAt(a)
    }
-   const f=1-Math.exp(-dt*5.52)
-   zoom+=((reduce?.38:Math.min(1,line.length/9))-zoom)*f
-   sway+=((reduce?0:s.wall*.069+s.vx*.0024)-sway)*f
-   camX+=(s.x*(mobile?.365:.551)-camX)*f
-   lift+=(s.y-s.h+Math.min(1,s.h*.27)-(reduce?0:s.land*.009)-lift)*f
-   const d=((mobile?Math.min(2.25,1.05/cam.aspect):1)+zoom*(mobile?.1:.388))*chase
-   chaseCamera(cam,s,camX,lift,d,(mobile?2.42:3.52)-zoom*(mobile?3.23:5.09),reduce)
+   const d=(mobile?Math.min(1.64,.81/cam.aspect):1)*chase
+   chaseCamera(cam,visual,d,reduce)
    canvas.dataset.fov=cam.fov.toFixed(2)
+   canvas.dataset.surface=s.surface||'center'
+   canvas.dataset.position=[s.x,s.y,s.z].map(v=>v.toFixed(2)).join(',')
+   canvas.dataset.riding=s.ride||''
    canvas.dataset.terrain=courseRoof(s,index).path?.id||s.course
    if(entry<1){
     // A real camera arc around the runner, then the same chase camera used by gameplay.
     const v=entry*entry*(3-2*entry),arc=(1-v)*.92
     const flight=Math.max(0,1-(entry/.52)**2),settle=Math.max(0,1-Math.abs(entry-.58)/.085)
     const radius=5.7*(1-v)+10.62*d*v
-    cam.position.set(Math.sin(arc)*radius,3.84+(8.37*d-3.84)*v+flight*3.98,Math.cos(arc)*radius-s.z)
-    cam.lookAt(0,(1-v)*1.28+flight*3.78,-s.z-v*(mobile?2.42:3.52))
+    cam.position.set(Math.sin(arc)*radius,3.84+(6.55*d-3.84)*v+flight*3.98,Math.cos(arc)*radius-s.z)
+    cam.lookAt(0,(1-v)*1.28+flight*3.78,-s.z-v*5.9925*d)
     hero.pose({...s,h:flight*5.1,y:flight*5.1,land:settle*12,step:2.02+entry*3},entry,false)
     hero.rig.scale.y=1-.15*settle
     hero.rig.rotation.x+=.28*settle
     hero.rig.rotation.y-=(1-v)*2.38
     hero.rig.position.y+=.1*settle
    }else hero.rig.scale.y=1
-   if(!reduce&&inkHit>.24){cam.position.x+=.082*inkHit*Math.sin(t*71);cam.position.y+=.061*inkHit*Math.cos(t*53)}
-   cam.rotateZ(sway)
    sun.position.set(offset(s,s.z)-16,26,13-s.z);sun.target.position.set(offset(s,s.z),0,-s.z-4)
   }
   scene.fog.density=(light===4?.022:.0188)*Math.min(1,cam.aspect+.31)

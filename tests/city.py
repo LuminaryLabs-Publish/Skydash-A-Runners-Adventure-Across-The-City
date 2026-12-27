@@ -2,7 +2,7 @@
 the audio adapter, disposal, persistence and blocked-codec path in Chromium."""
 from preview import *
 import hashlib,json
-dst=Path('proof/v30')
+dst=Path('proof/v31')
 plan=json.loads((dst/'keyboard.json').read_text())
 digest=hashlib.sha256(Path('index.html').read_bytes()).hexdigest()
 assert plan['build']==digest

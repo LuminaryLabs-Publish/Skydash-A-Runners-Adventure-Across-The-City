@@ -1,0 +1,142 @@
+{
+  "railcars-0": {
+    "triangles": 520,
+    "meshes": 1,
+    "nodes": [
+      "deck"
+    ]
+  },
+  "railcars-1": {
+    "triangles": 568,
+    "meshes": 1,
+    "nodes": [
+      "deck.001"
+    ]
+  },
+  "railcars-2": {
+    "triangles": 616,
+    "meshes": 1,
+    "nodes": [
+      "deck.002"
+    ]
+  },
+  "railcars-3": {
+    "triangles": 520,
+    "meshes": 1,
+    "nodes": [
+      "deck.003"
+    ]
+  },
+  "railcars-4": {
+    "triangles": 568,
+    "meshes": 1,
+    "nodes": [
+      "deck.004"
+    ]
+  },
+  "railcars-5": {
+    "triangles": 556,
+    "meshes": 1,
+    "nodes": [
+      "deck.005"
+    ]
+  },
+  "railcars-6": {
+    "triangles": 604,
+    "meshes": 1,
+    "nodes": [
+      "deck.006"
+    ]
+  },
+  "railcars-7": {
+    "triangles": 652,
+    "meshes": 1,
+    "nodes": [
+      "deck.007"
+    ]
+  },
+  "railcars-8": {
+    "triangles": 556,
+    "meshes": 1,
+    "nodes": [
+      "deck.008"
+    ]
+  },
+  "railcars-9": {
+    "triangles": 604,
+    "meshes": 1,
+    "nodes": [
+      "deck.009"
+    ]
+  },
+  "railcars-10": {
+    "triangles": 544,
+    "meshes": 1,
+    "nodes": [
+      "deck.010"
+    ]
+  },
+  "railcars-11": {
+    "triangles": 592,
+    "meshes": 1,
+    "nodes": [
+      "deck.011"
+    ]
+  },
+  "railcars-12": {
+    "triangles": 640,
+    "meshes": 1,
+    "nodes": [
+      "deck.012"
+    ]
+  },
+  "railcars-13": {
+    "triangles": 544,
+    "meshes": 1,
+    "nodes": [
+      "deck.013"
+    ]
+  },
+  "railcars-14": {
+    "triangles": 592,
+    "meshes": 1,
+    "nodes": [
+      "deck.014"
+    ]
+  },
+  "railcars-15": {
+    "triangles": 604,
+    "meshes": 1,
+    "nodes": [
+      "deck.015"
+    ]
+  },
+  "railcars-16": {
+    "triangles": 652,
+    "meshes": 1,
+    "nodes": [
+      "deck.016"
+    ]
+  },
+  "railcars-17": {
+    "triangles": 700,
+    "meshes": 1,
+    "nodes": [
+      "deck.017"
+    ]
+  },
+  "railcars-18": {
+    "triangles": 604,
+    "meshes": 1,
+    "nodes": [
+      "deck.018"
+    ]
+  },
+  "railcars-19": {
+    "triangles": 652,
+    "meshes": 1,
+    "nodes": [
+      "deck.019"
+    ]
+  }
+}

@@ -2,7 +2,7 @@
 from preview import *
 import base64,json,re,subprocess,hashlib
 from PIL import Image
-root=Path('proof/v30');root.mkdir(parents=True,exist_ok=True)
+root=Path('proof/v31');root.mkdir(parents=True,exist_ok=True)
 Path('media').mkdir(exist_ok=True)
 game=Path('index.html')
 digest=hashlib.sha256(game.read_bytes()).hexdigest()

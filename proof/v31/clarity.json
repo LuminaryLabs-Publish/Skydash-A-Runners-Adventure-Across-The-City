@@ -1,0 +1,31 @@
+{
+  "method": "RGB comparison inside the middle 56% of both axes, from the rendered source to the first impact pass. Ignore differences <= 1 code value. Excludes end-of-run collapse.",
+  "baseline": {
+    "w": 768,
+    "h": 432,
+    "counts": [
+      104060,
+      227716
+    ],
+    "changed": [
+      80716,
+      227131
+    ],
+    "crt": "on",
+    "build": "8bd3f1c061a93fc87602f41a9c24cd9cc93b0b1999ab0c0a46c6a5283ced50f7"
+  },
+  "candidate": {
+    "w": 768,
+    "h": 432,
+    "counts": [
+      104060,
+      227716
+    ],
+    "changed": [
+      0,
+      132482
+    ],
+    "crt": "on",
+    "build": "ae77bec21ddf2d2527625990a17188a6199fd1daa2f884e63636501be7ead896"
+  }
+}
