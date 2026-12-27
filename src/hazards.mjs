@@ -5,7 +5,7 @@ export const advice={electric:'Jump the live grid',fan:'Lean into the wind',stea
 export const dimensions={electric:[1.73,1.28,.31],fan:[1.79,1.18,2.14],steam:[1.62,1.18,1.91],crane:[1.62,.63,2.04],glass:[1.86,.38,2.17],drone:[1.27,1.19,2.9],slick:[1.71,1.31,.12],rotor:[1.66,.48,1.45],debris:[1.38,.94,1.19],barrel:[1.34,.82,1.29]}
 export function danger(s,r,out={}){
  const n=r.i,stage=r.level??s.entered.get(n)??Math.min(4,Math.floor(s.active/(s.limit/5)))
- const c=courses[stage*20+(r.encounter??n%20)],{kind:k,period:basePeriod,offset}=c,change=s.route?.route[n%18]
+ const c=r.sling?{id:r.path.id,kind:'crane',period:Math.round(161/r.path.rate),offset:13,at:14,x:4.86*r.side,variant:n%3}:courses[stage*20+(r.encounter??n%20)],{kind:k,period:basePeriod,offset}=c,change=s.route?.route[n%18]
  const period=Math.round(basePeriod*(r.cadence??1))
  const phase=((s.tick+offset+(r.phase||0)+(change?.[0]||0))%period)/period,angle=phase*6.2831853
  const timed=['electric','steam','drone','debris'].includes(k)
@@ -14,13 +14,16 @@ export function danger(s,r,out={}){
  const [width,depth,height]=dimensions[k]
  const z=r.base+c.at,base=r.y+r.rise*Math.max(0,Math.min(1,(c.at-18)/7))
  const x0=c.x*(change?.[1]||1)*(s.express?1:(n<2?1.25:(stage>0&&n%4===0||stage>2&&n%5===2)?.29:1))
- const x=k==='crane'?Math.max(-5,Math.min(5,x0+Math.sin(angle)*2.29)):k==='drone'&&(warn||hot)?(s.aim.get(n)??x0):x0
+ let x=k==='crane'?Math.max(-5,Math.min(5,x0+Math.sin(angle)*2.29)):k==='drone'&&(warn||hot)?(s.aim.get(n)??x0):x0
+ // Keep the marked centre approach open to precise rail timing. Side
+ // challenges still sweep the upper line and can hit the tail independently.
+ if(r.path&&Math.abs(x)<width+.68)x=(Math.sign(x)||r.side)*(width+.68)
  const y=base+(k==='drone'?3.52+.16*Math.sin(angle):k==='debris'?Math.min(6,Math.max(0,(.52-phase)*29,(phase-.8)*30)):k==='crane'?.92:0)
  const age=s.destroyed.has(n)?s.tick-s.destroyed.get(n):-1
  const variant=r.variant??change?.[2]??c.variant
  if(out.kind!==k||out.variant!==variant)out.id='sd-'+k+'-'+variant
  out.kind=k;out.variant=variant;out.key=n;out.course=c.id
- out.x=x;out.y=y;out.z=z;out.base=base;out.phase=phase;out.angle=angle
+ out.x=x;out.y=y+(r.sling?r.path.height:0);out.z=z;out.base=base+(r.sling?r.path.height:0);out.phase=phase;out.angle=angle
  out.hot=hot;out.warn=warn;out.width=width;out.depth=depth;out.height=height;out.age=age
  return out
 }

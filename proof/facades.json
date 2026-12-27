@@ -1,0 +1,282 @@
+{
+  "facades-0": {
+    "triangles": 144,
+    "meshes": 1,
+    "nodes": [
+      "module"
+    ]
+  },
+  "facades-1": {
+    "triangles": 144,
+    "meshes": 1,
+    "nodes": [
+      "module.001"
+    ]
+  },
+  "facades-2": {
+    "triangles": 144,
+    "meshes": 1,
+    "nodes": [
+      "module.002"
+    ]
+  },
+  "facades-3": {
+    "triangles": 144,
+    "meshes": 1,
+    "nodes": [
+      "module.003"
+    ]
+  },
+  "facades-4": {
+    "triangles": 144,
+    "meshes": 1,
+    "nodes": [
+      "module.004"
+    ]
+  },
+  "facades-5": {
+    "triangles": 72,
+    "meshes": 1,
+    "nodes": [
+      "module.005"
+    ]
+  },
+  "facades-6": {
+    "triangles": 72,
+    "meshes": 1,
+    "nodes": [
+      "module.006"
+    ]
+  },
+  "facades-7": {
+    "triangles": 72,
+    "meshes": 1,
+    "nodes": [
+      "module.007"
+    ]
+  },
+  "facades-8": {
+    "triangles": 72,
+    "meshes": 1,
+    "nodes": [
+      "module.008"
+    ]
+  },
+  "facades-9": {
+    "triangles": 72,
+    "meshes": 1,
+    "nodes": [
+      "module.009"
+    ]
+  },
+  "facades-10": {
+    "triangles": 72,
+    "meshes": 1,
+    "nodes": [
+      "module.010"
+    ]
+  },
+  "facades-11": {
+    "triangles": 72,
+    "meshes": 1,
+    "nodes": [
+      "module.011"
+    ]
+  },
+  "facades-12": {
+    "triangles": 72,
+    "meshes": 1,
+    "nodes": [
+      "module.012"
+    ]
+  },
+  "facades-13": {
+    "triangles": 72,
+    "meshes": 1,
+    "nodes": [
+      "module.013"
+    ]
+  },
+  "facades-14": {
+    "triangles": 72,
+    "meshes": 1,
+    "nodes": [
+      "module.014"
+    ]
+  },
+  "facades-15": {
+    "triangles": 160,
+    "meshes": 1,
+    "nodes": [
+      "module.015"
+    ]
+  },
+  "facades-16": {
+    "triangles": 160,
+    "meshes": 1,
+    "nodes": [
+      "module.016"
+    ]
+  },
+  "facades-17": {
+    "triangles": 160,
+    "meshes": 1,
+    "nodes": [
+      "module.017"
+    ]
+  },
+  "facades-18": {
+    "triangles": 160,
+    "meshes": 1,
+    "nodes": [
+      "module.018"
+    ]
+  },
+  "facades-19": {
+    "triangles": 160,
+    "meshes": 1,
+    "nodes": [
+      "module.019"
+    ]
+  },
+  "facades-20": {
+    "triangles": 72,
+    "meshes": 1,
+    "nodes": [
+      "module.020"
+    ]
+  },
+  "facades-21": {
+    "triangles": 72,
+    "meshes": 1,
+    "nodes": [
+      "module.021"
+    ]
+  },
+  "facades-22": {
+    "triangles": 72,
+    "meshes": 1,
+    "nodes": [
+      "module.022"
+    ]
+  },
+  "facades-23": {
+    "triangles": 72,
+    "meshes": 1,
+    "nodes": [
+      "module.023"
+    ]
+  },
+  "facades-24": {
+    "triangles": 72,
+    "meshes": 1,
+    "nodes": [
+      "module.024"
+    ]
+  },
+  "facades-25": {
+    "triangles": 160,
+    "meshes": 1,
+    "nodes": [
+      "module.025"
+    ]
+  },
+  "facades-26": {
+    "triangles": 160,
+    "meshes": 1,
+    "nodes": [
+      "module.026"
+    ]
+  },
+  "facades-27": {
+    "triangles": 160,
+    "meshes": 1,
+    "nodes": [
+      "module.027"
+    ]
+  },
+  "facades-28": {
+    "triangles": 160,
+    "meshes": 1,
+    "nodes": [
+      "module.028"
+    ]
+  },
+  "facades-29": {
+    "triangles": 160,
+    "meshes": 1,
+    "nodes": [
+      "module.029"
+    ]
+  },
+  "facades-30": {
+    "triangles": 72,
+    "meshes": 1,
+    "nodes": [
+      "module.030"
+    ]
+  },
+  "facades-31": {
+    "triangles": 72,
+    "meshes": 1,
+    "nodes": [
+      "module.031"
+    ]
+  },
+  "facades-32": {
+    "triangles": 72,
+    "meshes": 1,
+    "nodes": [
+      "module.032"
+    ]
+  },
+  "facades-33": {
+    "triangles": 72,
+    "meshes": 1,
+    "nodes": [
+      "module.033"
+    ]
+  },
+  "facades-34": {
+    "triangles": 72,
+    "meshes": 1,
+    "nodes": [
+      "module.034"
+    ]
+  },
+  "facades-35": {
+    "triangles": 100,
+    "meshes": 1,
+    "nodes": [
+      "module.035"
+    ]
+  },
+  "facades-36": {
+    "triangles": 100,
+    "meshes": 1,
+    "nodes": [
+      "module.036"
+    ]
+  },
+  "facades-37": {
+    "triangles": 100,
+    "meshes": 1,
+    "nodes": [
+      "module.037"
+    ]
+  },
+  "facades-38": {
+    "triangles": 100,
+    "meshes": 1,
+    "nodes": [
+      "module.038"
+    ]
+  },
+  "facades-39": {
+    "triangles": 100,
+    "meshes": 1,
+    "nodes": [
+      "module.039"
+    ]
+  }
+}

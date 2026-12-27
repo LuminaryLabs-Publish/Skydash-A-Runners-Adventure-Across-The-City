@@ -1,16 +1,16 @@
 {
-  "build": "eaf1ac45ab56a869bb610052196da1e40f323853f0324c8f2e1842a7eb0dd861",
+  "build": "8bd3f1c061a93fc87602f41a9c24cd9cc93b0b1999ab0c0a46c6a5283ced50f7",
   "checks": [
     "Orthographic canvas and five rooftop actions",
-    "Eased hover, readable hint and matching accessible description for play",
+    "Eased expansion with displaced neighbours and accessible description play",
     "Leaving play dismisses the hint",
-    "Eased hover, readable hint and matching accessible description for records",
+    "Eased expansion with displaced neighbours and accessible description records",
     "Leaving records dismisses the hint",
-    "Eased hover, readable hint and matching accessible description for settings",
+    "Eased expansion with displaced neighbours and accessible description settings",
     "Leaving settings dismisses the hint",
-    "Eased hover, readable hint and matching accessible description for locker",
+    "Eased expansion with displaced neighbours and accessible description locker",
     "Leaving locker dismisses the hint",
-    "Eased hover, readable hint and matching accessible description for guide",
+    "Eased expansion with displaced neighbours and accessible description guide",
     "Leaving guide dismisses the hint",
     "Arrow navigation highlights the focused rooftop",
     "Enter activates the focused ability roof",
@@ -66,7 +66,7 @@
   "impact": {
     "entrance": 0.987,
     "kick": [
-      0.004,
+      0.041,
       0.594,
       0.084
     ],

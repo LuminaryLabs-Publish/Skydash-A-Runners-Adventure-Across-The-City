@@ -5,6 +5,17 @@
 <script>for(const [family,data] of [["Relay","DISPLAY_DATA"],["DM","BODY_DATA"]]){const f=new FontFace(family,Uint8Array.from(atob(data),x=>x.charCodeAt(0))); document.fonts.add(f);f.load()}</script>
 <style>/*css*/</style></head>
 <body>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute;pointer-events:none">
+ <defs><filter id="split" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
+  <feColorMatrix in="SourceGraphic" type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="red"/>
+  <feOffset in="red" dx="-7" dy="4" result="r"/>
+  <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0" result="g"/>
+  <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0" result="blue"/>
+  <feOffset in="blue" dx="8" dy="-3" result="b"/>
+  <feBlend in="r" in2="g" mode="screen" result="rg"/>
+  <feBlend in="rg" in2="b" mode="screen"/>
+ </filter></defs>
+</svg>
 <canvas id="view" aria-label="Skydash 3D rooftop course"></canvas>
 <canvas id="ink" aria-live="off"></canvas>
 <div id="hud" hidden>
@@ -19,6 +30,7 @@
 <noscript>Enable JavaScript and WebGL 2 to run Skydash.</noscript>
 <script type="application/octet-stream" id="assets">/*assets*/</script>
 <script type="application/octet-stream" id="mobilePack">/*mobile*/</script>
+<!--score-->
 <script>/*game*/</script>
 <!--
 /*notices*/

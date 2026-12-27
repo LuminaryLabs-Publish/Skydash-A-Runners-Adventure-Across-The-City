@@ -31,7 +31,7 @@ export function makeBatches(scene,finish,mark){
   const layer={solid,line,capacity,surface}
   layers.push(layer);return layer
  }
- const uniforms=layer('weave',4096,true),faces=layer('enamel',1792,true),support=layer('enamel',192),dust=layer('enamel',96)
+ const uniforms=layer('weave',4096,true),faces=layer('enamel',1792,true),support=layer('enamel',256),dust=layer('enamel',96)
  const tmp=new T.Object3D()
  let tier=1,px=1,eye,instances=0,culled=0
  function begin(camera,height,level){

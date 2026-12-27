@@ -1,0 +1,26 @@
+{
+  "sha256": "e67b43b903af6efaa0b90178189f2de496a615dad750a443f383cab0f65bbdf7",
+  "frames": [
+    {
+      "terrain": "spire-steps",
+      "pose": "stride",
+      "fov": "52.00",
+      "meters": "0 m",
+      "followers": "0"
+    },
+    {
+      "terrain": "spire-steps",
+      "pose": "wall",
+      "fov": "70.57",
+      "meters": "11 m",
+      "followers": "1"
+    },
+    {
+      "terrain": "spire-steps",
+      "pose": "wall",
+      "fov": "74.31",
+      "meters": "16 m",
+      "followers": "2"
+    }
+  ]
+}

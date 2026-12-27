@@ -24,7 +24,7 @@ def solid(p,s,c,rot=(0,0,0),n=4,taper=1):
  # Blender +Z up into the same right-handed Y-up frame as the GLB importer.
  pose=[x,z,-y,s[0],s[2],s[1]]
  if any(rot):pose.extend([q.x,q.z,-q.y,q.w])
- parts.append([c]+[round(v,6) or 0 for v in pose])
+ parts.append([runner.__globals__['grade'](c)]+[round(v,6) or 0 for v in pose])
 runner.__globals__.update(node=node,end=lambda:None,solid=solid)
 for recipe in json.loads((kit/'factories/crew.nexus').read_text())['recipes']:
  if recipe['variant']>=20:continue

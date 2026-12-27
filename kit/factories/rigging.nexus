@@ -1,0 +1,176 @@
+{
+  "id": "rigging",
+  "kind": "producer",
+  "version": "1",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "stage-0",
+      "use": "blender-rigging",
+      "version": "1",
+      "bind": {
+        "state": "input.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "stage-0.state"
+  },
+  "recipes": [
+    {
+      "id": "rigging-0",
+      "form": "derrick",
+      "variant": 0,
+      "tint": "21e7db"
+    },
+    {
+      "id": "rigging-1",
+      "form": "derrick",
+      "variant": 1,
+      "tint": "a692ff"
+    },
+    {
+      "id": "rigging-2",
+      "form": "derrick",
+      "variant": 2,
+      "tint": "ff7497"
+    },
+    {
+      "id": "rigging-3",
+      "form": "derrick",
+      "variant": 3,
+      "tint": "ffb92a"
+    },
+    {
+      "id": "rigging-4",
+      "form": "derrick",
+      "variant": 4,
+      "tint": "98f845"
+    },
+    {
+      "id": "rigging-5",
+      "form": "lift",
+      "variant": 0,
+      "tint": "21e7db"
+    },
+    {
+      "id": "rigging-6",
+      "form": "lift",
+      "variant": 1,
+      "tint": "a692ff"
+    },
+    {
+      "id": "rigging-7",
+      "form": "lift",
+      "variant": 2,
+      "tint": "ff7497"
+    },
+    {
+      "id": "rigging-8",
+      "form": "lift",
+      "variant": 3,
+      "tint": "ffb92a"
+    },
+    {
+      "id": "rigging-9",
+      "form": "lift",
+      "variant": 4,
+      "tint": "98f845"
+    },
+    {
+      "id": "rigging-10",
+      "form": "drum",
+      "variant": 0,
+      "tint": "21e7db"
+    },
+    {
+      "id": "rigging-11",
+      "form": "drum",
+      "variant": 1,
+      "tint": "a692ff"
+    },
+    {
+      "id": "rigging-12",
+      "form": "drum",
+      "variant": 2,
+      "tint": "ff7497"
+    },
+    {
+      "id": "rigging-13",
+      "form": "drum",
+      "variant": 3,
+      "tint": "ffb92a"
+    },
+    {
+      "id": "rigging-14",
+      "form": "drum",
+      "variant": 4,
+      "tint": "98f845"
+    },
+    {
+      "id": "rigging-15",
+      "form": "winch",
+      "variant": 0,
+      "tint": "21e7db"
+    },
+    {
+      "id": "rigging-16",
+      "form": "winch",
+      "variant": 1,
+      "tint": "a692ff"
+    },
+    {
+      "id": "rigging-17",
+      "form": "winch",
+      "variant": 2,
+      "tint": "ff7497"
+    },
+    {
+      "id": "rigging-18",
+      "form": "winch",
+      "variant": 3,
+      "tint": "ffb92a"
+    },
+    {
+      "id": "rigging-19",
+      "form": "winch",
+      "variant": 4,
+      "tint": "98f845"
+    },
+    {
+      "id": "rigging-20",
+      "form": "scaffold",
+      "variant": 0,
+      "tint": "21e7db"
+    },
+    {
+      "id": "rigging-21",
+      "form": "scaffold",
+      "variant": 1,
+      "tint": "a692ff"
+    },
+    {
+      "id": "rigging-22",
+      "form": "scaffold",
+      "variant": 2,
+      "tint": "ff7497"
+    },
+    {
+      "id": "rigging-23",
+      "form": "scaffold",
+      "variant": 3,
+      "tint": "ffb92a"
+    },
+    {
+      "id": "rigging-24",
+      "form": "scaffold",
+      "variant": 4,
+      "tint": "98f845"
+    }
+  ]
+}

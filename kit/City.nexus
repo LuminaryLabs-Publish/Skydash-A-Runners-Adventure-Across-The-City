@@ -1,0 +1,48 @@
+{
+  "id": "city-works",
+  "kind": "producer",
+  "version": "1",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "stage-0",
+      "use": "sky-terrain",
+      "version": "1",
+      "bind": {
+        "state": "input.state"
+      }
+    },
+    {
+      "id": "stage-1",
+      "use": "sky-vehicles",
+      "version": "1",
+      "bind": {
+        "state": "stage-0.state"
+      }
+    },
+    {
+      "id": "stage-2",
+      "use": "sky-architecture",
+      "version": "1",
+      "bind": {
+        "state": "stage-1.state"
+      }
+    },
+    {
+      "id": "stage-3",
+      "use": "sky-characters",
+      "version": "1",
+      "bind": {
+        "state": "stage-2.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "stage-3.state"
+  }
+}

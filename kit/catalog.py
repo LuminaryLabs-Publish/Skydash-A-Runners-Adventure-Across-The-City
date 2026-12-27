@@ -3,10 +3,11 @@ import bpy,sys,json,hashlib,os,math
 from pathlib import Path
 from mathutils import Vector
 os.chdir(Path(__file__).parent)
+city='--city3' in sys.argv
 expansion='--expansion' in sys.argv
 ui='--icons' in sys.argv
-catalog='../proof/expansion-catalog.json' if expansion else '../proof/icon-catalog.json' if ui else '../proof/catalog.json'
-count=80 if expansion else 30 if ui else 200
+catalog='../proof/city3-catalog.json' if city else '../proof/expansion-catalog.json' if expansion else '../proof/icon-catalog.json' if ui else '../proof/catalog.json'
+count=160 if city else 80 if expansion else 30 if ui else 200
 if '--check' in sys.argv:
  ref=json.load(open(catalog))
  for name,stat in ref.items():
@@ -18,7 +19,7 @@ if '--check' in sys.argv:
 else:
  bpy.ops.wm.read_factory_settings(use_empty=True)
  sc=bpy.context.scene
- rec=json.load(open('expansion-receipt.json' if expansion else 'icons-receipt.json' if ui else 'receipt.json'))['outputs']['state']
+ rec=json.load(open('city-receipt.json' if city else 'expansion-receipt.json' if expansion else 'icons-receipt.json' if ui else 'receipt.json'))['outputs']['state']
  records={}
  for fam,block in rec.items():
   coll=bpy.data.collections.new('Kit • '+fam);sc.collection.children.link(coll)
@@ -43,7 +44,7 @@ else:
    for o in meshes:
     for owner in list(o.users_collection):owner.objects.unlink(o)
     coll.objects.link(o);o.parent=root
-   x,y=((i%5-2)*4, -4*(i//5) - ['navigation','powers','preferences'].index(fam)*10) if ui else {'hazards':((i%6-2.5)*5,-(i//6)*6),'landmarks':((i%10-4.5)*9,18+10*(i//10)),'crew':((i%10-4.5)*2,-(i//10)*3),'city':((i%10-4.5)*12,150+13*(i//10)),'roofs':((i%10-4.5)*18,18+(i//10)*22),'course':((i%10-4.5)*16,236+(i//10)*25),'props':((i%7-3)*14,349+(i//7)*14),'motion':((i%5-2)*9,306+10*(i//5))}[fam]
+   x,y=(((i%10-4.5)*10,(i//10)*10+list(rec).index(fam)*63) if city else ((i%5-2)*4, -4*(i//5) - ['navigation','powers','preferences'].index(fam)*10) if ui else {'hazards':((i%6-2.5)*5,-(i//6)*6),'landmarks':((i%10-4.5)*9,18+10*(i//10)),'crew':((i%10-4.5)*2,-(i//10)*3),'city':((i%10-4.5)*12,150+13*(i//10)),'roofs':((i%10-4.5)*18,18+(i//10)*22),'course':((i%10-4.5)*16,236+(i//10)*25),'props':((i%7-3)*14,349+(i//7)*14),'motion':((i%5-2)*9,306+10*(i//5))}[fam])
    root.location=(x,y,-min(p.z for p in pts))
    root.empty_display_size=.125
    records[name]={'family':fam,'sizeXYZm':size,'meshes':len(meshes),'triangles':tris,'sha256':h}
@@ -56,7 +57,7 @@ else:
     sp.region_3d.view_location=(0,-12,1) if ui else (0,-1.5,1)
     sp.region_3d.view_distance=25 if ui else 12;sp.overlay.show_overlays=False
  bpy.ops.object.select_all(action='DESELECT')
- bpy.ops.wm.save_as_mainfile(filepath=str(Path('Skydash-Expansion.blend' if expansion else 'Skydash-Icons.blend' if ui else 'Skydash-Kit.blend').resolve()),compress=True)
+ bpy.ops.wm.save_as_mainfile(filepath=str(Path('Skydash-City.blend' if city else 'Skydash-Expansion.blend' if expansion else 'Skydash-Icons.blend' if ui else 'Skydash-Kit.blend').resolve()),compress=True)
  json.dump(records,open(catalog,'w'),indent=2)
 
 

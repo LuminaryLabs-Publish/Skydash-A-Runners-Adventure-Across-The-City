@@ -1,0 +1,176 @@
+{
+  "id": "fleet",
+  "kind": "producer",
+  "version": "1",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "stage-0",
+      "use": "blender-fleet",
+      "version": "1",
+      "bind": {
+        "state": "input.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "stage-0.state"
+  },
+  "recipes": [
+    {
+      "id": "fleet-0",
+      "form": "taxi",
+      "variant": 0,
+      "tint": "21e7db"
+    },
+    {
+      "id": "fleet-1",
+      "form": "taxi",
+      "variant": 1,
+      "tint": "a692ff"
+    },
+    {
+      "id": "fleet-2",
+      "form": "taxi",
+      "variant": 2,
+      "tint": "ff7497"
+    },
+    {
+      "id": "fleet-3",
+      "form": "taxi",
+      "variant": 3,
+      "tint": "ffb92a"
+    },
+    {
+      "id": "fleet-4",
+      "form": "taxi",
+      "variant": 4,
+      "tint": "98f845"
+    },
+    {
+      "id": "fleet-5",
+      "form": "shuttle",
+      "variant": 0,
+      "tint": "21e7db"
+    },
+    {
+      "id": "fleet-6",
+      "form": "shuttle",
+      "variant": 1,
+      "tint": "a692ff"
+    },
+    {
+      "id": "fleet-7",
+      "form": "shuttle",
+      "variant": 2,
+      "tint": "ff7497"
+    },
+    {
+      "id": "fleet-8",
+      "form": "shuttle",
+      "variant": 3,
+      "tint": "ffb92a"
+    },
+    {
+      "id": "fleet-9",
+      "form": "shuttle",
+      "variant": 4,
+      "tint": "98f845"
+    },
+    {
+      "id": "fleet-10",
+      "form": "freight",
+      "variant": 0,
+      "tint": "21e7db"
+    },
+    {
+      "id": "fleet-11",
+      "form": "freight",
+      "variant": 1,
+      "tint": "a692ff"
+    },
+    {
+      "id": "fleet-12",
+      "form": "freight",
+      "variant": 2,
+      "tint": "ff7497"
+    },
+    {
+      "id": "fleet-13",
+      "form": "freight",
+      "variant": 3,
+      "tint": "ffb92a"
+    },
+    {
+      "id": "fleet-14",
+      "form": "freight",
+      "variant": 4,
+      "tint": "98f845"
+    },
+    {
+      "id": "fleet-15",
+      "form": "tram",
+      "variant": 0,
+      "tint": "21e7db"
+    },
+    {
+      "id": "fleet-16",
+      "form": "tram",
+      "variant": 1,
+      "tint": "a692ff"
+    },
+    {
+      "id": "fleet-17",
+      "form": "tram",
+      "variant": 2,
+      "tint": "ff7497"
+    },
+    {
+      "id": "fleet-18",
+      "form": "tram",
+      "variant": 3,
+      "tint": "ffb92a"
+    },
+    {
+      "id": "fleet-19",
+      "form": "tram",
+      "variant": 4,
+      "tint": "98f845"
+    },
+    {
+      "id": "fleet-20",
+      "form": "courier",
+      "variant": 0,
+      "tint": "21e7db"
+    },
+    {
+      "id": "fleet-21",
+      "form": "courier",
+      "variant": 1,
+      "tint": "a692ff"
+    },
+    {
+      "id": "fleet-22",
+      "form": "courier",
+      "variant": 2,
+      "tint": "ff7497"
+    },
+    {
+      "id": "fleet-23",
+      "form": "courier",
+      "variant": 3,
+      "tint": "ffb92a"
+    },
+    {
+      "id": "fleet-24",
+      "form": "courier",
+      "variant": 4,
+      "tint": "98f845"
+    }
+  ]
+}

@@ -1,0 +1,266 @@
+{
+  "id": "facades",
+  "kind": "producer",
+  "version": "1",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "stage-0",
+      "use": "blender-facades",
+      "version": "1",
+      "bind": {
+        "state": "input.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "stage-0.state"
+  },
+  "recipes": [
+    {
+      "id": "facades-0",
+      "form": "lantern",
+      "variant": 0,
+      "tint": "21e7db"
+    },
+    {
+      "id": "facades-1",
+      "form": "lantern",
+      "variant": 1,
+      "tint": "a692ff"
+    },
+    {
+      "id": "facades-2",
+      "form": "lantern",
+      "variant": 2,
+      "tint": "ff7497"
+    },
+    {
+      "id": "facades-3",
+      "form": "lantern",
+      "variant": 3,
+      "tint": "ffb92a"
+    },
+    {
+      "id": "facades-4",
+      "form": "lantern",
+      "variant": 4,
+      "tint": "98f845"
+    },
+    {
+      "id": "facades-5",
+      "form": "sail",
+      "variant": 0,
+      "tint": "21e7db"
+    },
+    {
+      "id": "facades-6",
+      "form": "sail",
+      "variant": 1,
+      "tint": "a692ff"
+    },
+    {
+      "id": "facades-7",
+      "form": "sail",
+      "variant": 2,
+      "tint": "ff7497"
+    },
+    {
+      "id": "facades-8",
+      "form": "sail",
+      "variant": 3,
+      "tint": "ffb92a"
+    },
+    {
+      "id": "facades-9",
+      "form": "sail",
+      "variant": 4,
+      "tint": "98f845"
+    },
+    {
+      "id": "facades-10",
+      "form": "fins",
+      "variant": 0,
+      "tint": "21e7db"
+    },
+    {
+      "id": "facades-11",
+      "form": "fins",
+      "variant": 1,
+      "tint": "a692ff"
+    },
+    {
+      "id": "facades-12",
+      "form": "fins",
+      "variant": 2,
+      "tint": "ff7497"
+    },
+    {
+      "id": "facades-13",
+      "form": "fins",
+      "variant": 3,
+      "tint": "ffb92a"
+    },
+    {
+      "id": "facades-14",
+      "form": "fins",
+      "variant": 4,
+      "tint": "98f845"
+    },
+    {
+      "id": "facades-15",
+      "form": "broadcast",
+      "variant": 0,
+      "tint": "21e7db"
+    },
+    {
+      "id": "facades-16",
+      "form": "broadcast",
+      "variant": 1,
+      "tint": "a692ff"
+    },
+    {
+      "id": "facades-17",
+      "form": "broadcast",
+      "variant": 2,
+      "tint": "ff7497"
+    },
+    {
+      "id": "facades-18",
+      "form": "broadcast",
+      "variant": 3,
+      "tint": "ffb92a"
+    },
+    {
+      "id": "facades-19",
+      "form": "broadcast",
+      "variant": 4,
+      "tint": "98f845"
+    },
+    {
+      "id": "facades-20",
+      "form": "louvers",
+      "variant": 0,
+      "tint": "21e7db"
+    },
+    {
+      "id": "facades-21",
+      "form": "louvers",
+      "variant": 1,
+      "tint": "a692ff"
+    },
+    {
+      "id": "facades-22",
+      "form": "louvers",
+      "variant": 2,
+      "tint": "ff7497"
+    },
+    {
+      "id": "facades-23",
+      "form": "louvers",
+      "variant": 3,
+      "tint": "ffb92a"
+    },
+    {
+      "id": "facades-24",
+      "form": "louvers",
+      "variant": 4,
+      "tint": "98f845"
+    },
+    {
+      "id": "facades-25",
+      "form": "cistern",
+      "variant": 0,
+      "tint": "21e7db"
+    },
+    {
+      "id": "facades-26",
+      "form": "cistern",
+      "variant": 1,
+      "tint": "a692ff"
+    },
+    {
+      "id": "facades-27",
+      "form": "cistern",
+      "variant": 2,
+      "tint": "ff7497"
+    },
+    {
+      "id": "facades-28",
+      "form": "cistern",
+      "variant": 3,
+      "tint": "ffb92a"
+    },
+    {
+      "id": "facades-29",
+      "form": "cistern",
+      "variant": 4,
+      "tint": "98f845"
+    },
+    {
+      "id": "facades-30",
+      "form": "stair",
+      "variant": 0,
+      "tint": "21e7db"
+    },
+    {
+      "id": "facades-31",
+      "form": "stair",
+      "variant": 1,
+      "tint": "a692ff"
+    },
+    {
+      "id": "facades-32",
+      "form": "stair",
+      "variant": 2,
+      "tint": "ff7497"
+    },
+    {
+      "id": "facades-33",
+      "form": "stair",
+      "variant": 3,
+      "tint": "ffb92a"
+    },
+    {
+      "id": "facades-34",
+      "form": "stair",
+      "variant": 4,
+      "tint": "98f845"
+    },
+    {
+      "id": "facades-35",
+      "form": "turbine",
+      "variant": 0,
+      "tint": "21e7db"
+    },
+    {
+      "id": "facades-36",
+      "form": "turbine",
+      "variant": 1,
+      "tint": "a692ff"
+    },
+    {
+      "id": "facades-37",
+      "form": "turbine",
+      "variant": 2,
+      "tint": "ff7497"
+    },
+    {
+      "id": "facades-38",
+      "form": "turbine",
+      "variant": 3,
+      "tint": "ffb92a"
+    },
+    {
+      "id": "facades-39",
+      "form": "turbine",
+      "variant": 4,
+      "tint": "98f845"
+    }
+  ]
+}

@@ -1,3 +1,4 @@
+import {attach} from './routes.mjs'
 // 20 normal 34 m roofs form a 680 m district. Only the previous, current and
 // upcoming districts remain resident. All collision and scene code read these
 // same roof objects, including on backtracking and during a follower replay.
@@ -25,9 +26,9 @@ function generate(s,index,roof){
   const side=i===0?1:v[7]?1:-1
   const people=src.people.map(p=>({...p,x:p.x*src.side*side}))
   const main=i===0?'hurdle':cfg.rails[v[0]]
-  rows.push({...src,main,gate,bonus:!gate&&j%5===1,exit,side,people,train,
+  rows.push(attach(s,{...src,main,gate,bonus:!gate&&j%5===1,exit,side,people,train,
    weak:!train&&!gate&&i>1&&v[6]<19+43*hard,level,encounter:i===0?0:v[2],phase:i===0?0:v[3],
-   cadence:1-.24*hard,variant:mix(group+i)%3})
+   cadence:1-.24*hard,variant:mix(group+i)%3},mix(group+i+8273)))
  }
  return rows
 }

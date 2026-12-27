@@ -1,0 +1,352 @@
+{
+  "line-spire-steps": {
+    "triangles": 216,
+    "meshes": 1,
+    "nodes": [
+      "module"
+    ]
+  },
+  "line-signal-stack": {
+    "triangles": 240,
+    "meshes": 1,
+    "nodes": [
+      "module.001"
+    ]
+  },
+  "line-crown-rise": {
+    "triangles": 264,
+    "meshes": 1,
+    "nodes": [
+      "module.002"
+    ]
+  },
+  "line-canal-stairs": {
+    "triangles": 288,
+    "meshes": 1,
+    "nodes": [
+      "module.003"
+    ]
+  },
+  "line-glass-tower": {
+    "triangles": 312,
+    "meshes": 1,
+    "nodes": [
+      "module.004"
+    ]
+  },
+  "line-lightshaft": {
+    "triangles": 336,
+    "meshes": 1,
+    "nodes": [
+      "module.005"
+    ]
+  },
+  "line-high-garden": {
+    "triangles": 360,
+    "meshes": 1,
+    "nodes": [
+      "module.006"
+    ]
+  },
+  "line-sky-ladder": {
+    "triangles": 384,
+    "meshes": 1,
+    "nodes": [
+      "module.007"
+    ]
+  },
+  "line-wharf-split": {
+    "triangles": 192,
+    "meshes": 1,
+    "nodes": [
+      "module.008"
+    ]
+  },
+  "line-kite-crossing": {
+    "triangles": 204,
+    "meshes": 1,
+    "nodes": [
+      "module.009"
+    ]
+  },
+  "line-south-hook": {
+    "triangles": 216,
+    "meshes": 1,
+    "nodes": [
+      "module.010"
+    ]
+  },
+  "line-sail-turn": {
+    "triangles": 228,
+    "meshes": 1,
+    "nodes": [
+      "module.011"
+    ]
+  },
+  "line-west-loop": {
+    "triangles": 240,
+    "meshes": 1,
+    "nodes": [
+      "module.012"
+    ]
+  },
+  "line-ferry-bend": {
+    "triangles": 252,
+    "meshes": 1,
+    "nodes": [
+      "module.013"
+    ]
+  },
+  "line-beacon-cut": {
+    "triangles": 264,
+    "meshes": 1,
+    "nodes": [
+      "module.014"
+    ]
+  },
+  "line-delta": {
+    "triangles": 276,
+    "meshes": 1,
+    "nodes": [
+      "module.015"
+    ]
+  },
+  "line-gantry": {
+    "triangles": 224,
+    "meshes": 1,
+    "nodes": [
+      "module.016"
+    ]
+  },
+  "line-chain-lift": {
+    "triangles": 236,
+    "meshes": 1,
+    "nodes": [
+      "module.017"
+    ]
+  },
+  "line-cargo-hook": {
+    "triangles": 248,
+    "meshes": 1,
+    "nodes": [
+      "module.018"
+    ]
+  },
+  "line-counterweight": {
+    "triangles": 260,
+    "meshes": 1,
+    "nodes": [
+      "module.019"
+    ]
+  },
+  "line-pick-up": {
+    "triangles": 272,
+    "meshes": 1,
+    "nodes": [
+      "module.020"
+    ]
+  },
+  "line-port-swing": {
+    "triangles": 284,
+    "meshes": 1,
+    "nodes": [
+      "module.021"
+    ]
+  },
+  "line-beam-walk": {
+    "triangles": 296,
+    "meshes": 1,
+    "nodes": [
+      "module.022"
+    ]
+  },
+  "line-bank-shot": {
+    "triangles": 216,
+    "meshes": 1,
+    "nodes": [
+      "module.023"
+    ]
+  },
+  "line-billboard": {
+    "triangles": 240,
+    "meshes": 1,
+    "nodes": [
+      "module.024"
+    ]
+  },
+  "line-canyon-rim": {
+    "triangles": 264,
+    "meshes": 1,
+    "nodes": [
+      "module.025"
+    ]
+  },
+  "line-sky-rail": {
+    "triangles": 288,
+    "meshes": 1,
+    "nodes": [
+      "module.026"
+    ]
+  },
+  "line-catwalk": {
+    "triangles": 312,
+    "meshes": 1,
+    "nodes": [
+      "module.027"
+    ]
+  },
+  "line-shoulder-pass": {
+    "triangles": 336,
+    "meshes": 1,
+    "nodes": [
+      "module.028"
+    ]
+  },
+  "line-elevator": {
+    "triangles": 224,
+    "meshes": 1,
+    "nodes": [
+      "module.029"
+    ]
+  },
+  "line-lift-bridge": {
+    "triangles": 236,
+    "meshes": 1,
+    "nodes": [
+      "module.030"
+    ]
+  },
+  "line-neon-tide": {
+    "triangles": 248,
+    "meshes": 1,
+    "nodes": [
+      "module.031"
+    ]
+  },
+  "line-buoy": {
+    "triangles": 260,
+    "meshes": 1,
+    "nodes": [
+      "module.032"
+    ]
+  },
+  "line-piston": {
+    "triangles": 272,
+    "meshes": 1,
+    "nodes": [
+      "module.033"
+    ]
+  },
+  "line-balancing-act": {
+    "triangles": 284,
+    "meshes": 1,
+    "nodes": [
+      "module.034"
+    ]
+  },
+  "line-broken-wharf": {
+    "triangles": 204,
+    "meshes": 1,
+    "nodes": [
+      "module.035"
+    ]
+  },
+  "line-tile-fall": {
+    "triangles": 216,
+    "meshes": 1,
+    "nodes": [
+      "module.036"
+    ]
+  },
+  "line-cable-drop": {
+    "triangles": 228,
+    "meshes": 1,
+    "nodes": [
+      "module.037"
+    ]
+  },
+  "line-hollow-roof": {
+    "triangles": 240,
+    "meshes": 1,
+    "nodes": [
+      "module.038"
+    ]
+  },
+  "line-quarry": {
+    "triangles": 252,
+    "meshes": 1,
+    "nodes": [
+      "module.039"
+    ]
+  },
+  "line-freight": {
+    "triangles": 312,
+    "meshes": 1,
+    "nodes": [
+      "module.040"
+    ]
+  },
+  "line-local": {
+    "triangles": 324,
+    "meshes": 1,
+    "nodes": [
+      "module.041"
+    ]
+  },
+  "line-express": {
+    "triangles": 336,
+    "meshes": 1,
+    "nodes": [
+      "module.042"
+    ]
+  },
+  "line-night-train": {
+    "triangles": 348,
+    "meshes": 1,
+    "nodes": [
+      "module.043"
+    ]
+  },
+  "line-monorail": {
+    "triangles": 360,
+    "meshes": 1,
+    "nodes": [
+      "module.044"
+    ]
+  },
+  "line-storm-eye": {
+    "triangles": 216,
+    "meshes": 1,
+    "nodes": [
+      "module.045"
+    ]
+  },
+  "line-night-ferry": {
+    "triangles": 240,
+    "meshes": 1,
+    "nodes": [
+      "module.046"
+    ]
+  },
+  "line-twin-hoist": {
+    "triangles": 264,
+    "meshes": 1,
+    "nodes": [
+      "module.047"
+    ]
+  },
+  "line-switchyard": {
+    "triangles": 288,
+    "meshes": 1,
+    "nodes": [
+      "module.048"
+    ]
+  },
+  "line-thunderhead": {
+    "triangles": 312,
+    "meshes": 1,
+    "nodes": [
+      "module.049"
+    ]
+  }
+}

@@ -1,3 +1,4 @@
+import {offset} from './routes.mjs'
 import * as T from 'three'
 import {weather,replay,railFace} from './express.mjs'
 const dark=0x0d2345,ice=0xbafaff,light=0xf9f5e4,amber=0xffc047,mod=(a,b)=>((a%b)+b)%b
@@ -13,8 +14,9 @@ export function makeCity(scene){
  }
  const solid=group(960,new T.MeshLambertMaterial()),echo=group(12,new T.MeshBasicMaterial({transparent:true,opacity:.41,depthWrite:false}))
  const bounds=new T.Sphere()
- let layer=solid,frustum
+ let route,layer=solid,frustum
  function box(x,y,z,w,h,d,c,yaw=0,roll=0,bend=0){
+  x+=offset(route,z)
   if(layer.count>=layer.instanceMatrix.count)return
   // A conservative sphere covers every rotation, including train and rotor motion.
   if(frustum&&layer===solid){
@@ -73,7 +75,7 @@ export function makeCity(scene){
   }
  }
  function draw(s,tier,reduce,particles,blocks,stage,visible){
-  frustum=visible
+  route=s;frustum=visible
   layer=solid;solid.count=echo.count=0
   const city=weather(stage),t=reduce?0:s.time
   const floor=s.y-s.h,near=s.z

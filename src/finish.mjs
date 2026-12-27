@@ -107,8 +107,8 @@ export function finishKit(){
   line.name='Inverted hull';line.userData.ink=true;line.renderOrder=4;mesh.add(line)
  }
  function prepare(id,mesh,runner){
-  const isIcon=id.startsWith('ui-'),slab=/^(terrace|ramp|landing|bridge|fracture)-/.test(id)
-  const structural=/^spire-/.test(id),metal=/^(sd-(electric|crane|rotor|steam|fan|drone|barrel)|gear|glove|battery|ui-(gear|trophy|bolt|hook|clock|lock|medal|screen|sound)|wall|gate|shuttle|slide|hurdle|sweeper|crane|tower|pipe|vent|duct|tank|mast)/.test(id)
+  const isIcon=id.startsWith('ui-'),slab=/^(line|terrace|ramp|landing|bridge|fracture)-/.test(id)
+  const structural=/^(spire|facades)-/.test(id),metal=/^(sd-(electric|crane|rotor|steam|fan|drone|barrel)|fleet|rigging|gear|glove|battery|ui-(gear|trophy|bolt|hook|clock|lock|medal|screen|sound)|wall|gate|shuttle|slide|hurdle|sweeper|crane|tower|pipe|vent|duct|tank|mast)/.test(id)
   const kind=slab?'stone':runner&&mesh.name!=='Head'?'weave':metal||structural?'steel':/^(pad|vault)-/.test(id)?'tread':'enamel'
   const style=isIcon?ink('glyph',2.45,.82):runner?ink('runner',1.68,1.36):structural||slab?ink('district',.66,.095):ink('object',1.04,.48)
   coat(mesh,kind,style,slab?3.6:structural?6:runner?.37:isIcon?1.44:1.65)

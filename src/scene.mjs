@@ -1,3 +1,6 @@
+import {fallingCrew} from './ragdolls.mjs'
+import {chaseCamera} from './camera.mjs'
+import {offset,liftHeight,ledge} from './routes.mjs'
 import {makeInterference} from './interference.mjs'
 import {viewCuts} from './visibility.mjs'
 import {makeCity} from './metropolis.mjs'
@@ -155,6 +158,7 @@ export function makeScene(canvas,pack){
    const c=skills[kit][4]
    power=put(a.ElbowR,'glove-'+kit,0,-.206,-.122,1.18)
    battery=put(a.body,'battery-'+kit,0,-.46,1.061,.88)
+   put(a.body,'gear-'+id,0,-.31,1.12,.91)
    for(const d of ['L','R']){
     const orb=lamp(a.KneeL,c);a['Knee'+d].add(orb);orb.position.set(0,-.261,.199);glow.push(orb)
    }
@@ -165,16 +169,21 @@ export function makeScene(canvas,pack){
    rig.visible=true;if(mark)mark.visible=true
    const wall=p.wall||0,slide=p.duck>0,jump=p.h>.085&&!(p.vault>0),run=moving||jump
    const angle=p.angle??0,v=p.step||0,step=run?Math.sin(v):.064*Math.sin(3*t+id)
-   const lean=p.stumble?.79:p.stun?.55:slide?-1.105:p.dash?.7:jump?.155:run?.205:.018
+   const lean=p.stumble?(current?.presentation?.poses.stagger??.79):p.stun?.55:slide?-1.105:p.dash?.7:jump?.155:run?.205:.018
    rig.rotation.order='YXZ';rig.rotation.set(lean,angle+(p.flip&&!reduce?Math.PI*2*(1-p.flip/29):0),-wall*.72+(p.kick?.148:0),'YXZ')
-   spot.position.set(p.x,ground(p.z)+.035,-p.z)
+   const branch=current?.endless?courseRoof(current,Math.floor(p.z/34)):null
+   const above=branch&&p.z-branch.base>=10&&p.z-branch.base<=18?ledge(current,branch,p.x,p.z):0
+   spot.position.set(p.x+(spot.parent===play?offset(current,p.z):0),ground(p.z)+above+.035,-p.z)
    const slope=roof(Math.floor(p.z/34));oval.rotation.x=-Math.PI/2+((p.z-slope.base>=18&&p.z-slope.base<=25)?Math.atan2(slope.rise,7):0);if(foot)foot.rotation.x=oval.rotation.x
-   const y=p.y===undefined?0:p.y-ground(p.z)
+   const y=p.y===undefined?0:p.y-ground(p.z)-above
    rig.position.set((slide?-.41*Math.sin(angle):0)+wall*.33,y+(slide?.16:run&&!jump?.093*Math.abs(step):.018*Math.sin(3*t+id))-(p.land||0)*.006,slide?-.41*Math.cos(angle):0)
    a.Head.rotation.x=-lean*.61;a.Head.rotation.z=wall*.23;a.Head.rotation.y=mark?.22*Math.sin(t+id):0
    for(const d of ['L','R']){
     const f=d==='L'?-1:1,l=a['Leg'+d],el=a['Elbow'+d],ar=a['Arm'+d],kn=a['Knee'+d]
     ar.rotation.set(p.rope?-2.74:slide?.37:jump&&!wall?-.82-f*.57:f*step*.87,0,f*(p.rope?.24:jump&&!wall?.89:wall?.44:.124))
+    if(p.evade==='grab'||p.grab){ar.rotation.x=-(current?.presentation?.poses.hang??2.91);ar.rotation.z=f*.22}
+    if(p.evade==='jump')ar.rotation.x=-(current?.presentation?.poses.reach??2.38)
+    if(p.evade==='dodge'){ar.rotation.z=f*1.37;rig.rotation.z=.32}
     if(p.rejoining){ar.rotation.z=f*(1.58+.83*p.rejoining);ar.rotation.x=-.52}
     el.rotation.x=slide?.23:run?-.84:-.09
     l.rotation.x=slide?.89:p.vault?-.98+.39*f:jump&&!wall?f*.68-.42:-f*step*.84-(run?.24:0)
@@ -206,6 +215,7 @@ export function makeScene(canvas,pack){
   parent.add(available.spot);available.spot.visible=true;return available
  }
  let current=null,hero=null,team=[],blocks=new Map()
+ const falling=fallingCrew(play,borrow,stash)
  const effects=makeEffects(scene),clouds=createBanks(scene),lost=new Map()
  const signals=[0xff3c46,0xffbf22,0x54ffda].map(color=>new T.MeshBasicMaterial({color,side:T.DoubleSide}))
  function riskView(q,d,s){
@@ -244,6 +254,11 @@ export function makeScene(canvas,pack){
  function streets(i,k){
   const g=new T.Group();play.add(g);g.userData.supports=[];g.userData.facades=[]
   const r=courseRoof(current,i),b=r.base,Y=r.y,f=i%10,skin=(k+i)%5
+  if(r.path){
+   g.matrixAutoUpdate=false
+   g.matrix.set(1,0,-r.bend,r.origin,0,1,0,0,0,0,1,0,0,0,0,1)
+   g.matrixWorldNeedsUpdate=true
+  }
   function place(id,x,z,y=deck(r,b+z),s=1,a=0){return put(g,id,x,b+z,y,s,a)}
   const slab=place('terrace-'+f,0,9,Y)
   slab.scale.x=r.side;slab.children[0].castShadow=false
@@ -257,14 +272,21 @@ export function makeScene(canvas,pack){
     pane.scale.set(1.51,1.72,.12)
    }
   }
-  const moving=place('fracture-'+skin,5.175*r.side,14,Y)
-  if(!r.weak){moving.visible=false;const fill=mesh(g,cube,paint(0xbecfd1),5.175*r.side,Y-.16,-b-14);fill.scale.set(3.65,.32,8)}
+  const moving=place(r.path?.id||'fracture-'+skin,5.175*r.side,14,Y)
+  if(r.path){
+   const d=r.path
+   moving.position.x=(d.edge+d.width/2)*r.side
+   moving.scale.x=1
+   const sign=place('arrow',5.22*r.side,7,Y+.062,.84)
+   sign.rotation.x=0
+   for(const h of [.18,.48,.78]){const bar=mesh(g,cube,paint(0x25fbd0),5.17*r.side,Y+h,-b-9.92);bar.scale.set(1.55,.095,.065)}
+  }else if(!r.weak){moving.visible=false;const fill=mesh(g,cube,paint(0xbecfd1),5.175*r.side,Y-.16,-b-14);fill.scale.set(3.65,.32,8)}
   const ramp=place('ramp-'+f,0,21.5,Y+r.rise*.5)
   ramp.rotation.x=Math.atan2(r.rise,7);ramp.scale.z=Math.hypot(7,r.rise)/7
   place('landing-'+f,0,27,Y+r.rise)
   const fill=mesh(g,cube,paint([0x385175,0x35606f,0x774957,0x594b75,0x28385d][skin]),0,Y-17.5,-b-8.92)
   fill.scale.set(13.85,34.1,17.85)
-  if(r.weak){fill.scale.set(10.27,34.1,17.85);fill.position.x=-1.82*r.side;const lip=mesh(g,cube,fill.material,5.14*r.side,Y-17.5,-b-5);lip.scale.set(3.58,34.1,9.93)}
+  if(r.weak||r.path){fill.scale.set(10.27,34.1,17.85);fill.position.x=-1.82*r.side;const lip=mesh(g,cube,fill.material,5.14*r.side,Y-17.5,-b-5);lip.scale.set(3.58,34.1,9.93)}
   for(const sign of [-1,1]){
    const trim=mesh(g,cube,paint(0x72a9bd),sign*3.24,Y-1.23,-b-.03);trim.scale.set(5.87,.52,.16)
    const skirt=mesh(g,cube,fill.material,sign*3.73,Y+r.rise-17.5,-b-27);skirt.scale.set(6.47,34.26,3.96)
@@ -296,6 +318,17 @@ export function makeScene(canvas,pack){
   if(r.exit==='moving')shuttleMesh=place('shuttle-'+skin,0,31.5,Y+r.rise)
   if(r.exit==='pad')place('pad-'+skin,0,26.81,Y+r.rise)
   if(r.exit==='gap')for(const d of [-1,1])place('arrow',1.61*d,26.36,Y+r.rise+.04,.87)
+  let traffic
+  if(r.path){
+   const prop=place('facades-'+(i%40),-r.side*13.9,18,Y+1.21,1.43)
+   g.userData.facades.push(prop)
+   const rig=place('rigging-'+(r.sling?i%5:i%25),r.side*8.7,15,Y-.21,1.22,r.side===1?0:Math.PI)
+   g.userData.facades.push(rig)
+   traffic=place('fleet-'+(i%25),-r.side*9.1,0,Y-2.23,.84,i%2?Math.PI:0)
+   g.userData.facades.push(traffic)
+   const track=mesh(g,cube,paint(0x274675),-r.side*9.1,Y-2.42,-b-17)
+   track.scale.set(3.4,.36,34)
+  }
   const recruits=r.people.map(p=>[p,borrow(g,p.skin,'recruit')])
   for(let col=0;col<2;col++)for(const side of [-1,1])for(let q=0;q<3;q++){
    const v=i*18+col*6+(side>0?3:0)+q
@@ -315,7 +348,7 @@ export function makeScene(canvas,pack){
    }
   }
   const target=disc(g,0,0,0,1,1,signals[0],ring),ray=mesh(g,cube,signals[0])
-  blocks.set(i,{g,r,risk:{},target,ray,moving,rail,railShadow,bar,gate,shuttleMesh,recruits})
+  blocks.set(i,{g,r,traffic,risk:{},target,ray,moving,rail,railShadow,bar,gate,shuttleMesh,recruits})
  }
 
  const fx=mesh(play,new T.RingGeometry(.91,1,64),new T.MeshBasicMaterial({color:0xff692b,transparent:true,side:T.DoubleSide,depthWrite:false}))
@@ -324,7 +357,7 @@ export function makeScene(canvas,pack){
  const line=[],risks=[],start=new T.Vector3(),anchor=new T.Vector3()
  let zoom=0,sway=0,lastTime=0,camX=0,lift=0,restartValue=0
  function render(s,t,events=[],entry=1){
-  if(!s){if(canvas.dataset.crt==='on')canvas.dataset.crt='off';board.draw();return}
+  if(!s){falling(null,0,true,0);if(canvas.dataset.crt==='on')canvas.dataset.crt='off';board.draw();return}
   board.reset()
   syncInk(s,t,events,entry)
   if(current!==s){
@@ -357,8 +390,9 @@ export function makeScene(canvas,pack){
     q.g.visible=q.r.base+34>s.z-13&&q.r.base<s.z+(tier===0?45:56)
     const {r,moving,rail,railShadow,bar,gate,shuttleMesh,recruits}=q
     q.g.position.y=r.tower?-Math.min(40,Math.max(0,s.wave-r.base-29)**2*.44):0
+    if(q.traffic)q.traffic.position.z=-r.base-((reduce?12:s.time*(i%2?8:-8))+i*11+340000)%34
     const d=danger(s,r,q.risk);riskView(q,d,s);risks.push(d)
-    moving.position.y=r.y-sink(s,i)
+    moving.position.y=r.y-sink(s,i)+(r.path?liftHeight(s,r):0)
     const age=s.cleared.has(i)?s.time-s.cleared.get(i):0
     rail.visible=age<.7&&s.z-r.base<16
     railShadow.visible=rail.visible&&!quality&&age===0;rail.position.x=r.side*age*21;rail.rotation.z=age*5
@@ -382,7 +416,13 @@ export function makeScene(canvas,pack){
     const o=lost.get(key);o.pose(p,time,false);o.rig.rotation.z=.09*Math.sin(time*5)
    }
    hero.pose(s,time,!!(Math.abs(s.vz)+Math.abs(s.vx)>.27||s.wall))
-   if(s.restart){hero.rig.rotation.z=(59-s.restart)*.024;hero.rig.position.y-=s.fail==='Missed the roof'?(59-s.restart)**2*.005:0}
+   if(s.restart&&!reduce){
+    const age=(59-s.restart)/60,fall=s.fail==='Missed the roof'
+    hero.rig.rotation.z=age*(fall?3.9:1.47)
+    hero.rig.rotation.x+=fall?-age*3.13:-Math.min(1.3,age*4)
+    hero.rig.position.y-=fall?age*age*10:0
+    for(const part of hero.rig.children)if(part.name.startsWith('Arm'))part.rotation.z=(part.name==='ArmL'?-1:1)*(1.3+Math.sin(age*13)*.51)
+   }
    for(const o of team)o.spot.visible=false
    followers(s,true,line)
    line.forEach((p,j)=>{
@@ -393,28 +433,29 @@ export function makeScene(canvas,pack){
     }
     team[j].spot.visible=true;team[j].pose(p,time,Math.abs(s.vx)+Math.abs(s.vz)>.2)
    })
+   canvas.dataset.falling=falling(s,time,reduce,tier)
    clouds(s,time,sky,light)
    const m=effects.frame(s,events,tier,particlesOn&&!reduce,risks,skills[s.kit][4])
    canvas.dataset.burst=[m.n,m.cap,m.calls,m.peak,m.denied].join(',')
    fx.visible=s.pulse>0
    if(fx.visible){
     fx.material.opacity=s.pulse/33;fx.scale.setScalar(13*(1-s.pulse/34))
-    fx.position.set(s.x,s.y+.451,-s.z)
+    fx.position.set(s.x+offset(s,s.z),s.y+.451,-s.z)
    }
    hook.visible=tether.visible=!!s.rope
    if(s.rope){
-    const p=start.set(s.x,s.y+1.72,-s.z),a=anchor.set(s.rope.x,s.rope.y,-s.rope.z)
+    const p=start.set(s.x+offset(s,s.z),s.y+1.72,-s.z),a=anchor.set(s.rope.x+offset(s,s.rope.z),s.rope.y,-s.rope.z)
     hook.position.copy(a);tether.position.lerpVectors(p,a,.5);tether.scale.set(.065,.065,p.distanceTo(a));tether.lookAt(a)
    }
-   const f=1-Math.exp(-dt*5.52),fast=Math.min(1,Math.hypot(s.vx,s.vz)/11)
+   const f=1-Math.exp(-dt*5.52)
    zoom+=((reduce?.38:Math.min(1,line.length/9))-zoom)*f
    sway+=((reduce?0:s.wall*.069+s.vx*.0024)-sway)*f
    camX+=(s.x*(mobile?.365:.551)-camX)*f
-   lift+=(ground(s.z)+Math.min(1,s.h*.27)-lift)*f
+   lift+=(s.y-s.h+Math.min(1,s.h*.27)-(reduce?0:s.land*.009)-lift)*f
    const d=((mobile?Math.min(2.25,1.05/cam.aspect):1)+zoom*(mobile?.1:.388))*chase
-   cam.fov=reduce?54:50+fast*4.4+(s.dash?3.12:s.flow?1.45:0)-s.focus*.22;cam.updateProjectionMatrix()
-   cam.position.set(camX,lift+8.37*d,10.62*d-s.z)
-   cam.lookAt(camX*.87,lift,-s.z-(mobile?2.42:3.52)+zoom*(mobile?3.23:5.09))
+   chaseCamera(cam,s,camX,lift,d,(mobile?2.42:3.52)-zoom*(mobile?3.23:5.09),reduce)
+   canvas.dataset.fov=cam.fov.toFixed(2)
+   canvas.dataset.terrain=courseRoof(s,index).path?.id||s.course
    if(entry<1){
     // A real camera arc around the runner, then the same chase camera used by gameplay.
     const v=entry*entry*(3-2*entry),arc=(1-v)*.92
@@ -430,7 +471,7 @@ export function makeScene(canvas,pack){
    }else hero.rig.scale.y=1
    if(!reduce&&inkHit>.24){cam.position.x+=.082*inkHit*Math.sin(t*71);cam.position.y+=.061*inkHit*Math.cos(t*53)}
    cam.rotateZ(sway)
-   sun.position.set(-16,26,13-s.z);sun.target.position.set(0,0,-s.z-4)
+   sun.position.set(offset(s,s.z)-16,26,13-s.z);sun.target.position.set(offset(s,s.z),0,-s.z-4)
   }
   scene.fog.density=(light===4?.022:.0188)*Math.min(1,cam.aspect+.31)
   batch.begin(cam,canvas.height,tier)

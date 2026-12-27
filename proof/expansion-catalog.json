@@ -2,35 +2,35 @@
   "sd-electric-0": {
     "family": "hazards",
     "sizeXYZm": [
-      3.0223,
+      3.0236,
       2.495,
       0.215
     ],
     "meshes": 1,
     "triangles": 1144,
-    "sha256": "74c69ce7c8685c0223d8e5ce0add2752bd32c916c0db5c02267d9e4a91e52d8e"
+    "sha256": "3d73e43e6efee7e641114e175c0002509c922dc64d47fa33bf0ea00f775c0895"
   },
   "sd-electric-1": {
     "family": "hazards",
     "sizeXYZm": [
-      3.0223,
+      3.0236,
       2.495,
       0.215
     ],
     "meshes": 1,
     "triangles": 1188,
-    "sha256": "4d86eb1035b0de0f56a0763046fa5fc758a99776b902fffba82138657bd67b5e"
+    "sha256": "d65cd36c264462b323b0c51eecd2c4aa012a97393ec687ffa1ed9db672376af8"
   },
   "sd-electric-2": {
     "family": "hazards",
     "sizeXYZm": [
-      3.0223,
+      3.0236,
       2.495,
       0.215
     ],
     "meshes": 1,
     "triangles": 1232,
-    "sha256": "9f67988b28528fd3d573f6d0b33937d3462799d80d8fac34f4bb30dac41d389f"
+    "sha256": "82f5e2ac9febebab6338d3235310690c428f727bad7a4679cd55938917bd44e5"
   },
   "sd-fan-0": {
     "family": "hazards",
@@ -41,7 +41,7 @@
     ],
     "meshes": 2,
     "triangles": 1520,
-    "sha256": "92eab0882a45daa34062c561f8ec8f3884ab37f03ef25961b235ccd28fbd34a6"
+    "sha256": "7171de14f78ad661e6725fce849f39a294e42f823b5a2103f93a509589e1bf12"
   },
   "sd-fan-1": {
     "family": "hazards",
@@ -52,7 +52,7 @@
     ],
     "meshes": 2,
     "triangles": 1608,
-    "sha256": "18d9a6f47917f16c50a340a38b47cb6d4f3b827e049d1d0dcdadfe6d9f32fae3"
+    "sha256": "8ba59652cec09b1199acc58674e5ecd33644bc02d5e044fa2156316fc4410a56"
   },
   "sd-fan-2": {
     "family": "hazards",
@@ -63,73 +63,73 @@
     ],
     "meshes": 2,
     "triangles": 1696,
-    "sha256": "0a8568d23bd96351cd426c04595104335735477c8517689fcbeb850bfea17eda"
+    "sha256": "4fa685481c1a612f1046abbf9f864b9fd08dec6aac3a453bdd561167856bdc9c"
   },
   "sd-steam-0": {
     "family": "hazards",
     "sizeXYZm": [
-      3.0223,
+      3.0236,
       2.495,
       0.306
     ],
     "meshes": 1,
     "triangles": 1460,
-    "sha256": "f0be4e000c453d6e2eeac23bb75603b8b07c43157ebfb8f18a75f8e2404807bf"
+    "sha256": "6ecc98222c2e104c1abca537e794f9fb505fea5b8a83134b00a240b3de911a58"
   },
   "sd-steam-1": {
     "family": "hazards",
     "sizeXYZm": [
-      3.0223,
+      3.0236,
       2.495,
       0.306
     ],
     "meshes": 1,
     "triangles": 1504,
-    "sha256": "bfaa8272f23ebf3cc2f18ea7f0dfe6fd7fbe8b5ef12f03acbe73b104efd3b7fd"
+    "sha256": "c6f726bafcec18508dce7a68c64a634378f1fcb6c287ea9abddd1e3ebbaf9d59"
   },
   "sd-steam-2": {
     "family": "hazards",
     "sizeXYZm": [
-      3.0223,
+      3.0236,
       2.495,
       0.306
     ],
     "meshes": 1,
     "triangles": 1548,
-    "sha256": "14a9129e59371a97b62dff54db0f17d03e705bec1765603182f8690d91d38c62"
+    "sha256": "562111333eacfc56abde34185bfa65ff36bde4e9200696e47cd41d171284e5ca"
   },
   "sd-crane-0": {
     "family": "hazards",
     "sizeXYZm": [
       3.0,
       1.71,
-      5.5154
+      5.5156
     ],
     "meshes": 1,
     "triangles": 968,
-    "sha256": "9a9b34e78f0a5ea8d0e97b0936ac6c6097f1a45393d2bdbe3422906d77b2e653"
+    "sha256": "2a8fc7c4eb36a45ad92c9dde35a03ac19f561ee189007be529dceee28a82314b"
   },
   "sd-crane-1": {
     "family": "hazards",
     "sizeXYZm": [
       3.0,
       1.71,
-      5.5154
+      5.5156
     ],
     "meshes": 1,
     "triangles": 1056,
-    "sha256": "e80a3f8a808ca1fdcd100bff24a70c8cafcda8fba26ba120c5f59d8c1b214770"
+    "sha256": "dce2bfc051f79bc4860d7533085b40b786b0702dadf230ae4e79ab8598e4c5cb"
   },
   "sd-crane-2": {
     "family": "hazards",
     "sizeXYZm": [
       3.0,
       1.71,
-      5.5154
+      5.5156
     ],
     "meshes": 1,
     "triangles": 1144,
-    "sha256": "033894ce97d16772c57a2f403cd40023b73b3b9529780035c6053435e83c14ee"
+    "sha256": "945394b6696223f7e022a1ed08758875b45229b86b15ac84cb8efecce0752664"
   },
   "sd-glass-0": {
     "family": "hazards",
@@ -140,7 +140,7 @@
     ],
     "meshes": 1,
     "triangles": 792,
-    "sha256": "f96312a82f628936e922b0f492469966902405ab86cf4da8c388cd1204318ee7"
+    "sha256": "e4b5d13649fb5b79255182e7a33a20655fafa4dd07421cc0215e82926321cf11"
   },
   "sd-glass-1": {
     "family": "hazards",
@@ -151,7 +151,7 @@
     ],
     "meshes": 1,
     "triangles": 836,
-    "sha256": "b98f85ff47a909a4450be1670b3aa18ed4405ec7a24d6c1b6160fe55b91e4268"
+    "sha256": "47cbff855c10118770ad1726b1d2906adde38c1e383b61de8b3b83f665e15989"
   },
   "sd-glass-2": {
     "family": "hazards",
@@ -162,7 +162,7 @@
     ],
     "meshes": 1,
     "triangles": 880,
-    "sha256": "f8405d48d812e5daa82675932a1c3e3a4cc298774c405453256f5efef48b0e81"
+    "sha256": "cfc538123ad26ace6ab94aa542bbee5bb5f8c5f923a57fa69d5b751288195951"
   },
   "sd-drone-0": {
     "family": "hazards",
@@ -173,7 +173,7 @@
     ],
     "meshes": 1,
     "triangles": 1884,
-    "sha256": "7a0003f92e2a26a36f599b5e9c8448cd9d5947ee743517996da6d1eab7573b68"
+    "sha256": "26bf6c3fa9f69e87b32f6dd0f22c82d9071654e6f79af91d0f5b5e7bac99c544"
   },
   "sd-drone-1": {
     "family": "hazards",
@@ -184,7 +184,7 @@
     ],
     "meshes": 1,
     "triangles": 1884,
-    "sha256": "8b7a589f363ab55cf169a586d04dd97ed447a1142a8bf523b1193a364e7d432c"
+    "sha256": "63d20a8b5d91c59de611a1157d5c6304cb9d0210c9595838ba66a0525433d9d6"
   },
   "sd-drone-2": {
     "family": "hazards",
@@ -195,40 +195,40 @@
     ],
     "meshes": 1,
     "triangles": 1884,
-    "sha256": "ba12115d350a30b3539ae065df82d6febe75e923504ac914228ae531f376b506"
+    "sha256": "46f22f49e42f932326d1348ec0e1fc59b227f1a088d1da4884eb7a0bf653fc97"
   },
   "sd-slick-0": {
     "family": "hazards",
     "sizeXYZm": [
-      3.0223,
+      3.0236,
       2.495,
       0.215
     ],
     "meshes": 1,
     "triangles": 836,
-    "sha256": "38c4175d85485135e24b22c40f826d6f8014514d5fac4cd176dedfb138cfd2d3"
+    "sha256": "ab1adaecf5ebfb549dcee91c7ffa0df0f752179ea614b38eae8159dbcb6846d4"
   },
   "sd-slick-1": {
     "family": "hazards",
     "sizeXYZm": [
-      3.0223,
+      3.0236,
       2.495,
       0.215
     ],
     "meshes": 1,
     "triangles": 924,
-    "sha256": "d183f3ac2bdeaef45300a323a2e93fadbdf4675f6c9e75fd44389bdf934f52e8"
+    "sha256": "0a48638d8378cd2f10f19ac45b69030ea0306712d1250fa1b122c2ff4beea987"
   },
   "sd-slick-2": {
     "family": "hazards",
     "sizeXYZm": [
-      3.0223,
+      3.0236,
       2.495,
       0.215
     ],
     "meshes": 1,
     "triangles": 1012,
-    "sha256": "d353086b1e6c9e8e15916a9d763805ca3f991defe170fef1a40b56604580b072"
+    "sha256": "ebbc938c3462a34a24e729d1771c979cc3fc219668b5f641573a978ab8215c88"
   },
   "sd-rotor-0": {
     "family": "hazards",
@@ -239,7 +239,7 @@
     ],
     "meshes": 2,
     "triangles": 744,
-    "sha256": "20bda4603c49ea76705f30e03f54506ee6949725a843fadd8c1286d66c0ae7a7"
+    "sha256": "8053da840f273e1cf5a79e9bd4aa89aba0aa923d95c108cff9442aab351a682c"
   },
   "sd-rotor-1": {
     "family": "hazards",
@@ -250,7 +250,7 @@
     ],
     "meshes": 2,
     "triangles": 832,
-    "sha256": "65aa1320655989de434d52e44d8ca669cf4ac65319ab355661ca8f22209f509d"
+    "sha256": "2cb00c2c6bdc5d40067b1fd389f2060ff6699878aa83c6884f7663bb820e69f5"
   },
   "sd-rotor-2": {
     "family": "hazards",
@@ -261,40 +261,40 @@
     ],
     "meshes": 2,
     "triangles": 920,
-    "sha256": "f926fe90e2a21c35518a89f019733a36c71648a5cf184b638c3cb43626945a1f"
+    "sha256": "7945e58a19e58bc409b72ffff955989bfec036cc17854ad672a88043a2de65b9"
   },
   "sd-debris-0": {
     "family": "hazards",
     "sizeXYZm": [
-      2.5128,
-      1.9907,
-      1.6346
+      2.5139,
+      1.9952,
+      1.637
     ],
     "meshes": 1,
     "triangles": 308,
-    "sha256": "3b20c5762951c223f14762e8a1241013482def66f9a94d9c79ff806cdd120058"
+    "sha256": "b17e19f270a7bbfbb0c9100d6a218649899bca2c81de6035dd4e3634b23974b7"
   },
   "sd-debris-1": {
     "family": "hazards",
     "sizeXYZm": [
-      2.5709,
-      1.9907,
-      1.8136
+      2.5734,
+      1.9952,
+      1.8165
     ],
     "meshes": 1,
     "triangles": 352,
-    "sha256": "70e556ea29d2a6c905f65e23678ac62cbc429f89ea255b9527fd24df1736020d"
+    "sha256": "af89c279542159b1b552faf6b8bfbdf35a2333d035eda72b1cf2f919b94bcf43"
   },
   "sd-debris-2": {
     "family": "hazards",
     "sizeXYZm": [
-      2.5709,
-      1.9907,
-      1.928
+      2.5734,
+      1.9952,
+      1.9307
     ],
     "meshes": 1,
     "triangles": 396,
-    "sha256": "f7431f74d061a42aa254a346e1a65c09a5daab96a4dc6a13a90d37df9a46e6da"
+    "sha256": "a63d0a844e2e33475b2caacc63463ce62b96b2d91c0e7a7fa6eb03c67cf7b343"
   },
   "sd-barrel-0": {
     "family": "hazards",
@@ -305,7 +305,7 @@
     ],
     "meshes": 1,
     "triangles": 1616,
-    "sha256": "3c6326d524b0d896c8f456b4e95b3047f805e2337a84d502aeb7811d633fec48"
+    "sha256": "8ac8c17638fd3989e1e1c7ef60ec7683ea422ca9534d21d7488202a086d1ef72"
   },
   "sd-barrel-1": {
     "family": "hazards",
@@ -316,18 +316,18 @@
     ],
     "meshes": 1,
     "triangles": 1616,
-    "sha256": "7de95e16857233f52eb00816b5a03d20dcaad074783906e625696bec05ce25ff"
+    "sha256": "d41a3254656b0a3dea5b8189c1971cea8a25ec0a4c043582d1eccd236f558585"
   },
   "sd-barrel-2": {
     "family": "hazards",
     "sizeXYZm": [
-      2.6653,
+      2.6667,
       0.931,
       1.315
     ],
     "meshes": 1,
     "triangles": 2384,
-    "sha256": "e75a357404d094240712bc46c807339abf9291322908d421546bed9ede43e4e3"
+    "sha256": "0550ba9bad99df3c7201ceea4d22a31b8227659841a40d5c1c3ff73c55fa0693"
   },
   "sd-pagoda-0": {
     "family": "landmarks",
@@ -338,7 +338,7 @@
     ],
     "meshes": 1,
     "triangles": 964,
-    "sha256": "3da5d1aa3bd4491cfeae4b3e18ff0bc2af78f581f0c007c739dcaa7925de8f90"
+    "sha256": "10abff73383159cd34fa165db234e43e0bda2b038d18ee390656ff0a892650f6"
   },
   "sd-pagoda-1": {
     "family": "landmarks",
@@ -349,7 +349,7 @@
     ],
     "meshes": 1,
     "triangles": 964,
-    "sha256": "cf0b2e679bab8b4b4b47e2232f72cfbdc2a6de67c17a448d3174d622e732fb48"
+    "sha256": "40bbe926899c6abfdf8e0dbb14feb3541010d291509762ab8b6812dfe400bf9c"
   },
   "sd-pagoda-2": {
     "family": "landmarks",
@@ -360,7 +360,7 @@
     ],
     "meshes": 1,
     "triangles": 964,
-    "sha256": "b807c84809cc8cce2759ac0b532753d5f7e5d6b3218af046a4f481fdd08a9d13"
+    "sha256": "b06226e2ecb1af65a0ba77c73a34e7006bc19676eb4352928b1cce6512efdd10"
   },
   "sd-pagoda-3": {
     "family": "landmarks",
@@ -371,7 +371,7 @@
     ],
     "meshes": 1,
     "triangles": 964,
-    "sha256": "6b2aa604c6154f0a95c6c67cbc91a39e3608e53125aafe7360919a7d1c1e5665"
+    "sha256": "4602dc9325cde65960662d9737b646c4869c9b701ada93d51e7c1d8d1c44e1c0"
   },
   "sd-pagoda-4": {
     "family": "landmarks",
@@ -382,62 +382,62 @@
     ],
     "meshes": 1,
     "triangles": 964,
-    "sha256": "4a6aa8dda04c140cd6b8a4e9df8362989856f6fea5ab7bbed76498f2fd537469"
+    "sha256": "1f556d46683d6be8d59bed8389f837c0b8762bf34838734826adb06d367f9176"
   },
   "sd-orchard-0": {
     "family": "landmarks",
     "sizeXYZm": [
-      4.2426,
-      3.7632,
+      4.2449,
+      3.767,
       4.545
     ],
     "meshes": 1,
     "triangles": 1048,
-    "sha256": "7645250bc0361ecf763bbf550d42073595c5735af447748932950405cfcb5a24"
+    "sha256": "b82a7dc855444216fd10f9b87cf6cca970007a645392d6494243a7773a90e008"
   },
   "sd-orchard-1": {
     "family": "landmarks",
     "sizeXYZm": [
-      4.2426,
-      3.7632,
+      4.2449,
+      3.767,
       4.685
     ],
     "meshes": 1,
     "triangles": 1368,
-    "sha256": "99ce279f0699276b59ebb5d575b3c23dac800f6fe83c44df40869f767afda5f7"
+    "sha256": "0a47923b74e61de478958c1d082a621626b0d44274bd7bb4aa15f29d26239ec8"
   },
   "sd-orchard-2": {
     "family": "landmarks",
     "sizeXYZm": [
-      4.2426,
-      3.7632,
+      4.2449,
+      3.767,
       4.825
     ],
     "meshes": 1,
     "triangles": 1048,
-    "sha256": "1bea6d14209fb9c979e78dd0aa423b2dc196fdc24bc546995e370817d3b53184"
+    "sha256": "a199c36e6c328a995349a747a438335536d447704f2c350d091bb2f5db9c5a66"
   },
   "sd-orchard-3": {
     "family": "landmarks",
     "sizeXYZm": [
-      4.2426,
-      3.7632,
+      4.2449,
+      3.767,
       4.965
     ],
     "meshes": 1,
     "triangles": 1368,
-    "sha256": "08c3a8f120d8fad96aa3cd8ac35a9e372c4882a70a1b0395ce0817eb5500b2e9"
+    "sha256": "39d4f390144f728fa3ef9ef843ce36b9a704d51495fb0c928c0acb4fb060f285"
   },
   "sd-orchard-4": {
     "family": "landmarks",
     "sizeXYZm": [
-      4.2426,
-      3.7632,
+      4.2449,
+      3.767,
       5.105
     ],
     "meshes": 1,
     "triangles": 1048,
-    "sha256": "6e36edfdf1a71fb9185c71e28a2513f81401bc72712ff775562af464d470155d"
+    "sha256": "3436827e9d56f081b407c70fd11f933499f0dca6babe3d515bdc7d6e66996e8b"
   },
   "sd-transmitter-0": {
     "family": "landmarks",
@@ -448,7 +448,7 @@
     ],
     "meshes": 1,
     "triangles": 932,
-    "sha256": "5177114ad32f203bffdfbbc535360836bf40beda863306c5cab306a3e001bde5"
+    "sha256": "6b4e2eb01a3a7f379d4a2f6bfff21e330b20e3db3bce0e89c4d7753fe030cab9"
   },
   "sd-transmitter-1": {
     "family": "landmarks",
@@ -459,7 +459,7 @@
     ],
     "meshes": 1,
     "triangles": 932,
-    "sha256": "1b960246c24e0da6ce3285e67e68f03fec63b0cef5fb3b17a6315e4fd21b30cd"
+    "sha256": "3780a8846340688c55b3cd3ad55541329682ea059f34f8b69c58bc428b6c35e8"
   },
   "sd-transmitter-2": {
     "family": "landmarks",
@@ -470,7 +470,7 @@
     ],
     "meshes": 1,
     "triangles": 932,
-    "sha256": "1b5c3de232520c8ee91ca561b51d3b9b0a86668146970ddc375853dad6fee855"
+    "sha256": "ec2878075170d8b47fecd3d6d2a276893334dc6d485a6ef8be93ba0e531872f7"
   },
   "sd-transmitter-3": {
     "family": "landmarks",
@@ -481,7 +481,7 @@
     ],
     "meshes": 1,
     "triangles": 932,
-    "sha256": "b81eba043afccce94774a10fa6bf091faef5b44ed3a2c5abd0f2de57efe20aab"
+    "sha256": "2b234dd5d95b6266d50c7186a93fcbef3912b7da93434023a29f0f99a56295f1"
   },
   "sd-transmitter-4": {
     "family": "landmarks",
@@ -492,62 +492,62 @@
     ],
     "meshes": 1,
     "triangles": 932,
-    "sha256": "94d659be8d3e235a6cb9459b8ea9b5c488c812cf436bebb5e73de36630539eab"
+    "sha256": "9946c30315d751311835e091600420297be6d64014a58ad27c84f8069b647890"
   },
   "sd-observatory-0": {
     "family": "landmarks",
     "sizeXYZm": [
       4.1,
-      4.6949,
-      5.2888
+      4.6984,
+      5.2922
     ],
     "meshes": 1,
     "triangles": 1160,
-    "sha256": "21f3e93af83ff8508222515ae3fcbb5f98734198530d77033b7f1d9a04d40003"
+    "sha256": "2ff68b4f14fba6c40a273f281ae92b6f8c53227e5331ab888a5285a72a9fc8e2"
   },
   "sd-observatory-1": {
     "family": "landmarks",
     "sizeXYZm": [
       4.1,
-      4.6949,
-      5.2888
+      4.6984,
+      5.2922
     ],
     "meshes": 1,
     "triangles": 1160,
-    "sha256": "57aad7f93b816499582756443d425a91772a67cc6e16694fdadda14ae642b0a5"
+    "sha256": "f3df499847d2cd97d1689b610090ad0d3ebc271e534c859d3c1067c220f32816"
   },
   "sd-observatory-2": {
     "family": "landmarks",
     "sizeXYZm": [
       4.1,
-      4.6949,
-      5.2888
+      4.6984,
+      5.2922
     ],
     "meshes": 1,
     "triangles": 1160,
-    "sha256": "7b485677ecc059e4887db4626a3fc9ce33ec03f03fd326d579ff1c08709f68ce"
+    "sha256": "0bcffba78f11e8add7edf41ef4e508fe42a53d9d809dca9eac8dcf7309e6b188"
   },
   "sd-observatory-3": {
     "family": "landmarks",
     "sizeXYZm": [
       4.1,
-      4.6949,
-      5.2888
+      4.6984,
+      5.2922
     ],
     "meshes": 1,
     "triangles": 1160,
-    "sha256": "652e8e58e3182160fb367de955adf3b95b49a301ff90a3ca6c61ed4bb3421fcc"
+    "sha256": "052cd62868514ae2cfef92a9bedf8e5150b17298277326da7cb47492ec68e5d2"
   },
   "sd-observatory-4": {
     "family": "landmarks",
     "sizeXYZm": [
       4.1,
-      4.6949,
-      5.2888
+      4.6984,
+      5.2922
     ],
     "meshes": 1,
     "triangles": 1160,
-    "sha256": "0cac62533d55071baddb0cc460c9f0f25229a0e396b3f5bd62e331ba2ade628c"
+    "sha256": "8e3de69858884b4f9ae9d18639a5f43a7b1ad3a7db4ac3fd0f99072dbdb998fb"
   },
   "sd-harbour-0": {
     "family": "landmarks",
@@ -558,7 +558,7 @@
     ],
     "meshes": 1,
     "triangles": 824,
-    "sha256": "fc1ba1b50dd605daa5f3ec7c6afc8032fd2ba282a377664ea108886c6af80346"
+    "sha256": "d9d947544db756b5f2061e6746a0e8dcd748e7071897c5f29bad45c236225221"
   },
   "sd-harbour-1": {
     "family": "landmarks",
@@ -569,7 +569,7 @@
     ],
     "meshes": 1,
     "triangles": 824,
-    "sha256": "a3da5c9863104f33371f2225e54178b090379341d5274374a1de2b0a1fe110f1"
+    "sha256": "c2ef37161db36fff121ff60e135733412c2e34ea2591d6b5bdbe07a71d7e707f"
   },
   "sd-harbour-2": {
     "family": "landmarks",
@@ -580,7 +580,7 @@
     ],
     "meshes": 1,
     "triangles": 824,
-    "sha256": "aa914692ee6a30f2a584876bc3c6e09829896ebaaeea0daf36199dcdb216b524"
+    "sha256": "1be723f00bbae3c2c893097effebc1677f7fc5387fffa8c1d25d52c30ded9264"
   },
   "sd-harbour-3": {
     "family": "landmarks",
@@ -591,7 +591,7 @@
     ],
     "meshes": 1,
     "triangles": 824,
-    "sha256": "a27963d15666be69e15c142e89476351f6c5b2465cbdb6d11b0b2a4657ec48ff"
+    "sha256": "d146fda8849e2fc27465dc511a49f09ab3dc8719f89ed89f728600e4bc5a50c6"
   },
   "sd-harbour-4": {
     "family": "landmarks",
@@ -602,62 +602,62 @@
     ],
     "meshes": 1,
     "triangles": 824,
-    "sha256": "f7a0cf7070c2cd91514a81663acd8bc799a491ae6177e87a3768c48813fa698f"
+    "sha256": "b18dce3485dc0b104c6f6092ebcc60c691e403142af3da9158270a439205e09d"
   },
   "sd-turbine-0": {
     "family": "landmarks",
     "sizeXYZm": [
-      5.8485,
+      5.8537,
       3.6,
       7.76
     ],
     "meshes": 1,
     "triangles": 936,
-    "sha256": "8a5669913547d0f6617e356d1f3615fad07f6dd8e8370a0b7ee79277eb05238f"
+    "sha256": "7150d34c032da85dd26d9cf0e7f635a35865412886be4edff7fe6dfbd6e958ae"
   },
   "sd-turbine-1": {
     "family": "landmarks",
     "sizeXYZm": [
-      5.8485,
+      5.8537,
       3.6,
       8.44
     ],
     "meshes": 1,
     "triangles": 936,
-    "sha256": "b52ff92bf7a49e389e6acebc4977d2127bfa2c4ec3b9012114875cda96230532"
+    "sha256": "122f2cfaaf6be29efd5c9ffb621e87dc55179522d6c923a4b9e9a32b0c54d959"
   },
   "sd-turbine-2": {
     "family": "landmarks",
     "sizeXYZm": [
-      5.8485,
+      5.8537,
       3.6,
       9.12
     ],
     "meshes": 1,
     "triangles": 936,
-    "sha256": "2ec691e36c68f85ef1578500231c8d519eda449b8eba9b9d7de75d9d1250cd9a"
+    "sha256": "fd907ffda0baa9094214f53fe0ea8fb04c86b252acd93beb097fdbd970f6c995"
   },
   "sd-turbine-3": {
     "family": "landmarks",
     "sizeXYZm": [
-      5.8485,
+      5.8537,
       3.6,
       9.8
     ],
     "meshes": 1,
     "triangles": 936,
-    "sha256": "16a753db8a0cee8639db94c8cdd63e0d7f483bb7a1801a90a290dfc16934fbce"
+    "sha256": "a52d653b95d148e24aea12aaa914e07124eb595deb14d787cf87ee3fbf4a085f"
   },
   "sd-turbine-4": {
     "family": "landmarks",
     "sizeXYZm": [
-      5.8485,
+      5.8537,
       3.6,
       10.48
     ],
     "meshes": 1,
     "triangles": 936,
-    "sha256": "84e13b0ed5e6538455526d89ad98b4e5b91dc99c0d6d0df0ad77b6403a937ebd"
+    "sha256": "9783d7ddf8efc3b00e8c473bfe604863a0a5d77a42ff7ca053010176f2ef5f9d"
   },
   "sd-tram-0": {
     "family": "landmarks",
@@ -668,7 +668,7 @@
     ],
     "meshes": 1,
     "triangles": 792,
-    "sha256": "52e80b3ad6599af7608d90ba2780c90c14ef21a56e7b87bfe4992bf94f79aec4"
+    "sha256": "7b0c05d3c813e319e4c507cbbe832d7d67908cdb8deeed9841f8f06f1fb0f3c8"
   },
   "sd-tram-1": {
     "family": "landmarks",
@@ -679,7 +679,7 @@
     ],
     "meshes": 1,
     "triangles": 792,
-    "sha256": "e3756bf65456249ebfd3752184476c45c572804252bcb0e95b32646a5cb7e29d"
+    "sha256": "5e50bca88e4db4b3535c8ee98b35b3e4072044d2843cf44070684e4b33973065"
   },
   "sd-tram-2": {
     "family": "landmarks",
@@ -690,7 +690,7 @@
     ],
     "meshes": 1,
     "triangles": 792,
-    "sha256": "6634094499c375d533792f31c910aa7a353606fcb6c0abc32f00ce20f04f9670"
+    "sha256": "63416a4f1dc84b682b287db6977a2055addb1e1e9568514f24fa39fe492d3b28"
   },
   "sd-tram-3": {
     "family": "landmarks",
@@ -701,7 +701,7 @@
     ],
     "meshes": 1,
     "triangles": 792,
-    "sha256": "cf9c3688c5b301393454ad7357f309007d21e9ba5a2d68708799bc07123a1ddd"
+    "sha256": "985e78205fa3efc66ff07e2263952195a356f9def18d3b53fa5bee3193576130"
   },
   "sd-tram-4": {
     "family": "landmarks",
@@ -712,62 +712,62 @@
     ],
     "meshes": 1,
     "triangles": 792,
-    "sha256": "88ebedc3b9ffeaabb93924d054f5125f91b6cc4b2583883cd988cfec4cd99033"
+    "sha256": "a6d35cf31fe67e62bc264524d6a0272db289bfd622ecf8d11662266d3b11050d"
   },
   "sd-garden-0": {
     "family": "landmarks",
     "sizeXYZm": [
-      4.5084,
-      3.8725,
+      4.5121,
+      3.8762,
       3.66
     ],
     "meshes": 1,
     "triangles": 724,
-    "sha256": "251e7f46d74186a373de55cfb397999c9d77313850a5fe194a4c0f0725b1b64e"
+    "sha256": "98b9ebef58809940214fe1e24be7cc69bb0af9415ebe89ce4f28adce0c4a78de"
   },
   "sd-garden-1": {
     "family": "landmarks",
     "sizeXYZm": [
-      4.6434,
-      3.8725,
+      4.6491,
+      3.8762,
       3.8
     ],
     "meshes": 1,
     "triangles": 936,
-    "sha256": "5f2a38c906bb5c4d58239fdb41a59d67b5f3894f179e60a5ebe3afc64e54befd"
+    "sha256": "5dcbbe7595ed8dcc220c87d6665404708b90b994d6b9367de291568577cb6ed9"
   },
   "sd-garden-2": {
     "family": "landmarks",
     "sizeXYZm": [
-      4.5084,
-      3.8725,
+      4.5121,
+      3.8762,
       3.94
     ],
     "meshes": 1,
     "triangles": 724,
-    "sha256": "31f1fa10e1c216e14e03ff3156e5cded9e0bb33e59d1520779cc3994b0e6491e"
+    "sha256": "a54077f8872a3b0e4e6628fcab98581a31d471fb55ebd60f3f645d82f6fb765e"
   },
   "sd-garden-3": {
     "family": "landmarks",
     "sizeXYZm": [
-      4.6434,
-      3.8725,
+      4.6491,
+      3.8762,
       4.08
     ],
     "meshes": 1,
     "triangles": 936,
-    "sha256": "12a0c83b7fc48c69bee836677ea1387da7acbc152f19b2fe98a3d8f99fa64c05"
+    "sha256": "8b9975a2307f7de47dcee6986eb5cca62b4833e9867603c1e56fbeb91f4683d2"
   },
   "sd-garden-4": {
     "family": "landmarks",
     "sizeXYZm": [
-      4.5084,
-      3.8725,
+      4.5121,
+      3.8762,
       4.22
     ],
     "meshes": 1,
     "triangles": 724,
-    "sha256": "8ba4eadc0a1916326c4190320532b2a4021c185d221bcde9b1d601525ba54fbe"
+    "sha256": "abc3b55762f1f8a8f0836c89e9f0263c8c9fd380f66f4ed6bd2ce4547143c3de"
   },
   "sd-refinery-0": {
     "family": "landmarks",
@@ -778,7 +778,7 @@
     ],
     "meshes": 1,
     "triangles": 1256,
-    "sha256": "b68e932cda5cedb4ffe6384d4af4d17e82bb761a9f7747e5b1670e3f3708269b"
+    "sha256": "39eedefdb9a2f0402097a083927ab140c4e58461b293c7ef417469e8c23f47d2"
   },
   "sd-refinery-1": {
     "family": "landmarks",
@@ -789,7 +789,7 @@
     ],
     "meshes": 1,
     "triangles": 1268,
-    "sha256": "d2b65787d6d0877da3dfa255e859f25957224f7747c1bdfe1e3f29f6e8d3e0f0"
+    "sha256": "bfa7e1c20b1e4418c8a51baa153e380d3bf152d354a64bd48ec28f4b643de97d"
   },
   "sd-refinery-2": {
     "family": "landmarks",
@@ -800,7 +800,7 @@
     ],
     "meshes": 1,
     "triangles": 1252,
-    "sha256": "f608355b67f65ffc3c47d089eccccab50f33927d473457416cb82b8d69b7a231"
+    "sha256": "a0205da9b430539d6704479965d315e119cd0e81704048c1bf9214518b943974"
   },
   "sd-refinery-3": {
     "family": "landmarks",
@@ -811,7 +811,7 @@
     ],
     "meshes": 1,
     "triangles": 1256,
-    "sha256": "a9d62949b708e3139fcb720f0398d0fc12104dc60d5137857354c663875ab0db"
+    "sha256": "fe719fc04c1688aadd7c6c59565f443d685a55c2733b3c7d69851516ca6607cb"
   },
   "sd-refinery-4": {
     "family": "landmarks",
@@ -822,7 +822,7 @@
     ],
     "meshes": 1,
     "triangles": 1268,
-    "sha256": "66712fac903853d25051d1da39374a9edfd022e61c91097521e99928a8ccbff0"
+    "sha256": "7833ba982cf9b7f55554af70afecb6e10c2adeb7b78f0bc6f1511b4bb6d7ca47"
   },
   "sd-arcade-0": {
     "family": "landmarks",
@@ -833,7 +833,7 @@
     ],
     "meshes": 1,
     "triangles": 704,
-    "sha256": "5faa12899bbdb084192b9541626b61e837033cf50f17c2e365785661e8b30314"
+    "sha256": "bf34bba475bb2cbdc3fbf01ac7daf4e979164a302554504ec1d53abd48909413"
   },
   "sd-arcade-1": {
     "family": "landmarks",
@@ -844,7 +844,7 @@
     ],
     "meshes": 1,
     "triangles": 704,
-    "sha256": "c3034e8c5a16e9bb9dab05f9990d501df5d1fe777927c02f5c531517020b2e8e"
+    "sha256": "5593273c4533635074dc9c09058205f01b41f4e2e561490ffff31ff0a8f4855c"
   },
   "sd-arcade-2": {
     "family": "landmarks",
@@ -855,7 +855,7 @@
     ],
     "meshes": 1,
     "triangles": 704,
-    "sha256": "7b5ac2fef4185b94f5ae98f2cc962683fa9eec1e4b95c28cfdc49980b8568d1f"
+    "sha256": "3f94500413a3fdf3b06bfa68465f5e611e1bb4298e07ddacdc6ae1baebcaaebe"
   },
   "sd-arcade-3": {
     "family": "landmarks",
@@ -866,7 +866,7 @@
     ],
     "meshes": 1,
     "triangles": 704,
-    "sha256": "23618ef127b62c1ccf02ae7f145a9650eea1e95235eed982e769dbfc2cac86cf"
+    "sha256": "b3400f3e48eba283595c0ebe2924c838ce535e2363adb16a802a3de7f3092888"
   },
   "sd-arcade-4": {
     "family": "landmarks",
@@ -877,6 +877,6 @@
     ],
     "meshes": 1,
     "triangles": 704,
-    "sha256": "11c553e9fa168ce01fd28bc4cf64e4d51176047caa62fe9b337185a46db22b96"
+    "sha256": "b759f27e5bc86428b7e2cbe34ef4600997897dfda3d9220c86eacc54a445be0e"
   }
 }

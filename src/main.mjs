@@ -1,3 +1,4 @@
+import {cityMix} from './music.mjs'
 import {makeSignalUI} from './signal-ui.mjs'
 import {profiler,shiftDriver} from './profile.mjs'
 import {looks,dateKey,daily,personal,mission,segment} from './express.mjs'
@@ -9,7 +10,7 @@ import {makeScene} from './scene.mjs'
 import {makeOptions,resetOptions,keymap,keyName} from './options.mjs'
 const $=id=>document.getElementById(id),view=$('view'),layer=$('overlay'),ink=$('ink'),ctx=ink.getContext('2d')
 const badge=$('arrive'),key='skydash.v1'
-let deck=null,app=null,run=null,last=0,menu='boot',audio=null,fx=null,pointer=null,stash=true,anim=0,save=recover('{}'),tab=0,listen='',intro=-1,impact=false,confirm='',fatalState=false
+let deck=null,app=null,run=null,last=0,menu='boot',mixer=null,audio=null,fx=null,pointer=null,stash=true,anim=0,save=recover('{}'),tab=0,listen='',intro=-1,impact=false,confirm='',fatalState=false
 const profileMode=new URLSearchParams(location.search).get('profile'),automated=profileMode==='shift'
 let telemetry=null
 let raw=null
@@ -19,7 +20,7 @@ if(automated)save=recover('{}')
 let endlessKit=save.kit
 const signal=makeSignalUI(layer,$('cut'))
 function store(){if(automated)return;try{localStorage.setItem(key,JSON.stringify(save))}catch{stash=false}}
-function wake(){if(save.sound)try{audio??=new AudioContext();audio.resume().catch(()=>{})}catch{}}
+function wake(){if(save.sound)try{audio??=new AudioContext();mixer??=cityMix(audio);audio.resume().catch(()=>{})}catch{}}
 function cue(k,pan=0){if(audio&&save.sound&&save.volume)sfx(audio,{k,pan,stage:0},audio.currentTime,save.volume/100,save.spatial)}
 function apply(){
  const b=document.body
@@ -36,11 +37,12 @@ function show(page,focus=''){
  const same=page===menu,prev=same?layer.querySelector('section')?.scrollTop||0:0
  if(!same&&menu!=='boot')signal.leave(save.reduced)
  menu=page
+ if(page!=='play')mixer?.stop()
  const s=run?.s,ready=skills[s?.kit??save.kit],bind=keymap(save)
  let body='',mark='',actions='',foot=''
  layer.className='layer'+(page==='title'?' home':' modal')+(same?' same':'')
  layer.hidden=['play','arrival'].includes(page)
- $('hud').hidden=page!=='play';ink.hidden=!['play','pause','pausedSettings','confirm'].includes(page)
+ $('hud').hidden=page!=='play';ink.hidden=page!=='play'
  badge.hidden=page!=='arrival'
  if(layer.hidden){listen='';deck?.sync(page);return}
  clear()
@@ -65,23 +67,23 @@ function show(page,focus=''){
   actions=button('title','Back')+button('echo','Ghost '+(save.echo?'on':'off'))+button('locker','Abilities')
  }else if(page==='records'){
   mark='Runner profile'
-  body='<h2>City <span>records</span></h2><p>Endless best　<em>'+save.bestMeters.toLocaleString('en-US')+' m</em></p><div class="stats">'+stat(save.best,'BEST SCORE')+stat(save.runs,'SHIFTS')+stat(save.xp,'XP')+'</div><div class="stats">'+stat(save.wins,'WINS')+stat(save.evacuated,'RESCUED')+stat(save.record,'BEST LINE')+'</div><p>Five-minute shift　·　'+(save.records.shift?.medal||'Unranked')+'<br>Sky Escape　·　'+(save.records.escape?.medal||'Unranked')+'<br>Daily　·　'+(save.records.daily?.day===dateKey()?save.records.daily.medal:'Unranked')+'</p>'
+  body='<h2>City <span>records</span></h2><p>Endless best　<em>'+save.bestMeters.toLocaleString('en-US')+' m</em></p><div class="stats">'+stat(save.best,'BEST SCORE')+stat(save.runs,'SHIFTS')+stat(skills.filter(a=>a[1]<=save.xp).length,'SKILLS')+'</div><div class="stats">'+stat(save.wins,'WINS')+stat(save.evacuated,'RESCUED')+stat(save.record,'BEST LINE')+'</div><p>Five-minute shift　·　'+(save.records.shift?.medal||'Unranked')+'<br>Sky Escape　·　'+(save.records.escape?.medal||'Unranked')+'<br>Daily　·　'+(save.records.daily?.day===dateKey()?save.records.daily.medal:'Unranked')+'</p>'
   actions=button('title','Back')+button('locker','Abilities')+button('play','5 min shift','go')
  }else if(page==='locker'){
-  mark='Timed runs　 /　 '+save.xp+' XP'
-  body='<h2>Choose <span>one</span></h2>'+skills.map(([name,cost,cd,tip,c],i)=>'<button style="--c:'+c+'" class="wide '+(save.kit===i?'selected':'')+'" data-action="kit'+i+'" '+(save.xp<cost?'disabled':'')+'>'+name+'<span class="cost">'+(save.xp<cost?cost+' XP':save.kit===i?'Equipped':'Equip')+'</span></button>').join('')+'<div class="small"><em>'+ready[0]+'　 /　 '+keyName(bind.act)+'　 /　 '+(save.kit===1?'On landing':ready[2]+'s')+'</em><br>'+ready[3]+'<br>Earn XP from rescues, near misses and combos. Finish the shift to keep it.</div>'
+  mark='Timed abilities'
+  body='<h2>Choose <span>one</span></h2>'+skills.map(([name,cost,cd,tip,c],i)=>'<button style="--c:'+c+'" class="wide '+(save.kit===i?'selected':'')+'" data-action="kit'+i+'" '+(save.xp<cost?'disabled':'')+'>'+name+'<span class="cost">'+(save.xp<cost? 'Locked':save.kit===i?'Equipped':'Equip')+'</span></button>').join('')+'<div class="small"><em>'+ready[0]+'　 /　 '+keyName(bind.act)+'　 /　 '+(save.kit===1?'On landing':ready[2]+'s')+'</em><br>'+ready[3]+'<br>Finish timed runs to unlock powers. Try any power in Endless.</div>'
   actions=button('play','5 min shift','go')+button('title','Back')
  }else if(page==='guide'){
   mark='How to play'
-  body='<h2>Lead the <span>line</span></h2><div class="guide"><p><b>Endless</b> gives you one life. Switch skills at the top right. Run 680 m to reach the next district. Only your best distance carries over.</p><p><b>Move with '+[bind.up,bind.left,bind.down,bind.right].map(keyName).join(' / ')+' or arrows.</b> Run into gold + signs to recruit. Jump across your own line to avoid a crash.</p><p><b>'+keyName(bind.jump)+'</b> jumps red rails and gaps. Jump beside a teal wall to run along it, then jump again to kick off. Sprint to vault blue crates. <b>'+keyName(bind.slide)+'</b> slides under violet bars.</p><p><b>'+keyName(bind.act)+'</b> uses your ability. Glowing hands and shoes mean ready. Use the stick and buttons on touchscreens. Swipe up on the course to jump or down to slide.</p><p>Deliver your line through green gates or take side exits. Cracked panels drop. <b>P</b> pauses.</p></div>'
+  body='<h2>Lead the <span>line</span></h2><div class="guide"><p><b>Endless</b> gives you one life. Switch skills at the top right. Run 680 m to reach the next district. Only your best distance carries over. Take the painted center route or jump toward the glowing side ledge for a faster crossing.</p><p><b>Move with '+[bind.up,bind.left,bind.down,bind.right].map(keyName).join(' / ')+' or arrows.</b> Run into gold + signs to recruit. Jump across your own line to avoid a crash.</p><p><b>'+keyName(bind.jump)+'</b> jumps red rails and gaps. Jump beside a teal wall to run along it, then jump again to kick off. Sprint to vault blue crates. <b>'+keyName(bind.slide)+'</b> slides under violet bars.</p><p><b>'+keyName(bind.act)+'</b> uses your ability. Glowing hands and shoes mean ready. Use the stick and buttons on touchscreens. Swipe up on the course to jump or down to slide.</p><p>Deliver your line through green gates or take side exits. Cracked panels drop. <b>P</b> pauses.</p></div>'
   actions=button('endless','Endless','go')+button('play','5 min shift')+button('title','Back')
  }else if(page==='pause'){
   mark='Paused　 /　 '+districts[s.endless?s.section%5:zone(s)]
-  body='<h2>'+(s.endless?s.meters+' <span>meters</span>':fmt(s.limit-s.active)+' <span>left</span>')+'</h2><p>Pause time left　<em id="lease"></em><br>Play resumes automatically at zero.</p><p>'+s.safe+' rescued　·　'+s.chain.length+' in line　·　'+s.xp+' XP</p><p><em>'+ready[0]+'</em>　'+ready[3]+'</p>'
+  body='<h2>'+(s.endless?s.meters+' <span>meters</span>':fmt(s.limit-s.active)+' <span>left</span>')+'</h2><p>Pause time left　<em id="lease"></em><br>Play resumes automatically at zero.</p><p>'+s.safe+' rescued　·　'+s.chain.length+' in line</p><p><em>'+ready[0]+'</em>　'+ready[3]+'</p>'
   actions=button('resume','Resume','go')+button('settings','Settings')+button('play','Restart')+button('title','Main menu')
  }else if(page==='confirm'){
   mark='Paused　 /　 <span id="lease"></span>'
-  body='<h2>'+(confirm==='title'?'Leave':'Restart')+' <span>run?</span></h2><p>'+(s.endless?'This distance will be discarded.':'You will lose '+s.xp+' XP and the progress from this shift.')+' Your earlier records stay safe.</p>'
+  body='<h2>'+(confirm==='title'?'Leave':'Restart')+' <span>run?</span></h2><p>'+(s.endless?'This distance will be discarded.':'This shift’s progress will be discarded.')+' Your earlier records stay safe.</p>'
   actions=button('cancel','Keep playing','go')+button('accept',confirm==='title'?'Leave run':'Restart')
  }else if(page==='settings'||page==='pausedSettings'){
   mark=page==='settings'?'Preferences':'Paused　<span id="lease"></span> until play resumes'
@@ -93,11 +95,11 @@ function show(page,focus=''){
   actions=button('play','Restart','go')+button('title','Main menu')
  }else{
   mark=(s.express?s.course==='daily'?'Daily run':'Sky Escape':'Shift complete')+'　 /　 '+skills[s.kit][0]
-  body='<h2>'+(page==='win'?'City <span>safe</span>':s.express&&!s.lift?'Lift <span>missed</span>':'Rescue <span>shortfall</span>')+'</h2><p>'+s.safe+' of '+s.target+' rescued　·　'+s.crashes+' crash'+(s.crashes===1?'':'es')+'</p><div class="stats">'+stat(s.score,'POINTS')+stat(s.best,'BEST LINE')+stat(s.peak,'COMBO')+'</div><p><em>+'+s.xp+' XP</em>　/　'+save.xp+' total</p>'
+  body='<h2>'+(page==='win'?'City <span>safe</span>':s.express&&!s.lift?'Lift <span>missed</span>':'Rescue <span>shortfall</span>')+'</h2><p>'+s.safe+' of '+s.target+' rescued　·　'+s.crashes+' crash'+(s.crashes===1?'':'es')+'</p><div class="stats">'+stat(s.score,'POINTS')+stat(s.best,'BEST LINE')+stat(s.peak,'COMBO')+'</div>'
   const [statKey,label,quota]=mission(s)
   body+='<div class="award">'+(s.grade?s.grade+' medal　'+(s.personalBest?'Personal best':''):'')+'</div><div class="small">'+label+'　'+s.stats[statKey]+' / '+quota+(s.firstContract?'　+100 XP included':'')+(s.express?'　·　 Lift '+(s.lift?'reached':'missed'):'')+'</div>'
   const gained=skills.filter(([n,c])=>c>save.xp-s.xp&&c<=save.xp),next=skills.find(([n,c])=>c>save.xp)
-  body+='<div class="small">'+(gained.length?'Unlocked '+gained.map(x=>x[0]).join(' • '):next?next[1]-save.xp+' XP to '+next[0]:'Every ability unlocked')+'</div>'
+  body+='<div class="small">'+(gained.length?'Unlocked '+gained.map(x=>x[0]).join(' • '):next?'Next unlock • '+next[0]:'Every ability unlocked')+'</div>'
   actions=button('play','Restart','go')+(s.express?button('dispatch','Routes'):button('locker','Abilities'))+button('title','Main menu')
  }
  layer.innerHTML='<section class="'+page+'" aria-label="'+page+'"><div class="flag">'+mark+'</div>'+body+'<div class="actions">'+actions+'</div>'+foot+'</section>'
@@ -176,9 +178,9 @@ function act(a){
 document.addEventListener('fullscreenchange',()=>{if(menu.endsWith('ettings'))show(menu,'fullscreen')})
 document.addEventListener('input',e=>{
  const k=e.target.dataset.value
- if(k&&['volume','scale','distance','hud'].includes(k)){
+ if(k&&['volume','music','ambience','scale','distance','hud'].includes(k)){
   save[k]=+e.target.value;e.target.nextElementSibling.value=save[k]+'%'
-  if(k!=='volume')apply()
+  if(!['volume','music','ambience'].includes(k))apply()
   store()
  }
 })
@@ -273,7 +275,7 @@ function gesture(e){
 view.onpointermove=gesture
 view.onpointercancel=view.onlostpointercapture=e=>{if(e.pointerId===swipe?.id)swipe=null}
 view.onpointerup=e=>{gesture(e);view.onpointercancel(e)}
-function suspend(){clear();if(menu==='arrival')enter();if(menu==='play')act('pause')}
+function suspend(){mixer?.stop();clear();if(menu==='arrival')enter();if(menu==='play')act('pause')}
 addEventListener('blur',suspend);addEventListener('pagehide',suspend);addEventListener('pageshow',()=>{viewportChanged();app?.resize()});document.addEventListener('visibilitychange',()=>{if(document.hidden)suspend()})
 
 let lastPlate=''
@@ -300,7 +302,7 @@ function hud(s){
  draw(readout,a+46*u,y+21*u,readout.length>6?19*u:27*u,'#ffffff')
  draw('✚',a+99*u,y+21*u,15*u,'#caff41','DM')
  draw(s.endless?s.safe+' SAFE':s.safe+' / '+s.target,a+151*u,y+14*u,20*u,'#caff41')
- draw((s.endless?s.xp:save.xp+s.xp)+' XP',a+151*u,y+32*u,14*u,'#5cffff')
+ if(s.presentation?.ui.showXp&&menu==='play')draw((s.endless?s.xp:save.xp+s.xp)+' XP',a+151*u,y+32*u,14*u,'#5cffff')
  if(s.ttl){
   const text=s.notice.toUpperCase();let sz=W<540?18:23
   ctx.font=sz+'px Relay';sz=Math.min(sz,Math.floor(sz*(W-54)/Math.max(1,ctx.measureText(text).width)))
@@ -350,6 +352,7 @@ function frame(now){
   const {s}=run
   if(!s.ended){
    run.frame(dt);if(s.events.length)events=s.events.splice(0)
+   mixer?.update(s,save,menu==='play'&&!s.ended&&!document.hidden,cue)
    if(audio&&save.sound&&save.volume)for(const e of events)sfx(audio,e,audio.currentTime,save.volume/100,save.spatial)
    if(s.ended){if(settle(s,save))store();show(s.mode)}
    else if(s.mode==='play'&&menu!=='play')show('play')
@@ -369,7 +372,7 @@ function frame(now){
  fx=menu;requestAnimationFrame(frame)
 }
 function fatal(err){
- fatalState=true;$('floating').hidden=true;$('tooltip').hidden=true;badge.hidden=true;document.body.dataset.ready="error"
+ mixer?.stop();fatalState=true;$('floating').hidden=true;$('tooltip').hidden=true;badge.hidden=true;document.body.dataset.ready="error"
  console.error(err)
  layer.hidden=false;layer.className='layer modal';$('hud').hidden=true
  layer.innerHTML='<section><h2>Course unavailable</h2><p>Open the complete HTML in a browser with WebGL 2 enabled. If graphics were interrupted, reload to reconnect.</p><div id="error"></div><button class="wide" onclick="location.reload()">Reload</button></section>'

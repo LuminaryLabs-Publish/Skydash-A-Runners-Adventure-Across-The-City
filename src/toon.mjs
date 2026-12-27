@@ -1,8 +1,9 @@
+import {offset} from './routes.mjs'
 import * as T from 'three'
 // Exactly six lighting bands, wrapped to give the unlit side a blue violet bounce.
 export const bands=`
  float cel(vec3 N,vec3 L){return floor(clamp(dot(N,L)*.57+.428,0.,.999)*6.)*.2;}
- vec3 tone(float f){return mix(vec3(.57,.63,.85),vec3(1.1,1.035,.97),f);}
+ vec3 tone(float f){return mix(vec3(.49,.57,.83),vec3(1.15,1.055,.98),f);}
 `
 export function inkLight(shader){
  // Every coated material shares one ORM texture, UV set and transform.
@@ -56,7 +57,7 @@ export function createBanks(scene){
  }
  banks.frustumCulled=false;mat.forceSinglePass=true;banks.renderOrder=6;scene.add(banks)
  return (s,t,sky,stage)=>{
-  banks.position.z=-s.z
+  banks.position.z=-s.z;banks.position.x=offset(s,s.z)
   // Offset the scroll by camera travel so the wind stays in world space.
   uniforms.origin.value=s.z;uniforms.time.value=t;if(palette!==stage){
    // Color and sRGB conversion depend only on the district and discrete band.

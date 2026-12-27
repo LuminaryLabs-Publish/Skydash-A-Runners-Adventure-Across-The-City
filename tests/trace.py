@@ -19,7 +19,7 @@ with sync_playwright() as pw:
   for i in range(10):
    p.evaluate('step(30000)')
    if gpu and i%2==0:
-    p.screenshot(path='proof/v23/minute-'+str(i//2+1)+'.jpg',type='jpeg',quality=92,timeout=180000)
+    p.screenshot(path='proof/v30/minute-'+str(i//2+1)+'.jpg',type='jpeg',quality=92,timeout=180000)
     print('District',i//2+1,p.evaluate("[ink.dataset.clock,ink.dataset.safe]"),flush=True)
   assert not errors,errors
   with p.expect_download(timeout=120000) as task:p.evaluate("document.getElementById('performanceReport').click()")
@@ -32,4 +32,4 @@ with sync_playwright() as pw:
   assert not errors,errors
   p.close()
  b.close()
-Path('proof/v23/trace.json').write_text(json.dumps(dict(build=hashlib.sha256(Path('index.html').read_bytes()).hexdigest(),controlledClock=True,audioDisabledForThirtySecondSteps=True,shiftTicks=18000,rescued=193,reportDownloaded=True,minutes=5,extensionWithheldTest=True,saveUnchanged=True),indent=2)+'\n')
+Path('proof/v30/trace.json').write_text(json.dumps(dict(build=hashlib.sha256(Path('index.html').read_bytes()).hexdigest(),controlledClock=True,audioDisabledForThirtySecondSteps=True,shiftTicks=18000,rescued=193,reportDownloaded=True,minutes=5,extensionWithheldTest=True,saveUnchanged=True),indent=2)+'\n')

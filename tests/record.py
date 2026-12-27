@@ -80,7 +80,7 @@ def loop(p,k,full=False,sample=None,tag=None):
  result=p.locator('body').inner_text()
  shot(p,'result-'+name)
  out=route['outcome']
- assert 'CITY SAFE' in result and str(out['score']) in result.replace(',','') and str(out['xp']) in result and not errors,(result,errors)
+ assert 'CITY SAFE' in result and str(out['score']) in result.replace(',','') and 'XP' not in result and not errors,(result,errors)
  saved=p.evaluate("JSON.parse(localStorage.getItem('skydash.v1'))")
  assert saved['kit']==k
  for r in saved.get('records',{}).values():
@@ -108,7 +108,8 @@ if __name__=='__main__':
    # Six real shifts, every route command and HUD checkpoint, no frame export.
    for i,tag in [(0,'seed'),(1,'1'),(1,'extra'),(2,'2'),(3,'3'),(4,'4')]:
     summary=loop(p,i,tag=tag)
-   assert set(summary['drawn'])==(set(json.load(open('proof/catalog.json')))|set(json.load(open('proof/expansion-catalog.json'))))
+   assert (set(json.load(open('proof/catalog.json')))|set(json.load(open('proof/expansion-catalog.json'))))<=set(summary['drawn'])
+   assert set(summary['drawn'])-(set(json.load(open('proof/catalog.json')))|set(json.load(open('proof/expansion-catalog.json'))))=={'gear-0'}
    p.reload();p.wait_for_function('document.body.dataset.ready',polling=40);p.evaluate('step(0)');act(p,'locker')
    assert p.locator('button.wide:disabled').count()==0 and p.locator('.selected').get_attribute('data-action')=='kit4'
    act(p,'play');p.evaluate('step(0)')

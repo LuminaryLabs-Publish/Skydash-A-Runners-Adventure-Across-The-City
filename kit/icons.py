@@ -3,7 +3,7 @@ import bpy, os, sys, json
 from mathutils import Vector, Euler
 from math import cos,sin,pi,atan2,hypot
 doc=json.load(open(sys.argv[-1]))
-ink='132143';navy='253961';paper='fff7e0';white='ffffff';gold='ffbd20';amber='dc620c';lime='caff35';blue='22cdef';red='ff4339';violet='7742cd'
+ink='080e2e';navy='122b64';paper='fff7e0';white='ffffff';gold='ffbd20';amber='dc620c';lime='caff35';blue='22cdef';red='ff4339';violet='7742cd'
 def mesh(v,f,c):
  k=len(vertices);vertices.extend(v)
  faces.extend([[k+x for x in row] for row in f]);colors.extend([c]*len(f))
@@ -168,6 +168,6 @@ for item in doc['recipes']:
   m.materials.append(a)
  for p,h in zip(m.polygons,colors):p.material_index=palette.index(h)
  ob=bpy.data.objects.new('Glyph',m);bpy.context.collection.objects.link(ob)
- mod=ob.modifiers.new('Edge light','BEVEL');mod.width=.029;mod.segments=2;mod.limit_method='ANGLE';mod.use_clamp_overlap=False
+ mod=ob.modifiers.new('Edge light','BEVEL');mod.width=.017;mod.segments=1;mod.limit_method='ANGLE';mod.use_clamp_overlap=False
  bpy.ops.export_scene.gltf(filepath=os.path.abspath('models/'+item['id']+'.glb'),export_format='GLB',export_apply=True,export_animations=False,export_texcoords=False,export_cameras=False,export_lights=False)
 

@@ -1,3 +1,4 @@
+import {offset} from './routes.mjs'
 import {historyAt} from './history.mjs'
 import * as T from 'three'
 import atlas from './effect-atlas.json' with {type:'json'}
@@ -55,8 +56,8 @@ export function makeEffects(scene){
  function burst(k,p,t,scale=1,variant=serial++){
   const all=recipes[k];if(!all)return
   const item=pool.length?pool.pop():bursts.shift()
-  item.box=k==='crash'||k==='rubble'||k==='train'||k==='barrel'||p.k==='crash'||p.k==='sector'
-  item.q=all[variant%all.length];item.x=p.x;item.y=p.y;item.z=p.z;item.t=t;item.scale=scale
+  item.box=['near','lost','fatal','evade','ability0','boost'].includes(p.k)||k==='crash'||k==='rubble'||k==='train'||k==='barrel'||p.k==='crash'||p.k==='sector'
+  item.q=all[variant%all.length];item.x=p.x+offset(prev,p.z);item.y=p.y;item.z=p.z;item.t=t;item.scale=scale
   bursts.push(item)
  }
  function draw(b,t){
@@ -89,6 +90,7 @@ export function makeEffects(scene){
   for(const e of events){
    const power=e.k==='bank'||e.k==='win'
    burst(e.fx||e.k,e,e.t??t,power?1.7:e.k==='land'?.6+e.impact:1)
+   if(e.k==='lost'||e.k==='fatal')for(let j=0;j<3;j++)burst('rubble',{...e,y:e.y+.62*j},t,.65)
    if(e.k==='crash')burst('crash',e,t)
    if(e.k==='rumble')burst('rubble',e,t,1.85)
    if(e.k==='barrel')burst('embers',e,t)
@@ -115,7 +117,7 @@ export function makeEffects(scene){
   if(!s.restart&&s.history.length>27&&(s.flow||s.flip||s.wall||s.kick||s.dash||s.slow||s.charge||s.rope)){
    for(let i=0;i<pos.count;i++){
     const j=a.positions[i*3+2],p=historyAt(s,j*2),w=a.positions[i*3]*.17*(1-j/14)
-    pos.setXYZ(i,p.x+w*Math.cos(p.angle),p.y+.17+.065*(i%2),-p.z-w*Math.sin(p.angle))
+    pos.setXYZ(i,p.x+offset(s,p.z)+w*Math.cos(p.angle),p.y+.17+.065*(i%2),-p.z-w*Math.sin(p.angle))
    }
    pos.needsUpdate=true;tail.material.color.set(color);tail.visible=true
   }

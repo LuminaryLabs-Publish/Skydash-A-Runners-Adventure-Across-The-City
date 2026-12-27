@@ -1,7 +1,7 @@
 """Drive real keys, pointer and touch on the shipped HTML. Only the presentation clock is stepped."""
 from preview import *
 import json,hashlib
-dst=Path('proof/v23')
+dst=Path('proof/v30')
 dst.mkdir(exist_ok=True)
 digest=hashlib.sha256(Path('index.html').read_bytes()).hexdigest()
 assert digest==json.loads(Path('proof/candidate.json').read_text())['game']
@@ -55,7 +55,7 @@ with sync_playwright() as pw:
   for(const a of [...outgoing.getAnimations(),...cut.getAnimations()]){a.pause();a.currentTime=137}
  }""")
  check(p.locator('#overlay').count()==1,'Exactly one selectable menu during the transition')
- check(p.evaluate("outgoing.inert&&getComputedStyle(outgoing).filter.includes('drop-shadow')&&new DOMMatrix(getComputedStyle(outgoing).transform).m42>0"),'Outgoing layer splits RGB and moves down')
+ check(p.evaluate("outgoing.inert&&getComputedStyle(outgoing).filter.includes('#split')&&document.querySelectorAll('#split feColorMatrix').length===3&&new DOMMatrix(getComputedStyle(outgoing).transform).m42>0"),'Outgoing layer splits RGB and moves down')
  tick(100);snap('sweep');finish()
  check(p.evaluate("outgoing.shadowRoot===null&&(outgoing.hidden||getComputedStyle(outgoing).opacity==='0')"),'Finished overlay cannot cover controls')
  check(p.evaluate("getComputedStyle(document.querySelector('.settings')).borderWidth==='1px'&&[...overlay.querySelectorAll('button')].every(b=>getComputedStyle(b).borderRadius==='0px')"),'Square settings and 1px border')

@@ -39,10 +39,10 @@ for(const [kind,maps] of Object.entries(finish.surfaces)){
  }
  surfaces[kind]=images
 }
-assert.equal(Object.keys(groups).length,310)
+assert.equal(Object.keys(groups).length,470)
 assert.equal(Object.keys(surfaces).length,5)
 assert.equal(icons.length,30)
 const n=Object.values(counts).reduce((a,b)=>a+b,0)
 const report={build,models:Object.keys(groups).length,icons:icons.length,coatedMeshes:n,invertedHulls:n,counts,distinctChannelValues:surfaces}
 fs.writeFileSync('proof/materials.json',JSON.stringify(report,null,2))
-console.log('Validated',n,'mapped mesh parts and inverted hulls across 310 models including 30 icons.',counts)
+console.log('Validated',n,'mapped mesh parts and inverted hulls across 470 models including 30 icons.',counts)

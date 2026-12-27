@@ -1,69 +1,69 @@
 {
   "ui-screen": {
-    "triangles": 648,
+    "triangles": 264,
     "meshes": 1,
     "nodes": [
       "Glyph"
     ]
   },
   "ui-sound": {
-    "triangles": 684,
+    "triangles": 372,
     "meshes": 1,
     "nodes": [
       "Glyph.001"
     ]
   },
   "ui-controls": {
-    "triangles": 1116,
+    "triangles": 604,
     "meshes": 1,
     "nodes": [
       "Glyph.002"
     ]
   },
   "ui-access": {
-    "triangles": 824,
+    "triangles": 408,
     "meshes": 1,
     "nodes": [
       "Glyph.003"
     ]
   },
   "ui-sun": {
-    "triangles": 1148,
+    "triangles": 540,
     "meshes": 1,
     "nodes": [
       "Glyph.004"
     ]
   },
   "ui-check": {
-    "triangles": 164,
+    "triangles": 68,
     "meshes": 1,
     "nodes": [
       "Glyph.005"
     ]
   },
   "ui-swap": {
-    "triangles": 384,
+    "triangles": 160,
     "meshes": 1,
     "nodes": [
       "Glyph.006"
     ]
   },
   "ui-reset": {
-    "triangles": 1500,
+    "triangles": 948,
     "meshes": 1,
     "nodes": [
       "Glyph.007"
     ]
   },
   "ui-eye": {
-    "triangles": 1072,
+    "triangles": 656,
     "meshes": 1,
     "nodes": [
       "Glyph.008"
     ]
   },
   "ui-close": {
-    "triangles": 216,
+    "triangles": 88,
     "meshes": 1,
     "nodes": [
       "Glyph.009"

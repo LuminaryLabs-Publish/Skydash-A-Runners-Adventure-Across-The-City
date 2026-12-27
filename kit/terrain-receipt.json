@@ -1,0 +1,22 @@
+{
+  "ref": "a671e5427b605448f72f4fadd4411ea7d4c13abf",
+  "inputs": {
+    "terrain.mjs": "fdf7119eda0013a963479ffcd5cbe3cd2faac03cc2e086280484e6258ebdca3f",
+    "districts.py": "ce3f8c59ca7dcbd0b66fbe61c664f47c6489685ae053205b17f256dd85b44c6c",
+    "build.mjs": "dd31ed6b99de6b686933ad12d48ccd510063515c5ccdd63b622ec4a44f1b7839",
+    "city.py": "50ff15e0447190cd6d7d1d0283d6fa2afb25708c6eae359856a27fe7779a9286",
+    "model.py": "04ed31d3a4555ae4d8e83cdf3efcbf788f7cb43b551dbcbc78b044fb756c304c",
+    "City.nexus": "0ed64e4a1bf76d8ab41a6dd8537c137becd256fd353225779f49a9d9f4df50d1",
+    "Terrain.nexus": "07351c76f4f5990552c202a1b97d55155a65560ec0b35942a21b0da73bb27c32",
+    "Vehicles.nexus": "3d407913ea56788edfc19ac6defd71e305d9939104715b11d6aecff2181c7588",
+    "Characters.nexus": "1cbc478ea36ca76d5f31c0611d4b560d1d35bfc3d498bae1c270e73a62b4751f",
+    "Architecture.nexus": "24a2ad56ef1461efc52ed27a620cb631b21a52e16ae95b85dcb81eadd8c0c92b",
+    "factories/traversal.nexus": "5c80686c472fce7b91d26c0298b1d1dc8cf9a7bb9cf2cf2e8cd9a5ffd62109a4",
+    "factories/fleet.nexus": "e9d22e7c8d0ef30dd5ea9c43eef8db8408fc351fb2a332a9e534d55ff81bcd1d",
+    "factories/rigging.nexus": "5a60c6d499990bff2f9d51931ac68bec02af34dd488ece93b8db9300983c764e",
+    "factories/facades.nexus": "18efe943078beab6dd1f1c28ee6894f61edf6f069a75091289be11664867c298",
+    "factories/gear.nexus": "bed186cc03c3f1cac68b2b801c6d779b0efc66519b588326635f639b3fb726ae"
+  },
+  "probes": 784,
+  "sha256": "02d3089709c8a6d2e8b490dcc79ee08ace97cc49a98c88629642eae545b7541a"
+}

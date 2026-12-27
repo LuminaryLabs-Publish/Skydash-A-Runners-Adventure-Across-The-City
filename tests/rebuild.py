@@ -21,7 +21,8 @@ with tempfile.TemporaryDirectory() as tmp:
  run('npm','ci','--offline','--no-audit','--no-fund')
  run('npm','run','build')
  count=len(list((t/'kit/models').glob('*.glb')))
- assert count==310
+ assert count==470
+ run('npm','run','terrain')
  run('npm','run','express')
  run('npm','run','courses')
  run('npm','run','effects')
@@ -29,7 +30,7 @@ with tempfile.TemporaryDirectory() as tmp:
  run('npm','run','build')
  run('npm','test')
  results={}
- for file in ['index.html','proof/candidate.json','src/express.json','kit/express-receipt.json','src/runner-parts.json','src/encounters.json','src/effect-atlas.json','kit/effect-receipt.json','src/engine-runtime.mjs','proof/v21/tests.json','proof/v21/escape-runs.json','proof/v21/daily-runs.json']:
+ for file in ['index.html','proof/candidate.json','src/terrain.json','kit/terrain-receipt.json','src/express.json','kit/express-receipt.json','src/runner-parts.json','src/encounters.json','src/effect-atlas.json','kit/effect-receipt.json','src/engine-runtime.mjs','proof/v21/tests.json','proof/v21/escape-runs.json','proof/v21/daily-runs.json']:
   assert digest(file)==digest(t/file),file
   results[file]=digest(file)
  data={'build':candidate['game'],'recoveredGLBs':count,'source':'Staged Git archive, empty dependency and model directories','npmCiOffline':True,'nexusPin':pin,'presetCount':sum(read('kit/effect-receipt.json')['families'].values()),'verifiedByteMatches':results}

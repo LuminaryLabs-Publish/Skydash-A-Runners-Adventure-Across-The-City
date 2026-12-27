@@ -1,6 +1,6 @@
 {
   "blaze": {
-    "triangles": 2904,
+    "triangles": 3080,
     "meshes": 10,
     "nodes": [
       "ArmL",
@@ -16,7 +16,7 @@
     ]
   },
   "comet": {
-    "triangles": 2552,
+    "triangles": 2728,
     "meshes": 10,
     "nodes": [
       "ArmL.001",
@@ -32,7 +32,7 @@
     ]
   },
   "sunny": {
-    "triangles": 2420,
+    "triangles": 2596,
     "meshes": 10,
     "nodes": [
       "ArmL.002",
@@ -48,7 +48,7 @@
     ]
   },
   "mint": {
-    "triangles": 2552,
+    "triangles": 2728,
     "meshes": 10,
     "nodes": [
       "ArmL.003",
@@ -64,7 +64,7 @@
     ]
   },
   "kiwi": {
-    "triangles": 2640,
+    "triangles": 2816,
     "meshes": 10,
     "nodes": [
       "ArmL.004",
@@ -80,7 +80,7 @@
     ]
   },
   "dune": {
-    "triangles": 2728,
+    "triangles": 2904,
     "meshes": 10,
     "nodes": [
       "ArmL.005",
@@ -96,7 +96,7 @@
     ]
   },
   "indigo": {
-    "triangles": 2420,
+    "triangles": 2596,
     "meshes": 10,
     "nodes": [
       "ArmL.006",
@@ -112,7 +112,7 @@
     ]
   },
   "pop": {
-    "triangles": 2596,
+    "triangles": 2772,
     "meshes": 10,
     "nodes": [
       "ArmL.007",
@@ -128,7 +128,7 @@
     ]
   },
   "orbit": {
-    "triangles": 2596,
+    "triangles": 2772,
     "meshes": 10,
     "nodes": [
       "ArmL.008",
@@ -144,7 +144,7 @@
     ]
   },
   "fern": {
-    "triangles": 2508,
+    "triangles": 2684,
     "meshes": 10,
     "nodes": [
       "ArmL.009",
@@ -160,7 +160,7 @@
     ]
   },
   "chili": {
-    "triangles": 2464,
+    "triangles": 2640,
     "meshes": 10,
     "nodes": [
       "ArmL.010",
@@ -176,7 +176,7 @@
     ]
   },
   "salsa": {
-    "triangles": 2772,
+    "triangles": 2948,
     "meshes": 10,
     "nodes": [
       "ArmL.011",
@@ -192,7 +192,7 @@
     ]
   },
   "jet": {
-    "triangles": 2596,
+    "triangles": 2772,
     "meshes": 10,
     "nodes": [
       "ArmL.012",
@@ -208,7 +208,7 @@
     ]
   },
   "poppy": {
-    "triangles": 2552,
+    "triangles": 2728,
     "meshes": 10,
     "nodes": [
       "ArmL.013",
@@ -224,7 +224,7 @@
     ]
   },
   "flash": {
-    "triangles": 2420,
+    "triangles": 2596,
     "meshes": 10,
     "nodes": [
       "ArmL.014",
@@ -240,7 +240,7 @@
     ]
   },
   "swift": {
-    "triangles": 2552,
+    "triangles": 2728,
     "meshes": 10,
     "nodes": [
       "ArmL.015",
@@ -256,7 +256,7 @@
     ]
   },
   "coral": {
-    "triangles": 2640,
+    "triangles": 2816,
     "meshes": 10,
     "nodes": [
       "ArmL.016",
@@ -272,7 +272,7 @@
     ]
   },
   "moss": {
-    "triangles": 2728,
+    "triangles": 2904,
     "meshes": 10,
     "nodes": [
       "ArmL.017",
@@ -288,7 +288,7 @@
     ]
   },
   "sam": {
-    "triangles": 2420,
+    "triangles": 2596,
     "meshes": 10,
     "nodes": [
       "ArmL.018",
@@ -304,7 +304,7 @@
     ]
   },
   "opal": {
-    "triangles": 2596,
+    "triangles": 2772,
     "meshes": 10,
     "nodes": [
       "ArmL.019",

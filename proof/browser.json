@@ -1,5 +1,5 @@
 {
-  "build": "eaf1ac45ab56a869bb610052196da1e40f323853f0324c8f2e1842a7eb0dd861",
+  "build": "8bd3f1c061a93fc87602f41a9c24cd9cc93b0b1999ab0c0a46c6a5283ced50f7",
   "checks": [
     "Clean load and both fonts",
     "Move list and instructions",
@@ -27,17 +27,17 @@
     "Context loss offers reload"
   ],
   "metrics": {
-    "version": "143.0.7499.0",
+    "version": "138.0.7204.0",
     "graphics": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
     "initial": {
-      "heapMB": 13.45,
-      "totalMB": 82.36,
-      "nodes": 145
+      "heapMB": 13.74,
+      "totalMB": 79.27,
+      "nodes": 188
     },
     "afterRestarts": {
-      "heapMB": 15.5,
-      "totalMB": 16.36,
-      "nodes": 174
+      "heapMB": 16.64,
+      "totalMB": 18.11,
+      "nodes": 225
     }
   },
   "browserErrors": []

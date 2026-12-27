@@ -1,14 +1,14 @@
 # Skydash: A Runner's Adventure Across The City
 
-![Skydash opening screen](proof/v23/title.jpg)
+![Skydash opening screen](proof/v30/title.jpg)
 
 Lead a line of runners across the city. Everyone behind you repeats your turns, jumps and wall kicks. Take a corner too sharply and you can run into your own train. Reach a green gate to get your followers to safety, then decide whether to take the short route or go back for more people.
 
 ## Play
 
-[Open Skydash on GitHub Pages](https://luminarylabs-publish.github.io/Skydash-A-Runners-Adventure-Across-The-City/) · [2.3 changes and validation](SIGNAL-23.md) · [2.2 mobile results](MOBILE-22.md) · [Sky Escape and 2.1 test results](SKY-ESCAPE.md) · [Previous mobile tests](MOBILE.md) · [Deployment history](https://github.com/LuminaryLabs-Publish/Skydash-A-Runners-Adventure-Across-The-City/actions/workflows/deploy.yml)
+[Open Skydash on GitHub Pages](https://luminarylabs-publish.github.io/Skydash-A-Runners-Adventure-Across-The-City/) · [3.0 routes, factory batches and tests](SKYDASH-30.md) · [2.3 changes and validation](SIGNAL-23.md) · [2.2 mobile results](MOBILE-22.md) · [Sky Escape and 2.1 test results](SKY-ESCAPE.md) · [Previous mobile tests](MOBILE.md) · [Deployment history](https://github.com/LuminaryLabs-Publish/Skydash-A-Runners-Adventure-Across-The-City/actions/workflows/deploy.yml)
 
-For offline play, download the repository ZIP, extract it and open **index.html** in a current browser with WebGL 2 and gzip DecompressionStream support. The HTML contains the entire game, 200 original world and character models, 30 original 3D interface icons, both fonts and the audio effects. You can also download just [index.html](index.html) with GitHub’s Download raw file control.
+For offline play, download the repository ZIP, extract it and open **index.html** in a current browser with WebGL 2 and gzip DecompressionStream support. The HTML contains the entire game, 440 course and character models, 30 interface icons, both fonts, ten original music loops and the sound effects. You can also download just [index.html](index.html) with GitHub’s Download raw file control.
 
 Start with **Settings → Video → Graphics → Auto**. If your device gets warm, select Low and turn off dynamic shadows. High fixes the resolution and keeps the original runner geometry. Use a hardware-accelerated browser.
 
@@ -20,6 +20,8 @@ Choose **Endless** on the center roof or press Enter from the title. Tap **Endle
 
 One crash ends an Endless run. Keep the line together and turn in recruits at green gates. Every 680 m the skyline changes and the next district gets harder. Your distance is the furthest point reached. Only your best distance carries over from Endless. Settings, outfits and timed records remain available. Use **Records** to see your best distance.
 
+For the upper route, aim at the outside wall before a divided roof, jump and hold forward. Cross to the brightly edged ledge while you are running on the wall. A close miss can trigger a grab. The central roof stays open if you would rather stay low.
+
 With Double Jump equipped, press **Jump** in the air a second time or use **Skill**. You get one extra jump per landing. On a wall the jump button kicks off first.
 
 ### Mobile frame benchmark
@@ -28,7 +30,7 @@ With Double Jump equipped, press **Jump** in the air a second time or use **Skil
 
 ### Sky Escape and Daily Run
 
-Select **60s Escape / Daily** at the bottom of the menu. Use the arrows to change your runner. Select **Sky Escape** for a fixed course or **Daily Run** for a new UTC challenge. **Start run** on the central roof still launches the five-minute shift.
+Select **60s Escape / Daily** at the bottom of the menu. Use the arrows to change your runner. Select **Sky Escape** for a fixed course or **Daily Run** for a new UTC challenge. Use **5 min shift** at the top left for the long timed course.
 
 In 60 seconds, save at least 12 runners at green arches and pass the lift on roof 12 or a later green arch. Stay ahead of the collapsing tower. Ride the sides of the trains on roofs 5–8. Once the HUD says **Lift secured**, keep collecting people for your medal until the clock runs out.
 
@@ -40,17 +42,17 @@ In 60 seconds, save at least 12 runners at green arches and pass the lift on roo
 
 ### Rooftop menu
 
-Each roof is a button. Point at an icon or its caption to lift the model and open a nearby explanation. Click once to choose it. With a keyboard, use the arrow keys to select a roof and Enter to open it. Tab moves through controls and Escape goes back.
+Each roof is a button. Point at an icon or its caption to enlarge it and move neighbouring icons aside. The label stays beneath its model. Click once to choose it. With a keyboard, use the arrow keys to select a roof and Enter to open it. Tab moves through controls and Escape goes back.
 
 On a touchscreen, tap once for a preview and again to choose a roof or equip an ability. Settings, pause and in-run controls respond on the first tap. A locked ability explains how much XP it needs.
 
-![Previewing the new Endless route](proof/v23/hover.jpg)
+![Previewing the new Endless route](proof/v30/hover.jpg)
 
 The skyline menu and floating icons use orthographic cameras. The course uses a perspective chase camera to show depth across gaps. There is one game clock. Icons, entrances and the course draw from the same animation loop.
 
 ### Rooftop rescue update
 
-A person at the back can miss a moving platform that you cleared moments earlier. Turn back for the gold marker, jump over the oncoming train and approach the stranded runner to bring them back. A fall puts them on a stable landing. Keep the line intact for a full-train bonus.
+A person at the back can miss a moving platform that you cleared moments earlier. Turn back for the gold marker, jump over the oncoming train and approach the stranded runner to bring them back. In Endless each follower can jump, dodge or hang from a ledge. A runner who misses the last handhold falls out of the line. The timed routes keep their recovery points. Keep the line intact for a full-train bonus.
 
 Watch the rings on the roof. Gold signals a build-up, red marks the active zone and mint marks a safe window. Sprint through glass, duck the cargo, move away from a drone lock and countersteer against fans. Shockwave can set off paired barrels from cover. Read the [upgrade and validation notes](UPGRADE.md).
 
@@ -91,7 +93,7 @@ Glowing shoes and gloves indicate readiness. Earn XP by delivering people, chain
 ### Settings
 
 - **Video** cycles through Auto, Low, Medium and High and adjusts the render resolution, camera distance, trails, particles and dynamic shadows. Fullscreen appears in supporting browsers. Dynamic shadows start off to help slower devices.
-- **Audio** includes an effects switch, volume, stereo panning, menu sounds and a preview control.
+- **Audio** has separate controls for music, ambience and effects, plus stereo panning, menu sounds and preview.
 - **Controls** includes remapping, touch visibility and a left-handed layout.
 - **Access** provides reduced motion, a higher contrast interface, HUD scale and an entrance toggle. Reduced motion skips the arrival, CRT overlays and impact shader, stops icon motion and outline pulses, and limits camera movement. High contrast thickens the outlines.
 - **Restore defaults** resets preferences and bindings while keeping game progress.
@@ -124,13 +126,14 @@ The build recovers the individual GLB files into `kit/models` from the compresse
 - `src/district.mjs` lays out the rooftop menu, and `src/floating.mjs` aligns the orthographic icons with their accessible controls. `src/finish.mjs` builds the material tiles, welded outline normals and impact shader.
 - `src/quality.mjs` chooses the world resolution and frame pacing. `src/batches.mjs` draws distant runners and repeated parts together. `src/surfaces.mjs` simplifies lighting away from the camera.
 - `src/mesh.mjs` loads the kit’s vertex-color GLBs. `src/scene.mjs` owns the procedural runner poses, camera arc, effects, shadows and district lighting. `src/sound.mjs` contains original Web Audio effects.
+- [City.nexus](kit/City.nexus) batches 160 models in five families. Open the [city library](kit/Skydash-City.blend) or the [expansion library](kit/Skydash-Expansion.blend) to inspect the modular parts.
 - `kit/Rooftop.nexus` runs six nested producer documents in `kit/factories`. `kit/model.py` constructs geometry and `kit/catalog.py` builds a grouped Blender library. Stable producer IDs identify versions of the model recipes.
 - `kit/Hover.nexus` runs three 10-model producers with `kit/icons.py`. The separate `kit/icons-receipt.json` keeps the existing world model fingerprints intact.
 - `proof/candidate.json` records the exact standalone build digest. `proof/rules.json`, `proof/browser.json` and `proof/menus.json` cover movement and navigation. `proof/ui.json` and `proof/materials.json` list completed checks. `spine.json` records the development and validation sequence.
 
 The [Express factory](kit/Express.nexus) runs the rooftop, city and daily route producers. To change their data, edit the recipes under `kit/factories`, run `npm run express`, then rebuild. Run `npm run test:calendar` for all 366 daily seeds. See the [release checks](SKY-ESCAPE.md#reproduce-the-checks) for the recording and browser tests.
 
-[Mobile.nexus](kit/Mobile.nexus) generates conservative face sets, outline index sharing and the runtime visibility pack across the 310 Blender models. Run `npm run mobile` after changing a model or the mobile recipes. The checked-in pack is verified on every build.
+[Mobile.nexus](kit/Mobile.nexus) generates conservative face sets, outline index sharing and the runtime visibility pack across the 470 Blender models. Run `npm run mobile` after changing a model or the mobile recipes. The checked-in pack is verified on every build.
 
 ### Asset production
 
@@ -140,12 +143,19 @@ Blender 4.3.2, Python 3, Pillow, DejaVu Sans Bold and a POSIX shell were used fo
 
 The three interface families are [navigation](renders/navigation.jpg), [powers](renders/powers.jpg) and [preferences](renders/preferences.jpg). Edit the [icon library](kit/Skydash-Icons.blend) or [world library](kit/Skydash-Kit.blend) in Blender. The editable files contain geometry, pivots and base colors. The game creates the normal maps, surface masks and hulls at load time.
 
+Set `NEXUS_ROOT` to an absolute checkout of the [pinned Engine](https://github.com/LuminaryLabs-Dev/NexusEngine/tree/a671e5427b605448f72f4fadd4411ea7d4c13abf) before rebuilding terrain.
+
 ```sh
 cd kit
 SHEETS=1 node build.mjs
 SHEETS=1 node build.mjs ui
 SHEETS=1 node build.mjs expansion
+python3 districts.py
+SHEETS=1 node build.mjs city3
+node terrain.mjs
 node courses.mjs
+blender -b --factory-startup -t 4 --python-exit-code 1 -P catalog.py -- --city3
+blender -b Skydash-City.blend -t 4 --python-exit-code 1 -P catalog.py -- --city3 --check
 blender -b --factory-startup -t 4 --python-exit-code 1 -P catalog.py -- --expansion
 blender -b Skydash-Expansion.blend -t 4 --python-exit-code 1 -P catalog.py -- --expansion --check
 blender -b --factory-startup -t 4 --python-exit-code 1 -P catalog.py
@@ -166,7 +176,7 @@ The expansion adds [30 hazard variants](renders/hazards.jpg) and [50 skyline pro
 
 ### Portable shaded GLBs
 
-Build the game first. The following commands export all 310 models from the verified game with their projected UVs, vertex colors and three embedded PBR textures. They also write the 15 standalone surface PNGs. Blender reopens every model and checks that the images and normal-map nodes are present. The final step creates a portable ZIP with the game and the models.
+Build the game first. The following commands export all 470 models from the verified game with their projected UVs, vertex colors and three embedded PBR textures. They also write the 15 standalone surface PNGs. Blender reopens every model and checks that the images and normal-map nodes are present. The final step creates a portable ZIP with the game and the models.
 
 ```sh
 node kit/export-surfaces.mjs
@@ -189,6 +199,8 @@ npm run test:signal
 npm run test:escape
 python3 tests/plates.py
 python3 tests/gallery.py
+python3 tests/city-gallery.py
+python3 tests/city.py
 python3 tests/record.py verify
 python3 tests/touch-shift.py
 npm run test:perf
@@ -219,5 +231,7 @@ The landscape route and recording tests drive keyboard events against a controll
 [The workflow](.github/workflows/deploy.yml) rebuilds the standalone game using the lockfile, runs the simulation, quality and material tests, and compares the result with the checked-in HTML and build receipt. The publish job updates only `index.html` on the dedicated `gh-pages` branch, requests a native Pages build and compares the live response to the checked-in game. For a fork, initialize `gh-pages` with `index.html` and an empty `.nojekyll` file. In Settings → Pages, select **Deploy from a branch → gh-pages → / (root)**. To deploy manually, choose **Actions → Deploy Skydash → Run workflow** on main.
 
 ## Components and notices
+
+[Soundtrack provenance](soundtrack/README.md) lists the source of the ten original loops.
 
 The runtime uses [Nexus Engine branch 0.0.7 at a671e54](https://github.com/LuminaryLabs-Dev/NexusEngine/tree/a671e5427b605448f72f4fadd4411ea7d4c13abf). The [build-time factory service at 2b3e3f8](https://github.com/LuminaryLabs-Dev/NexusEngine/tree/2b3e3f85bf61306cba5ce73358c48ad7564c842c) is pinned separately. Both carry the MIT license. Three.js 0.180.0 is distributed under MIT. Barlow Condensed and DM Sans use the Open Font License. The component notices are included in the source folders and the standalone game.

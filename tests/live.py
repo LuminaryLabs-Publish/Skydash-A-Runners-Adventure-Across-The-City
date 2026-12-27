@@ -29,7 +29,7 @@ with sync_playwright() as pw:
  def tap(q):
   r=p.locator(q).bounding_box()
   p.touchscreen.tap(r['x']+r['width']/2,r['y']+r['height']/2)
- tap('.s-play');p.wait_for_selector('#tooltip',state='visible',timeout=20000)
+ tap('.s-play');p.wait_for_selector('.s-play.lit',state='visible',timeout=20000)
  tap('.s-play');p.wait_for_selector('#hud',state='visible',timeout=45000)
  assert p.evaluate("ink.dataset.course==='endless'&&ink.dataset.clock.endsWith('m')")
  session=p.context.new_cdp_session(p)

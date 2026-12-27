@@ -46,7 +46,7 @@ export function streetBatches(scene,renderer,models,finish,surfaces,frustum,reme
   m.geometry=cuts.select(source,cam.position,m.matrixWorld,shadow)
   m.children[0].visible=tier===2||d<(tier===0?17:23)
   const src=m.userData.sourceSurface??=m.material
-  if(tier===2||!multi||cam.aspect<1||d<18){
+  if(tier===2||!multi||d<18){
    m.material=src;m.userData.fullDetail=false;return
   }
   let l=layers.get(src)

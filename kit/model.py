@@ -4,16 +4,19 @@ from mathutils import Vector,Euler
 from math import sin,cos,pi
 doc=json.load(open(sys.argv[-1]))
 ink='19223d';dark='303956';ice='fff5d8';gold='ffca32';red='ff5635';blue='16ccda';lime='b3ff45';sea='006d77';coral='ff6b52';grey='677b96';white='ffffff'
+def grade(col):
+ rgb=list(bytes.fromhex(col)); y=sum(rgb)/3
+ return bytes(max(0,min(255,round(y+(v-y)*1.17-4))) for v in rgb).hex()
 def mat(col):
  m=bpy.data.materials.get(col)
  if not m:
   m=bpy.data.materials.new(col)
-  m.diffuse_color=[((v/255+.055)/1.055)**2.4 for v in bytes.fromhex(col)]+[1]
+  m.diffuse_color=[((v/255+.055)/1.055)**2.4 for v in bytes.fromhex(grade(col))]+[1]
   m.roughness=.8
  return m
 def node(name='body',origin=(0,0,0),bev=.014):
  global verts,faces,colors,key,ctr,edge
- verts=[];faces=[];colors=[];key=name;ctr=Vector(origin);edge=bev
+ verts=[];faces=[];colors=[];key=name;ctr=Vector(origin);edge=bev*.71
 def end():
  m=bpy.data.meshes.new(key)
  m.from_pydata(verts,[],faces)
@@ -44,6 +47,9 @@ def runner(o):
  # Technical jacket, side panels, hood, straps and belted radio pack.
  B(0,0,.77,.55,.37,.24,ink);B(0,0,1.06,.565,.405,.5,j)
  B(0,0,.87,.58,.42,.06,accent)
+ for side in (-1,1):
+  B(.092*side,.217,1.105,.22,.046,.063,'48f9ed',r=-.48*side)
+  B(.092*side,.217,1.007,.22,.045,.053,ice,r=-.48*side)
  B(0,-.204,1.07,.04,.035,.34,dark)
  B(0,.08,1.284,.58,.43,.16,j)
  B(0,-.214,1.23,.55,.095,.136,ink if i else gold)
@@ -140,6 +146,9 @@ def city(o):
  node('tower',bev=0)
  glass=['24618b','276079','704365','353471','19335a'][i%5]
  lip=ice if v%2==0 else t
+ for side in (-1,1):
+  B((w*.5-.19)*side,0,-4.3,.36,7.91,8.6,t)
+  for j in range(2+v%3):B((w*.5-.19)*side,-3.977,-.6-j*.44,.36,.075,.14,'64ffff')
  # Top pivot. Separate penthouses and aerials break up the silhouette.
  for level in range(n):
   z=-level*2.44-1.22
@@ -189,6 +198,9 @@ def roofs(o):
    B(s*2.14,4.66,.012,.068,7.76,.036,ice)
   B(-6.783,4.98,.002,.251,7.96,.065,t)
   for k in range(v%4+1):B(-4.71,2.5+k,.016,2.18,.265,.037,a,t=.29)
+  for j in range(3):
+   B(-2.87,-7.8+j*.64,.026,.42,.153,.045,'23b9bb',t=.65)
+   B(2.87,-7.8+j*.64,.026,.42,.153,.045,'23b9bb',t=-.65)
   # Sightline paint on the approach.
   for d in [-1,1]:
    B(d*.48,-2.92,.023,1.19,.249,.041,ice,t=-.58*d)

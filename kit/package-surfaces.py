@@ -8,8 +8,8 @@ manifest=json.loads((folder/'manifest.json').read_text())
 report=json.loads((base/'proof/portable.json').read_text())
 sha=lambda v: hashlib.sha256(v).hexdigest()
 assert manifest['build']==report['build']==sha((base/'index.html').read_bytes())
-assert report['reopened']==len(manifest['roster'])==310
-assert report['mappedParts']==496 and report['texturePNGs']==len(manifest['textures'])==15
+assert report['reopened']==len(manifest['roster'])==470
+assert report['mappedParts']==656 and report['texturePNGs']==len(manifest['textures'])==15
 files={r['path']:r['exported'] for r in manifest['roster'].values()}
 files.update(manifest['textures'])
 sources=sorted([*(base/'kit').glob('*.blend'),*(base/'kit').glob('*.nexus'),*(base/'kit/factories').glob('*.nexus')])
@@ -17,7 +17,7 @@ assert len([p for p in sources if p.suffix=='.blend'])==3
 out=base/'Skydash-Game-and-Models.zip'
 with ZipFile(out,'w',compression=ZIP_DEFLATED,compresslevel=7) as z:
  z.write(base/'index.html','Skydash.html')
- z.writestr('START HERE.txt',"SKYDASH   /   A RUNNER'S ADVENTURE ACROSS THE CITY\r\n\r\nExtract this folder and open Skydash.html in a browser with WebGL 2.\r\nHover for help or tap once to preview a rooftop and twice to choose it.\r\nUse WASD to run, Space to jump or kick, C to slide, E for your ability and P to pause.\r\n\r\nThe Models folder contains the 310 portable glTF models, textures and import notes.\r\nThe Editable folder includes all three Blender libraries and their Nexus recipes.\r\nYou can move the game anywhere. It contains its own copy of the game assets.\r\n")
+ z.writestr('START HERE.txt',"SKYDASH   /   A RUNNER'S ADVENTURE ACROSS THE CITY\r\n\r\nExtract this folder and open Skydash.html in a browser with WebGL 2.\r\nHover for help or tap once to preview a rooftop and twice to choose it.\r\nUse WASD to run, Space to jump or kick, C to slide, E for your ability and P to pause.\r\n\r\nThe Models folder contains the 470 portable glTF models, textures and import notes.\r\nThe Editable folder includes all three Blender libraries and their Nexus recipes.\r\nYou can move the game anywhere. It contains its own copy of the game assets.\r\n")
  for p in sources:z.write(p,'Editable/'+str(p.relative_to(base)))
  for path in sorted([*files,'manifest.json','README.txt']):
   p=(folder/path).resolve()

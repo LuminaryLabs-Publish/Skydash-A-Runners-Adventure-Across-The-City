@@ -17,7 +17,7 @@ globalThis.document={getElementById(k){assert.equal(k,'assets');return node}}
 const finish=finishKit(),models=templates(finish)
 delete globalThis.document
 const family={}
-for(const name of ['catalog','icon-catalog','expansion-catalog']){
+for(const name of ['catalog','icon-catalog','expansion-catalog','city3-catalog']){
  const meta=JSON.parse(fs.readFileSync('proof/'+name+'.json'))
  for(const [id,data] of Object.entries(meta))family[id]=data.family
 }
@@ -64,7 +64,7 @@ for(const [id,group] of Object.entries(models)){
  }
  function attr(a,pos=false,index=false){
   assert.ok(a.array.every(Number.isFinite))
-  const val={bufferView:view(Buffer.from(a.array.buffer,a.array.byteOffset,a.array.byteLength),index?34963:34962),componentType:a.array instanceof Float32Array?5126:a.array instanceof Uint32Array?5125:5123,count:a.count,type:['','SCALAR','VEC2','VEC3'][a.itemSize]}
+  const val={bufferView:view(Buffer.from(a.array.buffer,a.array.byteOffset,a.array.byteLength),index?36563:36562),componentType:a.array instanceof Float32Array?5126:a.array instanceof Uint32Array?5125:5123,count:a.count,type:['','SCALAR','VEC2','VEC3'][a.itemSize]}
   if(pos){
    val.min=[Infinity,Infinity,Infinity];val.max=[-Infinity,-Infinity,-Infinity]
    a.array.forEach((n,i)=>{const j=i%3;val.min[j]=Math.min(n,val.min[j]);val.max[j]=Math.max(n,val.max[j])})
@@ -96,13 +96,13 @@ for(const [id,group] of Object.entries(models)){
  fs.writeFileSync(out+'/'+path,glb)
  roster[id]={path,original:sha(Buffer.from(raw[id],'base64')),exported:sha(glb),parts:group.children.length,materials:gltf.materials.map(m=>m.name)}
 }
-assert.equal(Object.keys(roster).length,310)
+assert.equal(Object.keys(roster).length,470)
 assert.equal(Object.keys(textures).length,15)
 fs.writeFileSync(out+'/manifest.json',JSON.stringify({build,textures,roster},null,2))
 fs.writeFileSync(out+'/README.txt',[
  "SKYDASH   /   A RUNNER'S ADVENTURE ACROSS THE CITY",
  "",
- "Open any of the 310 self-contained GLB files in Blender or a glTF 2.0 viewer.",
+ "Open any of the 470 self-contained GLB files in Blender or a glTF 2.0 viewer.",
  "Use Material Preview or Rendered view in Blender. Each model has UVs, embedded",
  "color, normal and packed occlusion, roughness and metalness textures, vertex",
  "paint and the original part pivots. The textures folder holds separate PNGs.",
@@ -115,4 +115,4 @@ fs.writeFileSync(out+'/README.txt',[
  "kit/models so their hashes continue to match the .nexus receipts.",
  "The manifest links each derivative to the exact source model in this release."
 ].join('\n'))
-console.log('Exported 310 portable models, 15 PNGs, game',build)
+console.log('Exported 470 portable models, 15 PNGs, game',build)

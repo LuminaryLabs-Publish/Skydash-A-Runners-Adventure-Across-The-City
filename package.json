@@ -1,6 +1,6 @@
 {
   "name": "skydash",
-  "version": "1.0.0",
+  "version": "3.0.0",
   "private": true,
   "type": "module",
   "engines": {
@@ -8,7 +8,7 @@
   },
   "scripts": {
     "build": "node build.mjs",
-    "test": "node tests/route.mjs && node tests/rules.mjs && node tests/materials.mjs && node tests/quality.mjs && node tests/hazards.mjs && node tests/express.mjs && node tests/visibility.mjs && node tests/endless.mjs",
+    "test": "node tests/route.mjs && node tests/rules.mjs && node tests/materials.mjs && node tests/quality.mjs && node tests/hazards.mjs && node tests/express.mjs && node tests/visibility.mjs && node tests/endless.mjs && node tests/parkour.mjs",
     "test:browser": "python3 tests/browser.py && python3 tests/menus.py && python3 tests/interface.py && python3 tests/mobile.py && python3 tests/surfaces.py",
     "test:perf": "python3 tests/perf.py",
     "icons": "cd kit && SHEETS=1 node build.mjs ui",
@@ -22,7 +22,9 @@
     "signal": "node kit/signal.mjs",
     "mobile": "node kit/mobile.mjs",
     "test:signal": "python3 tests/signal-ui.py",
-    "test:device": "python3 tests/trace.py"
+    "test:device": "python3 tests/trace.py",
+    "city": "cd kit && SHEETS=1 node build.mjs city3",
+    "terrain": "node kit/terrain.mjs"
   },
   "dependencies": {
     "three": "0.180.0"

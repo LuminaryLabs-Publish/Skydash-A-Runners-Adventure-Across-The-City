@@ -1,7 +1,7 @@
 """Five real minutes on an unstepped browser clock. Software WebGL, not a phone."""
 from preview import *
 import hashlib,json
-dst=Path('proof/v22')
+dst=Path('proof/v30')
 dst.mkdir(exist_ok=True)
 game=Path('index.html')
 digest=hashlib.sha256(game.read_bytes()).hexdigest()

@@ -298,3 +298,15 @@ body:not(.reduce) :is(button,label.option):is(:hover,:focus-visible,.lit){text-s
 @media(max-width:370px){.home .load small{font-size:8px}.home .load,.home .track{padding:5px 6px}.home .track strong,.home .load strong{font-size:15px}}
 @media(max-height:410px){.home .track,.home .load{padding:4px 6px}}
 .reduce .station:is(.lit,:focus-visible) .tag{transform:none!important}
+
+/* One physical CSS pixel around each stepped plate. Keep text full resolution. */
+.home .station .tag,.home .station.s-play .tag,.modal :is(button,.stats div,label.option),.home :is(.track,.load,.express),#hud button{
+ border:var(--stroke) solid var(--edge);border-radius:0;image-rendering:pixelated}
+.home .station:is(.lit,:focus-visible) .tag{transform:translateY(-2px) scale(1.09);z-index:3}
+.home .station:before{background:none}
+.modal .stats div,.modal .option,.home .load,.home .track,.home .express{
+ background-image:linear-gradient(90deg,#0e1c43db,#0b1643f5),var(--strip);background-position:0 0,var(--phase) 0;background-size:100% 100%,var(--atlas)}
+body:not(.reduce) .modal .option.lit{border-color:var(--sd-cyan)}
+#hud button{min-width:44px;min-height:44px}
+@media(max-width:450px){.home .station .tag{max-width:43vw}.home .station:not(.s-play) .tag{font-size:clamp(14px,4.45vw,18px)}}
+.reduce .home .station:is(.lit,:focus-visible) .tag{transform:none}

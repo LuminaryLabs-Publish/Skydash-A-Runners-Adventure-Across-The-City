@@ -1,0 +1,87 @@
+{
+  "build": "8bd3f1c061a93fc87602f41a9c24cd9cc93b0b1999ab0c0a46c6a5283ced50f7",
+  "checks": [
+    "All three producers match the Signal contract",
+    "Double Jump shares one airborne charge with Skill through landing",
+    "Wall kick takes priority over airborne input",
+    "Seeded districts reproduce after eviction and share collision geometry",
+    "No district retrigger on backtracking and bounded history",
+    "A single crash ends the run. Only distance survives",
+    "Six automated seeded routes continue past both timed caps"
+  ],
+  "runs": [
+    {
+      "seed": 0,
+      "kit": 0,
+      "distance": 5139,
+      "section": 7,
+      "enter": 7,
+      "peak": 3,
+      "failure": "",
+      "active": 28000,
+      "safe": 451,
+      "track": 0
+    },
+    {
+      "seed": 1,
+      "kit": 1,
+      "distance": 5134,
+      "section": 7,
+      "enter": 7,
+      "peak": 3,
+      "failure": "",
+      "active": 28000,
+      "safe": 450,
+      "track": 0
+    },
+    {
+      "seed": 2,
+      "kit": 2,
+      "distance": 5137,
+      "section": 7,
+      "enter": 7,
+      "peak": 3,
+      "failure": "",
+      "active": 28000,
+      "safe": 451,
+      "track": 0
+    },
+    {
+      "seed": 3,
+      "kit": 3,
+      "distance": 5131,
+      "section": 7,
+      "enter": 7,
+      "peak": 3,
+      "failure": "",
+      "active": 28000,
+      "safe": 450,
+      "track": 0
+    },
+    {
+      "seed": 4,
+      "kit": 4,
+      "distance": 5136,
+      "section": 7,
+      "enter": 7,
+      "peak": 3,
+      "failure": "",
+      "active": 28000,
+      "safe": 449,
+      "track": 0
+    },
+    {
+      "seed": 5,
+      "kit": 0,
+      "distance": 5131,
+      "section": 7,
+      "enter": 7,
+      "peak": 3,
+      "failure": "",
+      "active": 28000,
+      "safe": 449,
+      "track": 0
+    }
+  ],
+  "method": "Automated fixed-step simulation. Forward movement, recentering, jump and slide inputs. No equipped abilities used during the six long routes."
+}

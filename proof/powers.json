@@ -1,69 +1,69 @@
 {
   "ui-dash": {
-    "triangles": 328,
+    "triangles": 136,
     "meshes": 1,
     "nodes": [
       "Glyph"
     ]
   },
   "ui-leap": {
-    "triangles": 328,
+    "triangles": 136,
     "meshes": 1,
     "nodes": [
       "Glyph.001"
     ]
   },
   "ui-clock": {
-    "triangles": 2420,
+    "triangles": 1492,
     "meshes": 1,
     "nodes": [
       "Glyph.002"
     ]
   },
   "ui-hook": {
-    "triangles": 1916,
+    "triangles": 1172,
     "meshes": 1,
     "nodes": [
       "Glyph.003"
     ]
   },
   "ui-pulse": {
-    "triangles": 1964,
+    "triangles": 1196,
     "meshes": 1,
     "nodes": [
       "Glyph.004"
     ]
   },
   "ui-jump": {
-    "triangles": 192,
+    "triangles": 80,
     "meshes": 1,
     "nodes": [
       "Glyph.005"
     ]
   },
   "ui-slide": {
-    "triangles": 192,
+    "triangles": 80,
     "meshes": 1,
     "nodes": [
       "Glyph.006"
     ]
   },
   "ui-medal": {
-    "triangles": 1060,
+    "triangles": 580,
     "meshes": 1,
     "nodes": [
       "Glyph.007"
     ]
   },
   "ui-rescue": {
-    "triangles": 1092,
+    "triangles": 644,
     "meshes": 1,
     "nodes": [
       "Glyph.008"
     ]
   },
   "ui-lock": {
-    "triangles": 1376,
+    "triangles": 776,
     "meshes": 1,
     "nodes": [
       "Glyph.009"

@@ -49,8 +49,8 @@ export function makeSignalUI(layer,cut){
    if(copy.firstElementChild)copy.firstElementChild.scrollTop=layer.firstElementChild.scrollTop
    leaving=host.animate([
     {opacity:1,transform:'none',filter:'none'},
-    {opacity:.95,transform:'translate(4px,4vh)',filter:'drop-shadow(-4px 0 '+cyan+') drop-shadow(4px 2px '+pink+')',offset:.24},
-    {opacity:.66,transform:'translate(-6px,35vh) skewX(-3deg)',filter:'drop-shadow(-11px 0 '+pink+') drop-shadow(9px 3px '+cyan+')',offset:.55},
+    {opacity:.95,transform:'translate(4px,4vh)',filter:'url(#split)',offset:.24},
+    {opacity:.66,transform:'translate(-6px,35vh) skewX(-3deg)',filter:'url(#split)',offset:.55},
     {opacity:0,transform:'translateY(105vh)',filter:'none'}
    ],{...timing,fill:'forwards'})
    const animation=leaving

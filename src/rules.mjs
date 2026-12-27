@@ -1,3 +1,7 @@
+import {heading,climb} from './movement.mjs'
+import {lens} from './camera.mjs'
+import {lane,ledge} from './routes.mjs'
+import {respond,action} from './followers.mjs'
 import {journey,advanceJourney,streamRoof} from './endless.mjs'
 import {historyAt,writeSample} from './history.mjs'
 import {segment,routeState,skyStage,railFace,loadProfile,record,tape} from './express.mjs'
@@ -12,12 +16,12 @@ export const skills=[
  ['Shockwave',5000,5,'Smash barriers and detonate barrels from cover.','#ff7648']]
 export const districts=['Breakwater','Jade Heights','Ochre Works','Violet Exchange','Night Market']
 export const engineskin=['blaze','comet','sunny','mint','kiwi','dune','indigo','pop','orbit','fern','chili','salsa','jet','poppy','flash','swift','coral','moss','sam','opal']
-export const freshSave=()=>({bestMeters:0,look:0,echo:true,records:{},xp:0,best:0,kit:0,sound:true,shadows:false,reduced:false,runs:0,wins:0,evacuated:0,record:0,volume:75,spatial:true,menuFx:true,distance:100,contrast:false,scale:100,detail:0,hud:100,swap:false,buttons:0,particles:true,arrival:true,bindings:{}})
+export const freshSave=()=>({bestMeters:0,look:0,echo:true,records:{},xp:0,best:0,kit:0,sound:true,shadows:false,reduced:false,runs:0,wins:0,evacuated:0,record:0,volume:75,music:52,ambience:48,spatial:true,menuFx:true,distance:100,contrast:false,scale:100,detail:0,hud:100,swap:false,buttons:0,particles:true,arrival:true,bindings:{}})
 export function recover(raw){
  const q=freshSave()
  try{const o=JSON.parse(raw)
  for(const k of Object.keys(q))if(typeof o[k]===typeof q[k]&&(typeof q[k]==='boolean'||Number.isSafeInteger(o[k])&&o[k]>=0))q[k]=o[k]
- for(const [k,lo,hi] of [['volume',0,100],['distance',85,125],['hud',85,125],['scale',60,100],['detail',0,3],['buttons',0,2]])q[k]=Math.min(hi,Math.max(lo,q[k]))
+ for(const [k,lo,hi] of [['volume',0,100],['music',0,100],['ambience',0,100],['distance',85,125],['hud',85,125],['scale',60,100],['detail',0,3],['buttons',0,2]])q[k]=Math.min(hi,Math.max(lo,q[k]))
  const used=new Set()
  for(const k of ['up','left','down','right','jump','slide','act']){
   const b=o?.bindings?.[k]
@@ -63,7 +67,7 @@ export function sink(s,i){const x=s.broken.get(i);return x===undefined?0:Math.mi
 export function fresh(kit=0,course="shift",day){return {...routeState(course,day),...(course==='endless'?journey():{}),doubleSpent:false,kit,active:0,wallTime:0,lease:LEASE,mode:'play',ended:false,settled:false,fraction:0,time:0,sub:0,
  x:0,z:1.55,y:0,h:0,vy:0,vx:0,vz:0,angle:Math.PI,dist:0,step:0,wall:0,hang:0,kick:0,vault:0,duck:0,fall:0,land:0,coyote:0,dash:0,rope:null,slow:0,cd:0,pulse:0,charge:0,
  safe:0,score:0,xp:0,combo:0,peak:0,since:0,crashes:0,best:0,restart:0,fail:'',tick:0,clean:true,dropped:false,lastSafe:0,wind:0,skid:0,stun:0,cool:new Map(),stranded:new Map(),entered:new Map(),aim:new Map(),taught:new Set(),destroyed:new Map(),blasts:[],chain:[],history:[],taken:new Set(),rewarded:new Set(),broken:new Map(),cleared:new Map(),events:[],notice:'',ttl:0,
- stats:{rides:0,transfers:0,precision:0,tricks:0,escapes:0,lost:0,stumbles:0,returns:0,impacts:0,jumps:0,wallRuns:0,kicks:0,slides:0,vaults:0,gaps:0,near:0,uses:0,deliveries:0,shortcuts:0,moving:0,collapses:0,blasts:0}}}
+ falls:[],stats:{fatal:0,evades:0,grabs:0,climbs:0,catches:0,rides:0,transfers:0,precision:0,tricks:0,escapes:0,lost:0,stumbles:0,returns:0,impacts:0,jumps:0,wallRuns:0,kicks:0,slides:0,vaults:0,gaps:0,near:0,uses:0,deliveries:0,shortcuts:0,moving:0,collapses:0,blasts:0}}}
 export function pause(s){
  if(s.mode==='pause')s.mode='play'
  else if(s.mode==='play'&&s.lease>0)s.mode='pause'
@@ -105,6 +109,7 @@ export function supported(s,r,x,z){
   if(r.exit==='moving')return Math.abs(x-shuttle(s,r))<1.93
   return false
  }
+ if(!lane(s,r,x,z))return false
  if(r.weak&&x*r.side>=3.35&&a>10&&a<18&&sink(s,r.i)>.36)return false
  return true
 }
@@ -124,6 +129,7 @@ export function followers(s,animate=true,tail=[]){
   const pose=tail[count]??={}
   Object.assign(pose,sample)
   pose.skin=a.skin;pose.key=a.key;pose.stumble=a.stumble||0;pose.rejoining=0
+  action(s,a,pose)
   if(animate&&a.rejoin){
    const t=Math.min(1,(s.tick-a.rejoin.tick)/24)
    if(t<1){
@@ -141,7 +147,7 @@ function safeSpot(s,p){
  if(s.express&&p.z<s.wave+3){const end=courseRoof(s,Math.ceil((s.wave+4)/SPAN));return {x:0,z:end.base+4,y:end.y}}
  if(z>28.92||!supported(s,r,p.x,p.z)||r.weak&&p.x*r.side>=3.35&&z>10&&z<18)
   return {x:Math.sign(p.x)*1.5,z:r.base+26.4,y:r.y+r.rise}
- return {x:p.x,z:p.z,y:ground(p.z)}
+ return {x:p.x,z:p.z,y:ground(p.z)+ledge(s,r,p.x,p.z)}
 }
 function strand(s,a,p,fx){
  const point=safeSpot(s,p)
@@ -177,6 +183,7 @@ export function trainStep(s,travel){
   while(n<numRisks&&w.risks[n].key!==r.i)n++
   const dangerHere=w.risks[n]??={}
   if(n===numRisks){danger(s,r,dangerHere);numRisks++}
+  respond(s,a,p,r,dangerHere)
   let hit=contact(dangerHere,p),cause=dangerHere.kind
   if(hit==='shatter'){destroy(s,dangerHere,false);hit=''}
   if(closeBlast(s,p)){hit='hit';cause='barrel'}
@@ -193,8 +200,25 @@ export function trainStep(s,travel){
    a.miss=supported(s,r,p.x,p.z)?0:(a.miss||0)+1
    if(a.miss>5){hit='hit';cause=z<29?'fracture':r.exit==='moving'?'shuttle':r.exit==='bridge'?'bridge':'gap'}
   }else a.miss=0
+  if(!a.miss&&!a.move&&supported(s,r,p.x,p.z))a.grabbed=false
   if(hit==='hit'){
    if(cause==='barrel'&&dangerHere.kind==='barrel')destroy(s,dangerHere,false)
+   if(s.endless&&r.path&&p.upper&&['crane','sweeper','barrel','rotor'].includes(cause)){
+    a.miss=6;a.grabbed=true
+   }
+   if(s.endless&&a.miss>5){
+    const reach=z>32.25||z<30.42&&z>29||z>=10&&z<18&&Math.abs(p.x)<4.9
+    if(reach&&!a.grabbed){
+     a.grabbed=true;a.move={kind:'grab',start:s.tick,until:s.tick+32};a.miss=0
+     s.stats.catches++;effectEvent(s,'grab',p,.24,'wall');continue
+    }
+    if(!reach||a.grabbed){
+     s.stats.fatal++;s.stats.lost++;s.clean=false;s.dropped=true
+     if(s.falls.length===4)s.falls.shift()
+     s.falls.push({key:a.key,skin:a.skin,x:p.x,y:p.y,z:p.z,at:s.tick,vz:p.vz||0})
+     effectEvent(s,'fatal',p,.69,'rubble');lost.add(a.key);continue
+    }
+   }
    strand(s,a,p,cause);lost.add(a.key)
   }else if(hit==='stumble'){
    a.stumble=12;a.cool=s.tick+56;s.stats.stumbles++
@@ -208,7 +232,7 @@ export function trainStep(s,travel){
   n=0
   for(const p of poses)if(!lost.has(p.key))poses[n++]=p
   poses.length=n
-  s.notice='−'+lost.size+'  •  Turn back to rescue';s.ttl=67
+  s.notice='−'+lost.size+(s.falls.at(-1)?.at===s.tick?'  •  Lost over the edge':'  •  Turn back to rescue');s.ttl=67
  }
  for(const [key,p] of s.stranded){
   if(Math.abs(s.z-p.z)>35)continue
@@ -251,12 +275,13 @@ function use(s,input){
 }
 function step(s,input){
  s.tick++;blasts(s)
+ while(s.falls.length&&s.tick-s.falls[0].at>=86)s.falls.shift()
  if(s.restart){if(!--s.restart){
    if(s.endless){s.ended=true;s.mode='loss';emit(s,'loss');return}
    if(s.kit===1){s.doubleSpent=false;s.cd=0}
    const r=courseRoof(s,Math.max(0,Math.floor(s.z/SPAN)))
    if(s.express)s.wave=Math.min(s.wave,r.base-21)
-   s.x=s.h=s.fall=s.step=s.dist=s.land=0;s.z=r.base+1.55;s.y=r.y;s.angle=Math.PI
+   s.x=s.h=s.fall=s.step=s.dist=s.land=0;s.z=r.base+1.55;s.y=r.y;s.upper=s.grab=s.corner=0;s.angle=Math.PI
   }return}
  if(s.express){
   const old=s.wave
@@ -265,22 +290,22 @@ function step(s,input){
  }
  if(s.since++>215)s.combo=0
  for(const k of ['peel','flow','brace','flip','crossTime','kick','land','duck','vault','dash','pulse','charge','coyote'])if(s[k]>0)s[k]--
- const dx=input.right-input.left,dz=input.up-input.down,m=Math.max(1,Math.hypot(dx,dz))
+ const dx=input.right-input.left,dz=input.up-input.down,intent=heading(dx,dz)
  const prev=s.z,oldx=s.x,wasAir=s.h>.001,wasWall=s.wall
  const r0=courseRoof(s,Math.floor(s.z/SPAN)),on=(!wasAir&&!s.fall&&!s.rope&&!s.wall)
  const speed=s.stun>0?1.8:8.65+zone(s)*.43+(s.endless?s.intensity*1.25:0)+Math.min(.9,s.combo*.064)+(s.flow?1.62:0)
  if(s.stun)s.stun--
  if(!s.dash&&!s.rope){
-  s.vz=toward(s.vz,speed*dz/m,(s.skid&&on?.108:on?.78:.42))
-  if(!s.kick)s.vx=toward(s.vx,dx*8.76/m,s.skid&&on?.115:on?.97:.64)
+  s.vz=toward(s.vz,speed*intent.z,(s.skid&&on?.108:on?.78:.42))
+  if(!s.kick)s.vx=toward(s.vx,intent.x*8.76,s.skid&&on?.115:on?.97:.64)
   if(s.wind){s.vx+=Math.sign(s.wind)*1.02;s.wind-=Math.sign(s.wind)}
  }
  if(s.skid)s.skid--
- if(input.jump&&!s.rope){
+ if(input.jump&&!s.rope&&!s.grab){
   if(s.wall){
    const cross=dx===-s.wall
    s.lastWall=s.wall;s.crossTime=cross?60:0
-   s.vx=-s.wall*(cross?15.8:9.35);s.vz=Math.max(s.vz,8.5);s.vy=cross?6.3:8.6;s.wall=0;s.kick=cross?39:24;s.stats.kicks++;emit(s,'kick');award(s,'kick'+r0.i,12);prize(s,'chainWall'+r0.i,100,'Wall chain')
+   s.vx=-s.wall*(cross?15.8:9.35)+(s.endless?dx*.9:0);s.vz=Math.max(s.vz,8.5);s.vy=cross?6.3:8.6;s.wall=0;s.kick=cross?39:24;s.stats.kicks++;emit(s,'kick');award(s,'kick'+r0.i,12);prize(s,'chainWall'+r0.i,100,'Wall chain')
   }else if((on||s.fall>0&&s.fall<=5)&&!s.vault){
    s.vy=10.45;s.h=.001;s.duck=0;s.stats.jumps++;emit(s,'jump')
   }else if(s.kit===1&&wasAir&&!s.vault)use(s,input)
@@ -289,8 +314,8 @@ function step(s,input){
   if(s.vy<0&&s.h<1.9)s.brace=13
   else if(s.h>.68&&!s.trick){s.flip=29;s.trick=true;emit(s,'twist',s.x,.18,'rush')}
  }
- if(input.slide&&on&&!s.duck&&!input.jump){s.duck=44;s.stats.slides++;emit(s,'slide')}
- if(input.act&&!(s.kit===1&&input.jump))use(s,input)
+ if(input.slide&&on&&!s.duck&&!input.jump){s.duck=44;if(s.endless&&s.vz>7)s.vz+=1.2;s.stats.slides++;emit(s,'slide')}
+ if(input.act&&!s.grab&&!(s.kit===1&&input.jump))use(s,input)
  if(s.rope){
   const a=s.rope,t=++a.age/72
   // Hook follows a 12 m swing. The first third reels the cable in, then releases.
@@ -306,15 +331,19 @@ function step(s,input){
  if(s.endless&&advanceJourney(s,roof)){
   emit(s,'sector',s.x,.45,'rush');popup(s,'District '+(s.section+1)+'  /  '+s.meters+' m',95)
  }
- const r=courseRoof(s,Math.floor(s.z/SPAN)),z=s.z-r.base,floor=deck(r,s.z)
+ const r=courseRoof(s,Math.floor(s.z/SPAN)),z=s.z-r.base,base=deck(r,s.z),floor=r.path&&!s.rope?climb(s,r,base,prev,dx):base
  if(!s.entered.has(r.i))s.entered.set(r.i,r.level??zone(s))
  if(!s.rope){
   const face=railFace(s,r)
   if(z>=2&&z<=22&&Math.abs(s.x)>face+.05){
    s.x=Math.sign(s.x)*(face+.05);s.vx=0
   }
-  if(!s.wall&&!s.kick&&!s.dash&&z>=2&&z<20.5&&Math.abs(s.x)>=face-.59&&(s.h>.22||s.vy>1)&&s.vz>2){
+  if(!s.wall&&!s.kick&&!s.grab&&!s.dash&&z>=2&&z<20.5&&Math.abs(s.x)>=face-(s.endless?.84:.59)&&(s.h>.22||s.vy>1)&&s.vz>2){
    s.wall=Math.sign(s.x)
+   if(s.endless&&s.corner===s.wall&&s.cornerUntil>s.tick&&s.cornerRoof!==r.i){
+    s.flow=82;s.stats.transfers++;prize(s,'round'+r.i,210,'Corner link');s.corner=0
+   }
+   s.cornerRoof=r.i
    if(s.crossTime&&s.lastWall===-s.wall){
     s.flow=72;s.crossTime=0;s.stats.transfers++;prize(s,'transfer'+r.i,250,'Wall transfer');freeze(s)
    }
@@ -323,13 +352,15 @@ function step(s,input){
   }
   if(s.wall){
    s.x=s.wall*face;if(r.train)s.vz=Math.max(s.vz,12.5);s.vx=0;s.vy=0
-   s.y=toward(s.y,floor+2.22,.19)
+   s.y=toward(s.y,base+Math.max(2.22,floor-base+.19),.19)
    if(dx*s.wall>=0)s.peel=0
    else if(!s.peel)s.peel=8
    if(++s.hang>124||z>=20.75||s.peel===1){
+    if(s.endless){s.flow=45;s.corner=s.wall;s.cornerUntil=s.tick+112}
     s.vx=-s.wall*6;s.vy=2.5;s.kick=23;s.wall=0
    }
-  }else if(s.vy!==0||wasAir||wasWall||s.dash){
+  }else if(s.grab){s.vy=0}
+  else if(s.vy!==0||wasAir||wasWall||s.dash){
    if(!s.dash){s.vy-=18.6/60;s.y+=s.vy/60}
    if(s.y<=floor&&s.vy<=0){
     if(wasAir&&supported(s,r,s.x,s.z)){
@@ -341,7 +372,7 @@ function step(s,input){
   }else s.y=floor
  }
  s.h=Math.max(0,s.y-floor)
- if(s.kit===1&&s.doubleSpent&&!s.h&&!s.wall&&supported(s,r,s.x,s.z)){
+ if(s.kit===1&&s.doubleSpent&&!s.grab&&!s.h&&!s.wall&&supported(s,r,s.x,s.z)){
   s.doubleSpent=false;s.cd=0
  }
  if(r.exit==='pad'&&z>=26&&z<27.6&&Math.abs(s.x)<2.14&&s.h<.1&&!s.rope&&s.vy<=0){
@@ -360,6 +391,7 @@ function step(s,input){
   if(Math.abs(z-14)<.46&&d<3.32&&!s.rope){
    if(r.main==='vault'&&s.h<.94&&!s.vault){
     if(Math.abs(s.vz)<4)return crash(s,'Sprint to vault')
+    if(s.endless)s.flow=33
     s.vault=25;s.vy=6.5;s.y=floor+1.08;s.h=1.08;s.stats.vaults++;emit(s,'vault')
    }
    if(r.main==='hurdle'&&s.h<1.12)return crash(s,'Jump the red rail')
@@ -419,6 +451,7 @@ export function advance(s,seconds,input,readInput){
     step(s,input);input.jump=input.slide=input.act=false
    }
   }
+  if(s.active!==before)lens(s)
   if(s.active===before||s.endless)continue
   tape(s)
   if(s.mode==='play'&&s.active>0&&s.active%(s.limit/5)===0){

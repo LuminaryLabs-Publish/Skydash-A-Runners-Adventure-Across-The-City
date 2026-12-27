@@ -12,7 +12,7 @@ const hints={
  echo:['eye','Personal ghost','Race a translucent replay of your best finish on this course.'],
  endless:['shoe','Endless','One life. A new district every 680 m. Pick a power at top right.'],
  play:['clock','5 min shift','Lead 60 people through the green gates in five minutes.'],
- locker:['bolt','Abilities','Equip one power. Earn XP to unlock four more.'],
+ locker:['bolt','Abilities','Choose a timed power or try any skill in Endless.'],
  records:['trophy','Records','See your best score, longest line and total rescues.'],
  guide:['map','How to play','Learn how to wall run, vault and avoid your own train.'],
  settings:['gear','Settings','Adjust video, audio, controls and accessibility.'],
@@ -25,9 +25,11 @@ const hints={
  tab1:['sound','Audio','Set volume and stereo effects.'],
  tab2:['controls','Controls','Rebind keys or change the touch layout.'],
  tab3:['access','Accessibility','Change HUD size, contrast and motion.'],
- reset:['reset','Restore defaults','Reset settings and keys. Keep XP and records.'],
+ reset:['reset','Restore defaults','Reset settings and keys. Keep progress and records.'],
  keyReset:['reset','Reset bindings','Restore the original movement and action keys.'],
  fullscreen:['screen','Fullscreen','Switch between fullscreen and windowed play.'],
+ music:['sound','Music','Adjust district tracks.'],
+ ambience:['sound','Ambience','Adjust wind and machinery.'],
  volume:['sound','Volume','Adjust all game and menu effects.'],
  spatial:['sound','Stereo panning','Position action sounds to the left and right.'],
  sound:['sound','Sound effects','Mute or enable game audio.'],
@@ -73,13 +75,15 @@ export function makeFloating(models,finish,save){
  }
  let entries=[],target=null,tapped=null,lastTime=0,page='',dirty=true,strength=0,W=0,H=0,hidden=false
  const root=document.getElementById('overlay')
+ let stations=[]
  function layout(){
+  stations=[]
   W=innerWidth;H=innerHeight
   cam.right=W;cam.top=H;cam.updateProjectionMatrix()
   if(page==='title'){
    for(const [k,p] of Object.entries(locations(W,H))){
     const b=root.querySelector('.s-'+k)
-    if(b){b.style.left=p.x+'px';b.style.top=p.y+'px';b.style.setProperty('--d',p.size+'px')}
+    if(b){stations.push({b,...p,dx:0,dy:0});b.style.left=p.x+'px';b.style.top=p.y+'px';b.style.setProperty('--d',p.size+'px')}
    }
   }
   dirty=true
@@ -96,7 +100,7 @@ export function makeFloating(models,finish,save){
   if(k==='title'&&txt.toLowerCase()==='back')return ['back','Back','Return to the rooftop menu.']
   if(/^kit[0-4]$/.test(k)){
    const i=+k[3],s=skills[i]
-   return [kits[i],s[0],s[3]+(save.xp<s[1]?' Unlock at '+s[1].toLocaleString('en-US')+' XP.':i===1?'':' Cooldown '+s[2]+'s.')]
+   return [kits[i],s[0],s[3]+(save.xp<s[1]?' Unlock through timed runs.':i===1?'':' Cooldown '+s[2]+'s.')]
   }
   if(k?.startsWith('bind-'))return ['controls','Change key','Choose another key. Occupied keys swap places.']
   return hints[k]||['check','Select','Choose this option.']
@@ -120,6 +124,7 @@ export function makeFloating(models,finish,save){
   if(!target){tip.hidden=true;return}
   const [,name,note]=info(el)
   el.classList.add('lit')
+  if(page==='title'){tip.hidden=true;return}
   tip.hidden=false;tip.firstElementChild.textContent=name;tip.lastElementChild.textContent=note
   placeTip(el)
   if(!save.reduced)tip.animate([{opacity:0,transform:'translateY(6px) scale(.95)'},{opacity:1,transform:'none'}],{duration:150,easing:'ease-out'})
@@ -194,6 +199,24 @@ export function makeFloating(models,finish,save){
   lastTime=now
   if(!dirty&&(save.reduced||(!target&&strength<.01&&(page==='play'||page==='arrival')&&entries.every(e=>!e.mesh.visible||e.v<.01))))return
   if(!W||!H)return
+  if(page==='title'){
+   const selected=stations.find(v=>v.b===target)
+   for(const s of stations){
+    const dx=selected?s.x-selected.x:0,dy=selected?s.y-selected.y:0
+    const dist=Math.max(1,Math.hypot(dx,dy))
+    const urge=selected&&!save.reduced?Math.min(s.size*.23,selected.size**2*.17/dist):0
+    const clamp=(v,low,high)=>Math.min(Math.max(v,low),high)
+    const pad=Math.max(s.size*.58,s.b.querySelector('.tag').offsetWidth*.54)
+    const tx=clamp(dx*urge/dist,Math.min(0,pad-s.x),Math.max(0,W-pad-s.x))
+    const ty=clamp(dy*urge/dist,-s.size*.061,s.size*.078)
+    const k=save.reduced?1:1-Math.exp(-dt*13)
+    s.dx+=(tx-s.dx)*k;s.dy+=(ty-s.dy)*k
+   }
+   for(const s of stations){
+    const pos=Math.round(s.dx)+'px '+Math.round(s.dy)+'px'
+    if(s.pos!==pos){s.b.style.translate=pos;s.pos=pos}
+   }
+  }
   const base=save.reduced?0:now*.001
   strength=save.reduced?0:strength*Math.exp(-dt*11)
   let l=W,t=H,r=0,b=0
@@ -207,8 +230,8 @@ export function makeFloating(models,finish,save){
    e.v+=((active?1:0)-e.v)*(save.reduced?1:1-Math.exp(-dt*15))
    const d=Math.min(a.width,a.height),ph=i*1.88+base*2.21
    const float=save.reduced||page==='play'||page==='arrival'?0:Math.sin(ph)*(home?.036:.023)
-   const lift=save.reduced?0:e.v*(home?.104:.051)
-   const size=d*(home?(e.id==='ui-shoe'?.912:.815):.91)*(1+e.v*(save.reduced?0:.13))
+   const lift=save.reduced?0:e.v*(home?.091:.051)
+   const size=d*(home?(e.id==='ui-shoe'?.912:.815):.91)*(1+e.v*(save.reduced?0:home?.232:.13))
    const x=a.left+a.width*.5,y=a.top+a.height*.5-d*(float+lift+(home?.021:0))
    m.position.set(x,H-y,0)
    const spin=save.reduced?0:e.v*.633+Math.sin(ph*.71)*.102

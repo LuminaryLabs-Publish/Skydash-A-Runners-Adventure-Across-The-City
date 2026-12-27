@@ -1,0 +1,146 @@
+{
+  "id": "gear",
+  "kind": "producer",
+  "version": "1",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "stage-0",
+      "use": "blender-gear",
+      "version": "1",
+      "bind": {
+        "state": "input.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "stage-0.state"
+  },
+  "recipes": [
+    {
+      "id": "gear-0",
+      "form": "relay",
+      "variant": 0,
+      "tint": "21e7db"
+    },
+    {
+      "id": "gear-1",
+      "form": "relay",
+      "variant": 1,
+      "tint": "a692ff"
+    },
+    {
+      "id": "gear-2",
+      "form": "relay",
+      "variant": 2,
+      "tint": "ff7497"
+    },
+    {
+      "id": "gear-3",
+      "form": "relay",
+      "variant": 3,
+      "tint": "ffb92a"
+    },
+    {
+      "id": "gear-4",
+      "form": "relay",
+      "variant": 4,
+      "tint": "98f845"
+    },
+    {
+      "id": "gear-5",
+      "form": "wing",
+      "variant": 0,
+      "tint": "21e7db"
+    },
+    {
+      "id": "gear-6",
+      "form": "wing",
+      "variant": 1,
+      "tint": "a692ff"
+    },
+    {
+      "id": "gear-7",
+      "form": "wing",
+      "variant": 2,
+      "tint": "ff7497"
+    },
+    {
+      "id": "gear-8",
+      "form": "wing",
+      "variant": 3,
+      "tint": "ffb92a"
+    },
+    {
+      "id": "gear-9",
+      "form": "wing",
+      "variant": 4,
+      "tint": "98f845"
+    },
+    {
+      "id": "gear-10",
+      "form": "pack",
+      "variant": 0,
+      "tint": "21e7db"
+    },
+    {
+      "id": "gear-11",
+      "form": "pack",
+      "variant": 1,
+      "tint": "a692ff"
+    },
+    {
+      "id": "gear-12",
+      "form": "pack",
+      "variant": 2,
+      "tint": "ff7497"
+    },
+    {
+      "id": "gear-13",
+      "form": "pack",
+      "variant": 3,
+      "tint": "ffb92a"
+    },
+    {
+      "id": "gear-14",
+      "form": "pack",
+      "variant": 4,
+      "tint": "98f845"
+    },
+    {
+      "id": "gear-15",
+      "form": "beacon",
+      "variant": 0,
+      "tint": "21e7db"
+    },
+    {
+      "id": "gear-16",
+      "form": "beacon",
+      "variant": 1,
+      "tint": "a692ff"
+    },
+    {
+      "id": "gear-17",
+      "form": "beacon",
+      "variant": 2,
+      "tint": "ff7497"
+    },
+    {
+      "id": "gear-18",
+      "form": "beacon",
+      "variant": 3,
+      "tint": "ffb92a"
+    },
+    {
+      "id": "gear-19",
+      "form": "beacon",
+      "variant": 4,
+      "tint": "98f845"
+    }
+  ]
+}

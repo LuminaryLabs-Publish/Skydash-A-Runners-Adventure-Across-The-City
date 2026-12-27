@@ -9,7 +9,7 @@ with tempfile.TemporaryDirectory() as d:
  try: lib=runpy.run_path(str(Path(__file__).with_name('model.py')))
  finally:sys.argv.pop()
 B,C,node,end=[lib[n] for n in ('B','C','node','end')]
-ink='101f3c';dark='304268';steel='7891af';cream='fff1ce';ice='95fcff';red='ff3e45';pink='fc5799';blue='1069c7';lime='b3ff58';gold='ffca29'
+ink='090f33';dark='1d3564';steel='7891af';cream='fff1ce';ice='95fcff';red='ff3e45';pink='fc5799';blue='1069c7';lime='b3ff58';gold='ffca29'
 def band(x,y,z,w,d,h,c):
  B(x,y,z,w,d,h,ink);B(x,y-d*.5,z,w*.95,.035,h*.68,c)
 def disc(x,y,z,d,w,c,n=16):C(x,y,z,d,w,c,n,1,pi*.5)

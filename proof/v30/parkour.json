@@ -1,0 +1,13 @@
+{
+  "build": "8bd3f1c061a93fc87602f41a9c24cd9cc93b0b1999ab0c0a46c6a5283ced50f7",
+  "checks": [
+    "Nexus descriptors and sustained speed, lateral stability, boost, 60-tick hold",
+    "All 50 routes connect in both directions, in three resident regions",
+    "Every design can be crossed by the central route with every kit and reached by wall",
+    "Each power fires once in every terrain family",
+    "Grab, dodge, emergency jump, return, fatal loss and bounded articulation",
+    "Pilot keyboard route covers a full seeded 680 m without resets"
+  ],
+  "pairs": 250,
+  "highLines": 250
+}

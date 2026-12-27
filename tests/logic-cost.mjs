@@ -10,7 +10,8 @@ const current=await import('../src/sim.mjs')
 const game=JSON.parse(fs.readFileSync('proof/candidate.json')).game
 assert.equal(game,createHash('sha256').update(fs.readFileSync('index.html')).digest('hex'))
 const hash=JSON.parse(fs.readFileSync(resolve(reference,'proof/candidate.json'))).game
-assert.equal(hash,'10990d3d702d647dec4d4d969b1a8a2ef994ba93678ec251e6ea92e1deb3072d')
+const upgrade=process.argv.includes('--v30')
+assert.equal(hash,upgrade?JSON.parse(fs.readFileSync('spine.json')).v30.baselineHtml:'10990d3d702d647dec4d4d969b1a8a2ef994ba93678ec251e6ea92e1deb3072d')
 const result={game,baseline:hash,method:'One warmup each then alternating full air dash shifts. CPU user + system time at 60 simulation ticks per second. JS heap after explicit GC with run alive. No rendering, DOM or sound. Node '+process.version,old:[],current:[]}
 const round=x=>Math.round(x*100)/100
 function benchmark(api){
@@ -34,4 +35,4 @@ for(const key of ['old','current']){
  result[key+'MedianUs']=round((values[2]+values[3])/2)
  console.log(key,result[key+'MedianUs'],'us per simulation tick')
 }
-fs.writeFileSync('proof/v22/logic.json',JSON.stringify(result,null,2)+'\n')
+fs.writeFileSync(upgrade?'proof/v30/logic.json':'proof/v22/logic.json',JSON.stringify(result,null,2)+'\n')

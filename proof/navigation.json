@@ -1,69 +1,69 @@
 {
   "ui-shoe": {
-    "triangles": 2744,
+    "triangles": 1140,
     "meshes": 1,
     "nodes": [
       "Glyph"
     ]
   },
   "ui-bolt": {
-    "triangles": 936,
+    "triangles": 392,
     "meshes": 1,
     "nodes": [
       "Glyph.001"
     ]
   },
   "ui-map": {
-    "triangles": 1620,
+    "triangles": 804,
     "meshes": 1,
     "nodes": [
       "Glyph.002"
     ]
   },
   "ui-trophy": {
-    "triangles": 3792,
+    "triangles": 2368,
     "meshes": 1,
     "nodes": [
       "Glyph.003"
     ]
   },
   "ui-gear": {
-    "triangles": 3936,
+    "triangles": 2400,
     "meshes": 1,
     "nodes": [
       "Glyph.004"
     ]
   },
   "ui-resume": {
-    "triangles": 80,
+    "triangles": 32,
     "meshes": 1,
     "nodes": [
       "Glyph.005"
     ]
   },
   "ui-restart": {
-    "triangles": 1012,
+    "triangles": 604,
     "meshes": 1,
     "nodes": [
       "Glyph.006"
     ]
   },
   "ui-home": {
-    "triangles": 904,
+    "triangles": 440,
     "meshes": 1,
     "nodes": [
       "Glyph.007"
     ]
   },
   "ui-back": {
-    "triangles": 192,
+    "triangles": 80,
     "meshes": 1,
     "nodes": [
       "Glyph.008"
     ]
   },
   "ui-pause": {
-    "triangles": 432,
+    "triangles": 176,
     "meshes": 1,
     "nodes": [
       "Glyph.009"

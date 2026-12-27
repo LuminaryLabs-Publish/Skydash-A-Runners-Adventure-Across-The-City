@@ -1,0 +1,177 @@
+{
+  "rigging-0": {
+    "triangles": 172,
+    "meshes": 1,
+    "nodes": [
+      "module"
+    ]
+  },
+  "rigging-1": {
+    "triangles": 172,
+    "meshes": 1,
+    "nodes": [
+      "module.001"
+    ]
+  },
+  "rigging-2": {
+    "triangles": 172,
+    "meshes": 1,
+    "nodes": [
+      "module.002"
+    ]
+  },
+  "rigging-3": {
+    "triangles": 172,
+    "meshes": 1,
+    "nodes": [
+      "module.003"
+    ]
+  },
+  "rigging-4": {
+    "triangles": 172,
+    "meshes": 1,
+    "nodes": [
+      "module.004"
+    ]
+  },
+  "rigging-5": {
+    "triangles": 132,
+    "meshes": 1,
+    "nodes": [
+      "module.005"
+    ]
+  },
+  "rigging-6": {
+    "triangles": 132,
+    "meshes": 1,
+    "nodes": [
+      "module.006"
+    ]
+  },
+  "rigging-7": {
+    "triangles": 132,
+    "meshes": 1,
+    "nodes": [
+      "module.007"
+    ]
+  },
+  "rigging-8": {
+    "triangles": 132,
+    "meshes": 1,
+    "nodes": [
+      "module.008"
+    ]
+  },
+  "rigging-9": {
+    "triangles": 132,
+    "meshes": 1,
+    "nodes": [
+      "module.009"
+    ]
+  },
+  "rigging-10": {
+    "triangles": 320,
+    "meshes": 1,
+    "nodes": [
+      "module.010"
+    ]
+  },
+  "rigging-11": {
+    "triangles": 364,
+    "meshes": 1,
+    "nodes": [
+      "module.011"
+    ]
+  },
+  "rigging-12": {
+    "triangles": 408,
+    "meshes": 1,
+    "nodes": [
+      "module.012"
+    ]
+  },
+  "rigging-13": {
+    "triangles": 452,
+    "meshes": 1,
+    "nodes": [
+      "module.013"
+    ]
+  },
+  "rigging-14": {
+    "triangles": 496,
+    "meshes": 1,
+    "nodes": [
+      "module.014"
+    ]
+  },
+  "rigging-15": {
+    "triangles": 332,
+    "meshes": 1,
+    "nodes": [
+      "module.015"
+    ]
+  },
+  "rigging-16": {
+    "triangles": 376,
+    "meshes": 1,
+    "nodes": [
+      "module.016"
+    ]
+  },
+  "rigging-17": {
+    "triangles": 420,
+    "meshes": 1,
+    "nodes": [
+      "module.017"
+    ]
+  },
+  "rigging-18": {
+    "triangles": 464,
+    "meshes": 1,
+    "nodes": [
+      "module.018"
+    ]
+  },
+  "rigging-19": {
+    "triangles": 508,
+    "meshes": 1,
+    "nodes": [
+      "module.019"
+    ]
+  },
+  "rigging-20": {
+    "triangles": 156,
+    "meshes": 1,
+    "nodes": [
+      "module.020"
+    ]
+  },
+  "rigging-21": {
+    "triangles": 156,
+    "meshes": 1,
+    "nodes": [
+      "module.021"
+    ]
+  },
+  "rigging-22": {
+    "triangles": 156,
+    "meshes": 1,
+    "nodes": [
+      "module.022"
+    ]
+  },
+  "rigging-23": {
+    "triangles": 156,
+    "meshes": 1,
+    "nodes": [
+      "module.023"
+    ]
+  },
+  "rigging-24": {
+    "triangles": 156,
+    "meshes": 1,
+    "nodes": [
+      "module.024"
+    ]
+  }
+}

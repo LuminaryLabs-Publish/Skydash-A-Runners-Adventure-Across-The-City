@@ -27,8 +27,20 @@ const kits=['Contracts','Lifecycle','Device','Surface','Resource','Buffer','Geom
 function make(){
  return createEngine({kits:[createSimulationKit(),...createProceduralSpatialDomain(),createVectorMathKit(),createParticleSystemKit({seed:'skydash',tickSeconds:1/60}),createDataKit(),...kits,...render.createRenderEffectsDomain()]})
 }
-const entry=path.resolve(root,'src/engine.js')
-await esbuild.build({entryPoints:[entry],format:'esm',bundle:true,minify:true,platform:'browser',target:'es2022',banner:{js:'/*! NexusEngine 0.0.7 @ '+pin+' • MIT, see engine-LICENSE */'},outfile:'src/engine-runtime.mjs'})
+// Bundle only documented entry points from the checked-out commit.
+const entry = Object.entries({
+ '.':['createEngine'],
+ './domains/camera/third-person':['createThirdPersonCameraDescriptor'],
+ './domains/simulation/motion/locomotion':['advanceActionLocomotion'],
+ './domains/presentation':['createPresentationKit'],
+ './domains/presentation/ui':['createUIKit'],
+ './domains/presentation/animation':['createAnimationKit'],
+ './domains/presentation/audio':['createAudioKit'],
+ './domains/physics/articulation':['jointLimit','articulationTree'],
+ './domains/physics/constraints':['normalizeConstraintDescriptor']
+}).map(([k,names])=>'export {'+names.join(',')+'} from '+JSON.stringify(pkg.exports[k])).join('\n')
+
+await esbuild.build({stdin:{contents:entry,resolveDir:root},format:'esm',bundle:true,minify:true,platform:'browser',target:'es2022',banner:{js:'/*! NexusEngine 0.0.7 @ '+pin+' • MIT, see engine-LICENSE */'},outfile:'src/engine-runtime.mjs'})
 const zero=[0,0,0]
 const leaf=read('kit/factories/particle-leaf.nexus')
 const parent=read('kit/Particles.nexus')
