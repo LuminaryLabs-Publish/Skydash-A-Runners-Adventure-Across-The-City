@@ -17,7 +17,9 @@ Choose **Endless** on the middle roof. Hold forward. Jump beside the right wall 
 7. **Rendering.** Six lighting bands, outline hulls, projected normal maps and banded fog remain visible between impacts. Collisions and defeat can activate a framebuffer copy, quantized displacement and RGB separation. The outgoing UI uses a separate downward transition. [Impact](proof/v30/impact.jpg) · [Menu wipe](proof/v30/sweep.jpg)
 8. **Sound.** Ten original OpenAI Sound loops substitute for the requested library selection. Ten authorized existing tracks could not be verified. The audio adapter decodes one district pair at a time, mixes by momentum and fades at boundaries. Music, effects and ambience have separate sliders. A blocked decoder leaves play available. [Source notes](soundtrack/README.md) · [Track manifest](soundtrack/score.json)
 9. **Performance.** Repeated parts use batches and distance cuts. The phone target of 60 FPS is open. See the measurements below.
-10. **Validation.** The sole standalone candidate is [index.html](index.html), 9,639,381 bytes, SHA-256 `8bd3f1c061a93fc87602f41a9c24cd9cc93b0b1999ab0c0a46c6a5283ced50f7`. The [clean Git archive rebuild](proof/rebuild.json) matched 14 files byte for byte.
+10. **Validation.** The sole standalone candidate is [index.html](index.html), 9,639,390 bytes, SHA-256 `8bd3f1c061a93fc87602f41a9c24cd9cc93b0b1999ab0c0a46c6a5283ced50f7`. The [clean Git archive rebuild](proof/rebuild.json) matched 14 files byte for byte.
+
+[Release commit](https://github.com/LuminaryLabs-Publish/Skydash-A-Runners-Adventure-Across-The-City/commit/3ca5b570c4bcbc6a3f57e3ba5c694b6930603262) · [Successful Actions run](https://github.com/LuminaryLabs-Publish/Skydash-A-Runners-Adventure-Across-The-City/actions/runs/52124718552) · [Published branch](https://github.com/LuminaryLabs-Publish/Skydash-A-Runners-Adventure-Across-The-City/commit/15b1c2597ca4b8554afe86cd8b4496dddd454d4b) · [Seven live HTTPS and touch checks](proof/mobile/live.json) · [Live title](proof/v30/live-menu.jpg) · [Live recruitment](proof/v30/live-play.jpg)
 
 ## Evidence
 
