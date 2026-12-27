@@ -17,10 +17,19 @@ with sync_playwright() as pw:
   assert hashlib.sha256(source).hexdigest()==candidate
   content_type=fetched.headers['Content-Type']
  assert 'text/html' in content_type
+ # The standalone exceeds Chromium's default single-response cache limit.
+ # Read the actual navigation body through a session sized for this build.
+ session=p.context.new_cdp_session(p)
+ session.send('Network.enable',dict(maxResourceBufferSize=len(source)*2,maxTotalBufferSize=len(source)*3))
+ document=[]
+ session.on('Network.responseReceived',lambda e:document.append(e['requestId']) if e['type']=='Document' and e['response']['url']==target else None)
  p.route(target,lambda r:r.fulfill(status=200,body=source,content_type=content_type))
  response=p.goto(target,wait_until='load',timeout=90000)
  assert response.status==200,(response.status,p.title())
- code=response.body()
+ assert len(document)==1 and p.url==target
+ import base64
+ payload=session.send('Network.getResponseBody',dict(requestId=document[0]))
+ code=base64.b64decode(payload['body']) if payload['base64Encoded'] else payload['body'].encode('utf-8')
  assert hashlib.sha256(code).hexdigest()==candidate
  p.wait_for_function("document.body.dataset.ready==='true'",timeout=90000);p.evaluate("document.fonts.ready")
  assert p.title()=="Skydash: A Runner's Adventure Across The City"
@@ -32,7 +41,6 @@ with sync_playwright() as pw:
  tap('.s-play');p.wait_for_selector('.s-play.lit',state='visible',timeout=20000)
  tap('.s-play');p.wait_for_selector('#hud',state='visible',timeout=45000)
  assert p.evaluate("ink.dataset.course==='endless'&&ink.dataset.clock.endsWith('m')")
- session=p.context.new_cdp_session(p)
  r=p.locator('#pad').bounding_box()
  session.send('Input.dispatchTouchEvent',dict(type='touchStart',touchPoints=[dict(x=int(r['x']+r['width']*.5),y=int(r['y']+r['height']*.13),id=3)]))
  p.wait_for_function("Number(ink.dataset.line)>0",timeout=30000)

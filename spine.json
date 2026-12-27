@@ -734,7 +734,13 @@
       "outcome": "Workflow 52124718552 deployed 3ca5b570c4bcbc6a3f57e3ba5c694b6930603262 via 15b1c2597ca4b8554afe86cd8b4496dddd454d4b. The public HTTPS response matched the tested HTML. Touch preview, Endless arrival, recruitment, pause, resume and switching to Sky Escape passed.",
       "next": "Measure sustained FPS on Android and iPhone and run hands-on playtests.",
       "utc": "2026-12-27T14:46:01.635667+00:00"
-    }
+    },
+    "SKYDASH-31.md",
+    "proof/v31/playable.json",
+    "proof/v31/playable-gallery.json",
+    "proof/v31/touch-city.json",
+    "proof/v31/clarity.json",
+    "proof/v31/city/paired.json"
   ],
   "priorWork": "The original 200 models and the tested parkour rules carry forward. Model factory IDs are stable across changes to the game title.",
   "build": {
@@ -772,6 +778,24 @@
     "source": "gh-pages",
     "workflow": ".github/workflows/deploy.yml",
     "url": "https://luminarylabs-publish.github.io/Skydash-A-Runners-Adventure-Across-The-City/",
+    "deployedSha256": "ae77bec21ddf2d2527625990a17188a6199fd1daa2f884e63636501be7ead896",
+    "gameCommit": "7539b6b52617d8b18b500134e1011c0ca52c7920",
+    "gameTree": "214f3b0fa7862193c9b228bd45bbf99a69eb96f2",
+    "pagesCommit": "24a3ba314cbb486435566372e7cd7744dbf35dd1",
+    "workflowRun": "https://github.com/LuminaryLabs-Publish/Skydash-A-Runners-Adventure-Across-The-City/actions/runs/52142799061",
+    "workflowStatus": "success",
+    "deploymentStatus": "success",
+    "liveStatus": 200,
+    "proof": "proof/mobile/live.json",
+    "screenshots": {
+      "proof/v31/live-menu.jpg": "0870162d19ac5693719fc3f3ee136a56abfdbb86fd7b7c8b1365b76c91adea33",
+      "proof/v31/live-play.jpg": "a2d1c3eccb94d0f719a7fcb337cadbc80ac64d15118f181185188734d345bf59"
+    }
+  },
+  "previousDeployment": {
+    "source": "gh-pages",
+    "workflow": ".github/workflows/deploy.yml",
+    "url": "https://luminarylabs-publish.github.io/Skydash-A-Runners-Adventure-Across-The-City/",
     "deployedSha256": "8bd3f1c061a93fc87602f41a9c24cd9cc93b0b1999ab0c0a46c6a5283ced50f7",
     "gameCommit": "3ca5b570c4bcbc6a3f57e3ba5c694b6930603262",
     "gameTree": "667e8c0c11853f408f68f9309121969f1f339aad",
@@ -780,24 +804,11 @@
     "workflowStatus": "success",
     "deploymentStatus": "success",
     "liveStatus": 200,
-    "proof": "proof/mobile/live.json",
+    "proof": "proof/v30/live.json",
     "screenshots": {
       "proof/v30/live-menu.jpg": "0cd9ada60af66b36fd9d1617318c22863676c2e1d2aba32e6cffdca4a495ee15",
       "proof/v30/live-play.jpg": "ba16392521d86dc28fb2af67adbe99c123f1b1eac71c84e269e65bdcebe37a2c"
     }
-  },
-  "previousDeployment": {
-    "source": "gh-pages",
-    "workflow": ".github/workflows/deploy.yml",
-    "url": "https://luminarylabs-publish.github.io/Skydash-A-Runners-Adventure-Across-The-City/",
-    "deployedSha256": "eaf1ac45ab56a869bb610052196da1e40f323853f0324c8f2e1842a7eb0dd861",
-    "gameCommit": "0320c0c5405b3a2c8f248d1ed170f091b46b1172",
-    "pagesCommit": "cc14c1c898d441ff86b1ef294344527d21daa477",
-    "workflowRun": "https://github.com/LuminaryLabs-Publish/Skydash-A-Runners-Adventure-Across-The-City/actions/runs/52047954308",
-    "workflowStatus": "success",
-    "deploymentStatus": "success",
-    "liveStatus": 200,
-    "proof": "proof/v23/live.json"
   },
   "v2": {
     "engine": "0.0.7",
@@ -1365,7 +1376,7 @@
     "base": "7af89547fd1132d3f12bfdc5771220fef481bbb6",
     "baselineHtml": "8bd3f1c061a93fc87602f41a9c24cd9cc93b0b1999ab0c0a46c6a5283ced50f7",
     "engine": "a671e5427b605448f72f4fadd4411ea7d4c13abf",
-    "active": "Verified candidate. Awaiting source push and Pages byte comparison.",
+    "active": "3.1 released on GitHub Pages. Automated live check passed.",
     "phases": [
       "Engine",
       "Camera",
@@ -1477,6 +1488,17 @@
           14.67
         ],
         "proof": "proof/v31/city/paired.json"
+      },
+      {
+        "n": 19,
+        "verified": "The remote source tree matched the tested sandbox tree. GitHub Actions started on the fast-forward to main.",
+        "commit": "7539b6b52617d8b18b500134e1011c0ca52c7920"
+      },
+      {
+        "n": 20,
+        "verified": "Workflow passed. The Pages HTML matched the release SHA-256. Seven automated checks on the HTTPS response passed with no browser errors.",
+        "proof": "proof/mobile/live.json",
+        "workflow": "https://github.com/LuminaryLabs-Publish/Skydash-A-Runners-Adventure-Across-The-City/actions/runs/52142799061"
       }
     ],
     "candidate": "ae77bec21ddf2d2527625990a17188a6199fd1daa2f884e63636501be7ead896",
@@ -1493,7 +1515,8 @@
       "proof/v31/paired.json",
       "proof/v31/trace.json",
       "proof/portable.json",
-      "proof/rebuild.json"
+      "proof/rebuild.json",
+      "proof/mobile/live.json"
     ],
     "validation": {
       "automated": true,
