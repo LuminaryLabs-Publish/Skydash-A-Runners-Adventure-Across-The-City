@@ -1,0 +1,235 @@
+{
+  "build": "06dba58cc4637b3cd9d88c31f5f83ac55b3a5e5acb239896719d978553082634",
+  "viewport": [
+    844,
+    390
+  ],
+  "method": "Stationary warmed touch frame. Wall milliseconds include readPixels. JS submission can include driver stalls. Isolated omissions are diagnostic only.",
+  "heap": {
+    "usedSize": 16513480,
+    "totalSize": 84733952,
+    "embedderHeapUsedSize": 1294264,
+    "backingStorageSize": 74541434
+  },
+  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "gpuTimer": true,
+  "totals": {
+    "enamel compact": {
+      "triangles": 3266,
+      "draws": 7
+    },
+    "enamel": {
+      "triangles": 1008,
+      "draws": 2
+    },
+    "weave": {
+      "triangles": 1036,
+      "draws": 9
+    },
+    "steel": {
+      "triangles": 274,
+      "draws": 2
+    },
+    "MeshBasicMaterial": {
+      "triangles": 200,
+      "draws": 5
+    },
+    "stone compact": {
+      "triangles": 330,
+      "draws": 2
+    },
+    "steel compact": {
+      "triangles": 2738,
+      "draws": 4
+    },
+    "weave compact": {
+      "triangles": 2760,
+      "draws": 1
+    },
+    "MeshLambertMaterial": {
+      "triangles": 816,
+      "draws": 1
+    },
+    "enamel distant": {
+      "triangles": 9409,
+      "draws": 10
+    },
+    "stone distant": {
+      "triangles": 1754,
+      "draws": 5
+    },
+    "steel distant": {
+      "triangles": 14468,
+      "draws": 5
+    },
+    "tread distant": {
+      "triangles": 444,
+      "draws": 1
+    },
+    "SpriteMaterial": {
+      "triangles": 6,
+      "draws": 3
+    },
+    "Ink district": {
+      "triangles": 5472,
+      "draws": 10
+    },
+    "Ink object": {
+      "triangles": 8844,
+      "draws": 18
+    },
+    "Ink runner": {
+      "triangles": 6936,
+      "draws": 12
+    },
+    "Nexus particles": {
+      "triangles": 200,
+      "draws": 1
+    },
+    "ShaderMaterial": {
+      "triangles": 1440,
+      "draws": 1
+    }
+  },
+  "models": {
+    "arrow wayfinding enamel compact": 210,
+    "hut city-prop enamel compact": 110,
+    "blaze Head enamel": 728,
+    "blaze ArmL weave": 64,
+    "blaze body weave": 432,
+    "LegR KneeR weave": 132,
+    "ArmL ElbowL weave": 84,
+    "blaze LegR weave": 22,
+    "blaze ArmR weave": 64,
+    "sd-slick-0 Housing enamel compact": 738,
+    "glove-0 gear steel": 154,
+    "ArmR ElbowR weave": 84,
+    "  MeshBasicMaterial": 200,
+    "blaze LegL weave": 22,
+    "  enamel compact": 2208,
+    "battery-0 gear steel": 120,
+    "LegL KneeL weave": 132,
+    "terrace-0 deck stone compact": 222,
+    "wall-0 module steel compact": 1490,
+    "  weave compact": 2760,
+    "  enamel": 280,
+    "hurdle-0 module steel compact": 972,
+    "spire-0 tower steel compact": 276,
+    "  MeshLambertMaterial": 816,
+    "ramp-0 deck stone compact": 108,
+    "arrow wayfinding enamel distant": 424,
+    "landing-0 deck stone distant": 242,
+    "flag wayfinding enamel distant": 336,
+    "  enamel distant": 8649,
+    "terrace-1 deck stone distant": 232,
+    "wall-1 module steel distant": 1512,
+    "slide-1 module steel distant": 792,
+    "fracture-1 moving stone distant": 894,
+    "  steel distant": 11194,
+    "ramp-1 deck stone distant": 128,
+    "gate-1 module steel distant": 970,
+    "pad-1 module tread distant": 444,
+    "landing-1 deck stone distant": 258,
+    "KneeL  SpriteMaterial": 2,
+    "glove-0  SpriteMaterial": 2,
+    "KneeR  SpriteMaterial": 2,
+    "moving Inverted hull Ink district": 1188,
+    "module Inverted hull Ink object": 5324,
+    "deck Inverted hull Ink district": 1116,
+    "wayfinding Inverted hull Ink object": 1056,
+    "tower Inverted hull Ink district": 3168,
+    "  Ink runner": 4032,
+    "  Ink object": 880,
+    "KneeL Inverted hull Ink runner": 264,
+    "gear Inverted hull Ink object": 528,
+    "LegL Inverted hull Ink runner": 44,
+    "ElbowR Inverted hull Ink runner": 88,
+    "Housing Inverted hull Ink object": 836,
+    "ArmR Inverted hull Ink runner": 88,
+    "LegR Inverted hull Ink runner": 44,
+    "ElbowL Inverted hull Ink runner": 88,
+    "KneeR Inverted hull Ink runner": 264,
+    "body Inverted hull Ink runner": 792,
+    "ArmL Inverted hull Ink runner": 88,
+    "Head Inverted hull Ink runner": 1144,
+    "city-prop Inverted hull Ink object": 220,
+    "  Nexus particles": 200,
+    "  ShaderMaterial": 1440
+  },
+  "times": {
+    "full": [
+      [
+        6.7999999998137355,
+        235.39999999990687
+      ],
+      [
+        2,
+        169.20000000018626
+      ],
+      [
+        2.2000000001862645,
+        141.70000000018626
+      ]
+    ],
+    "noInk": [
+      [
+        2.6000000000931323,
+        284.5
+      ],
+      [
+        2.1999999997206032,
+        98.39999999990687
+      ]
+    ],
+    "noParticles": [
+      [
+        31.399999999906868,
+        439.29999999981374
+      ],
+      [
+        1.900000000372529,
+        109.8000000002794
+      ]
+    ],
+    "noBanks": [
+      [
+        5.199999999720603,
+        234.1999999997206
+      ],
+      [
+        2.3000000002793968,
+        165
+      ]
+    ],
+    "noPbr": [
+      [
+        2.6000000000931323,
+        159.3000000002794
+      ],
+      [
+        1.8999999999068677,
+        148.20000000018626
+      ]
+    ],
+    "noAlpha": [
+      [
+        2.6999999997206032,
+        110.79999999981374
+      ],
+      [
+        1.2000000001862645,
+        144.10000000009313
+      ]
+    ],
+    "noWorld": [
+      [
+        0.8999999999068677,
+        7
+      ],
+      [
+        0.8000000002793968,
+        1.6000000000931323
+      ]
+    ]
+  }
+}

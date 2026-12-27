@@ -1,3 +1,4 @@
+import {historyAt} from './history.mjs'
 import * as T from 'three'
 import atlas from './effect-atlas.json' with {type:'json'}
 // Nexus 0.0.7 trajectories are baked at 60 Hz. Replay uses simulation time, including slow motion.
@@ -11,7 +12,7 @@ export function makeEffects(scene){
   geometry.setAttribute(name,a);return a
  }
  const centres=attr('origin',3),paint=attr('tint',4),form=attr('shape',4)
- const material=new T.ShaderMaterial({depthWrite:false,transparent:true,
+ const material=new T.ShaderMaterial({name:'Nexus particles',depthWrite:false,transparent:true,
   vertexShader:`
    attribute vec3 origin;attribute vec4 tint,shape;
    varying vec4 ink; varying vec2 p; varying float kind;
@@ -41,13 +42,14 @@ export function makeEffects(scene){
  strip.setAttribute('position',pos);strip.setIndex(a.indices)
  const tail=new T.Mesh(strip,new T.MeshBasicMaterial({color:0x4ddfff,transparent:true,depthWrite:false,opacity:.76,side:T.DoubleSide}))
  tail.frustumCulled=false;scene.add(tail)
- const colors=new Map()
+ const colors=new Map(),pool=Array.from({length:196},()=>({})),counter={}
  for(const all of Object.values(recipes))for(const q of all)colors.set(q.id,q.palette.map(c=>new T.Color('#'+c)))
  let n=0,cap=0,prev=null,last=-1,bursts=[],serial=0,peak=0,denied=0
  function burst(k,p,t,scale=1,variant=serial++){
   const all=recipes[k];if(!all)return
-  if(bursts.length===196)bursts.shift()
-  bursts.push({q:all[variant%all.length],x:p.x,y:p.y,z:p.z,t,scale})
+  const item=pool.length?pool.pop():bursts.shift()
+  item.q=all[variant%all.length];item.x=p.x;item.y=p.y;item.z=p.z;item.t=t;item.scale=scale
+  bursts.push(item)
  }
  function draw(b,t){
   const {q,scale}=b,age=(t-b.t)*60
@@ -69,11 +71,12 @@ export function makeEffects(scene){
  function seal(){
   for(const a of [centres,paint,form]){a.clearUpdateRanges();a.addUpdateRange(0,n*a.itemSize);a.needsUpdate=true}
   mesh.visible=n>0;geometry.instanceCount=n;peak=Math.max(n,peak)
-  return {n,peak,cap,calls:Number(n>0)+Number(tail.visible),denied}
+  counter.n=n;counter.peak=peak;counter.cap=cap;counter.calls=Number(n>0)+Number(tail.visible);counter.denied=denied
+  return counter
  }
  function frame(s,events,tier,on,nearby,color){
   const t=s.time,tick=s.tick;cap=limits[tier];n=0;denied=0;tail.visible=false
-  if(s!==prev||tick<last||!on){bursts=[];serial=peak=0;last=-1;prev=s}
+  if(s!==prev||tick<last||!on){while(bursts.length)pool.push(bursts.pop());serial=peak=0;last=-1;prev=s}
   if(!on)return seal()
   for(const e of events){
    const power=e.k==='bank'||e.k==='win'
@@ -98,12 +101,12 @@ export function makeEffects(scene){
   }
   last=tick
   for(let i=bursts.length-1;i>=0;i--){
-   if(t-bursts[i].t>2.25){bursts.splice(i,1);continue}
+   if(t-bursts[i].t>2.25){pool.push(bursts[i]);bursts.splice(i,1);continue}
    draw(bursts[i],t)
   }
   if(!s.restart&&s.history.length>27&&(s.flow||s.flip||s.wall||s.kick||s.dash||s.slow||s.charge||s.rope)){
    for(let i=0;i<pos.count;i++){
-    const j=a.positions[i*3+2],p=s.history[j*2],w=a.positions[i*3]*.17*(1-j/14)
+    const j=a.positions[i*3+2],p=historyAt(s,j*2),w=a.positions[i*3]*.17*(1-j/14)
     pos.setXYZ(i,p.x+w*Math.cos(p.angle),p.y+.17+.065*(i%2),-p.z-w*Math.sin(p.angle))
    }
    pos.needsUpdate=true;tail.material.color.set(color);tail.visible=true
@@ -111,6 +114,6 @@ export function makeEffects(scene){
   return seal()
  }
  // Used by the contact sheet and deterministic saturation test.
- function sample(shots,t,tier=2){n=denied=0;cap=limits[tier];tail.visible=false;for(const shot of shots)draw(shot,t);return seal()}
+ function sample(shots,t,tier=2){n=denied=0;cap=limits[tier];tail.visible=false;for(const shot of shots)draw(shot,t);return {...seal()}}
  return {frame,sample}
 }

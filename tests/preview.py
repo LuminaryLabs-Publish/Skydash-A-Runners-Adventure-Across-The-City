@@ -11,6 +11,8 @@ def browser(pw):
  return pw.chromium.launch(executable_path=exe,headless=True,args=['--disable-dev-shm-usage','--enable-unsafe-swiftshader','--use-angle=swiftshader','--ignore-gpu-blocklist'])
 def openpage(b,step=True,width=1280,height=720,touch=False):
  p=b.new_page(viewport={'width':width,'height':height},device_scale_factor=1,has_touch=touch)
+ # Asset decompression and shader compilation can take longer on software WebGL.
+ p.set_default_timeout(150000)
  p.on("pageerror",lambda e:print('PAGE ERROR',str(e)[:420],flush=True))
  p.on("console",lambda msg: print(msg.type,msg.text[:200],flush=True) if msg.type=='error' else None)
  if step:
@@ -36,4 +38,3 @@ if __name__=='__main__':
   p.keyboard.press('p');act('title');p.set_viewport_size({'width':390,'height':844});p.evaluate("window.dispatchEvent(new Event('resize'));step(0)");shot(p,'phone-title')
   act('settings');act('tab2');shot(p,'phone-options')
   b.close()
-

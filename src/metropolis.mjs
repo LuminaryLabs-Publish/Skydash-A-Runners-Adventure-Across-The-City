@@ -12,9 +12,15 @@ export function makeCity(scene){
   return mesh
  }
  const solid=group(960,new T.MeshLambertMaterial()),echo=group(12,new T.MeshBasicMaterial({transparent:true,opacity:.41,depthWrite:false}))
- let layer=solid
+ const bounds=new T.Sphere()
+ let layer=solid,frustum
  function box(x,y,z,w,h,d,c,yaw=0,roll=0,bend=0){
   if(layer.count>=layer.instanceMatrix.count)return
+  // A conservative sphere covers every rotation, including train and rotor motion.
+  if(frustum&&layer===solid){
+   bounds.center.set(x,y,-z);bounds.radius=.5*Math.sqrt(w*w+h*h+d*d)+.002
+   if(!frustum.intersectsSphere(bounds))return
+  }
   if(!colors.has(c))colors.set(c,new T.Color(typeof c==='string'?'#'+c:c))
   tmp.position.set(x,y,-z);tmp.rotation.set(bend,yaw,roll,'YXZ');tmp.scale.set(w,h,d);tmp.updateMatrix()
   layer.setMatrixAt(layer.count,tmp.matrix);layer.setColorAt(layer.count++,colors.get(c))
@@ -66,7 +72,8 @@ export function makeCity(scene){
    }
   }
  }
- function draw(s,tier,reduce,particles,blocks,stage){
+ function draw(s,tier,reduce,particles,blocks,stage,visible){
+  frustum=visible
   layer=solid;solid.count=echo.count=0
   const city=weather(stage),t=reduce?0:s.time
   const floor=s.y-s.h,near=s.z

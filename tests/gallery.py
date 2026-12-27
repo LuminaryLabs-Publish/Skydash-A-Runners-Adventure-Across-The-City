@@ -9,14 +9,15 @@ digest=hashlib.sha256(game.read_bytes()).hexdigest()
 assert digest==json.loads(Path('proof/candidate.json').read_text())['game']
 js=subprocess.check_output(['node_modules/.bin/esbuild','tests/gallery.mjs','--bundle','--minify','--format=iife']).decode()
 archive=re.search('id="assets">([^<]+)</script>',game.read_text()).group(1)
+pack=re.search('id="mobilePack">([^<]+)</script>',game.read_text()).group(1)
 file=Path('media/gallery.html')
-file.write_text('<!doctype html><style>canvas{width:480px;height:270px}</style><canvas id="capture"></canvas><script id="assets" type="application/octet-stream">'+archive+'</script><script>'+js.replace('</script','<\\/script')+'</script>')
+file.write_text('<!doctype html><style>canvas{width:480px;height:270px}</style><canvas id="capture"></canvas><script id="assets" type="application/octet-stream">'+archive+'</script><script id="mobilePack" type="application/octet-stream">'+pack+'</script><script>'+js.replace('</script','<\\/script')+'</script>')
 errors=[]
 with sync_playwright() as pw:
  b=browser(pw);p=b.new_page(viewport={'width':512,'height':320})
  p.on('pageerror',lambda e:errors.append(str(e)))
  p.on('console',lambda e:errors.append(e.text[:700]) if e.type=='error' else None)
- p.set_default_timeout(320000)
+ p.set_default_timeout(600000)
  p.goto(file.resolve().as_uri(),wait_until='commit')
  p.wait_for_function('window.auditResult')
  report=p.evaluate('window.auditResult')

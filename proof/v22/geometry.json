@@ -1,0 +1,16 @@
+{
+  "build": "06dba58cc4637b3cd9d88c31f5f83ac55b3a5e5acb239896719d978553082634",
+  "models": 310,
+  "nodes": 496,
+  "weldedCorners": 627435,
+  "triangleChecks": 2325280,
+  "rejected": 644544,
+  "frontFacesRemoved": 0,
+  "historyWraps": 3,
+  "benchmarkHz": [
+    7,
+    60,
+    90,
+    120
+  ]
+}

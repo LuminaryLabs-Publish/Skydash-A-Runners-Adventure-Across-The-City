@@ -1,3 +1,4 @@
+import {profiler,shiftDriver} from './profile.mjs'
 import {looks,dateKey,daily,personal,mission,segment} from './express.mjs'
 import {makeFloating,home} from './floating.mjs'
 import {makeRun} from './sim.mjs'
@@ -8,10 +9,13 @@ import {makeOptions,resetOptions,keymap,keyName} from './options.mjs'
 const $=id=>document.getElementById(id),view=$('view'),layer=$('overlay'),ink=$('ink'),ctx=ink.getContext('2d')
 const badge=$('arrive'),key='skydash.v1'
 let deck=null,app=null,run=null,last=0,menu='boot',audio=null,fx=null,pointer=null,stash=true,anim=0,save=recover('{}'),tab=0,listen='',intro=-1,impact=false,confirm='',fatalState=false
+const profileMode=new URLSearchParams(location.search).get('profile'),automated=profileMode==='shift'
+let telemetry=null
 let raw=null
 try{raw=localStorage.getItem(key)||localStorage.getItem('relay.v2');if(raw)save=recover(raw)}catch{stash=false}
 if(!raw&&matchMedia('(prefers-reduced-motion: reduce)').matches)save.reduced=true
-function store(){try{localStorage.setItem(key,JSON.stringify(save))}catch{stash=false}}
+if(automated)save=recover('{}')
+function store(){if(automated)return;try{localStorage.setItem(key,JSON.stringify(save))}catch{stash=false}}
 function wake(){if(save.sound)try{audio??=new AudioContext();audio.resume().catch(()=>{})}catch{}}
 function cue(k,pan=0){if(audio&&save.sound&&save.volume)sfx(audio,{k,pan,stage:0},audio.currentTime,save.volume/100,save.spatial)}
 function apply(){
@@ -104,7 +108,9 @@ function enter(){
  show('play');hud(run.s)
 }
 function begin(course='shift',day){
- wake();clear();cut();run=makeRun(save.kit,course,day);personal(run.s,save);impact=false
+ wake();clear();cut()
+ if(automated){course='shift';save.kit=0;save.look=0;save.echo=false}
+ run=makeRun(save.kit,course,day,automated?shiftDriver():undefined);personal(run.s,save);impact=false
  if(!save.reduced&&save.arrival){show('arrival');intro=performance.now();badge.querySelector('b').textContent='Ready';app.render(run.s,0,[],0)}
  else enter()
 }
@@ -258,8 +264,17 @@ view.onpointerup=e=>{gesture(e);view.onpointercancel(e)}
 function suspend(){clear();if(menu==='arrival')enter();if(menu==='play')act('pause')}
 addEventListener('blur',suspend);addEventListener('pagehide',suspend);addEventListener('pageshow',()=>{viewportChanged();app?.resize()});document.addEventListener('visibilitychange',()=>{if(document.hidden)suspend()})
 
+let lastPlate=''
+const skillButton=$('touch').querySelector('[data-control=act]')
 function hud(s){
  const pixels=Math.min(devicePixelRatio,2),w=Math.round(view.clientWidth*pixels),h=Math.round(view.clientHeight*pixels)
+ const clock=Math.ceil((s.limit-s.active)/60)
+ const express=s.express?(s.lift?'lift':s.wave<136&&s.z-s.wave<9?'falling':Math.floor(s.z/34)):''
+ const glow=s.slow||s.charge||s.focus&&!save.reduced?s.focus?'focus':'skill':''
+ const key=w+' '+h+' '+pixels+' '+insetTop+' '+save.hud+' '+save.contrast+' '+zone(s)+' '+s.kit+' '+!!s.cd+' '+s.safe+' '+s.target+' '+clock+' '+s.course+' '+s.mode+' '+s.chain.length+' '+s.xp+' '+glow+' '+express+' '+!!s.restart+' '+(s.ttl?s.notice:'')
+ // Keep the native-resolution transparent canvas untouched on identical frames.
+ if(key===lastPlate){if(s.mode==='pause')lease();return}
+ lastPlate=key
  if(ink.width!==w||ink.height!==h){ink.width=w;ink.height=h}
  ctx.clearRect(0,0,w,h)
  const k=w/view.clientWidth,W=w/k,H=h/k,y=Math.max(insetTop+7,W<580?11:17),u=Math.min((W-126)/208,(W<580?.84:1)*save.hud/100)
@@ -294,12 +309,17 @@ function hud(s){
  }
  ink.dataset.clock=fmt(s.limit-s.active);ink.dataset.safe=s.safe;ink.dataset.line=s.chain.length;ink.dataset.xp=s.xp;ink.dataset.mode=s.mode
  ink.setAttribute('aria-label',fmt(s.limit-s.active)+' • '+s.safe+' rescued')
- $('touch').querySelector('[data-control=act]').style.borderColor=s.cd?'#fff4':skills[s.kit][4]
+ skillButton.style.borderColor=s.cd?'#fff4':skills[s.kit][4]
  ctx.restore();lease()
 }
+const emptyEvents=[]
 function frame(now){
  if(fatalState)return
  if(document.hidden&&!run){requestAnimationFrame(frame);return}
+ if(telemetry){
+  if(menu==='play'&&run&&!run.s.ended)telemetry.begin(run.s)
+  else telemetry.pause()
+ }
  deck?.paint(now)
  if(menu==='arrival'){
   const t=Math.min(1,Math.max(0,(now-intro)/2100))
@@ -310,11 +330,11 @@ function frame(now){
   requestAnimationFrame(frame);return
  }
  const dt=Math.max(0,(now-last)/1000);last=Math.max(now,last)
- let events=[]
+ let events=emptyEvents
  if(run){
   const {s}=run
   if(!s.ended){
-   run.frame(dt);events=s.events.splice(0)
+   run.frame(dt);if(s.events.length)events=s.events.splice(0)
    if(audio&&save.sound&&save.volume)for(const e of events)sfx(audio,e,audio.currentTime,save.volume/100,save.spatial)
    if(s.ended){if(settle(s,save))store();show(s.mode)}
    else if(s.mode==='play'&&menu!=='play')show('play')
@@ -324,7 +344,12 @@ function frame(now){
  }
  if(!run||!run.s.ended||events.length||fx!==menu){
   anim=run?run.s.time:now/1000
-  if(!run||menu!=='play'||app.pace(now,dt,events.length||fx!==menu))app.render(run?.s,anim,events)
+  if(!run||menu!=='play'||app.pace(now,dt,events.length||fx!==menu)){
+   const measure=telemetry&&run&&(menu==='play'||run.s.ended&&events.length)
+   if(measure){telemetry.beginIfNeeded(run.s);telemetry.renderStart()}
+   app.render(run?.s,anim,events)
+   if(measure)telemetry.finish(run.s,now)
+  }
  }
  fx=menu;requestAnimationFrame(frame)
 }
@@ -339,12 +364,16 @@ async function boot(){
  try{
   const assets=$('assets')
   if(!assets||assets.textContent.length<10000)throw Error('Incomplete model pack')
-  const archive=Uint8Array.from(atob(assets.textContent),x=>x.charCodeAt(0))
-  const unpacked=new Blob([archive]).stream().pipeThrough(new DecompressionStream('gzip'))
-  assets.textContent=await new Response(unpacked).text()
-  await document.fonts.ready
-  app=makeScene(view);apply();deck=makeFloating(app.models,app.finish,save)
+  function unpack(element){
+   const archive=Uint8Array.from(atob(element.textContent),x=>x.charCodeAt(0))
+   element.textContent=''
+   return new Response(new Blob([archive]).stream().pipeThrough(new DecompressionStream('gzip'))).text()
+  }
+  const [glbs,pack]=await Promise.all([unpack(assets),unpack($('mobilePack')),document.fonts.ready])
+  assets.textContent=glbs
+  app=makeScene(view,JSON.parse(pack));apply();deck=makeFloating(app.models,app.finish,save)
   for(const canvas of [view,$('floating')])canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();suspend();fatal('Graphics context lost')})
+  if(automated||profileMode==='1')telemetry=profiler(app.renderer,automated,()=>begin())
   app.render(null,0)
   show('title');document.body.dataset.ready='true';requestAnimationFrame(frame)
  }catch(err){fatal(err)}

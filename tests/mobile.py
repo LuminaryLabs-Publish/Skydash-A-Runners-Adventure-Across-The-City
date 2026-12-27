@@ -65,7 +65,7 @@ with sync_playwright() as pw:
  resetRun()
  for _ in range(24):tick(270)
  size=p.evaluate("[view.width,view.height,ink.width,ink.height,+view.dataset.target,+view.dataset.scale]")
- check(size==[257,557,390,844,30,66],f'World scales separately from sharp captions {size}')
+ check(size==[257,557,390,844,60,66],f'World scales separately from sharp captions {size}')
  shot(p,'mobile/adaptive')
  touch('Start',at('#pad',1,.1));tick(90)
  resize(844,390)

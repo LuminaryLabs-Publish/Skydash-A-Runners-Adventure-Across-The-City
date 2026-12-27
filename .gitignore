@@ -60,3 +60,7 @@ proof/resize.jpg
 proof/start.jpg
 
 Skydash-2.1.zip
+
+# Intermediate profiles. Accepted paired renders live in proof/v22.
+proof/mobile/before22*
+proof/mobile/pass22*

@@ -1,3 +1,4 @@
+import {viewCuts} from './visibility.mjs'
 import {makeCity} from './metropolis.mjs'
 import {scheme} from './express.mjs'
 import {streetBatches} from './street-batches.mjs'
@@ -20,10 +21,11 @@ const themes=[
  [0xcc96fb,0xffabb6,0x72689c,0x513998],
  [0x463b86,0xffa7bd,0x32305d,0x181634]
 ]
-export function makeScene(canvas){
+export function makeScene(canvas,pack){
  const finish=finishKit(),models=templates(finish),scene=new T.Scene(),cam=new T.PerspectiveCamera(52,1,.12,130)
  const renderer=new T.WebGLRenderer({canvas,antialias:false,alpha:false,powerPreference:'high-performance'})
  scene.matrixWorldAutoUpdate=false
+ const cuts=viewCuts(models,pack)
  const board=makeBoard(renderer,models,finish)
  renderer.shadowMap.type=T.PCFShadowMap
  const sun=new T.DirectionalLight(0xffeedc,2.22),hemi=new T.HemisphereLight(0xe4f4ff,0xe5b9b3,1.87)
@@ -81,19 +83,46 @@ export function makeScene(canvas){
  const surfaces=makeSurfaces(finish,sun,hemi,scene)
  const batch=makeBatches(scene,finish,remember)
  const city=makeCity(scene)
- const streetsGPU=streetBatches(scene,renderer,models,finish,surfaces,batch.frustum,remember)
+ const streetsGPU=streetBatches(scene,renderer,models,finish,surfaces,batch.frustum,remember,cuts)
  canvas.dataset.multidraw=String(streetsGPU.multi)
  function pace(now,dt,force){
   if(plan.sample(dt))resize()
   return plan.draw(now,force||dt===0)
  }
+ // Bound the stock of roof props and supports. Hero rigs, menus and their
+ // event handlers are never borrowed from this pool.
+ const stock=new Map(),supports=[]
+ function recycle(q){
+  for(const [,o] of q.recruits)stash(o,'recruit')
+  for(const o of q.g.children){
+   if(o.isGroup&&models[o.name]){
+    let shelf=stock.get(o.name)
+    if(!shelf)stock.set(o.name,shelf=[])
+    if(shelf.length<4)shelf.push(o)
+   }
+  }
+  for(const o of q.g.userData.supports)if(supports.length<224)supports.push(o)
+  q.g.clear();play.remove(q.g)
+ }
  function put(g,id,x=0,z=0,y=0,scale=1,angle=0){
-  const o=models[id].clone();o.name=id;o.children[0].onBeforeRender=()=>remember(id);o.position.set(x,y,-z);o.scale.setScalar(scale);o.rotation.y=angle;g.add(o);return o
+  let o=g.userData.supports&&stock.get(id)?.pop()
+  if(!o){
+   o=models[id].clone();o.name=id;o.children[0].onBeforeRender=()=>remember(id)
+  }else{
+   o.visible=true
+   for(const part of o.children){
+    part.rotation.set(0,0,0);part.castShadow=true
+    part.material=part.userData.sourceSurface||part.material
+    part.userData.fullDetail=false
+    part.children[0].visible=true
+   }
+  }
+  o.position.set(x,y,-z);o.scale.setScalar(scale);o.rotation.set(0,angle,0);g.add(o);return o
  }
  function mesh(g,geo,mat,x=0,y=0,z=0){
   const instanced=geo===cube&&mat.isMeshStandardMaterial&&g!==play
-  const o=instanced?new T.Object3D():new T.Mesh(geo,mat)
-  if(instanced){o.material=mat;g.userData.supports.push(o)}
+  const o=instanced?(supports.pop()||new T.Object3D()):new T.Mesh(geo,mat)
+  if(instanced){o.visible=true;o.rotation.set(0,0,0);o.scale.setScalar(1);o.material=mat;g.userData.supports.push(o)}
   o.position.set(x,y,z);g.add(o);return o
  }
  function disc(g,x,z,y,w,d,mat=shade,geo=dots){
@@ -284,22 +313,20 @@ export function makeScene(canvas){
    }
   }
   const target=disc(g,0,0,0,1,1,signals[0],ring),ray=mesh(g,cube,signals[0])
-  blocks.set(i,{g,r,target,ray,moving,rail,railShadow,bar,gate,shuttleMesh,recruits})
+  blocks.set(i,{g,r,risk:{},target,ray,moving,rail,railShadow,bar,gate,shuttleMesh,recruits})
  }
 
  const fx=mesh(play,new T.RingGeometry(.91,1,64),new T.MeshBasicMaterial({color:0xff692b,transparent:true,side:T.DoubleSide,depthWrite:false}))
  const tether=mesh(play,cube,paint(0xffd43b)),hook=put(play,'rings',0,0,0,.37)
  fx.rotation.x=-Math.PI/2
+ const line=[],risks=[],start=new T.Vector3(),anchor=new T.Vector3()
  let zoom=0,sway=0,lastTime=0,camX=0,lift=0,restartValue=0
  function render(s,t,events=[],entry=1){
   if(!s){board.draw();return}
   board.reset()
   syncInk(s,t,events,entry)
   if(current!==s){
-   for(const q of blocks.values()){
-    for(const [,o] of q.recruits)stash(o,'recruit')
-    play.remove(q.g)
-   }
+   for(const q of blocks.values())recycle(q)
    blocks.clear()
    for(const o of lost.values())stash(o,'recruit')
    lost.clear()
@@ -322,13 +349,13 @@ export function makeScene(canvas){
    if(t<.21||t<lastTime){camX=s.x*.37;zoom=sway=0;lift=ground(s.z);restartValue=0}
    lastTime=t
    for(let i=Math.max(0,index-1);i<=index+2;i++)if(!blocks.has(i))streets(i,stage)
-   const risks=[]
+   risks.length=0
+   for(const [i,q] of blocks)if(i<index-1||i>index+2){recycle(q);blocks.delete(i)}
    for(const [i,q] of blocks){
     q.g.visible=q.r.base+34>s.z-13&&q.r.base<s.z+(tier===0?45:56)
-    if(i<index-1||i>index+2){for(const [,o] of q.recruits)stash(o,'recruit');play.remove(q.g);blocks.delete(i);continue}
     const {r,moving,rail,railShadow,bar,gate,shuttleMesh,recruits}=q
     q.g.position.y=r.tower?-Math.min(40,Math.max(0,s.wave-r.base-29)**2*.44):0
-    const d=danger(s,r);riskView(q,d,s);risks.push(d)
+    const d=danger(s,r,q.risk);riskView(q,d,s);risks.push(d)
     moving.position.y=r.y-sink(s,i)
     const age=s.cleared.has(i)?s.time-s.cleared.get(i):0
     rail.visible=age<.7&&s.z-r.base<16
@@ -355,7 +382,7 @@ export function makeScene(canvas){
    hero.pose(s,time,!!(Math.abs(s.vz)+Math.abs(s.vx)>.27||s.wall))
    if(s.restart){hero.rig.rotation.z=(59-s.restart)*.024;hero.rig.position.y-=s.fail==='Missed the roof'?(59-s.restart)**2*.005:0}
    for(const o of team)o.spot.visible=false
-   const line=followers(s)
+   followers(s,true,line)
    line.forEach((p,j)=>{
     if(j>35)return
     if(team[j]?.id!==p.skin){
@@ -365,7 +392,6 @@ export function makeScene(canvas){
     team[j].spot.visible=true;team[j].pose(p,time,Math.abs(s.vx)+Math.abs(s.vz)>.2)
    })
    clouds(s,time,sky,light)
-   canvas.dataset.city=city.draw(s,tier,reduce,particlesOn,blocks,light)
    const m=effects.frame(s,events,tier,particlesOn&&!reduce,risks,skills[s.kit][4])
    canvas.dataset.burst=[m.n,m.cap,m.calls,m.peak,m.denied].join(',')
    fx.visible=s.pulse>0
@@ -375,7 +401,7 @@ export function makeScene(canvas){
    }
    hook.visible=tether.visible=!!s.rope
    if(s.rope){
-    const p=new T.Vector3(s.x,s.y+1.72,-s.z),a=new T.Vector3(s.rope.x,s.rope.y,-s.rope.z)
+    const p=start.set(s.x,s.y+1.72,-s.z),a=anchor.set(s.rope.x,s.rope.y,-s.rope.z)
     hook.position.copy(a);tether.position.lerpVectors(p,a,.5);tether.scale.set(.065,.065,p.distanceTo(a));tether.lookAt(a)
    }
    const f=1-Math.exp(-dt*5.52),fast=Math.min(1,Math.hypot(s.vx,s.vz)/11)
@@ -406,6 +432,7 @@ export function makeScene(canvas){
   }
   scene.fog.density=(light===4?.022:.0188)*Math.min(1,cam.aspect+.31)
   batch.begin(cam,canvas.height,tier)
+  canvas.dataset.city=city.draw(s,tier,reduce,particlesOn,blocks,light,batch.frustum)
   play.updateMatrixWorld(true)
   streetsGPU.begin()
   function drawRunner(o){
@@ -414,7 +441,7 @@ export function makeScene(canvas){
   for(const q of blocks.values()){
    if(!q.g.visible)continue
    for(const o of q.g.userData.supports)batch.structure(o)
-   for(const o of q.g.userData.facades)streetsGPU.tower(o,cam,tier)
+   for(const o of q.g.userData.facades)streetsGPU.tower(o,cam,tier,quality)
    for(const [,o]of q.recruits)drawRunner(o)
   }
   for(const o of team)drawRunner(o)
@@ -423,7 +450,11 @@ export function makeScene(canvas){
   canvas.dataset.pieces=batch.end()
   canvas.dataset.pose=s.duck?'slide':s.wall?'wall':s.h>0?'jump':'stride'
   surfaces.refresh()
-  play.traverseVisible(o=>{if(o.isMesh)surfaces.choose(o,cam,tier,quality)})
+  play.traverseVisible(o=>{
+   if(!o.isMesh)return
+   surfaces.choose(o,cam,tier,quality)
+   cuts.apply(o,cam,batch.frustum,quality)
+  })
   for(const layer of batch.layers)layer.solid.material=quality&&layer.line?layer.surface:surfaces.simplify(layer.surface,!layer.line)
   for(const obj of scene.children)if(obj!==play)obj.updateMatrixWorld(true)
   renderer.render(scene,cam)

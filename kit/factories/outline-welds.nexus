@@ -1,0 +1,28 @@
+{
+  "id": "outline-welds",
+  "kind": "producer",
+  "version": "1",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "build-0",
+      "use": "bake-outline-welds",
+      "version": "1",
+      "bind": {
+        "state": "input.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "build-0.state"
+  },
+  "recipe": {
+    "match": "exact-position",
+    "indexBits": 16
+  }
+}

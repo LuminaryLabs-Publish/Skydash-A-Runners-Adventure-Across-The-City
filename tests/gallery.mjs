@@ -9,7 +9,9 @@ async function audit(){
  const assets=document.getElementById('assets'),view=document.getElementById('capture')
  const packed=Uint8Array.from(atob(assets.textContent),c=>c.charCodeAt(0))
  assets.textContent=await new Response(new Blob([packed]).stream().pipeThrough(new DecompressionStream('gzip'))).text()
- const app=makeScene(view)
+ const batches=Uint8Array.from(atob(document.getElementById('mobilePack').textContent),c=>c.charCodeAt(0))
+ const pack=await new Response(new Blob([batches]).stream().pipeThrough(new DecompressionStream('gzip'))).json()
+ const app=makeScene(view,pack)
  const sheets={},seen=new Set(),modes=[{detail:1},{detail:2},{detail:3}],rows=[]
  function sheet(name,w,h){
   const c=document.createElement('canvas'),a=c.getContext('2d')

@@ -1,7 +1,7 @@
 {
-  "build": "10990d3d702d647dec4d4d969b1a8a2ef994ba93678ec251e6ea92e1deb3072d",
+  "build": "06dba58cc4637b3cd9d88c31f5f83ac55b3a5e5acb239896719d978553082634",
   "clock": "controlled 60 Hz logic, DOM keys, Chromium",
-  "film": true,
+  "film": false,
   "checks": [
     "Runner and ghost switch persist",
     "escape starts at 60s after the entrance",
@@ -35,28 +35,28 @@
         "rain",
         "neon"
       ],
-      "peakInstances": 299,
+      "peakInstances": 216,
       "trainRides": 2,
       "score": 25265,
       "medal": "Gold",
-      "frames": 720
+      "frames": 0
     },
     "daily": {
       "checkpoints": 12,
       "safe": 50,
       "weather": [
+        "embers",
+        "rain",
         "neon",
         "spray",
-        "wind",
-        "embers",
-        "rain"
+        "wind"
       ],
-      "peakInstances": 270,
+      "peakInstances": 226,
       "trainRides": 2,
       "score": 25215,
       "medal": "Gold",
       "frames": 0
     }
   },
-  "day": "2026-12-26"
+  "day": "2026-12-27"
 }

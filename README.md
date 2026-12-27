@@ -6,13 +6,17 @@ Lead a line of runners across the city. Everyone behind you repeats your turns, 
 
 ## Play
 
-[Open Skydash on GitHub Pages](https://luminarylabs-publish.github.io/Skydash-A-Runners-Adventure-Across-The-City/) · [Sky Escape and 2.1 test results](SKY-ESCAPE.md) · [Previous mobile tests](MOBILE.md) · [Deployment history](https://github.com/LuminaryLabs-Publish/Skydash-A-Runners-Adventure-Across-The-City/actions/workflows/deploy.yml)
+[Open Skydash on GitHub Pages](https://luminarylabs-publish.github.io/Skydash-A-Runners-Adventure-Across-The-City/) · [2.2 mobile results](MOBILE-22.md) · [Sky Escape and 2.1 test results](SKY-ESCAPE.md) · [Previous mobile tests](MOBILE.md) · [Deployment history](https://github.com/LuminaryLabs-Publish/Skydash-A-Runners-Adventure-Across-The-City/actions/workflows/deploy.yml)
 
 For offline play, download the repository ZIP, extract it and open **index.html** in a current browser with WebGL 2 and gzip DecompressionStream support. The HTML contains the entire game, 200 original world and character models, 30 original 3D interface icons, both fonts and the audio effects. You can also download just [index.html](index.html) with GitHub’s Download raw file control.
 
 Start with **Settings → Video → Graphics → Auto**. If your device gets warm, select Low and turn off dynamic shadows. High fixes the resolution and keeps the original runner geometry. Use a hardware-accelerated browser.
 
 For consistent local saves, serve the folder with `python3 -m http.server 8000 --bind 127.0.0.1` and visit http://127.0.0.1:8000/. Each browser and origin has its own records. If local storage is blocked the game keeps the current session in memory.
+
+### Mobile frame benchmark
+
+[Run a five-minute benchmark](https://luminarylabs-publish.github.io/Skydash-A-Runners-Adventure-Across-The-City/?profile=shift) and tap **Start 5 min benchmark**. The route plays automatically through all five districts and leaves the existing save untouched. Use **Save JSON** to export timings locally. [Measure your own run](https://luminarylabs-publish.github.io/Skydash-A-Runners-Adventure-Across-The-City/?profile=1) to play with your own settings and progression. Auto targets 60 FPS including on 90 Hz and 120 Hz screens. Low keeps a 30 FPS limit. The [report](MOBILE-22.md) separates software WebGL observations from unverified hardware performance.
 
 ### Sky Escape and Daily Run
 
@@ -62,7 +66,7 @@ Watch the rings on the roof. Gold signals a build-up, red marks the active zone 
 
 Steer with the stick and press Jump, Slide or Skill with your other thumb. You can also swipe up on the course to jump or kick, or swipe down to slide. Under **Settings → Controls**, change the keyboard bindings, show or hide touch controls, or switch hands. Reassigning an occupied key swaps the two actions. The arrow keys and pause controls remain available.
 
-![Wall running above the first rooftop](proof/mobile/currentAfter-landscape-wall.jpg)
+![Wall running above the first rooftop](proof/v22/b-landscape-wall.png)
 
 ### Progression
 
@@ -117,6 +121,8 @@ The build recovers the individual GLB files into `kit/models` from the compresse
 
 The [Express factory](kit/Express.nexus) runs the rooftop, city and daily route producers. To change their data, edit the recipes under `kit/factories`, run `npm run express`, then rebuild. Run `npm run test:calendar` for all 366 daily seeds. See the [release checks](SKY-ESCAPE.md#reproduce-the-checks) for the recording and browser tests.
 
+[Mobile.nexus](kit/Mobile.nexus) generates conservative face sets, outline index sharing and the runtime visibility pack across the 310 Blender models. Run `npm run mobile` after changing a model or the mobile recipes. The checked-in pack is verified on every build.
+
 ### Asset production
 
 Run `blender -b --factory-startup -t 3 --python-exit-code 1 -P kit/mobile.py` after changing the runner factory. This regenerates `src/runner-parts.json` from the same `crew.nexus` recipes and Blender model provider. Commit the regenerated file with the source and rebuilt HTML.
@@ -139,6 +145,7 @@ blender -b --factory-startup -t 4 --python-exit-code 1 -P catalog.py -- --icons
 blender -b Skydash-Icons.blend -t 4 --python-exit-code 1 -P catalog.py -- --icons --check
 cd ..
 blender -b --factory-startup -t 3 --python-exit-code 1 -P kit/mobile.py
+npm run mobile
 npm run build
 npm test
 ```
@@ -166,6 +173,7 @@ The browser scripts require Python 3, Playwright, Pillow, NumPy and a local Chro
 ```sh
 python3 -m pip install playwright pillow numpy
 mkdir -p media
+npm run test:device
 npm run test:browser
 npm run test:escape
 python3 tests/plates.py

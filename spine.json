@@ -19,7 +19,8 @@
     "Apply the district palette to animated traffic, aircraft, trains and weather.",
     "Test precision, focus, sound and the reduced-motion path.",
     "Rotate 366 daily courses and store the best ghost, medals and outfit in the existing profile.",
-    "Rebuild in a clean checkout, inspect browser captures and verify the exact release bytes."
+    "Rebuild in a clean checkout, inspect browser captures and verify the exact release bytes.",
+    "2.2 • profile, bake conservative geometry, consolidate shading, reuse simulation storage, check paired frames and validate the release."
   ],
   "sources": [
     "src/sim.mjs",
@@ -74,7 +75,15 @@
     "tests/escape.py",
     "proof/v21/calendar.json",
     "proof/v21/performance.json",
-    "SKY-ESCAPE.md"
+    "SKY-ESCAPE.md",
+    "kit/Mobile.nexus",
+    "kit/mobile-receipt.json",
+    "src/visibility.mjs",
+    "src/history.mjs",
+    "src/profile.mjs",
+    "tests/paired.py",
+    "tests/visibility.mjs",
+    "MOBILE-22.md"
   ],
   "evidence": [
     {
@@ -523,11 +532,82 @@
       "outcome": "The main and gh-pages workflows passed. The public HTTP 200 response matched the verified HTML. Chromium touch emulation passed all seven live checks including recruitment, pause, resume and launching Sky Escape.",
       "next": "Measure sustained frame rate and thermal behavior on physical Android and iOS devices. The landscape SwiftShader trial regressed despite lower draw calls.",
       "utc": "2026-12-26T22:42:07.000Z"
+    },
+    {
+      "phase": "2.2",
+      "batch": "01 · Baseline",
+      "outcome": "Matched 778850c on main. No USB, mobile devices or GPU exposed. Measure software Chromium separately and add opt-in phone profiling.",
+      "next": "Collect identical-route reference renders, frame timings and draw census.",
+      "utc": "2026-12-27T02:04:23.012877+00:00"
+    },
+    {
+      "phase": "2.2",
+      "batch": "02 · Geometry factory",
+      "outcome": "Baseline 1.09 portrait and 0.43 landscape FPS with readback on busy software renderer, 72,406 and 88,564 triangles respectively. Three .nexus stages processed 496 nodes from all 310 GLBs. Shared outline positions 160,852 of 600,864.",
+      "next": "Check conservative plane rejection, per-instance visibility, material and shadow parity.",
+      "utc": "2026-12-27T02:09:06.776085+00:00"
+    },
+    {
+      "phase": "2.2",
+      "batch": "03 · Render costs",
+      "outcome": "Stationary wide sample reduced from 81,650 to 61,761 submitted triangles and 106 to 99 draws. Host load fluctuates. Consolidated ORM sampling, cached fog colors per district, culled hidden city instances and pooled bursts. Auto recovers at 60 Hz on 90/120/144 Hz displays. Low stays at 30.",
+      "next": "Compare full routes and audit view-matched frames.",
+      "utc": "2026-12-27T02:12:11.651704+00:00"
+    },
+    {
+      "phase": "2.2",
+      "batch": "04 · Simulation",
+      "outcome": "Bounded replay, reused collision and pose data, pooled props, supports and bursts. All five complete automated routes byte-identical to 2.1 including controls, rescues and events.",
+      "next": "Validate the on-device profiler and exact candidate.",
+      "utc": "2026-12-27T02:13:57.225582+00:00"
+    },
+    {
+      "phase": "2.2",
+      "batch": "05 · Geometry and driver tests",
+      "outcome": "Eight views × 290,660 triangles, zero incorrectly rejected front faces, 627,435 shared outline corners. Ring cursor and benchmark replay checks passed at four input cadences. Accelerated 30-second browser steps saturated the sandbox audio device.",
+      "next": "Use the audio preference for accelerated export checks. Keep normal audio in the shipping game. Compare paired frames.",
+      "utc": "2026-12-27T02:18:54.999144+00:00"
+    },
+    {
+      "phase": "2.2",
+      "batch": "06 · Clean verification",
+      "outcome": "Lockfile install, archive recovery, exact rebuild, all three factory receipts and simulation checks passed. All 366 daily seeds won in the automated rules simulation.",
+      "next": "Capture both orientations on the same final build and exercise browser controls and report export.",
+      "utc": "2026-12-27T02:25:06.253900+00:00"
+    },
+    {
+      "phase": "2.2",
+      "batch": "07 · Paired frames and export",
+      "outcome": "Alternating SwiftShader readback FPS 0.46 to 0.51 portrait, 0.92 to 1.08 landscape. Triangle reductions 32.9% and 26%. Identical opening frames and portrait wall, three different pixels at landscape wall. Timer present and absent export tests both won, 193 rescues and no saved progress change.",
+      "next": "Run a native RAF five-minute shift, touch, layout, browser and audio checks.",
+      "utc": "2026-12-27T02:27:37.627065+00:00"
+    },
+    {
+      "phase": "2.2 → 2.3",
+      "batch": "08 · Resume and scope",
+      "outcome": "The read-only review interrupted the browser suite and native clock receipt. Both stopped. Mobile touch passed all 26 checks. Resume on the same 2.2 bytes.",
+      "next": "Finish mobile gate first. Then double jump, CRT transitions, HUD and all controls, toon effects, and distance-driven endless districts.",
+      "utc": "2026-12-27T02:29:56.481120+00:00"
+    },
+    {
+      "phase": "2.2",
+      "batch": "09 · Full shift and compatibility",
+      "outcome": "The software browser completed a real-time shift with 193 rescues, one crash, 2.31 FPS over 691 intervals and p95 1549.9 ms. Browser, menus, interface, surfaces, fallback, touch victory/restart, escape and audio passed. No phone GPU or temperature measurements.",
+      "next": "Verify gallery, disabled-effect comparison and release digests.",
+      "utc": "2026-12-27T02:38:50.274738+00:00"
+    },
+    {
+      "phase": "2.2",
+      "batch": "10 · Release checks",
+      "outcome": "The 100 gallery layouts, 30 variants, 200 expansion recipes and the pass census completed. The 2.2 digest matches the recorded automated checks. See MOBILE-22.md.",
+      "next": "Publish this build and verify the response. Begin the separately tracked 2.3 scope.",
+      "utc": "2026-12-27T02:39:34.428406+00:00"
     }
   ],
   "priorWork": "The original 200 models and the tested parkour rules carry forward. Model factory IDs are stable across changes to the game title.",
   "build": {
-    "game": "10990d3d702d647dec4d4d969b1a8a2ef994ba93678ec251e6ea92e1deb3072d",
+    "game": "06dba58cc4637b3cd9d88c31f5f83ac55b3a5e5acb239896719d978553082634",
+    "mobile": "59d7a774d28684eed3a551b4816ed9554abbcb19c6e47669d70cc267fbefcd2a",
     "express": "4eef2899dd5158911cb732ba899f38ade50b6c98e34c2c41740b0dca40b9c9f2",
     "nexus": "a671e5427b605448f72f4fadd4411ea7d4c13abf",
     "effects": "3e419804715e0ee470000ac11eb53a9e265feb473fb2661eb36b9fbc425d4d84",
@@ -851,6 +931,46 @@
       "proof/rebuild.json",
       "proof/perf.json",
       "proof/mobile/live.json"
+    ]
+  },
+  "v22": {
+    "baseline": "778850cca0f88d8365a2c0329138b6bef6494972",
+    "candidate": "06dba58cc4637b3cd9d88c31f5f83ac55b3a5e5acb239896719d978553082634",
+    "factory": "kit/mobile-receipt.json",
+    "deviceTest": "?profile=shift",
+    "targetMs": 16.67,
+    "validation": "Automated sandbox checks. Physical Android and iPhone measurements, thermal logging and human playtest remain unverified.",
+    "status": "Sandbox checks passed. Phone measurements remain open.",
+    "routeHash": "b3be27edf208e3d1cb560e66b74dc7a6de648c197382ef5544a29611022f4f46",
+    "proof": "MOBILE-22.md",
+    "fps": {
+      "portrait": [
+        0.46,
+        0.51
+      ],
+      "landscape": [
+        0.92,
+        1.08
+      ],
+      "realTime": 2.31,
+      "renderer": "SwiftShader"
+    }
+  },
+  "v23": {
+    "status": "After mobile release",
+    "intents": [
+      "Jump again while airborne with Double Jump, preserve Skill and wall kick",
+      "Animate outgoing UI with slide and fade",
+      "RGB separation, pixelated CRT sweep downward through a second layer",
+      "Screen edge pixel vignette, chromatic waves and multi-octave scrolling noise",
+      "Hard jagged skyline, saturated palette",
+      "32 by 48 pixel UI unit, one-pixel animated border, pointer-reactive and data-driven",
+      "All buttons hard edged with top-to-bottom pixel glitch, keyboard/touch support",
+      "Hide XP/Best from main menu, show XP in play",
+      "Minimal carryover, procedural endless difficulty chunks 500–1000 m",
+      "Boxy glitches strongest on death and major impacts",
+      "Six-band toon shading remains dominant",
+      "Glitch fragments have shaded outlines"
     ]
   }
 }

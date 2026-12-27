@@ -1,0 +1,164 @@
+{
+  "mode": "Automated shift",
+  "environment": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/143.0.7499.0 Safari/537.36",
+  "viewport": [
+    390,
+    844,
+    1
+  ],
+  "targetMs": 16.67,
+  "source": "World submission timestamps. CPU includes driver stalls. Optional WebGL timers sample the world draw. Local browser report only.",
+  "gpuTimers": true,
+  "thermal": null,
+  "heapStartMiB": 98.23,
+  "disjoint": 0,
+  "worldDraws": 692,
+  "activeTicks": 18000,
+  "rescued": 193,
+  "result": "win",
+  "total": {
+    "intervals": 691,
+    "seconds": 299.59,
+    "fps": 2.31,
+    "medianMs": 216.7,
+    "p95Ms": 1549.9,
+    "p99Ms": 3333.2,
+    "aboveBudget": 621,
+    "over25ms": 619,
+    "estimatedMissed60Hz": 17285
+  },
+  "minutes": [
+    {
+      "minute": 1,
+      "intervals": 89,
+      "seconds": 58.86,
+      "fps": 1.51,
+      "medianMs": 283.3,
+      "p95Ms": 2966.5,
+      "p99Ms": 4083.1,
+      "aboveBudget": 76,
+      "over25ms": 76,
+      "estimatedMissed60Hz": 3443,
+      "logicAndHudMs": 24.53,
+      "worldSubmitMs": 31.03,
+      "gpuSamples": 3,
+      "gpuMs": 1159.62,
+      "calls": 115.03,
+      "triangles": 53906.81,
+      "worldBuffers": [
+        "390x844",
+        "323x700",
+        "257x557"
+      ],
+      "tiers": [
+        "1",
+        "0"
+      ],
+      "heapMiB": 98.23
+    },
+    {
+      "minute": 2,
+      "intervals": 172,
+      "seconds": 60,
+      "fps": 2.87,
+      "medianMs": 200,
+      "p95Ms": 1316.6,
+      "p99Ms": 2199.8,
+      "aboveBudget": 155,
+      "over25ms": 155,
+      "estimatedMissed60Hz": 3428,
+      "logicAndHudMs": 3.53,
+      "worldSubmitMs": 17.87,
+      "gpuSamples": 6,
+      "gpuMs": 319.77,
+      "calls": 113.9,
+      "triangles": 55868.55,
+      "worldBuffers": [
+        "257x557"
+      ],
+      "tiers": [
+        "0"
+      ],
+      "heapMiB": 98.23
+    },
+    {
+      "minute": 3,
+      "intervals": 271,
+      "seconds": 59.65,
+      "fps": 4.54,
+      "medianMs": 183.3,
+      "p95Ms": 650,
+      "p99Ms": 916.7,
+      "aboveBudget": 240,
+      "over25ms": 239,
+      "estimatedMissed60Hz": 3308,
+      "logicAndHudMs": 1.64,
+      "worldSubmitMs": 13.54,
+      "gpuSamples": 9,
+      "gpuMs": 250.11,
+      "calls": 111.91,
+      "triangles": 55531.15,
+      "worldBuffers": [
+        "257x557"
+      ],
+      "tiers": [
+        "0"
+      ],
+      "heapMiB": 98.23
+    },
+    {
+      "minute": 4,
+      "intervals": 82,
+      "seconds": 60,
+      "fps": 1.37,
+      "medianMs": 516.7,
+      "p95Ms": 2449.9,
+      "p99Ms": 3383.2,
+      "aboveBudget": 77,
+      "over25ms": 77,
+      "estimatedMissed60Hz": 3518,
+      "logicAndHudMs": 6.24,
+      "worldSubmitMs": 34.98,
+      "gpuSamples": 3,
+      "gpuMs": 789.09,
+      "calls": 110.35,
+      "triangles": 54494.94,
+      "worldBuffers": [
+        "257x557"
+      ],
+      "tiers": [
+        "0"
+      ],
+      "heapMiB": 98.23
+    },
+    {
+      "minute": 5,
+      "intervals": 77,
+      "seconds": 61.08,
+      "fps": 1.26,
+      "medianMs": 383.3,
+      "p95Ms": 3999.9,
+      "p99Ms": 5999.8,
+      "aboveBudget": 73,
+      "over25ms": 72,
+      "estimatedMissed60Hz": 3588,
+      "logicAndHudMs": 9.92,
+      "worldSubmitMs": 33.33,
+      "gpuSamples": 2,
+      "gpuMs": 707.75,
+      "calls": 111.18,
+      "triangles": 53992.12,
+      "worldBuffers": [
+        "257x557"
+      ],
+      "tiers": [
+        "0"
+      ],
+      "heapMiB": 98.23
+    }
+  ],
+  "build": "06dba58cc4637b3cd9d88c31f5f83ac55b3a5e5acb239896719d978553082634",
+  "host": "Cloud Chromium with SwiftShader. Touch viewport, real RAF, other validation work on shared CPU.",
+  "wallSeconds": 299.3,
+  "errors": []
+}

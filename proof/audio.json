@@ -1,16 +1,16 @@
 {
-  "candidate": "175d367c016b747d5cc4982f80eeb138c39e1f185794fd68d677f2321805f1cd",
-  "sfxSource": "a10af833013a6019ef68dd2304aa03cb232e273efccb1deda930ebb39cc2f60f",
+  "candidate": "06dba58cc4637b3cd9d88c31f5f83ac55b3a5e5acb239896719d978553082634",
+  "sfxSource": "1ed37d776e175b73b72f9ad0697b7968cb49bc67c02d7ac6770f41b3706fa3e4",
   "rate": 32000,
   "results": {
     "0": {
       "firstSecond": 0,
       "duration": 300,
-      "eventCount": 849,
-      "onset24ms": 849,
+      "eventCount": 843,
+      "onset24ms": 843,
       "peak": 0.734940767288208,
-      "rms": 0.014614520594477654,
-      "panned": 219
+      "rms": 0.01473957672715187,
+      "panned": 221
     },
     "1": {
       "firstSecond": 15,
@@ -36,7 +36,7 @@
       "eventCount": 20,
       "onset24ms": 20,
       "peak": 0.40448278188705444,
-      "rms": 0.012257061898708344,
+      "rms": 0.012256882153451443,
       "panned": 15
     },
     "4": {

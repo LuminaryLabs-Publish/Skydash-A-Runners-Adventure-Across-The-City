@@ -1,5 +1,5 @@
 {
-  "build": "10990d3d702d647dec4d4d969b1a8a2ef994ba93678ec251e6ea92e1deb3072d",
+  "build": "06dba58cc4637b3cd9d88c31f5f83ac55b3a5e5acb239896719d978553082634",
   "checks": [
     "Home badges clear the simulated notch",
     "Auto opens with visible batched runners on the touch viewport",
@@ -10,7 +10,7 @@
     "Downward swipe slides",
     "Upward swipe jumps",
     "Skill button activates the dash impulse",
-    "World scales separately from sharp captions [257, 557, 390, 844, 30, 66]",
+    "World scales separately from sharp captions [257, 557, 390, 844, 60, 66]",
     "Rotating the phone clears captured steering",
     "Landscape controls avoid the side insets",
     "Leaving gameplay pauses the run",

@@ -1,3 +1,4 @@
+import {historyAt,writeSample} from './history.mjs'
 import {segment,routeState,skyStage,railFace,loadProfile,record,tape} from './express.mjs'
 import {danger,contact,playerHazard,prize,effectEvent,destroy,blasts,closeBlast} from './hazards.mjs'
 // Skydash • metres, +z forward. Simulation time and the run clock are separate.
@@ -83,7 +84,7 @@ function crash(s,c){
  s.flow=s.flip=s.brace=s.focus=s.crossTime=s.peel=0;s.trick=false;s.clean=false;s.dropped=true;s.stun=s.skid=s.wind=0
  const poses=followers(s,false)
  for(const [j,a] of s.chain.entries())strand(s,a,poses[j]??s,'train')
- s.chain=[];s.history=[];s.rope=null;s.dash=s.duck=s.vault=s.wall=s.hang=s.vx=s.vz=s.vy=s.kick=0
+ s.chain.length=0;s.history.length=0;s.historyHead=undefined;s.rope=null;s.dash=s.duck=s.vault=s.wall=s.hang=s.vx=s.vz=s.vy=s.kick=0
  const r=courseRoof(s,Math.floor(s.z/SPAN)),fx=c==='Train collision'?'train':c==='Moving barrier'?'sweeper':c==='Missed the roof'?(s.z-r.base<29?'fracture':r.exit==='bridge'?'bridge':r.exit==='moving'?'shuttle':'gap'):r.main==='vault'?'crate':r.main==='slide'?'overhead':'hurdle'
  emit(s,'crash',s.x,1,fx);popup(s,c,60)
 }
@@ -101,18 +102,19 @@ export function supported(s,r,x,z){
 function remember(s,d){
  if(d<.0001)return
  s.dist+=d;s.step+=d*2.28
- const {x,z,y,h,dist,angle,step,wall,duck,kick,vault,land,dash,rope,pulse,vz,flip,flow}=s
- s.history.unshift({x,y,z,h,dist,angle,step,wall,duck,kick,vault,land,dash,rope:rope?{...rope}:null,pulse,vz,flip,flow})
- if(s.history.length>850)s.history.pop()
+ writeSample(s)
 }
 // Members retain their own replay cursor. Removing a runner never teleports the people behind them.
-export function followers(s,animate=true){
- const tail=[];let j=0
+export function followers(s,animate=true,tail=[]){
+ let j=0,count=0
  for(let k=0;k<s.chain.length;k++){
   const a=s.chain[k],t=Math.min(a.cursor??Infinity,s.dist-(k+1)*1.52)
-  while(s.history[j]&&s.history[j].dist>t)j++
-  if(!s.history[j])break
-  const pose={...s.history[j],skin:a.skin,key:a.key,stumble:a.stumble||0}
+  let sample=historyAt(s,j)
+  while(sample&&sample.dist>t)sample=historyAt(s,++j)
+  if(!sample)break
+  const pose=tail[count]??={}
+  Object.assign(pose,sample)
+  pose.skin=a.skin;pose.key=a.key;pose.stumble=a.stumble||0;pose.rejoining=0
   if(animate&&a.rejoin){
    const t=Math.min(1,(s.tick-a.rejoin.tick)/24)
    if(t<1){
@@ -120,8 +122,9 @@ export function followers(s,animate=true){
     pose.y+=.62*Math.sin(t*Math.PI);pose.rejoining=1-t
    }
   }
-  tail.push(pose)
+  count++
  }
+ tail.length=count
  return tail
 }
 function safeSpot(s,p){
@@ -137,20 +140,34 @@ function strand(s,a,p,fx){
  s.stats.lost++;s.dropped=true;s.clean=false
  effectEvent(s,'lost',p,.28,fx)
 }
+const workspaces=new WeakMap()
+function workspace(s){
+ let w=workspaces.get(s)
+ if(!w){
+  w={poses:[],lost:new Set(),risks:[],player:{}}
+  workspaces.set(s,w)
+ }
+ return w
+}
 export function trainStep(s,travel){
  let limit=s.dist
- for(const [i,a] of s.chain.entries()){
+ for(let i=0;i<s.chain.length;i++){
+  const a=s.chain[i]
   const target=Math.min(limit-1.32,s.dist-(i+1)*1.52)
   if(a.stumble>0)a.stumble--
   a.cursor=Math.min(target,(a.cursor??target)+(a.stumble?0:travel+.055))
   limit=a.cursor
  }
- const poses=followers(s,false),lost=new Set(),nearby=new Map()
+ const w=workspace(s),lost=w.lost,poses=followers(s,false,w.poses)
+ if(lost.size)lost.clear()
+ let numRisks=0
  for(let j=0;j<poses.length;j++){
   const p=poses[j],a=s.chain[j],r=courseRoof(s,Math.floor(p.z/SPAN)),z=p.z-r.base
   if(a.cool>s.tick)continue
-  let dangerHere=nearby.get(r.i)
-  if(!dangerHere){dangerHere=danger(s,r);nearby.set(r.i,dangerHere)}
+  let n=0
+  while(n<numRisks&&w.risks[n].key!==r.i)n++
+  const dangerHere=w.risks[n]??={}
+  if(n===numRisks){danger(s,r,dangerHere);numRisks++}
   let hit=contact(dangerHere,p),cause=dangerHere.kind
   if(hit==='shatter'){destroy(s,dangerHere,false);hit=''}
   if(closeBlast(s,p)){hit='hit';cause='barrel'}
@@ -176,7 +193,13 @@ export function trainStep(s,travel){
   }
  }
  if(lost.size){
-  s.chain=s.chain.filter(a=>!lost.has(a.key));s.notice='−'+lost.size+'  •  Turn back to rescue';s.ttl=67
+  let n=0
+  for(const a of s.chain)if(!lost.has(a.key))s.chain[n++]=a
+  s.chain.length=n
+  n=0
+  for(const p of poses)if(!lost.has(p.key))poses[n++]=p
+  poses.length=n
+  s.notice='−'+lost.size+'  •  Turn back to rescue';s.ttl=67
  }
  for(const [key,p] of s.stranded){
   if(Math.abs(s.z-p.z)>35)continue
@@ -187,7 +210,7 @@ export function trainStep(s,travel){
    prize(s,'return'+key,75,'Comeback');effectEvent(s,'recover',p,.26)
   }
  }
- return lost.size?poses.filter(p=>!lost.has(p.key)):poses
+ return poses
 }
 const toward=(a,b,d)=>a+Math.sign(b-a)*Math.min(d,Math.abs(b-a))
 function use(s,input){
@@ -332,7 +355,7 @@ function step(s,input){
  const sw=sweeper(s,r)
  if(!r.gate&&Math.abs(z-22)<.44&&Math.abs(s.x-sw)<1.09&&s.h<1.14&&zone(s)>=1&&!s.cleared.has(r.i))return crash(s,'Moving barrier')
  if(prev<r.base+22&&z>=22&&zone(s)>=1&&!r.gate&&Math.abs(s.x-sw)<1.8)award(s,'sweep'+r.i,14,true)
- playerHazard(s,danger(s,r),prev)
+ playerHazard(s,danger(s,r,workspace(s).player),prev)
  const travel=Math.hypot(s.x-oldx,s.z-prev)
  remember(s,travel)
  for(const p of trainStep(s,travel)){
@@ -353,10 +376,10 @@ function step(s,input){
   if(r.bonus){s.stats.shortcuts++;prize(s,'express'+r.i,200,'Shortcut')}
   if(!s.dropped&&n>=3)prize(s,'line'+r.i,300,'Full train')
   s.dropped=false
-  s.chain=[];emit(s,'bank');popup(s,'+'+n+' rescued  /  '+(s.ttl===52?s.notice:'×'+Math.max(s.combo,1)))
+  s.chain.length=0;emit(s,'bank');popup(s,'+'+n+' rescued  /  '+(s.ttl===52?s.notice:'×'+Math.max(s.combo,1)))
  }
 }
-export function advance(s,seconds,input){
+export function advance(s,seconds,input,readInput){
  if(s.ended)return
  s.fraction+=seconds*60
  let n=Math.floor(s.fraction+1e-6);s.fraction-=n
@@ -366,6 +389,7 @@ export function advance(s,seconds,input){
   if(s.mode==='pause'){
    if(--s.lease<=0){s.mode='play';popup(s,'Pause expired')}
   }else{
+   if(readInput)readInput(s,input)
    s.active++;if(s.active===14400){emit(s,'warning');popup(s,'Final minute  /  2× points',100)}
    if(s.ttl>0)s.ttl--
    if(s.cd>0)s.cd--
