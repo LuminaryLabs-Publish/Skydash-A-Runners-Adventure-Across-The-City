@@ -4,7 +4,7 @@ export const dateKey=(now=new Date())=>now.toISOString().slice(0,10)
 export const daily=date=>pack.days[((Math.floor(Date.parse(date+'T00:00:00Z')/86400000)%pack.days.length)+pack.days.length)%pack.days.length]
 export const railFace=(s,r)=>r.train?5.54+.28*Math.sin(s.time*1.8+r.i):5.88
 export function routeState(course='shift',day=dateKey()){
- const express=course!=='shift'
+ const express=course==='escape'||course==='daily'
  return {course,express,day,route:course==='daily'?daily(day):null,limit:express?pack.seconds*60:18000,target:express?pack.quota:60,
   wave:-18,lift:false,rides:0,streak:0,flow:0,flip:0,trick:false,brace:0,peel:0,lastWall:0,crossTime:0,focus:0,focusDelay:0,
   rush:0,extract:pack.lift,track:[],ghost:null,look:0,grade:'',contract:false}
@@ -51,6 +51,6 @@ export function record(s,p){
 }
 export const mission=s=>s.route?.mission??(s.express?['rides','Ride a train wall',1]:['precision','Land with precision',2])
 export const segment=(s,i)=>s.express?pack.track[i]??pack.track[12+(i-12)%6]:undefined
-export function skyStage(s){return s.express?Math.min(4,Math.floor(s.active/720)):Math.min(4,Math.floor(s.active/3600))}
-export function scheme(s){return (skyStage(s)+(s.route?.sky||0))%5}
+export function skyStage(s){return s.endless?Math.min(4,s.section):s.express?Math.min(4,Math.floor(s.active/720)):Math.min(4,Math.floor(s.active/3600))}
+export function scheme(s){return s.endless?s.section%5:(skyStage(s)+(s.route?.sky||0))%5}
 export const weather=i=>pack.city[i]

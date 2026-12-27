@@ -12,7 +12,9 @@ with sync_playwright() as pw:
    point={m['name']:m['value'] for m in d.send('Performance.getMetrics')['metrics']}
    return round(point['JSHeapUsedSize']/1048576,2)
   if mode:p.evaluate("""document.querySelector('[data-action=settings]').click();document.querySelector('[data-action=shadows]').click();document.querySelector('[data-action=back]').click()""")
-  p.keyboard.press('Enter');p.keyboard.press('Space');p.keyboard.down('w')
+  p.evaluate("document.querySelector('[data-action=play]').click()")
+  p.keyboard.press('Space');p.keyboard.down('w')
+  assert p.evaluate("ink.dataset.course==='shift'")
   initial=heap()
   times=p.evaluate("""()=>new Promise(resolve=>{
    const ticks=[]
@@ -30,4 +32,3 @@ with sync_playwright() as pw:
   print(record,flush=True);p.close()
  b.close()
 Path('proof/perf.json').write_text(json.dumps({'game':hashlib.sha256(Path('index.html').read_bytes()).hexdigest(),'environment':'Chromium / software SwiftShader. Real animation frames. No physical GPU or phone.',**data},indent=2))
-

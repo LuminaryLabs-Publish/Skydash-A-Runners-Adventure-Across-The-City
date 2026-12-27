@@ -1,0 +1,46 @@
+{
+  "id": "signal-style",
+  "kind": "producer",
+  "version": "1",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "build-0",
+      "use": "expand-signal-style",
+      "version": "1",
+      "bind": {
+        "state": "input.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "build-0.state"
+  },
+  "recipe": {
+    "panel": [
+      32,
+      48
+    ],
+    "border": 1,
+    "columns": 7,
+    "rows": 12,
+    "steps": 8,
+    "seed": 7523,
+    "palette": {
+      "ink": "#08122e",
+      "paper": "#f6fcff",
+      "lime": "#c4ff1a",
+      "cyan": "#00eaff",
+      "pink": "#ff246b",
+      "mid": "#243fcc",
+      "shade": "#0d294e"
+    },
+    "exitMs": 345,
+    "impactSeconds": 0.69
+  }
+}

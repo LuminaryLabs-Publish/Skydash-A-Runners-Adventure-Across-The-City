@@ -12,9 +12,13 @@ assert candidate['mobile']==digest('kit/mobile-receipt.json')
 assert digest('kit/mobile.pack')==read('kit/mobile-receipt.json')['sha256']
 assert candidate['nexus']=='a671e5427b605448f72f4fadd4411ea7d4c13abf'
 assert candidate['engine']==digest('src/engine-runtime.mjs')
+# The published A/B captures and unstepped shift stay paired with their
+# original game hash. Current gameplay checks must match the new build.
+mobile_build=read('spine.json')['v22']['candidate']
 def proof(key):
+ expected=mobile_build if key.startswith('v22/') else build
  data=read('proof/'+key+'.json')
- assert data.get('build',data.get('game',data.get('candidate',data.get('after'))))==build,key
+ assert data.get('build',data.get('game',data.get('candidate',data.get('after'))))==expected,key
  assert not data.get('errors') and not data.get('browserErrors'),key
  return data
 counts={}
@@ -46,4 +50,27 @@ touch=proof('mobile/touch-shift')
 assert touch['checks']==60 and touch['touchRestart'] and touch['saved']['wins']==1
 assert proof('audio')['sfxSource']==digest('src/sound.mjs')
 assert proof('v22/final-census')['times']['noParticles']
+assert read('proof/v22/live.json')['sha256']==mobile_build
+assert candidate['signal']==digest('kit/signal-receipt.json')
+assert read('kit/signal-receipt.json')['sha256']==digest('src/signal.json')
+assert proof('v23/geometry')['frontFacesRemoved']==0
+assert proof('v23/trace')['saveUnchanged']
+endless=proof('v23/endless')
+assert len(endless['runs'])==6 and all(run['distance']>=7*680 and run['peak']<=3 and not run['failure'] for run in endless['runs'])
+signal=proof('v23/signal')
+assert len(signal['images'])>=9 and len(signal['checks'])>=25
+for name,expected in signal['images'].items():
+ assert digest('proof/v23/'+name+'.jpg')==expected,name
+for name,data in [('endless',endless),('signal',signal)]:counts[name]=len(data['checks'])
+gallery=proof('v2/gallery')
+assert len(gallery['rows'])==100 and len(gallery['drawn'])==80
+cost=proof('v23/cost')
+assert cost['before']==mobile_build
+for k,n,expected_delta in [('running',12,0),('impact',9,1),('recovered',4,0)]:
+ before=cost[k]['before']['frames']
+ after=cost[k]['after']['frames']
+ assert len(before)==len(after)==n
+ for a,b in zip(before,after):
+  assert b['copies']==b['calls']-a['calls']==expected_delta
+  assert b['triangles']-a['triangles']==2*expected_delta
 print('PASS',build,counts)

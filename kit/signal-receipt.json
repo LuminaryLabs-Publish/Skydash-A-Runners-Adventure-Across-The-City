@@ -1,0 +1,16 @@
+{
+  "pin": "2b3e3f85bf61306cba5ce73358c48ad7564c842c",
+  "inputs": {
+    "Signal.nexus": "2a62ea7d743143b39ce407c1484d2d0651e8ffa14f469bf3adbafdea0725f38c",
+    "signal.mjs": "ee50cd3dbcf4bd3a422a428915d1d2ebc1650b87d81751dd3fb8cd8590cb7582",
+    "factories/signal-style.nexus": "5c43eea7111ceb671274c703c3674b309b25212fd8297b3c2fd40f898293bce9",
+    "factories/crt-noise.nexus": "d55ef751fa0f5e081fc8fba2f9ef6b2d3daffd4b5ba07b7372076862397defc3",
+    "factories/endless-blocks.nexus": "a67654513169c7775d7924db5791f98049c3784bb14866890fb55d8930140307"
+  },
+  "counts": {
+    "sprites": 8,
+    "noiseTexels": 16384,
+    "roofs": 1920
+  },
+  "sha256": "4bc7433dbadcab748973dcff6f4760a719a5aaf3e58422ff673f94634d74f9b5"
+}

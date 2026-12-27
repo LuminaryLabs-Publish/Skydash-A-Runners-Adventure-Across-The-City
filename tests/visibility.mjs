@@ -70,6 +70,6 @@ for(const hz of [7,60,90,120]){
  for(const name of ['safe','xp','score','crashes'])assert.equal(run.s[name],route.outcome[name])
 }
 const result={build:createHash('sha256').update(html).digest('hex'),models:Object.keys(models).length,nodes,weldedCorners:hulls,triangleChecks:inputs,rejected,frontFacesRemoved:0,historyWraps:3,benchmarkHz:[7,60,90,120]}
-fs.mkdirSync('proof/v22',{recursive:true})
-fs.writeFileSync('proof/v22/geometry.json',JSON.stringify(result,null,2)+'\n')
+fs.mkdirSync('proof/v23',{recursive:true})
+fs.writeFileSync('proof/v23/geometry.json',JSON.stringify(result,null,2)+'\n')
 console.log('PASS',result)

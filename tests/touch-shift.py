@@ -21,7 +21,7 @@ with sync_playwright() as pw:
  errors=[];p.on('pageerror',lambda e:errors.append(str(e)))
  d=p.context.new_cdp_session(p);d.send('Performance.enable')
  p.evaluate('step(1150)');settle()
- tap('.s-play');p.evaluate('step(130)');tap('.s-play');p.evaluate('step(360)');settle()
+ tap('.home .track');p.evaluate('step(360)');settle()
  assert p.locator('#arrive').is_visible()
  tap('#arrive button');settle()
  assert p.evaluate('ink.dataset.clock')=='05:00'

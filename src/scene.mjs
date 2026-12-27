@@ -1,3 +1,4 @@
+import {makeInterference} from './interference.mjs'
 import {viewCuts} from './visibility.mjs'
 import {makeCity} from './metropolis.mjs'
 import {scheme} from './express.mjs'
@@ -24,6 +25,7 @@ const themes=[
 export function makeScene(canvas,pack){
  const finish=finishKit(),models=templates(finish),scene=new T.Scene(),cam=new T.PerspectiveCamera(52,1,.12,130)
  const renderer=new T.WebGLRenderer({canvas,antialias:false,alpha:false,powerPreference:'high-performance'})
+ const interfere=makeInterference(renderer)
  scene.matrixWorldAutoUpdate=false
  const cuts=viewCuts(models,pack)
  const board=makeBoard(renderer,models,finish)
@@ -322,7 +324,7 @@ export function makeScene(canvas,pack){
  const line=[],risks=[],start=new T.Vector3(),anchor=new T.Vector3()
  let zoom=0,sway=0,lastTime=0,camX=0,lift=0,restartValue=0
  function render(s,t,events=[],entry=1){
-  if(!s){board.draw();return}
+  if(!s){if(canvas.dataset.crt==='on')canvas.dataset.crt='off';board.draw();return}
   board.reset()
   syncInk(s,t,events,entry)
   if(current!==s){
@@ -458,6 +460,7 @@ export function makeScene(canvas,pack){
   for(const layer of batch.layers)layer.solid.material=quality&&layer.line?layer.surface:surfaces.simplify(layer.surface,!layer.line)
   for(const obj of scene.children)if(obj!==play)obj.updateMatrixWorld(true)
   renderer.render(scene,cam)
+  interfere(s,t,events,reduce)
   canvas.dataset.frames=++drawCount
  }
  return {render,prefs,resize,renderer,models,finish,pace}

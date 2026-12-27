@@ -1,18 +1,26 @@
 # Skydash: A Runner's Adventure Across The City
 
-![Skydash opening screen](proof/title.jpg)
+![Skydash opening screen](proof/v23/title.jpg)
 
 Lead a line of runners across the city. Everyone behind you repeats your turns, jumps and wall kicks. Take a corner too sharply and you can run into your own train. Reach a green gate to get your followers to safety, then decide whether to take the short route or go back for more people.
 
 ## Play
 
-[Open Skydash on GitHub Pages](https://luminarylabs-publish.github.io/Skydash-A-Runners-Adventure-Across-The-City/) · [2.2 mobile results](MOBILE-22.md) · [Sky Escape and 2.1 test results](SKY-ESCAPE.md) · [Previous mobile tests](MOBILE.md) · [Deployment history](https://github.com/LuminaryLabs-Publish/Skydash-A-Runners-Adventure-Across-The-City/actions/workflows/deploy.yml)
+[Open Skydash on GitHub Pages](https://luminarylabs-publish.github.io/Skydash-A-Runners-Adventure-Across-The-City/) · [2.3 changes and validation](SIGNAL-23.md) · [2.2 mobile results](MOBILE-22.md) · [Sky Escape and 2.1 test results](SKY-ESCAPE.md) · [Previous mobile tests](MOBILE.md) · [Deployment history](https://github.com/LuminaryLabs-Publish/Skydash-A-Runners-Adventure-Across-The-City/actions/workflows/deploy.yml)
 
 For offline play, download the repository ZIP, extract it and open **index.html** in a current browser with WebGL 2 and gzip DecompressionStream support. The HTML contains the entire game, 200 original world and character models, 30 original 3D interface icons, both fonts and the audio effects. You can also download just [index.html](index.html) with GitHub’s Download raw file control.
 
 Start with **Settings → Video → Graphics → Auto**. If your device gets warm, select Low and turn off dynamic shadows. High fixes the resolution and keeps the original runner geometry. Use a hardware-accelerated browser.
 
 For consistent local saves, serve the folder with `python3 -m http.server 8000 --bind 127.0.0.1` and visit http://127.0.0.1:8000/. Each browser and origin has its own records. If local storage is blocked the game keeps the current session in memory.
+
+### Endless
+
+Choose **Endless** on the center roof or press Enter from the title. Tap **Endless skill** at the top right to cycle through all five abilities. They are immediately available in Endless. The **Abilities** locker handles unlocks for timed routes.
+
+One crash ends an Endless run. Keep the line together and turn in recruits at green gates. Every 680 m the skyline changes and the next district gets harder. Your distance is the furthest point reached. Only your best distance carries over from Endless. Settings, outfits and timed records remain available. Use **Records** to see your best distance.
+
+With Double Jump equipped, press **Jump** in the air a second time or use **Skill**. You get one extra jump per landing. On a wall the jump button kicks off first.
 
 ### Mobile frame benchmark
 
@@ -36,7 +44,7 @@ Each roof is a button. Point at an icon or its caption to lift the model and ope
 
 On a touchscreen, tap once for a preview and again to choose a roof or equip an ability. Settings, pause and in-run controls respond on the first tap. A locked ability explains how much XP it needs.
 
-![Hovering over the folded map opens the movement guide hint](proof/hover.jpg)
+![Previewing the new Endless route](proof/v23/hover.jpg)
 
 The skyline menu and floating icons use orthographic cameras. The course uses a perspective chase camera to show depth across gaps. There is one game clock. Icons, entrances and the course draw from the same animation loop.
 
@@ -46,9 +54,9 @@ A person at the back can miss a moving platform that you cleared moments earlier
 
 Watch the rings on the roof. Gold signals a build-up, red marks the active zone and mint marks a safe window. Sprint through glass, duck the cargo, move away from a drone lock and countersteer against fans. Shockwave can set off paired barrels from cover. Read the [upgrade and validation notes](UPGRADE.md).
 
-### First run
+### Five-minute shift
 
-1. Choose **Start run**. Watch the rooftop landing or skip it. You have five full minutes once the camera settles.
+1. Choose **5 min shift** at the top left. Watch the rooftop landing or skip it. You have five full minutes once the camera settles.
 2. Touch people marked with a gold cross. Keep turns wide or jump over your own line. Cross the green arch to rescue them. A crash scatters the current line. Earlier deliveries stay safe.
 3. Deliver **60 people** before time runs out. Keep moving for a high score. Delivery points double in the last minute.
 4. Finish the shift to bank XP. Open **Abilities**, equip a single power and try another route. **Records** tracks completed shifts, victories, total rescues, best line, XP and high score.
@@ -68,12 +76,12 @@ Steer with the stick and press Jump, Slide or Skill with your other thumb. You c
 
 ![Wall running above the first rooftop](proof/v22/b-landscape-wall.png)
 
-### Progression
+### Timed progression
 
 | Ability | XP | What it does |
 | --- | ---: | --- |
 | Air Dash | 0 | Burst ahead or sideways in the air |
-| Double Jump | 500 | Take a second leap while airborne |
+| Double Jump | 500 | Press Jump again in the air or use Skill. Land to recharge |
 | Slow Motion | 1,500 | Slow movement for three seconds while the shift clock continues |
 | Grapple | 3,000 | Swing forward from an overhead hook |
 | Shockwave | 5,000 | Clear nearby barriers |
@@ -85,7 +93,7 @@ Glowing shoes and gloves indicate readiness. Earn XP by delivering people, chain
 - **Video** cycles through Auto, Low, Medium and High and adjusts the render resolution, camera distance, trails, particles and dynamic shadows. Fullscreen appears in supporting browsers. Dynamic shadows start off to help slower devices.
 - **Audio** includes an effects switch, volume, stereo panning, menu sounds and a preview control.
 - **Controls** includes remapping, touch visibility and a left-handed layout.
-- **Access** provides reduced motion, a higher contrast interface, HUD scale and an entrance toggle. Reduced motion skips the arrival, stops icon motion and outline pulses, and limits camera movement. High contrast thickens the outlines.
+- **Access** provides reduced motion, a higher contrast interface, HUD scale and an entrance toggle. Reduced motion skips the arrival, CRT overlays and impact shader, stops icon motion and outline pulses, and limits camera movement. High contrast thickens the outlines.
 - **Restore defaults** resets preferences and bindings while keeping game progress.
 
 ### Surfaces and impacts
@@ -110,6 +118,7 @@ npm test
 
 The build recovers the individual GLB files into `kit/models` from the compressed archive in the shipped index when starting from a clean checkout. Keep that index for the first build, or generate the models with Blender. The builder verifies the pinned engine, model fingerprints, file hashes and family receipts before embedding the assets. The same layout is used for the desktop and touch versions.
 
+- `kit/Signal.nexus` generates the animated 32 × 48 pixel panel frames, seamless noise and streamed roof choices. Run `npm run signal` after editing its recipes. `src/signal-ui.mjs` drives menu transitions, `src/interference.mjs` handles impact rendering and `src/endless.mjs` streams seeded districts.
 - `src/main.mjs` owns the menu, settings, entry sequence, inputs, HUD and save lifecycle. `src/options.mjs` contains the settings controls.
 - `src/sim.mjs` registers one simulate system with Nexus Engine. `src/rules.mjs` implements the course, trajectory history, collisions, 60 Hz simulation, rewards and save validation.
 - `src/district.mjs` lays out the rooftop menu, and `src/floating.mjs` aligns the orthographic icons with their accessible controls. `src/finish.mjs` builds the material tiles, welded outline normals and impact shader.
@@ -145,6 +154,7 @@ blender -b --factory-startup -t 4 --python-exit-code 1 -P catalog.py -- --icons
 blender -b Skydash-Icons.blend -t 4 --python-exit-code 1 -P catalog.py -- --icons --check
 cd ..
 blender -b --factory-startup -t 3 --python-exit-code 1 -P kit/mobile.py
+npm run signal
 npm run mobile
 npm run build
 npm test
@@ -175,6 +185,7 @@ python3 -m pip install playwright pillow numpy
 mkdir -p media
 npm run test:device
 npm run test:browser
+npm run test:signal
 npm run test:escape
 python3 tests/plates.py
 python3 tests/gallery.py

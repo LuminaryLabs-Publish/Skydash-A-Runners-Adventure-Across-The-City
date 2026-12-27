@@ -31,10 +31,17 @@ export function makeEffects(scene){
     else if(kind<1.5)v=d.x+d.y*d.y;
     else if(kind<2.5)v=d.x+d.y+7.*d.x*d.y;
     else if(kind<3.5)v=max(abs(p.x+.31*p.y),abs(p.y)*.97);
-    else v=abs(r-.86)*7.;
+    else if(kind<4.5)v=abs(r-.86)*7.;
+    else v=max(d.x,d.y);
     if(v>=1.)discard;
     vec3 c=ink.rgb*(.66+.34*step(v,.77));
-    gl_FragColor=vec4(c,ink.a*(1.-smoothstep(.79,1.,v)));
+    if(kind>4.5){
+     float band=step(.21,p.y-p.x*.46);
+     vec3 face=ink.rgb*(.53+.47*band)+.13*step(.50,p.y);
+     vec3 stroke=vec3(.004,.012,.049)+ink.rgb*(.04+.12*band);
+     c=mix(face,stroke,step(.72,v));
+    }
+    gl_FragColor=vec4(c,ink.a*(kind>4.5?1.:1.-smoothstep(.79,1.,v)));
     #include <colorspace_fragment>
    }`})
  const mesh=new T.Mesh(geometry,material);mesh.frustumCulled=false;mesh.renderOrder=5;scene.add(mesh)
@@ -48,6 +55,7 @@ export function makeEffects(scene){
  function burst(k,p,t,scale=1,variant=serial++){
   const all=recipes[k];if(!all)return
   const item=pool.length?pool.pop():bursts.shift()
+  item.box=k==='crash'||k==='rubble'||k==='train'||k==='barrel'||p.k==='crash'||p.k==='sector'
   item.q=all[variant%all.length];item.x=p.x;item.y=p.y;item.z=p.z;item.t=t;item.scale=scale
   bursts.push(item)
  }
@@ -60,11 +68,11 @@ export function makeEffects(scene){
    if(f<0||u>=1)continue
    if(n>=cap){denied++;return}
    const size=q.size*scale*(l===2?1.8:l===3?.62:1)*(1-.53*u)
-   const k=l===2?2:q.shape,c=palette[(l-1)%palette.length]
+   const k=b.box&&l!==2?5:l===2?2:q.shape,c=palette[(l-1)%palette.length]
    const d=f/6000
    centres.setXYZ(n,b.x+(x*.001+vx*d)*scale,b.y+.12+(y*.001+vy*d+q.acc[l]*f*(f+1)/7200)*scale,-b.z-(z*.001+vz*d)*scale)
    paint.setXYZW(n,c.r,c.g,c.b,(1-u*u)*(k===0?.64:.97))
-   form.setXYZW(n,k,size*(k===1?.24:k===4?1+u*4:1),size*(k===1?2.2:k===4?1+u*4:1),k===1?Math.atan2(-vx,vy):.08*vx+u*2)
+   form.setXYZW(n,k,size*(k===1?.24:k===4?1+u*4:1),size*(k===1?2.2:k===4?1+u*4:1),k===5?0:k===1?Math.atan2(-vx,vy):.08*vx+u*2)
    n++
   }
  }
@@ -96,7 +104,7 @@ export function makeEffects(scene){
    }
   }
   if(Math.floor(tick/10)!==Math.floor(last/10)){
-   const stage=Math.min(4,Math.floor(s.active/(s.limit/5)))
+   const stage=s.endless?s.section%5:Math.min(4,Math.floor(s.active/(s.limit/5)))
    for(let j=0;j<=tier;j++)burst(['spray','gust','plume','neon','neon'][stage],{x:Math.sin(tick*3.1+j*2.5)*7,y:s.y+.8+j*1.82,z:s.z+3+(tick+11*j)%13},t,.56)
   }
   last=tick

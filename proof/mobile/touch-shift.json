@@ -1,9 +1,10 @@
 {
-  "build": "06dba58cc4637b3cd9d88c31f5f83ac55b3a5e5acb239896719d978553082634",
+  "build": "eaf1ac45ab56a869bb610052196da1e40f323853f0324c8f2e1842a7eb0dd861",
   "environment": "Chromium touch emulation, controlled presentation clock, 360x640",
   "commands": 342,
   "checks": 60,
   "saved": {
+    "bestMeters": 0,
     "look": 0,
     "echo": true,
     "records": {
@@ -40,12 +41,12 @@
     "bindings": {}
   },
   "afterGcMiBPerMinute": [
-    13.33,
-    17.38,
-    18.35,
-    19.18,
-    19.85,
-    20.14
+    13.49,
+    17.64,
+    18.61,
+    19.39,
+    20.05,
+    20.35
   ],
   "touchRestart": true,
   "errors": []

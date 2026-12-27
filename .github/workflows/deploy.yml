@@ -8,6 +8,9 @@ on:
       - index.html
       - src/**
       - kit/factories/**
+      - kit/Signal.nexus
+      - kit/signal.mjs
+      - kit/signal-receipt.json
       - kit/Mobile.nexus
       - kit/mobile.*
       - kit/mobile-receipt.json
@@ -42,6 +45,8 @@ jobs:
         run: |
           npm ci --no-audit --no-fund
           npm run build
+          npm run signal
+          git diff --exit-code -- src/signal.json kit/signal-receipt.json
           npm run mobile
           git diff --exit-code -- kit/mobile.pack kit/mobile-receipt.json
           npm test

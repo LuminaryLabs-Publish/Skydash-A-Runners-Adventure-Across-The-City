@@ -1,3 +1,4 @@
+import {makeSignalUI} from './signal-ui.mjs'
 import {profiler,shiftDriver} from './profile.mjs'
 import {looks,dateKey,daily,personal,mission,segment} from './express.mjs'
 import {makeFloating,home} from './floating.mjs'
@@ -15,6 +16,8 @@ let raw=null
 try{raw=localStorage.getItem(key)||localStorage.getItem('relay.v2');if(raw)save=recover(raw)}catch{stash=false}
 if(!raw&&matchMedia('(prefers-reduced-motion: reduce)').matches)save.reduced=true
 if(automated)save=recover('{}')
+let endlessKit=save.kit
+const signal=makeSignalUI(layer,$('cut'))
 function store(){if(automated)return;try{localStorage.setItem(key,JSON.stringify(save))}catch{stash=false}}
 function wake(){if(save.sound)try{audio??=new AudioContext();audio.resume().catch(()=>{})}catch{}}
 function cue(k,pan=0){if(audio&&save.sound&&save.volume)sfx(audio,{k,pan,stage:0},audio.currentTime,save.volume/100,save.spatial)}
@@ -24,7 +27,6 @@ function apply(){
  b.dataset.touch=save.buttons;b.classList.toggle('swap',save.swap)
  app.prefs(save.shadows,save.reduced,save);fx=null
 }
-function cut(){if(!save.reduced)$('cut').animate([{transform:'translateX(-120%) skewX(-24deg)'},{transform:'translateX(800%) skewX(-24deg)'}],{duration:410,easing:'ease-in-out'})}
 const fmt=t=>[Math.floor(Math.ceil(t/60)/60),Math.ceil(t/60)%60].map(a=>String(a).padStart(2,'0')).join(':')
 function button(action,label,cls=''){return '<button class="'+cls+'" data-action="'+action+'">'+label+'</button>'}
 let swipe=null
@@ -32,8 +34,9 @@ function clear(){swipe=null;if(run)Object.assign(run.input,neutral());pointer=nu
 function stat(v,t){return '<div><strong>'+v.toLocaleString('en-US')+'</strong>'+t+'</div>'}
 function show(page,focus=''){
  const same=page===menu,prev=same?layer.querySelector('section')?.scrollTop||0:0
+ if(!same&&menu!=='boot')signal.leave(save.reduced)
  menu=page
- const s=run?.s,ready=skills[save.kit],bind=keymap(save)
+ const s=run?.s,ready=skills[s?.kit??save.kit],bind=keymap(save)
  let body='',mark='',actions='',foot=''
  layer.className='layer'+(page==='title'?' home':' modal')+(same?' same':'')
  layer.hidden=['play','arrival'].includes(page)
@@ -42,8 +45,10 @@ function show(page,focus=''){
  if(layer.hidden){listen='';deck?.sync(page);return}
  clear()
  if(page==='title'){
-  layer.innerHTML=home(save,stash)
-  deck.sync(page);return
+  layer.innerHTML=home(save,stash,endlessKit)
+  deck.sync(page)
+  if(focus)layer.querySelector('[data-action="'+focus+'"]')?.focus({preventScroll:true})
+  return
  }else if(page==='dispatch'){
   const day=dateKey(),job=daily(day),look=looks[save.look]
   const best=k=>{
@@ -60,28 +65,32 @@ function show(page,focus=''){
   actions=button('title','Back')+button('echo','Ghost '+(save.echo?'on':'off'))+button('locker','Abilities')
  }else if(page==='records'){
   mark='Runner profile'
-  body='<h2>City <span>records</span></h2><div class="stats">'+stat(save.best,'BEST SCORE')+stat(save.runs,'SHIFTS')+stat(save.xp,'XP')+'</div><div class="stats">'+stat(save.wins,'WINS')+stat(save.evacuated,'RESCUED')+stat(save.record,'BEST LINE')+'</div><p>Five-minute shift　·　'+(save.records.shift?.medal||'Unranked')+'<br>Sky Escape　·　'+(save.records.escape?.medal||'Unranked')+'<br>Daily　·　'+(save.records.daily?.day===dateKey()?save.records.daily.medal:'Unranked')+'</p>'
-  actions=button('title','Back')+button('locker','Abilities')+button('play','Start run','go')
+  body='<h2>City <span>records</span></h2><p>Endless best　<em>'+save.bestMeters.toLocaleString('en-US')+' m</em></p><div class="stats">'+stat(save.best,'BEST SCORE')+stat(save.runs,'SHIFTS')+stat(save.xp,'XP')+'</div><div class="stats">'+stat(save.wins,'WINS')+stat(save.evacuated,'RESCUED')+stat(save.record,'BEST LINE')+'</div><p>Five-minute shift　·　'+(save.records.shift?.medal||'Unranked')+'<br>Sky Escape　·　'+(save.records.escape?.medal||'Unranked')+'<br>Daily　·　'+(save.records.daily?.day===dateKey()?save.records.daily.medal:'Unranked')+'</p>'
+  actions=button('title','Back')+button('locker','Abilities')+button('play','5 min shift','go')
  }else if(page==='locker'){
-  mark='Loadout　 /　 '+save.xp+' XP'
-  body='<h2>Choose <span>one</span></h2>'+skills.map(([name,cost,cd,tip,c],i)=>'<button style="--c:'+c+'" class="wide '+(save.kit===i?'selected':'')+'" data-action="kit'+i+'" '+(save.xp<cost?'disabled':'')+'>'+name+'<span class="cost">'+(save.xp<cost?cost+' XP':save.kit===i?'Equipped':'Equip')+'</span></button>').join('')+'<div class="small"><em>'+ready[0]+'　 /　 '+keyName(bind.act)+'　 /　 '+ready[2]+'s</em><br>'+ready[3]+'<br>Earn XP from rescues, near misses and combos. Finish the shift to keep it.</div>'
-  actions=button('play','Start run','go')+button('title','Back')
+  mark='Timed runs　 /　 '+save.xp+' XP'
+  body='<h2>Choose <span>one</span></h2>'+skills.map(([name,cost,cd,tip,c],i)=>'<button style="--c:'+c+'" class="wide '+(save.kit===i?'selected':'')+'" data-action="kit'+i+'" '+(save.xp<cost?'disabled':'')+'>'+name+'<span class="cost">'+(save.xp<cost?cost+' XP':save.kit===i?'Equipped':'Equip')+'</span></button>').join('')+'<div class="small"><em>'+ready[0]+'　 /　 '+keyName(bind.act)+'　 /　 '+(save.kit===1?'On landing':ready[2]+'s')+'</em><br>'+ready[3]+'<br>Earn XP from rescues, near misses and combos. Finish the shift to keep it.</div>'
+  actions=button('play','5 min shift','go')+button('title','Back')
  }else if(page==='guide'){
   mark='How to play'
-  body='<h2>Lead the <span>line</span></h2><div class="guide"><p><b>Move with '+[bind.up,bind.left,bind.down,bind.right].map(keyName).join(' / ')+' or arrows.</b> Run into gold + signs to recruit. Jump across your own line to avoid a crash.</p><p><b>'+keyName(bind.jump)+'</b> jumps red rails and gaps. Jump beside a teal wall to run along it, then jump again to kick off. Sprint to vault blue crates. <b>'+keyName(bind.slide)+'</b> slides under violet bars.</p><p><b>'+keyName(bind.act)+'</b> uses your ability. Glowing hands and shoes mean ready. Use the stick and buttons on touchscreens. Swipe up on the course to jump or down to slide.</p><p>Deliver your line through green gates or take side exits. Cracked panels drop. <b>P</b> pauses.</p></div>'
-  actions=button('play','Start run','go')+button('title','Back')
+  body='<h2>Lead the <span>line</span></h2><div class="guide"><p><b>Endless</b> gives you one life. Switch skills at the top right. Run 680 m to reach the next district. Only your best distance carries over.</p><p><b>Move with '+[bind.up,bind.left,bind.down,bind.right].map(keyName).join(' / ')+' or arrows.</b> Run into gold + signs to recruit. Jump across your own line to avoid a crash.</p><p><b>'+keyName(bind.jump)+'</b> jumps red rails and gaps. Jump beside a teal wall to run along it, then jump again to kick off. Sprint to vault blue crates. <b>'+keyName(bind.slide)+'</b> slides under violet bars.</p><p><b>'+keyName(bind.act)+'</b> uses your ability. Glowing hands and shoes mean ready. Use the stick and buttons on touchscreens. Swipe up on the course to jump or down to slide.</p><p>Deliver your line through green gates or take side exits. Cracked panels drop. <b>P</b> pauses.</p></div>'
+  actions=button('endless','Endless','go')+button('play','5 min shift')+button('title','Back')
  }else if(page==='pause'){
-  mark='Paused　 /　 '+districts[zone(s)]
-  body='<h2>'+fmt(s.limit-s.active)+' <span>left</span></h2><p>Pause time left　<em id="lease"></em><br>Play resumes automatically at zero.</p><p>'+s.safe+' rescued　·　'+s.chain.length+' in line　·　'+s.xp+' XP</p><p><em>'+ready[0]+'</em>　'+ready[3]+'</p>'
+  mark='Paused　 /　 '+districts[s.endless?s.section%5:zone(s)]
+  body='<h2>'+(s.endless?s.meters+' <span>meters</span>':fmt(s.limit-s.active)+' <span>left</span>')+'</h2><p>Pause time left　<em id="lease"></em><br>Play resumes automatically at zero.</p><p>'+s.safe+' rescued　·　'+s.chain.length+' in line　·　'+s.xp+' XP</p><p><em>'+ready[0]+'</em>　'+ready[3]+'</p>'
   actions=button('resume','Resume','go')+button('settings','Settings')+button('play','Restart')+button('title','Main menu')
  }else if(page==='confirm'){
   mark='Paused　 /　 <span id="lease"></span>'
-  body='<h2>'+(confirm==='title'?'Leave':'Restart')+' <span>run?</span></h2><p>You will lose '+s.xp+' XP and the progress from this shift. Your earlier records stay safe.</p>'
+  body='<h2>'+(confirm==='title'?'Leave':'Restart')+' <span>run?</span></h2><p>'+(s.endless?'This distance will be discarded.':'You will lose '+s.xp+' XP and the progress from this shift.')+' Your earlier records stay safe.</p>'
   actions=button('cancel','Keep playing','go')+button('accept',confirm==='title'?'Leave run':'Restart')
  }else if(page==='settings'||page==='pausedSettings'){
   mark=page==='settings'?'Preferences':'Paused　<span id="lease"></span> until play resumes'
   body=makeOptions(save,tab,listen)
   actions=button('back','Done','go')+button('reset','Restore defaults')
+ }else if(s.endless){
+  mark='Endless　 /　 '+skills[s.kit][0]
+  body='<h2>Signal <span>lost</span></h2><p>'+s.fail+'　 /　 District '+(s.section+1)+'</p><div class="stats">'+stat(s.meters,'METERS')+stat(s.safe,'RESCUED')+stat(save.bestMeters,'BEST M')+'</div><p>'+(s.personalBest?'<em>New best distance</em> · ':'')+'Only your best distance carries over.</p>'
+  actions=button('play','Restart','go')+button('title','Main menu')
  }else{
   mark=(s.express?s.course==='daily'?'Daily run':'Sky Escape':'Shift complete')+'　 /　 '+skills[s.kit][0]
   body='<h2>'+(page==='win'?'City <span>safe</span>':s.express&&!s.lift?'Lift <span>missed</span>':'Rescue <span>shortfall</span>')+'</h2><p>'+s.safe+' of '+s.target+' rescued　·　'+s.crashes+' crash'+(s.crashes===1?'':'es')+'</p><div class="stats">'+stat(s.score,'POINTS')+stat(s.best,'BEST LINE')+stat(s.peak,'COMBO')+'</div><p><em>+'+s.xp+' XP</em>　/　'+save.xp+' total</p>'
@@ -108,9 +117,10 @@ function enter(){
  show('play');hud(run.s)
 }
 function begin(course='shift',day){
- wake();clear();cut()
+ wake();clear()
  if(automated){course='shift';save.kit=0;save.look=0;save.echo=false}
- run=makeRun(save.kit,course,day,automated?shiftDriver():undefined);personal(run.s,save);impact=false
+ run=makeRun(course==='endless'?endlessKit:save.kit,course,day,automated?shiftDriver():undefined);personal(run.s,save);impact=false
+ skillButton.dataset.kit=run.s.kit
  if(!save.reduced&&save.arrival){show('arrival');intro=performance.now();badge.querySelector('b').textContent='Ready';app.render(run.s,0,[],0)}
  else enter()
 }
@@ -122,6 +132,8 @@ function act(a){
  }
  if(a==='accept'&&menu==='confirm'){a=confirm;confirm=''}
  if(a==='cancel'&&menu==='confirm'){confirm='';a='resume'}
+ if(a==='cycle'&&menu==='title'){endlessKit=(endlessKit+1)%skills.length;show('title','cycle');return}
+ if(a==='endless'){begin('endless');return}
  if(a==='play'){begin(run?.s.course,run?.s.day);return}
  if(a==='dispatch'){run=null;show('dispatch');return}
  if(menu==='dispatch'){
@@ -139,7 +151,7 @@ function act(a){
  }
  if(a==='locker'||a==='title'||a==='records'||a==='guide'){run=null;show(a);return}
  if(a.startsWith('kit')&&menu==='locker'){
-  const n=+a.slice(3);if(skills[n]&&save.xp>=skills[n][1]){save.kit=n;store();show('locker',a)}return
+  const n=+a.slice(3);if(skills[n]&&save.xp>=skills[n][1]){save.kit=n;endlessKit=n;store();show('locker',a)}return
  }
  if(a==='settings'){tab=0;listen='';show(run?'pausedSettings':'settings');return}
  if(a==='back'){listen='';show(run?'pause':'title');return}
@@ -207,7 +219,7 @@ addEventListener('keydown',e=>{
   else if(['settings','pausedSettings','guide','locker','records','dispatch'].includes(menu))act('back')
   return
  }
- if(e.code==='Enter'&&['title','win','loss'].includes(menu)&&document.activeElement.tagName!=='BUTTON'){e.preventDefault();act('play');return}
+ if(e.code==='Enter'&&['title','win','loss'].includes(menu)&&document.activeElement.tagName!=='BUTTON'){e.preventDefault();act(menu==='title'?'endless':'play');return}
  const k=which(e.code)
  if(menu==='arrival'&&k&&['up','down','left','right'].includes(k)){run.input[k]=1;e.preventDefault();return}
  if(menu!=='play')return
@@ -268,7 +280,8 @@ let lastPlate=''
 const skillButton=$('touch').querySelector('[data-control=act]')
 function hud(s){
  const pixels=Math.min(devicePixelRatio,2),w=Math.round(view.clientWidth*pixels),h=Math.round(view.clientHeight*pixels)
- const clock=Math.ceil((s.limit-s.active)/60)
+ const clock=s.endless?s.meters:Math.ceil((s.limit-s.active)/60)
+ const readout=s.endless?s.meters+' m':fmt(s.limit-s.active)
  const express=s.express?(s.lift?'lift':s.wave<136&&s.z-s.wave<9?'falling':Math.floor(s.z/34)):''
  const glow=s.slow||s.charge||s.focus&&!save.reduced?s.focus?'focus':'skill':''
  const key=w+' '+h+' '+pixels+' '+insetTop+' '+save.hud+' '+save.contrast+' '+zone(s)+' '+s.kit+' '+!!s.cd+' '+s.safe+' '+s.target+' '+clock+' '+s.course+' '+s.mode+' '+s.chain.length+' '+s.xp+' '+glow+' '+express+' '+!!s.restart+' '+(s.ttl?s.notice:'')
@@ -279,14 +292,15 @@ function hud(s){
  ctx.clearRect(0,0,w,h)
  const k=w/view.clientWidth,W=w/k,H=h/k,y=Math.max(insetTop+7,W<580?11:17),u=Math.min((W-126)/208,(W<580?.84:1)*save.hud/100)
  ctx.save();ctx.scale(k,k);ctx.textAlign='center';ctx.textBaseline='middle'
- function plate(x,y,w,h,c){ctx.fillStyle=c;ctx.beginPath();ctx.roundRect(x,y,w,h,12);ctx.fill()}
+ function plate(x,y,w,h,c){ctx.fillStyle=c;ctx.fillRect(x,y,w,h);ctx.strokeStyle='#20efff';ctx.lineWidth=1;ctx.strokeRect(x+.5,y+.5,w-1,h-1)}
  function draw(t,x,y,n,c,font='Relay'){ctx.font=n+'px '+font;ctx.fillStyle=c;ctx.fillText(t,x,y)}
  const c=save.contrast?'#020716':zone(s)===4?'#ad3325ed':'#0a1732ed'
  const a=W*.5-104*u
  plate(a,y,208*u,42*u,c)
- draw(fmt(s.limit-s.active),a+46*u,y+21*u,27*u,'#ffffff')
+ draw(readout,a+46*u,y+21*u,readout.length>6?19*u:27*u,'#ffffff')
  draw('✚',a+99*u,y+21*u,15*u,'#caff41','DM')
- draw(s.safe+' / '+s.target,a+151*u,y+21*u,24*u,'#caff41')
+ draw(s.endless?s.safe+' SAFE':s.safe+' / '+s.target,a+151*u,y+14*u,20*u,'#caff41')
+ draw((s.endless?s.xp:save.xp+s.xp)+' XP',a+151*u,y+32*u,14*u,'#5cffff')
  if(s.ttl){
   const text=s.notice.toUpperCase();let sz=W<540?18:23
   ctx.font=sz+'px Relay';sz=Math.min(sz,Math.floor(sz*(W-54)/Math.max(1,ctx.measureText(text).width)))
@@ -307,13 +321,14 @@ function hud(s){
   fade.addColorStop(0,'#00000000');fade.addColorStop(1,s.focus?'#ffbb4545':skills[s.kit][4]+'71')
   ctx.fillStyle=fade;ctx.fillRect(0,0,W,H)
  }
- ink.dataset.clock=fmt(s.limit-s.active);ink.dataset.safe=s.safe;ink.dataset.line=s.chain.length;ink.dataset.xp=s.xp;ink.dataset.mode=s.mode
- ink.setAttribute('aria-label',fmt(s.limit-s.active)+' • '+s.safe+' rescued')
+ ink.dataset.clock=readout;ink.dataset.uses=s.stats.uses;ink.dataset.district=s.endless?s.section+1:zone(s)+1;ink.dataset.safe=s.safe;ink.dataset.line=s.chain.length;ink.dataset.xp=s.xp;ink.dataset.mode=s.mode
+ ink.setAttribute('aria-label',readout+' • '+s.safe+' rescued')
  skillButton.style.borderColor=s.cd?'#fff4':skills[s.kit][4]
  ctx.restore();lease()
 }
 const emptyEvents=[]
 function frame(now){
+ signal.update(now,save.reduced)
  if(fatalState)return
  if(document.hidden&&!run){requestAnimationFrame(frame);return}
  if(telemetry){

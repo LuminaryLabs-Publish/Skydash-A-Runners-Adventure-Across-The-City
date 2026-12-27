@@ -1,7 +1,7 @@
 {
   "intent": "Skydash: A Runner's Adventure Across The City",
-  "goal": "Make a train of rescued people copy every turn, leap and slide. Route them to evacuation arches on a timed 3D rooftop course. Jump across the tail or steer clear. Touch another runner at matching height and break the chain. A follower can stumble, lag behind, or wait at an impact site or the nearest stable landing until rescued again.",
-  "scope": "Five minutes of active play, two minutes of cumulative pause time and 60 rescues. One equipped skill, five abilities, 200 world and character models plus 30 interface models, 30 hazards and 50 landmarks. Orthographic menu and indicators, perspective gameplay, responsive controls and adjustable motion and contrast. Mobile rendering presets, swipe input, safe touch placement and a deployable Pages artifact. Ten new hazard families join the original nine. One hundred variations and 200 effect presets support five timed districts. Sky Escape and the daily course add a one-minute challenge. Save 12 people and reach the lift. Five lighting and weather phases follow the same clock as the full shift.",
+  "goal": "Make a train of rescued people copy every turn, leap and slide. Route them to evacuation arches in an endless city or on a timed 3D rooftop course. Jump across the tail or steer clear. Touch another runner at matching height and break the chain. A follower can stumble, lag behind, or wait at an impact site or the nearest stable landing until rescued again.",
+  "scope": "Endless starts at the center roof. One crash ends the run. Only best distance persists, and seeded districts change every 680 m. All five skills are available immediately in Endless. Timed options remain available. Five minutes of active play, two minutes of cumulative pause time and 60 rescues. One equipped skill, five abilities, 200 world and character models plus 30 interface models, 30 hazards and 50 landmarks. Orthographic menu and indicators, perspective gameplay, responsive controls and adjustable motion and contrast. Mobile rendering presets, swipe input, safe touch placement and a deployable Pages artifact. Ten new hazard families join the original nine. One hundred variations and 200 effect presets support five timed districts. Sky Escape and the daily course add a one-minute challenge. Save 12 people and reach the lift. Five lighting and weather phases follow the same clock as the full shift.",
   "production": [
     "Build the parkour and follower rules. Replay all five ability routes.",
     "Generate six .nexus families and verify the 200 individual GLBs and editable Blender scene.",
@@ -20,7 +20,8 @@
     "Test precision, focus, sound and the reduced-motion path.",
     "Rotate 366 daily courses and store the best ghost, medals and outfit in the existing profile.",
     "Rebuild in a clean checkout, inspect browser captures and verify the exact release bytes.",
-    "2.2 • profile, bake conservative geometry, consolidate shading, reuse simulation storage, check paired frames and validate the release."
+    "2.2 • profile, bake conservative geometry, consolidate shading, reuse simulation storage, check paired frames and validate the release.",
+    "2.3 • Build three producers for 1,920 roof choices, eight 32 by 48 panel frames and a four-octave noise map. Keep a single simulation clock. Check all inputs, saves and route types before release."
   ],
   "sources": [
     "src/sim.mjs",
@@ -83,7 +84,15 @@
     "src/profile.mjs",
     "tests/paired.py",
     "tests/visibility.mjs",
-    "MOBILE-22.md"
+    "MOBILE-22.md",
+    "src/signal-ui.mjs",
+    "src/interference.mjs",
+    "src/endless.mjs",
+    "kit/Signal.nexus",
+    "kit/signal-receipt.json",
+    "SIGNAL-23.md",
+    "tests/endless.mjs",
+    "tests/signal-ui.py"
   ],
   "evidence": [
     {
@@ -602,11 +611,75 @@
       "outcome": "The 100 gallery layouts, 30 variants, 200 expansion recipes and the pass census completed. The 2.2 digest matches the recorded automated checks. See MOBILE-22.md.",
       "next": "Publish this build and verify the response. Begin the separately tracked 2.3 scope.",
       "utc": "2026-12-27T02:39:34.428406+00:00"
+    },
+    {
+      "phase": "2.3",
+      "batch": "01 · Endless and input",
+      "outcome": "2.2 pushed as dd8ba294b891dd3987b75ebb5d4492dcbc97af54. Starting on separate gameplay changes. Double Jump uses a second Jump press or Skill once per landing. New seeded route generator, 680 m districts, limited cache and one crash per run.",
+      "next": "Run factory and simulation tests. Keep existing timed runs.",
+      "utc": "2026-12-27T02:40:58.443019+00:00"
+    },
+    {
+      "phase": "2.3",
+      "batch": "02 · Timed release confirmed. Signal UI and effects",
+      "outcome": "Live 2.2 HTTPS SHA matched. Seven live touch checks passed. Signal factory produced 1920 roof choices, eight panel frames and 16384 noise texels. Integrated square controls, layered CRT exits, activity-triggered postprocessing and toon impact fragments. Existing timed simulation passed at first gameplay checkpoint.",
+      "next": "Inspect small and large screens, keyboard and touch input, real loss and restart, GPU errors, endless rules and timed modes.",
+      "utc": "2026-12-27T02:44:28.950946+00:00"
+    },
+    {
+      "phase": "2.3",
+      "batch": "03 · Transition repair",
+      "outcome": "The first menu screenshot revealed the outgoing layer briefly resetting to full opacity after a forced animation finish. Moved the animation to its inert host and held the last frame until removal.",
+      "next": "Render portraits and settings again. Run interface, menu and touch checks with all existing assertions.",
+      "utc": "2026-12-27T02:45:19.754055+00:00"
+    },
+    {
+      "phase": "2.3",
+      "batch": "04 · Exit verification and test isolation",
+      "outcome": "Rerendered settings and portrait launch. Outgoing controls clear. Python imported a new test instead of the signal standard library. Renamed that harness to signal-ui.py, queued all affected suites again.",
+      "next": "Exercise complete touch shift and benchmark save isolation. Test keyboard, endless progression and the effects.",
+      "utc": "2026-12-27T02:46:38.713768+00:00"
+    },
+    {
+      "phase": "2.3",
+      "batch": "05 · Candidate isolation",
+      "outcome": "Six 28000-tick runs each crossed seven districts with three cached. Touch and keyboard Double Jump, recovery, distance-only persistence, reduced motion, crash rendering and 366 daily seeds passed first checks. Browser selectors could find the inert transition clone. Closed its shadow root, hid it between transitions and added a uniqueness assertion.",
+      "next": "Repeat the browser matrix and verify the exact release bytes.",
+      "utc": "2026-12-27T02:50:51.432030+00:00"
+    },
+    {
+      "phase": "2.3",
+      "batch": "06 · Build reproducibility and HUD",
+      "outcome": "The fresh install extracted the 310 models from index.html. Both factory receipts, both packs, the candidate manifest and standalone HTML reproduced byte-for-byte. One menu can be selected during exit. The keyboard jump check, impact pass and distance-only restart completed.",
+      "next": "Check remaining mobile and timed paths. Verify the recorded images and results against the final game SHA.",
+      "utc": "2026-12-27T02:53:56.619310+00:00"
+    },
+    {
+      "phase": "2.3",
+      "batch": "07 · Endurance, controls and recovery",
+      "outcome": "30 Signal browser checks passed, including the single selectable menu, keyboard/touch Double Jump, CRT activation and suppression, distance-only save/reload and fresh restart. Six seeded simulations covered 4845–4904 m. The calendar won 366/366. Browser tests verified denied storage, invalid model pack, missing WebGL and context loss.",
+      "next": "Measure ordinary, impact and recovery draws against 2.2. Finish complete touch and timed paths.",
+      "utc": "2026-12-27T02:57:20.350990+00:00"
+    },
+    {
+      "phase": "2.3",
+      "batch": "08 · Full touch and renderer acceptance",
+      "outcome": "The release passed 60 touch checkpoints, a 193-rescue win, XP settlement and fresh restart. Both short modes delivered 50. All 100 gallery layouts, 30 hazard variants and 200 presets rendered. Timer query on/off preserved the save. Recovery checks covered corrupted data and lost graphics context.",
+      "next": "Publish the verified bytes and confirm live touch launch.",
+      "utc": "2026-12-27T03:00:37.131728+00:00"
+    },
+    {
+      "phase": "2.3",
+      "batch": "09 · Matched performance",
+      "outcome": "Software wall FPS 2.07 to 2.50 in normal running, 2.08 to 2.29 on impact, 4.07 to 3.75 after recovery. Only impact added one draw, two triangles and one copy. Short shared CPU samples, no phone FPS or temperature claim.",
+      "next": "Check the exact main tree, Pages SHA and public controls. Physical Android and iPhone profiles remain open.",
+      "utc": "2026-12-27T03:00:37.194458+00:00"
     }
   ],
   "priorWork": "The original 200 models and the tested parkour rules carry forward. Model factory IDs are stable across changes to the game title.",
   "build": {
-    "game": "06dba58cc4637b3cd9d88c31f5f83ac55b3a5e5acb239896719d978553082634",
+    "game": "eaf1ac45ab56a869bb610052196da1e40f323853f0324c8f2e1842a7eb0dd861",
+    "signal": "08bd9dc7b3893baeef49ee42fda5dbdab1f225ebe5b1b31ddfc4156d55d8c371",
     "mobile": "59d7a774d28684eed3a551b4816ed9554abbcb19c6e47669d70cc267fbefcd2a",
     "express": "4eef2899dd5158911cb732ba899f38ade50b6c98e34c2c41740b0dca40b9c9f2",
     "nexus": "a671e5427b605448f72f4fadd4411ea7d4c13abf",
@@ -624,11 +697,10 @@
     "source": "gh-pages",
     "workflow": ".github/workflows/deploy.yml",
     "url": "https://luminarylabs-publish.github.io/Skydash-A-Runners-Adventure-Across-The-City/",
-    "deployedSha256": "10990d3d702d647dec4d4d969b1a8a2ef994ba93678ec251e6ea92e1deb3072d",
-    "gameCommit": "dd8236ae35ee2e9e206baf933aa8eeaab5fb677e",
-    "pagesCommit": "a0ff07842f4ddd704a2a1d9834e64eb257f380d6",
-    "workflowRun": "https://github.com/LuminaryLabs-Publish/Skydash-A-Runners-Adventure-Across-The-City/actions/runs/52019451672",
-    "pagesRun": "https://github.com/LuminaryLabs-Publish/Skydash-A-Runners-Adventure-Across-The-City/actions/runs/52019523781",
+    "gameCommit": "dd8ba294b891dd3987b75ebb5d4492dcbc97af54",
+    "deployedSha256": "06dba58cc4637b3cd9d88c31f5f83ac55b3a5e5acb239896719d978553082634",
+    "pagesCommit": "e31b01266da18ce798043ef0e44ad44e631f1576",
+    "workflowRun": "https://github.com/LuminaryLabs-Publish/Skydash-A-Runners-Adventure-Across-The-City/actions/runs/52045729210",
     "workflowStatus": "success",
     "deploymentStatus": "success",
     "liveStatus": 200
@@ -637,11 +709,11 @@
     "source": "gh-pages",
     "workflow": ".github/workflows/deploy.yml",
     "url": "https://luminarylabs-publish.github.io/Skydash-A-Runners-Adventure-Across-The-City/",
-    "deployedSha256": "175d367c016b747d5cc4982f80eeb138c39e1f185794fd68d677f2321805f1cd",
-    "gameCommit": "fa29dd0089f428deb83989c109b06599ea314109",
-    "pagesCommit": "e34ad940a5497c0e39b0ef9372105f4b70a5841d",
-    "workflowRun": "https://github.com/LuminaryLabs-Publish/Skydash-A-Runners-Adventure-Across-The-City/actions/runs/52005494276",
-    "pagesRun": "https://github.com/LuminaryLabs-Publish/Skydash-A-Runners-Adventure-Across-The-City/actions/runs/52005589513",
+    "deployedSha256": "10990d3d702d647dec4d4d969b1a8a2ef994ba93678ec251e6ea92e1deb3072d",
+    "gameCommit": "dd8236ae35ee2e9e206baf933aa8eeaab5fb677e",
+    "pagesCommit": "a0ff07842f4ddd704a2a1d9834e64eb257f380d6",
+    "workflowRun": "https://github.com/LuminaryLabs-Publish/Skydash-A-Runners-Adventure-Across-The-City/actions/runs/52019451672",
+    "pagesRun": "https://github.com/LuminaryLabs-Publish/Skydash-A-Runners-Adventure-Across-The-City/actions/runs/52019523781",
     "workflowStatus": "success",
     "deploymentStatus": "success",
     "liveStatus": 200
@@ -954,10 +1026,22 @@
       ],
       "realTime": 2.31,
       "renderer": "SwiftShader"
+    },
+    "publication": {
+      "source": "gh-pages",
+      "workflow": ".github/workflows/deploy.yml",
+      "url": "https://luminarylabs-publish.github.io/Skydash-A-Runners-Adventure-Across-The-City/",
+      "gameCommit": "dd8ba294b891dd3987b75ebb5d4492dcbc97af54",
+      "deployedSha256": "06dba58cc4637b3cd9d88c31f5f83ac55b3a5e5acb239896719d978553082634",
+      "pagesCommit": "e31b01266da18ce798043ef0e44ad44e631f1576",
+      "workflowRun": "https://github.com/LuminaryLabs-Publish/Skydash-A-Runners-Adventure-Across-The-City/actions/runs/52045729210",
+      "workflowStatus": "success",
+      "deploymentStatus": "success",
+      "liveStatus": 200
     }
   },
   "v23": {
-    "status": "After mobile release",
+    "status": "Release candidate passed automated checks. Pending publication.",
     "intents": [
       "Jump again while airborne with Double Jump, preserve Skill and wall kick",
       "Animate outgoing UI with slide and fade",
@@ -971,6 +1055,54 @@
       "Boxy glitches strongest on death and major impacts",
       "Six-band toon shading remains dominant",
       "Glitch fragments have shaded outlines"
-    ]
+    ],
+    "factory": "kit/signal-receipt.json",
+    "base": "06dba58cc4637b3cd9d88c31f5f83ac55b3a5e5acb239896719d978553082634",
+    "metersPerDistrict": 680,
+    "candidate": "eaf1ac45ab56a869bb610052196da1e40f323853f0324c8f2e1842a7eb0dd861",
+    "resolution": "32x48 repeating pixel texture and 1px panel borders. Responsive text. XR interpreted as the illustrated XP and best badge.",
+    "factoryHost": "2b3e3f85bf61306cba5ce73358c48ad7564c842c",
+    "modes": [
+      "endless",
+      "shift",
+      "escape",
+      "daily"
+    ],
+    "validation": "Automated simulation, Chromium and touch emulation. Physical phone performance and human testing remain unmeasured.",
+    "report": "SIGNAL-23.md",
+    "checks": {
+      "cleanRebuild": true,
+      "dailySeeds": 366,
+      "longRuns": 6,
+      "timedTouchCheckpoints": 60,
+      "rescued": 193,
+      "browser": 24,
+      "menus": 30,
+      "orthographicUI": 29,
+      "touch": 26,
+      "fallback": 6,
+      "shortRoutes": 19,
+      "signal": 30,
+      "galleryLayouts": 100
+    },
+    "frameCost": "proof/v23/cost.json",
+    "performance": {
+      "renderer": "SwiftShader",
+      "runningFps": [
+        2.07,
+        2.5
+      ],
+      "impactFps": [
+        2.08,
+        2.29
+      ],
+      "recoveryFps": [
+        4.07,
+        3.75
+      ],
+      "impactExtraDraws": 1,
+      "impactExtraCopies": 1,
+      "physicalMobileFps": null
+    }
   }
 }

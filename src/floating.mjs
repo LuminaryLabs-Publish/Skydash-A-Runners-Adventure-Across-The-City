@@ -10,7 +10,8 @@ const hints={
  prevLook:['back','Previous runner','Switch to the previous outfit for all runs.'],
  nextLook:['resume','Next runner','Switch to the next outfit for all runs.'],
  echo:['eye','Personal ghost','Race a translucent replay of your best finish on this course.'],
- play:['shoe','Start run','Lead 60 people through the green gates in five minutes.'],
+ endless:['shoe','Endless','One life. A new district every 680 m. Pick a power at top right.'],
+ play:['clock','5 min shift','Lead 60 people through the green gates in five minutes.'],
  locker:['bolt','Abilities','Equip one power. Earn XP to unlock four more.'],
  records:['trophy','Records','See your best score, longest line and total rescues.'],
  guide:['map','How to play','Learn how to wall run, vault and avoid your own train.'],
@@ -48,12 +49,12 @@ const hints={
  slide:['slide','Slide','Duck under a violet barrier.']
 }
 const slot=id=>'<i aria-hidden="true" class="glyph" data-icon="'+id+'"></i>'
-export function home(save,stored){
- const button=k=>'<button class="station s-'+k+'" data-action="'+k+'">'+slot(hints[k][0])+'<span class="tag">'+hints[k][1]+(k==='play'?' <i>»</i>':'')+'</span></button>'
+export function home(save,stored,endlessKit){
+ const button=k=>'<button class="station s-'+k+'" data-action="'+(k==='play'?'endless':k)+'">'+slot(hints[k][0])+'<span class="tag">'+hints[k==='play'?'endless':k][1]+(k==='play'?' <i>»</i>':'')+'</span></button>'
  return '<section class="title"><header class="brand"><h1 aria-label="Skydash">SKY<span>DASH</span></h1><div class="tagline">A Runner&#39;s Adventure Across The City</div></header>'+
  '<nav aria-label="Rooftop menu">'+['play','locker','guide','records','settings'].map(button).join('')+'</nav>'+
- '<div class="track">'+slot('medal')+'<strong>'+save.xp.toLocaleString('en-US')+' XP</strong><i></i><span>Best '+save.best.toLocaleString('en-US')+'</span></div>'+
- '<div class="load">'+slot(kits[save.kit])+'<div><small>Equipped</small><strong>'+skills[save.kit][0]+'</strong></div></div>'+
+ '<button class="track" data-action="play">'+slot('clock')+'<strong>5 min shift</strong></button>'+
+ '<button class="load" data-action="cycle" data-kit="'+endlessKit+'">'+slot(kits[endlessKit])+'<div><small>Endless skill ›</small><strong>'+skills[endlessKit][0]+'</strong></div></button>'+
  '<button class="hintline express" data-action="dispatch">'+slot('clock')+'<span>60s Escape　 /　 Daily</span></button>'+(!stored?'<div class="volatile">SESSION ONLY · Storage unavailable</div>':'')+'</section>'
 }
 export function makeFloating(models,finish,save){
@@ -77,7 +78,7 @@ export function makeFloating(models,finish,save){
   cam.right=W;cam.top=H;cam.updateProjectionMatrix()
   if(page==='title'){
    for(const [k,p] of Object.entries(locations(W,H))){
-    const b=root.querySelector('[data-action='+k+']')
+    const b=root.querySelector('.s-'+k)
     if(b){b.style.left=p.x+'px';b.style.top=p.y+'px';b.style.setProperty('--d',p.size+'px')}
    }
   }
@@ -86,13 +87,16 @@ export function makeFloating(models,finish,save){
  function info(button){
   const k=button.dataset.action||button.dataset.control||button.querySelector('input')?.dataset.value
   const txt=button.innerText.trim()
-  if(k==='act')return [kits[save.kit],skills[save.kit][0],skills[save.kit][3]]
+  if(k==='act'||k==='cycle'){
+   const i=Number(button.dataset.kit??save.kit)
+   return [kits[i],skills[i][0],(k==='cycle'?'Switch power for Endless. ':'')+skills[i][3]]
+  }
   if(k==='play'&&['win','loss','pause'].includes(page))return ['restart','Restart','Start this course again.']
-  if(k==='accept')return txt.toLowerCase().includes('leave')?['home','Leave run','Lose this shift’s XP and return to the menu.']:['restart','Restart','Start again from the first roof.']
+  if(k==='accept')return txt.toLowerCase().includes('leave')?['home','Leave run','Discard this run and return to the menu.']:['restart','Restart','Start again from the first roof.']
   if(k==='title'&&txt.toLowerCase()==='back')return ['back','Back','Return to the rooftop menu.']
   if(/^kit[0-4]$/.test(k)){
    const i=+k[3],s=skills[i]
-   return [kits[i],s[0],s[3]+(save.xp<s[1]?' Unlock at '+s[1].toLocaleString('en-US')+' XP.':' Cooldown '+s[2]+'s.')]
+   return [kits[i],s[0],s[3]+(save.xp<s[1]?' Unlock at '+s[1].toLocaleString('en-US')+' XP.':i===1?'':' Cooldown '+s[2]+'s.')]
   }
   if(k?.startsWith('bind-'))return ['controls','Change key','Choose another key. Occupied keys swap places.']
   return hints[k]||['check','Select','Choose this option.']
@@ -142,7 +146,7 @@ export function makeFloating(models,finish,save){
   if(e.code==='Escape'&&target&&page==='title'){target.blur();tapped=null;highlight(null);return}
   if(page!=='title'||!e.code.startsWith('Arrow'))return
   e.preventDefault()
-  const names=['guide','locker','play','records','settings']
+  const names=['guide','locker','endless','records','settings']
   const i=names.indexOf(document.activeElement?.dataset?.action)
   const button=root.querySelector('[data-action='+names[i<0?2:(i+(['ArrowUp','ArrowRight'].includes(e.code)?1:4))%5]+']')
   button.focus();highlight(button)
@@ -158,7 +162,7 @@ export function makeFloating(models,finish,save){
    const symbol={dispatch:'clock',pause:'pause',win:'trophy',loss:'rescue',records:'medal',confirm:'close',guide:'map',locker:'bolt',settings:'gear',pausedSettings:'gear'}[next]
    if(sub&&symbol)sub.insertAdjacentHTML('afterbegin',slot(symbol))
    if(next==='records')surface.querySelectorAll('.stats div').forEach((el,i)=>el.insertAdjacentHTML('afterbegin',slot(['trophy','clock','bolt','medal','rescue','shoe'][i])))
-   if(next==='guide')surface.querySelectorAll('.guide p').forEach((el,i)=>el.insertAdjacentHTML('afterbegin',slot(['controls','jump','bolt','rescue'][i])))
+   if(next==='guide')surface.querySelectorAll('.guide p').forEach((el,i)=>el.insertAdjacentHTML('afterbegin',slot(['map','controls','jump','bolt','rescue'][i])))
   }
   for(const b of surface.querySelectorAll('button,label.option')){
    const [id,name,note]=info(b)

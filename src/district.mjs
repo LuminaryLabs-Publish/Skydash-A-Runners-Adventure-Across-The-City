@@ -17,13 +17,14 @@ export function locations(w,h){
 function atmosphere(){
  const canvas=document.createElement('canvas');canvas.width=1536;canvas.height=960
  const c=canvas.getContext('2d'),w=canvas.width,h=canvas.height
- const g=c.createLinearGradient(0,0,0,h)
- ;[[0,'#20b5ea'],[.29,'#84e4fc'],[.47,'#fef5d6'],[1,'#6394c1']].forEach(([i,v])=>g.addColorStop(i,v))
- c.fillStyle=g;c.fillRect(0,0,w,h)
- const sun=c.createRadialGradient(w*.824,188,35,w*.824,188,300)
- sun.addColorStop(0,'#fffbc5e6');sun.addColorStop(1,'#fffddd00')
- c.fillStyle=sun;c.fillRect(0,0,w,h)
- c.fillStyle='#fffbd5';c.beginPath();c.arc(w*.824,188,77,0,Math.PI*2);c.fill()
+ // Banded sky, stepped sun and horizontal scan streaks.
+ const bands=['#173efa','#006aff','#009aff','#00c7ff','#21edff','#66fbfa','#a8fbec','#ffeda7']
+ bands.forEach((v,i)=>{c.fillStyle=v;c.fillRect(0,i*68,w,h-i*68)})
+ for(let y=-90;y<=90;y+=10){
+  const dx=10*Math.round(Math.sqrt(90*90-y*y)/10)
+  c.fillStyle=y<0?'#fff993':y<40?'#ffcd39':'#ff7b45'
+  c.fillRect(1260-dx,194+y,dx*2,y>0?7:10)
+ }
  let seed=16
  const rnd=()=>((seed=seed*16807%2147483647)/2147483647)
  function path(color,p){c.fillStyle=color;c.beginPath();p.forEach(([x,y])=>c.lineTo(x,y));c.closePath();c.fill()}
@@ -33,7 +34,9 @@ function atmosphere(){
  }
  for(const [x,y,m] of [[30,206,1.35],[1430,92,.87],[1427,242,1.2],[287,261,.77],[780,313,1.1],[50,85,.53],[1160,300,.68]]){
   const points=[[-265,2],[-162,-9],[-134,-39],[-87,-41],[-47,-87],[32,-91],[65,-62],[101,-65],[148,-21],[199,-22],[222,-6],[300,0]]
-  path('#fffdf1',points.map(([a,b])=>[x+a*m,y+b*m]))
+  const stair=points.flatMap(([a,b],i)=>[[x+a*m,y+(points[i-1]?.[1]??b)*m],[x+a*m,y+b*m]])
+  path('#05baff',stair.map(([x,y])=>[x-12,y+14]))
+  path('#fffdf1',stair)
   path('#fffeee',[[x-260*m,y+11],[x+80*m,y+7],[x+40*m,y+16]])
  }
  for(let i=0;i<8;i++){
@@ -42,7 +45,7 @@ function atmosphere(){
   path('#2378a4',[[x-d,y-5],[x,y-1],[x+d*1.1,y-6],[x,y+3]])
  }
  for(let i=0;i<3;i++){
-  const color=['#9eddeb','#7cc6e2','#519fc8'][i]
+  const color=['#3bdcff','#178bfa','#3151d2'][i]
   for(let x=-10;x<w;){
    const z=22+rnd()*62,y=313+103*i+(rnd()-.5)*192
    c.fillStyle=color;c.fillRect(x,y,z,h-y)
@@ -53,6 +56,7 @@ function atmosphere(){
   }
  }
  const tex=new T.CanvasTexture(canvas);tex.colorSpace=T.SRGBColorSpace
+ tex.magFilter=tex.minFilter=T.NearestFilter;tex.generateMipmaps=false
  return tex
 }
 

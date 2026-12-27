@@ -37,6 +37,9 @@ for(const [family,info] of Object.entries({...receipt.outputs.state,...icons.out
  }
 }
 if(Object.keys(assets).length!==310||fs.readdirSync('kit/models').filter(f=>f.endsWith('.glb')).length!==310)throw Error('Roster mismatch')
+const signal=JSON.parse(read('kit/signal-receipt.json'))
+for(const [file,value] of Object.entries(signal.inputs))if(hash('kit/'+file)!==value)throw Error('Run npm run signal after editing '+file)
+if(signal.pin!==express.pin||hash('src/signal.json')!==signal.sha256)throw Error('Regenerate the signal pack')
 const mobile=JSON.parse(read('kit/mobile-receipt.json')),catalog=createHash('sha256')
 for(const file of Object.keys(assets).map(id=>id+'.glb').sort())catalog.update(file+hash('kit/models/'+file))
 for(const [file,value] of Object.entries(mobile.inputs))if(hash('kit/'+file)!==value)throw Error('Run npm run mobile after editing '+file)
@@ -60,5 +63,5 @@ let html=read('src/index.html').replace('/*css*/',()=>read('src/style.css')).rep
  .replace('/*assets*/',()=>gzipSync(JSON.stringify(assets),{level:9}).toString('base64')).replace('/*notices*/',()=>notices)
 fs.writeFileSync('index.html',html)
 const h=hash('index.html')
-fs.writeFileSync('proof/candidate.json',JSON.stringify({game:h,mobile:hash('kit/mobile-receipt.json'),express:hash('kit/express-receipt.json'),nexus:fx.pin,effects:hash('kit/effect-receipt.json'),courses:hash('src/encounters.json'),expansion:hash('kit/expansion-receipt.json'),runnerParts:hash('src/runner-parts.json'),engine:hash('src/engine-runtime.mjs'),factories:hash('kit/receipt.json'),iconFactory:hash('kit/icons-receipt.json'),icons:30,glbs:Object.keys(assets).length},null,2))
+fs.writeFileSync('proof/candidate.json',JSON.stringify({game:h,signal:hash('kit/signal-receipt.json'),mobile:hash('kit/mobile-receipt.json'),express:hash('kit/express-receipt.json'),nexus:fx.pin,effects:hash('kit/effect-receipt.json'),courses:hash('src/encounters.json'),expansion:hash('kit/expansion-receipt.json'),runnerParts:hash('src/runner-parts.json'),engine:hash('src/engine-runtime.mjs'),factories:hash('kit/receipt.json'),iconFactory:hash('kit/icons-receipt.json'),icons:30,glbs:Object.keys(assets).length},null,2))
 console.log('Built',h,html.length,'bytes')

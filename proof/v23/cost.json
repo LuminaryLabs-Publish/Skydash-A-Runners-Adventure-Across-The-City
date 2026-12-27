@@ -1,0 +1,548 @@
+{
+  "before": "06dba58cc4637b3cd9d88c31f5f83ac55b3a5e5acb239896719d978553082634",
+  "build": "eaf1ac45ab56a869bb610052196da1e40f323853f0324c8f2e1842a7eb0dd861",
+  "method": "Shared software browser, DPR 1, 390x844 touch viewport. Paired timed-route steps at 24 Hz with alternating first submission. Elapsed wall time includes synchronous readback. Impact samples include the first shader draw.",
+  "browser": "143.0.7499.0",
+  "running": {
+    "before": {
+      "fps": 2.07,
+      "medianMs": 450.25,
+      "frames": [
+        {
+          "wall": 324.79999999981374,
+          "calls": 236,
+          "triangles": 66483,
+          "w": 390,
+          "h": 844,
+          "line": "2",
+          "time": "05:00",
+          "copies": 0
+        },
+        {
+          "wall": 220.09999999962747,
+          "calls": 235,
+          "triangles": 66222,
+          "w": 390,
+          "h": 844,
+          "line": "2",
+          "time": "05:00",
+          "copies": 0
+        },
+        {
+          "wall": 299.29999999981374,
+          "calls": 235,
+          "triangles": 66374,
+          "w": 390,
+          "h": 844,
+          "line": "2",
+          "time": "04:59",
+          "copies": 0
+        },
+        {
+          "wall": 485,
+          "calls": 235,
+          "triangles": 66396,
+          "w": 390,
+          "h": 844,
+          "line": "2",
+          "time": "04:59",
+          "copies": 0
+        },
+        {
+          "wall": 622.6999999992549,
+          "calls": 235,
+          "triangles": 66350,
+          "w": 390,
+          "h": 844,
+          "line": "2",
+          "time": "04:59",
+          "copies": 0
+        },
+        {
+          "wall": 390.20000000018626,
+          "calls": 234,
+          "triangles": 66041,
+          "w": 390,
+          "h": 844,
+          "line": "2",
+          "time": "04:59",
+          "copies": 0
+        },
+        {
+          "wall": 301.79999999981374,
+          "calls": 234,
+          "triangles": 66160,
+          "w": 390,
+          "h": 844,
+          "line": "2",
+          "time": "04:59",
+          "copies": 0
+        },
+        {
+          "wall": 440.79999999981374,
+          "calls": 235,
+          "triangles": 66957,
+          "w": 390,
+          "h": 844,
+          "line": "2",
+          "time": "04:59",
+          "copies": 0
+        },
+        {
+          "wall": 521.1999999992549,
+          "calls": 235,
+          "triangles": 67054,
+          "w": 390,
+          "h": 844,
+          "line": "2",
+          "time": "04:59",
+          "copies": 0
+        },
+        {
+          "wall": 847.6999999992549,
+          "calls": 264,
+          "triangles": 80005,
+          "w": 390,
+          "h": 844,
+          "line": "2",
+          "time": "04:59",
+          "copies": 0
+        },
+        {
+          "wall": 875.7999999998137,
+          "calls": 264,
+          "triangles": 80075,
+          "w": 390,
+          "h": 844,
+          "line": "2",
+          "time": "04:59",
+          "copies": 0
+        },
+        {
+          "wall": 459.70000000018626,
+          "calls": 266,
+          "triangles": 80581,
+          "w": 390,
+          "h": 844,
+          "line": "2",
+          "time": "04:59",
+          "copies": 0
+        }
+      ]
+    },
+    "after": {
+      "fps": 2.5,
+      "medianMs": 360.4,
+      "frames": [
+        {
+          "wall": 264,
+          "calls": 236,
+          "triangles": 66483,
+          "w": 390,
+          "h": 844,
+          "line": "2",
+          "time": "05:00",
+          "copies": 0
+        },
+        {
+          "wall": 178.79999999981374,
+          "calls": 235,
+          "triangles": 66222,
+          "w": 390,
+          "h": 844,
+          "line": "2",
+          "time": "05:00",
+          "copies": 0
+        },
+        {
+          "wall": 349.8999999994412,
+          "calls": 235,
+          "triangles": 66374,
+          "w": 390,
+          "h": 844,
+          "line": "2",
+          "time": "04:59",
+          "copies": 0
+        },
+        {
+          "wall": 405.09999999962747,
+          "calls": 235,
+          "triangles": 66396,
+          "w": 390,
+          "h": 844,
+          "line": "2",
+          "time": "04:59",
+          "copies": 0
+        },
+        {
+          "wall": 385.59999999962747,
+          "calls": 235,
+          "triangles": 66350,
+          "w": 390,
+          "h": 844,
+          "line": "2",
+          "time": "04:59",
+          "copies": 0
+        },
+        {
+          "wall": 435.5,
+          "calls": 234,
+          "triangles": 66041,
+          "w": 390,
+          "h": 844,
+          "line": "2",
+          "time": "04:59",
+          "copies": 0
+        },
+        {
+          "wall": 343.59999999962747,
+          "calls": 234,
+          "triangles": 66160,
+          "w": 390,
+          "h": 844,
+          "line": "2",
+          "time": "04:59",
+          "copies": 0
+        },
+        {
+          "wall": 927,
+          "calls": 235,
+          "triangles": 66957,
+          "w": 390,
+          "h": 844,
+          "line": "2",
+          "time": "04:59",
+          "copies": 0
+        },
+        {
+          "wall": 352.29999999981374,
+          "calls": 235,
+          "triangles": 67054,
+          "w": 390,
+          "h": 844,
+          "line": "2",
+          "time": "04:59",
+          "copies": 0
+        },
+        {
+          "wall": 368.5,
+          "calls": 264,
+          "triangles": 80005,
+          "w": 390,
+          "h": 844,
+          "line": "2",
+          "time": "04:59",
+          "copies": 0
+        },
+        {
+          "wall": 453.90000000037253,
+          "calls": 264,
+          "triangles": 80075,
+          "w": 390,
+          "h": 844,
+          "line": "2",
+          "time": "04:59",
+          "copies": 0
+        },
+        {
+          "wall": 343.70000000018626,
+          "calls": 266,
+          "triangles": 80581,
+          "w": 390,
+          "h": 844,
+          "line": "2",
+          "time": "04:59",
+          "copies": 0
+        }
+      ]
+    }
+  },
+  "impact": {
+    "before": {
+      "fps": 2.08,
+      "medianMs": 443.1,
+      "frames": [
+        {
+          "wall": 443.09999999962747,
+          "calls": 256,
+          "triangles": 74671,
+          "w": 390,
+          "h": 844,
+          "line": "0",
+          "time": "04:59",
+          "copies": 0
+        },
+        {
+          "wall": 322.29999999981374,
+          "calls": 256,
+          "triangles": 74689,
+          "w": 390,
+          "h": 844,
+          "line": "0",
+          "time": "04:59",
+          "copies": 0
+        },
+        {
+          "wall": 477.90000000037253,
+          "calls": 256,
+          "triangles": 74638,
+          "w": 390,
+          "h": 844,
+          "line": "0",
+          "time": "04:59",
+          "copies": 0
+        },
+        {
+          "wall": 324.20000000018626,
+          "calls": 256,
+          "triangles": 74625,
+          "w": 390,
+          "h": 844,
+          "line": "0",
+          "time": "04:59",
+          "copies": 0
+        },
+        {
+          "wall": 338.79999999981374,
+          "calls": 256,
+          "triangles": 74609,
+          "w": 390,
+          "h": 844,
+          "line": "0",
+          "time": "04:59",
+          "copies": 0
+        },
+        {
+          "wall": 485.6000000005588,
+          "calls": 256,
+          "triangles": 74644,
+          "w": 390,
+          "h": 844,
+          "line": "0",
+          "time": "04:59",
+          "copies": 0
+        },
+        {
+          "wall": 1131.1000000005588,
+          "calls": 256,
+          "triangles": 74694,
+          "w": 390,
+          "h": 844,
+          "line": "0",
+          "time": "04:59",
+          "copies": 0
+        },
+        {
+          "wall": 501.8999999994412,
+          "calls": 257,
+          "triangles": 74805,
+          "w": 390,
+          "h": 844,
+          "line": "0",
+          "time": "04:59",
+          "copies": 0
+        },
+        {
+          "wall": 304.20000000018626,
+          "calls": 257,
+          "triangles": 74818,
+          "w": 390,
+          "h": 844,
+          "line": "0",
+          "time": "04:59",
+          "copies": 0
+        }
+      ]
+    },
+    "after": {
+      "fps": 2.29,
+      "medianMs": 385.5,
+      "frames": [
+        {
+          "wall": 360.79999999981374,
+          "calls": 257,
+          "triangles": 74673,
+          "w": 390,
+          "h": 844,
+          "line": "0",
+          "time": "04:59",
+          "copies": 1
+        },
+        {
+          "wall": 326.5,
+          "calls": 257,
+          "triangles": 74691,
+          "w": 390,
+          "h": 844,
+          "line": "0",
+          "time": "04:59",
+          "copies": 1
+        },
+        {
+          "wall": 419.70000000018626,
+          "calls": 257,
+          "triangles": 74640,
+          "w": 390,
+          "h": 844,
+          "line": "0",
+          "time": "04:59",
+          "copies": 1
+        },
+        {
+          "wall": 874.0999999996275,
+          "calls": 257,
+          "triangles": 74627,
+          "w": 390,
+          "h": 844,
+          "line": "0",
+          "time": "04:59",
+          "copies": 1
+        },
+        {
+          "wall": 297.79999999981374,
+          "calls": 257,
+          "triangles": 74611,
+          "w": 390,
+          "h": 844,
+          "line": "0",
+          "time": "04:59",
+          "copies": 1
+        },
+        {
+          "wall": 381.20000000018626,
+          "calls": 257,
+          "triangles": 74646,
+          "w": 390,
+          "h": 844,
+          "line": "0",
+          "time": "04:59",
+          "copies": 1
+        },
+        {
+          "wall": 458.40000000037253,
+          "calls": 257,
+          "triangles": 74696,
+          "w": 390,
+          "h": 844,
+          "line": "0",
+          "time": "04:59",
+          "copies": 1
+        },
+        {
+          "wall": 431.20000000018626,
+          "calls": 258,
+          "triangles": 74807,
+          "w": 390,
+          "h": 844,
+          "line": "0",
+          "time": "04:59",
+          "copies": 1
+        },
+        {
+          "wall": 385.5,
+          "calls": 258,
+          "triangles": 74820,
+          "w": 390,
+          "h": 844,
+          "line": "0",
+          "time": "04:59",
+          "copies": 1
+        }
+      ]
+    }
+  },
+  "recovered": {
+    "before": {
+      "fps": 4.07,
+      "medianMs": 217.0,
+      "frames": [
+        {
+          "wall": 368.1000000005588,
+          "calls": 231,
+          "triangles": 64002,
+          "w": 390,
+          "h": 844,
+          "line": "0",
+          "time": "04:58",
+          "copies": 0
+        },
+        {
+          "wall": 215.70000000018626,
+          "calls": 231,
+          "triangles": 64034,
+          "w": 390,
+          "h": 844,
+          "line": "0",
+          "time": "04:58",
+          "copies": 0
+        },
+        {
+          "wall": 181,
+          "calls": 231,
+          "triangles": 64034,
+          "w": 390,
+          "h": 844,
+          "line": "0",
+          "time": "04:58",
+          "copies": 0
+        },
+        {
+          "wall": 218.29999999981374,
+          "calls": 231,
+          "triangles": 64170,
+          "w": 390,
+          "h": 844,
+          "line": "0",
+          "time": "04:57",
+          "copies": 0
+        }
+      ]
+    },
+    "after": {
+      "fps": 3.75,
+      "medianMs": 224.65,
+      "frames": [
+        {
+          "wall": 414.5,
+          "calls": 231,
+          "triangles": 64002,
+          "w": 390,
+          "h": 844,
+          "line": "0",
+          "time": "04:58",
+          "copies": 0
+        },
+        {
+          "wall": 201.5,
+          "calls": 231,
+          "triangles": 64034,
+          "w": 390,
+          "h": 844,
+          "line": "0",
+          "time": "04:58",
+          "copies": 0
+        },
+        {
+          "wall": 209.19999999925494,
+          "calls": 231,
+          "triangles": 64034,
+          "w": 390,
+          "h": 844,
+          "line": "0",
+          "time": "04:58",
+          "copies": 0
+        },
+        {
+          "wall": 240.09999999962747,
+          "calls": 231,
+          "triangles": 64170,
+          "w": 390,
+          "h": 844,
+          "line": "0",
+          "time": "04:57",
+          "copies": 0
+        }
+      ]
+    }
+  }
+}

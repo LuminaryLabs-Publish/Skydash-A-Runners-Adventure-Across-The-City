@@ -1,0 +1,19 @@
+{
+  "url": "https://luminarylabs-publish.github.io/Skydash-A-Runners-Adventure-Across-The-City/",
+  "transport": "System HTTPS client, verified response passed to Chromium at the public origin",
+  "status": 200,
+  "sha256": "06dba58cc4637b3cd9d88c31f5f83ac55b3a5e5acb239896719d978553082634",
+  "checks": [
+    "HTTPS body byte match",
+    "Fresh title load",
+    "Touch preview",
+    "Start run and wait through arrival",
+    "Steer and recruit",
+    "Pause and resume",
+    "Return to menu and launch 60s Sky Escape"
+  ],
+  "automated": true,
+  "engine": "143.0.7499.0",
+  "viewport": "390 \u00d7 844 touch emulation",
+  "errors": []
+}

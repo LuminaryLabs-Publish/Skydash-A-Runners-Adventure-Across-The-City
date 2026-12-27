@@ -31,6 +31,7 @@ with sync_playwright() as pw:
   p.touchscreen.tap(r['x']+r['width']/2,r['y']+r['height']/2)
  tap('.s-play');p.wait_for_selector('#tooltip',state='visible',timeout=20000)
  tap('.s-play');p.wait_for_selector('#hud',state='visible',timeout=45000)
+ assert p.evaluate("ink.dataset.course==='endless'&&ink.dataset.clock.endsWith('m')")
  session=p.context.new_cdp_session(p)
  r=p.locator('#pad').bounding_box()
  session.send('Input.dispatchTouchEvent',dict(type='touchStart',touchPoints=[dict(x=int(r['x']+r['width']*.5),y=int(r['y']+r['height']*.13),id=3)]))
@@ -48,7 +49,7 @@ with sync_playwright() as pw:
  assert p.evaluate("ink.dataset.course==='escape'&&ink.dataset.clock.startsWith('0')&&ink.dataset.clock<='01:00'")
  tap('#pause');p.wait_for_selector('.pause',timeout=30000)
  assert not errors,errors
- result=dict(url=url,transport='System HTTPS client, verified response passed to Chromium at the public origin',status=response.status,sha256=candidate,checks=['HTTPS body byte match','Fresh title load','Touch preview','Start run and wait through arrival','Steer and recruit','Pause and resume','Return to menu and launch 60s Sky Escape'],automated=True,engine=b.version,viewport='390 × 844 touch emulation',errors=errors)
+ result=dict(url=url,transport='System HTTPS client, verified response passed to Chromium at the public origin',status=response.status,sha256=candidate,checks=['HTTPS body byte match','Fresh title load','Touch preview','Launch Endless through arrival','Steer and recruit','Pause and resume','Return to menu and launch 60s Sky Escape'],automated=True,engine=b.version,viewport='390 × 844 touch emulation',errors=errors)
  Path('proof/mobile/live.json').write_text(json.dumps(result,indent=2))
  print(result,flush=True)
  b.close()

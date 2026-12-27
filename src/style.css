@@ -243,3 +243,58 @@ kbd{display:inline-block;font:12px DM;background:#354b69;border:1px solid #96b5d
 .dispatch .actions{margin-top:15px}
 .dispatch .actions button{font-size:clamp(17px,4vw,21px);padding:8px 10px}
 @media(max-height:500px){.home .express{bottom:max(4px,env(safe-area-inset-bottom));padding:4px 13px}}
+
+/* Signal. All controls use one animated atlas, including the touch HUD. */
+:root{--acid:var(--sd-lime,#c4ff1a);--navy:var(--sd-ink,#08122e);--paper:var(--sd-paper,#f6fcff);--edge:#00eaff;--phase:0px;--mx:50%;--my:50%}
+#outgoing{position:fixed;inset:0;pointer-events:none;z-index:7;overflow:hidden;contain:strict}
+#cut{inset:0;width:100%;height:21vh;transform:translateY(-120%);image-rendering:pixelated;
+ background:var(--strip) 0 0/var(--atlas),repeating-linear-gradient(0deg,#080c287a 0 2px,transparent 2px 5px),linear-gradient(0deg,transparent 8%,#00ffff60 9% 14%,#ff0062e0 14% 16%,#00d5ff77 16% 17%,transparent 18% 50%,#020b26a6 50% 66%,#ff0073 66% 68%,transparent 70%)}
+.home .brand{filter:drop-shadow(-3px 1px 0 #00faff) drop-shadow(4px 3px 0 #ff1166)}
+.home .brand h1{-webkit-text-stroke-color:#050a27;color:white;text-shadow:.034em .05em #08092d,.047em .062em #020219}
+.home .brand h1 span{color:var(--acid)}
+.home .tagline{background:#050929;letter-spacing:.1em;padding:.35em 1.2em;clip-path:polygon(0 0,100% 0,100% 40%,98% 40%,98% 70%,96% 70%,96% 100%,0 100%,0 70%,2% 70%,2% 40%,0 40%)}
+.home .station,.home .station .tag,.layer.modal section,.modal :is(button,.option,.stats div),.home :is(.load,.express,.track),#hud button,#tooltip,#arrive button,.flag:before,#pad,#pad i{border-radius:0!important}
+.home .station .tag,.home .track,.home .load,.home .express,.modal .option,.modal .wide,.modal .actions button,#arrive button,#hud button{
+ border:var(--stroke) solid var(--edge);box-shadow:3px 3px 0 var(--sd-ink),-2px 1px 0 #ff246b;background-color:#10183a}
+.home .station .tag{transform:none;padding:.33em .7em .36em;box-shadow:0 4px 0 var(--sd-ink),3px 0 0 var(--sd-pink),-3px 1px 0 var(--sd-cyan)}
+.home .station.s-play .tag,.modal .actions .go{background:var(--acid);border-color:#080927;color:#080927;box-shadow:0 5px 0 #071030,4px 0 0 var(--sd-pink),-4px 0 0 var(--sd-cyan)}
+.home .station.s-play .tag{letter-spacing:.05em}
+.home .station:is(.lit,:focus-visible) .tag{transform:translateY(-3px);background:#fff;color:#081232;box-shadow:4px 1px var(--sd-pink),-4px 1px var(--sd-cyan),0 5px #071030}
+.home .load small{color:#6bfaff}
+.home .track strong,.home .load strong{font-family:Relay;text-transform:uppercase;font-weight:400}
+.home .track strong{color:var(--acid)}
+.home .express{color:white;letter-spacing:.04em}
+.layer.modal{backdrop-filter:none;background:repeating-linear-gradient(0deg,#08102e40 0 1px,transparent 1px 4px),#060526ad}
+.layer.modal section{
+ background:linear-gradient(112deg,#101a46 0 47%,#0c1638 47% 80%,#0b1130 80%);
+ border:var(--stroke) solid var(--edge);
+ box-shadow:-4px 2px 0 #ff246b,4px -2px 0 #034aff,0 10px 0 #000827;
+ scrollbar-color:#1df1ff #08122e;isolation:isolate}
+.layer.modal section::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+ background:var(--strip) var(--phase) 0/var(--atlas);opacity:.13;image-rendering:pixelated;
+ mask-image:linear-gradient(90deg,black,transparent 18%,transparent 82%,black)}
+.modal .flag{color:#7af5ff;font-size:11px}
+.modal section h2{color:white;text-shadow:2px 2px #fb1667,-2px -1px #1199ff}
+.modal .tab{color:#bcd6ff}.modal .tab[aria-pressed=true]{color:var(--acid);border-color:var(--acid)}
+.modal .option,.modal .wide,.modal .stats div{background-color:#18285a;border-color:#304da7}
+.modal .option[aria-pressed=false] span{color:#daeaff}
+.modal .wide.selected{border-color:var(--acid);box-shadow:inset 5px 0 var(--acid)}
+.modal .option input[type=range]{appearance:none;height:7px;border:1px solid #5adfff;background:#050d27;border-radius:0;outline-offset:7px}
+.modal .option input[type=range]::-webkit-slider-thumb{appearance:none;width:13px;height:19px;background:var(--acid);box-shadow:2px 1px #071032;border-radius:0}
+.modal .option input[type=range]::-moz-range-thumb{width:13px;height:19px;background:var(--acid);border-radius:0}
+.modal .actions .go.lit,.home .express:hover{background:#fff;color:#091133}
+.modal button.lit,.modal .option.lit{box-shadow:inset 3px 0 var(--acid),3px 2px #ff246b;background-color:#223d9c}
+#tooltip{color:#080b28;background:#f4ffff;border:1px solid #03072a;box-shadow:3px 3px #ff246b,-3px -2px #00eaff}
+#tooltip::before{display:none}
+.modal button,.modal label.option,#touch button,#arrive button{position:relative}
+:is(button:not(.station),label.option,.station .tag)::after{content:"";position:absolute;inset:0;pointer-events:none;image-rendering:pixelated;opacity:0;
+ background:var(--strip) var(--phase) 0/var(--atlas),
+ linear-gradient(90deg,transparent 0%,#05ffff70 35%,#ff1a7077 60%,transparent 100%) var(--mx) var(--my)/42% 4px no-repeat,
+ linear-gradient(0deg,transparent 0 41%,#00edff 42% 46%,#ff136a 46% 49%,#fff7 49% 55%,transparent 56%) 0 0/100% 120%}
+body:not(.reduce) :is(button:not(.station),label.option):is(:hover,:focus-visible,:active,.lit)::after,
+body:not(.reduce) .station:is(:hover,:focus-visible,:active,.lit) .tag::after{opacity:.36;animation:sweep .48s steps(12,end) both}
+body:not(.reduce) :is(button,label.option):is(:hover,:focus-visible,.lit){text-shadow:var(--split,2px) 0 #ff246b,calc(-1 * var(--split,2px)) 0 #00eaff}
+@keyframes sweep{from{background-position:var(--phase) -48px,var(--mx) var(--my),0 360%;opacity:.8}to{background-position:var(--phase) 0,var(--mx) var(--my),0 -280%;opacity:.32}}
+@media(max-width:370px){.home .load small{font-size:8px}.home .load,.home .track{padding:5px 6px}.home .track strong,.home .load strong{font-size:15px}}
+@media(max-height:410px){.home .track,.home .load{padding:4px 6px}}
+.reduce .station:is(.lit,:focus-visible) .tag{transform:none!important}

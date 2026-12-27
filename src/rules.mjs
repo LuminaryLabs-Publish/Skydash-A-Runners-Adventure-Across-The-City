@@ -1,3 +1,4 @@
+import {journey,advanceJourney,streamRoof} from './endless.mjs'
 import {historyAt,writeSample} from './history.mjs'
 import {segment,routeState,skyStage,railFace,loadProfile,record,tape} from './express.mjs'
 import {danger,contact,playerHazard,prize,effectEvent,destroy,blasts,closeBlast} from './hazards.mjs'
@@ -5,13 +6,13 @@ import {danger,contact,playerHazard,prize,effectEvent,destroy,blasts,closeBlast}
 export const FPS=60,LIMIT=18000,LEASE=7200,WALL=25200,TARGET=60,SPAN=34
 export const skills=[
  ['Air dash',0,3.5,'Burst through glass or dodge sideways in midair.','#43f6f4'],
- ['Double jump',500,2.1,'Fire a second jump in midair.','#b3ff58'],
+ ['Double jump',500,2.1,'Tap Jump again in air. Recharge on landing.','#b3ff58'],
  ['Slow motion',1500,8,'Slow the city for 3 seconds. The shift clock keeps ticking.','#bd94ff'],
  ['Grapple',3000,5.5,'Swing ahead from an automatic overhead hook.','#ffd24a'],
  ['Shockwave',5000,5,'Smash barriers and detonate barrels from cover.','#ff7648']]
 export const districts=['Breakwater','Jade Heights','Ochre Works','Violet Exchange','Night Market']
 export const engineskin=['blaze','comet','sunny','mint','kiwi','dune','indigo','pop','orbit','fern','chili','salsa','jet','poppy','flash','swift','coral','moss','sam','opal']
-export const freshSave=()=>({look:0,echo:true,records:{},xp:0,best:0,kit:0,sound:true,shadows:false,reduced:false,runs:0,wins:0,evacuated:0,record:0,volume:75,spatial:true,menuFx:true,distance:100,contrast:false,scale:100,detail:0,hud:100,swap:false,buttons:0,particles:true,arrival:true,bindings:{}})
+export const freshSave=()=>({bestMeters:0,look:0,echo:true,records:{},xp:0,best:0,kit:0,sound:true,shadows:false,reduced:false,runs:0,wins:0,evacuated:0,record:0,volume:75,spatial:true,menuFx:true,distance:100,contrast:false,scale:100,detail:0,hud:100,swap:false,buttons:0,particles:true,arrival:true,bindings:{}})
 export function recover(raw){
  const q=freshSave()
  try{const o=JSON.parse(raw)
@@ -29,7 +30,13 @@ export function recover(raw){
 }
 export function settle(s,save){
  if(s.settled||!s.ended)return false
- s.settled=true;record(s,save);save.wins+=Number(s.mode==='win');save.evacuated+=s.safe;save.record=Math.max(save.record,s.best);save.xp+=s.xp;save.runs++;save.best=Math.max(save.best,s.score);return true
+ s.settled=true
+ if(s.endless){
+  s.personalBest=s.meters>save.bestMeters
+  save.bestMeters=Math.max(s.meters,save.bestMeters)
+  return true
+ }
+ record(s,save);save.wins+=Number(s.mode==='win');save.evacuated+=s.safe;save.record=Math.max(save.record,s.best);save.xp+=s.xp;save.runs++;save.best=Math.max(save.best,s.score);return true
 }
 export const neutral=()=>({up:0,down:0,left:0,right:0,jump:false,slide:false,act:false})
 export const zone=skyStage
@@ -44,6 +51,7 @@ export function roof(i){
  const recruits=[[0,5],[0,8.8],[0,19.5],[side*5.5,8],[-side*5.5,12],[side*5.5,16.4]]
  const people=recruits.map(([x,z],j)=>({x,z:base+z,key:i*6+j,skin:1+(i*6+j)%19,high:j>2}))
  const r={i,y,rise,base,side,gate,bonus,main,exit,people,weak:i%3!==0}
+ if(plans.size>=160)plans.delete(plans.keys().next().value)
  plans.set(i,r);return r
 }
 export function deck(r,z){return r.y+r.rise*Math.max(0,Math.min(1,(z-r.base-18)/7))}
@@ -52,7 +60,7 @@ export const bankX=r=>r.gate?0:r.bonus?r.side*4.91:Infinity
 export function shuttle(s,r){return 3.86*Math.sin(s.time*1.66+r.i*1.4)}
 export function sweeper(s,r){return r.side*(3.68+1.28*Math.sin(s.time*(1.8+zone(s)*.19)+r.i))}
 export function sink(s,i){const x=s.broken.get(i);return x===undefined?0:Math.min(9,Math.max(0,s.time-x-.38)**2*13)}
-export function fresh(kit=0,course="shift",day){return {...routeState(course,day),kit,active:0,wallTime:0,lease:LEASE,mode:'play',ended:false,settled:false,fraction:0,time:0,sub:0,
+export function fresh(kit=0,course="shift",day){return {...routeState(course,day),...(course==='endless'?journey():{}),doubleSpent:false,kit,active:0,wallTime:0,lease:LEASE,mode:'play',ended:false,settled:false,fraction:0,time:0,sub:0,
  x:0,z:1.55,y:0,h:0,vy:0,vx:0,vz:0,angle:Math.PI,dist:0,step:0,wall:0,hang:0,kick:0,vault:0,duck:0,fall:0,land:0,coyote:0,dash:0,rope:null,slow:0,cd:0,pulse:0,charge:0,
  safe:0,score:0,xp:0,combo:0,peak:0,since:0,crashes:0,best:0,restart:0,fail:'',tick:0,clean:true,dropped:false,lastSafe:0,wind:0,skid:0,stun:0,cool:new Map(),stranded:new Map(),entered:new Map(),aim:new Map(),taught:new Set(),destroyed:new Map(),blasts:[],chain:[],history:[],taken:new Set(),rewarded:new Set(),broken:new Map(),cleared:new Map(),events:[],notice:'',ttl:0,
  stats:{rides:0,transfers:0,precision:0,tricks:0,escapes:0,lost:0,stumbles:0,returns:0,impacts:0,jumps:0,wallRuns:0,kicks:0,slides:0,vaults:0,gaps:0,near:0,uses:0,deliveries:0,shortcuts:0,moving:0,collapses:0,blasts:0}}}
@@ -71,6 +79,7 @@ function award(s,key,xp,near=false){
 }
 const expressRoofs=new Map()
 export function courseRoof(s,i){
+ if(s.endless)return streamRoof(s,i,roof)
  const base=roof(i),t=segment(s,base.i)
  if(!t)return base
  if(!expressRoofs.has(base.i))expressRoofs.set(base.i,{...base,...t,i:base.i,bonus:false,weak:t.tower?false:base.weak})
@@ -221,7 +230,8 @@ function use(s,input){
   const dx=input.right-input.left
   s.dash=12;s.wall=0;s.vx=dx*13;s.vz=dx?12:21;s.vy=Math.max(0,s.vy*.34);s.kick=14
  }else if(k===1){
-  s.vy=10.8;s.wall=0;s.kick=14;s.duck=0
+  if(s.doubleSpent||s.vault||s.wall)return
+  s.doubleSpent=true;s.vy=10.8;s.wall=0;s.kick=14;s.duck=0
  }else if(k===2)s.slow=180
  else if(k===3){
   s.wall=s.duck=s.kick=s.dash=0
@@ -242,6 +252,8 @@ function use(s,input){
 function step(s,input){
  s.tick++;blasts(s)
  if(s.restart){if(!--s.restart){
+   if(s.endless){s.ended=true;s.mode='loss';emit(s,'loss');return}
+   if(s.kit===1){s.doubleSpent=false;s.cd=0}
    const r=courseRoof(s,Math.max(0,Math.floor(s.z/SPAN)))
    if(s.express)s.wave=Math.min(s.wave,r.base-21)
    s.x=s.h=s.fall=s.step=s.dist=s.land=0;s.z=r.base+1.55;s.y=r.y;s.angle=Math.PI
@@ -256,7 +268,7 @@ function step(s,input){
  const dx=input.right-input.left,dz=input.up-input.down,m=Math.max(1,Math.hypot(dx,dz))
  const prev=s.z,oldx=s.x,wasAir=s.h>.001,wasWall=s.wall
  const r0=courseRoof(s,Math.floor(s.z/SPAN)),on=(!wasAir&&!s.fall&&!s.rope&&!s.wall)
- const speed=s.stun>0?1.8:8.65+zone(s)*.43+Math.min(.9,s.combo*.064)+(s.flow?1.62:0)
+ const speed=s.stun>0?1.8:8.65+zone(s)*.43+(s.endless?s.intensity*1.25:0)+Math.min(.9,s.combo*.064)+(s.flow?1.62:0)
  if(s.stun)s.stun--
  if(!s.dash&&!s.rope){
   s.vz=toward(s.vz,speed*dz/m,(s.skid&&on?.108:on?.78:.42))
@@ -271,14 +283,14 @@ function step(s,input){
    s.vx=-s.wall*(cross?15.8:9.35);s.vz=Math.max(s.vz,8.5);s.vy=cross?6.3:8.6;s.wall=0;s.kick=cross?39:24;s.stats.kicks++;emit(s,'kick');award(s,'kick'+r0.i,12);prize(s,'chainWall'+r0.i,100,'Wall chain')
   }else if((on||s.fall>0&&s.fall<=5)&&!s.vault){
    s.vy=10.45;s.h=.001;s.duck=0;s.stats.jumps++;emit(s,'jump')
-  }
+  }else if(s.kit===1&&wasAir&&!s.vault)use(s,input)
  }
  if(input.slide&&!on&&!s.wall&&!s.rope&&!s.vault&&!s.fall){
   if(s.vy<0&&s.h<1.9)s.brace=13
   else if(s.h>.68&&!s.trick){s.flip=29;s.trick=true;emit(s,'twist',s.x,.18,'rush')}
  }
  if(input.slide&&on&&!s.duck&&!input.jump){s.duck=44;s.stats.slides++;emit(s,'slide')}
- if(input.act)use(s,input)
+ if(input.act&&!(s.kit===1&&input.jump))use(s,input)
  if(s.rope){
   const a=s.rope,t=++a.age/72
   // Hook follows a 12 m swing. The first third reels the cable in, then releases.
@@ -291,8 +303,11 @@ function step(s,input){
   s.z=Math.max(.52,s.z+s.vz/60);s.x+=s.vx/60
   if(Math.hypot(s.vx,s.vz)>.42)s.angle=Math.atan2(s.vx,-s.vz)
  }
+ if(s.endless&&advanceJourney(s,roof)){
+  emit(s,'sector',s.x,.45,'rush');popup(s,'District '+(s.section+1)+'  /  '+s.meters+' m',95)
+ }
  const r=courseRoof(s,Math.floor(s.z/SPAN)),z=s.z-r.base,floor=deck(r,s.z)
- if(!s.entered.has(r.i))s.entered.set(r.i,zone(s))
+ if(!s.entered.has(r.i))s.entered.set(r.i,r.level??zone(s))
  if(!s.rope){
   const face=railFace(s,r)
   if(z>=2&&z<=22&&Math.abs(s.x)>face+.05){
@@ -326,6 +341,9 @@ function step(s,input){
   }else s.y=floor
  }
  s.h=Math.max(0,s.y-floor)
+ if(s.kit===1&&s.doubleSpent&&!s.h&&!s.wall&&supported(s,r,s.x,s.z)){
+  s.doubleSpent=false;s.cd=0
+ }
  if(r.exit==='pad'&&z>=26&&z<27.6&&Math.abs(s.x)<2.14&&s.h<.1&&!s.rope&&s.vy<=0){
   s.vy=11.67;s.h=.01;s.stats.jumps++;s.duck=0;emit(s,'spring')
  }
@@ -390,9 +408,9 @@ export function advance(s,seconds,input,readInput){
    if(--s.lease<=0){s.mode='play';popup(s,'Pause expired')}
   }else{
    if(readInput)readInput(s,input)
-   s.active++;if(s.active===14400){emit(s,'warning');popup(s,'Final minute  /  2× points',100)}
+   s.active++;if(!s.endless&&s.active===14400){emit(s,'warning');popup(s,'Final minute  /  2× points',100)}
    if(s.ttl>0)s.ttl--
-   if(s.cd>0)s.cd--
+   if(s.cd>0&&(!s.doubleSpent||s.cd>1))s.cd--
    s.sub+=s.slow>0?.4:s.focus>0?.54:1
    if(s.focus)s.focus--;if(s.focusDelay)s.focusDelay--
    if(s.slow)s.slow--
@@ -401,7 +419,7 @@ export function advance(s,seconds,input,readInput){
     step(s,input);input.jump=input.slide=input.act=false
    }
   }
-  if(s.active===before)continue
+  if(s.active===before||s.endless)continue
   tape(s)
   if(s.mode==='play'&&s.active>0&&s.active%(s.limit/5)===0){
    if(s.clean&&s.safe>s.lastSafe)prize(s,'clean'+s.active,1000,'Flawless district')

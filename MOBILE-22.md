@@ -1,5 +1,7 @@
 # Skydash 2.2 mobile rendering
 
+These measurements belong to [the 2.2 release](https://github.com/LuminaryLabs-Publish/Skydash-A-Runners-Adventure-Across-The-City/tree/dd8ba294b891dd3987b75ebb5d4492dcbc97af54). Use that revision for the paired reproduction below. The public game link follows the latest deployment. See [2.3](SIGNAL-23.md) for current gameplay checks.
+
 [Play](https://luminarylabs-publish.github.io/Skydash-A-Runners-Adventure-Across-The-City/) · [Five-minute device benchmark](https://luminarylabs-publish.github.io/Skydash-A-Runners-Adventure-Across-The-City/?profile=shift) · [Measure a manual run](https://luminarylabs-publish.github.io/Skydash-A-Runners-Adventure-Across-The-City/?profile=1)
 
 The frame target is 16.67 ms. Auto, Medium and High aim for 60 world draws per second. Selecting Low keeps the 30 FPS battery-saving cap. These are targets. Physical Android and iPhone frame rates and temperatures remain unmeasured.
