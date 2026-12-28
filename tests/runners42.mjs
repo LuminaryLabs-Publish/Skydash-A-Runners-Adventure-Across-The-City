@@ -1,3 +1,4 @@
+import {makeSurfaces} from '../src/surfaces.mjs'
 // node tests/runners42.mjs — presentation only, no build or browser required.
 import assert from 'node:assert/strict'
 import * as T from 'three'
@@ -29,7 +30,7 @@ assert.deepEqual(followers(s,false),original)
 
 const scene=new T.Scene(),finish=finishKit()
 finish.ink('runner',1.52,1.08)
-const batch=makeBatches(scene,finish,()=>{})
+const batch=makeBatches(scene,finish,()=>{},makeSurfaces(finish))
 const cam=new T.PerspectiveCamera(52,1,.83,127)
 const rig=new T.Group();rig.name='blaze'
 const pivots=Object.fromEntries('body Head ArmL ArmR ElbowL ElbowR LegL LegR KneeL KneeR'.split(' ').map(k=>[k,rig]))
@@ -52,7 +53,7 @@ for(const [aspect,d] of [[16/9,1],[.5,1.64],[16/9,.8],[16/9,1.2]]){
  assert.equal(crewCoverage(cam,focus,focus.clone().setZ(focus.z-.01),disk),1)
  rig.position.set(0,0,-18.48);rig.updateMatrixWorld(true)
  batch.actor(rig,pivots,1)
- const n=batch.end(),soft=batch.layers.find(l=>l.override)
+ const n=batch.end(),soft=batch.layers.find(l=>l.solid.geometry.hasAttribute("obstruction"))
  const front=scene.children.find(m=>m.material.colorWrite===false)
  assert.ok(n>0&&n<=soft.capacity)
  assert.ok(front.visible&&front.instanceMatrix===soft.solid.instanceMatrix)

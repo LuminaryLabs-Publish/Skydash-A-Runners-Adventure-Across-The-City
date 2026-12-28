@@ -86,6 +86,7 @@ export function cityDetail(s,r,g,place,box){
  for(const d of [-1,1]){
   const j=d>0?0:1
   const kit=avenue(node,i,d)
+  if(g.userData.frontage===d)continue
   const mid=add(0,d*30,6+j*6,Y-14,1,0,(spec[0][1]+j*31)%100)
   if(i%4===1 && j===0)ornament(kit.beacon,d*30,6,crown(mid)-.035,.96)
   else if(j===(i&1))ornament(i%3===0?kit.pavilion:district.patio||arch.roof,d*30,6+j*6,crown(mid)-.027,.82)

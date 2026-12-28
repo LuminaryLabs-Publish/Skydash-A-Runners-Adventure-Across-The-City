@@ -135,7 +135,7 @@ export function passingRoom(line,j,rank,motion){
  const pressure=smooth((line.length-2)/5)*(1-smooth(rank/7))*(1-smooth((p.h||0)/.34))
  return dx*(1+room*pressure*(motion?.laneRelief??.24))
 }
-export function makeBatches(scene,finish,mark){
+export function makeBatches(scene,finish,mark,surfaces){
  const cube=new T.BoxGeometry(),hull=[]
  const v=new T.Vector3(),mat=new T.Matrix4(),vp=new T.Matrix4(),frustum=new T.Frustum(),ball=new T.Sphere(),bounds=new T.Box3()
  for(let i=0;i<cube.attributes.position.count;i++)hull.push(...v.fromBufferAttribute(cube.attributes.position,i).normalize().toArray())
@@ -158,7 +158,7 @@ export function makeBatches(scene,finish,mark){
   const layer={solid,line,capacity,surface}
   layers.push(layer);return layer
  }
- const uniforms=layer('weave',4096,true),faces=layer('enamel',1792,true),support=layer('enamel',2304),dust=layer('enamel',96)
+ const uniforms=layer('weave',4096,true),faces=layer('enamel',1792,true),support=layer('enamel',1536),skyline=layer('enamel',768),dust=layer('enamel',96)
  // Restrict the fade to the small disk over the leader. The depth-only pass
  // shares the instance stream, so visible panels blend once, even on a crowd.
  // Both passes follow opaque geometry. No extra draws for an unobstructed view.
@@ -184,7 +184,19 @@ export function makeBatches(scene,finish,mark){
  }),veil.capacity)
  front.frustumCulled=false;front.renderOrder=2;front.instanceMatrix=veil.solid.instanceMatrix
  front.visible=false;scene.add(front)
- function protect(focus,radius,width,height){
+ // Only the detached skyline uses this shader. No fade on gameplay geometry.
+ const clearance=new T.Vector4()
+ const base=surfaces.simplify(skyline.surface,false)
+ const shield=skyline.override=base.clone()
+ shield.uniforms={...base.uniforms,clearance:{value:clearance}}
+ shield.fragmentShader='uniform vec4 clearance;\n'+base.fragmentShader.replace('void main(){',`
+  void main(){
+   float r=length(gl_FragCoord.xy-clearance.xy)/max(1.,clearance.z);
+   float obstruction=(1.-smoothstep(.65,1.35,r))*smoothstep(.0,1.6,clearance.w-depth);
+   if(obstruction>0. && obstruction>fract(52.982*fract(dot(floor(gl_FragCoord.xy),vec2(.06711,.00584)))))discard;
+ `)
+ function protect(focus,radius,width,height,depth){
+  clearance.set((1+focus.x)*width*.5,(1+focus.y)*height*.5,radius*height*.5,depth)
   mask.set((1+focus.x)*width*.5,(1+focus.y)*height*.5,radius*height*.5)
  }
  const tmp=new T.Object3D()
@@ -220,9 +232,9 @@ export function makeBatches(scene,finish,mark){
    }
   }
  }
- function structure(o){
+ function structure(o,tower=false){
   bounds.min.setScalar(-.5);bounds.max.setScalar(.5);bounds.applyMatrix4(o.matrixWorld)
-  if(frustum.intersectsBox(bounds))insert(support,o.matrixWorld,o.material.color)
+  if(frustum.intersectsBox(bounds))insert(tower?skyline:support,o.matrixWorld,o.material.color)
   else culled++
  }
  function particle(p,a){

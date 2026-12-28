@@ -1,5 +1,5 @@
 import {partitionDeck,trimDeck} from './deck47.mjs'
-import {towerProfile,attachTower,towerSightline} from './towers.mjs'
+import {towerProfile,attachTower,frontage} from './towers.mjs'
 import {panelSet} from './precinct.mjs'
 import {snapOffset,wardSky as districtSky,routeMark} from './art-direction.mjs'
 import {smooth} from './bezier.mjs'
@@ -104,7 +104,7 @@ export function makeScene(canvas,pack){
  window.addEventListener('resize',resize);resize()
  const remember=id=>{if(!atlas.has(id)){atlas.set(id,true);canvas.dataset.drawn=Array.from(atlas.keys()).join(',')}}
  const surfaces=makeSurfaces(finish,sun,hemi,scene)
- const batch=makeBatches(scene,finish,remember)
+ const batch=makeBatches(scene,finish,remember,surfaces)
  const city=makeCity(scene)
  const streetsGPU=streetBatches(scene,renderer,models,finish,surfaces,batch.frustum,remember,cuts)
  canvas.dataset.multidraw=String(streetsGPU.multi)
@@ -413,14 +413,16 @@ export function makeScene(canvas,pack){
   }
   const center=mesh(g,cube,fill.material,0,Y+r.rise-17.51,-b-27);center.scale.set(1.22,34.26,3.89)
   
+  const ward=current.town?.node??0
+  const frontageSide=g.userData.frontage=frontage(ward,i,!!r.city,r.train)
   for(const d of [-1,1]){
    const gate=current.town?panelSet(current.town.node,i,d):null
-   let crown
+
    if(gate){
     // Mount outside the playable wall. Let the existing frustum and
     // instancing passes own its visibility, like the other district trims.
     const cap=place(avenue(current.town.node,i,d).wall,7.12*d,13.12,Y+4.11,1,-d*Math.PI/2)
-    crown=cap;cap.userData.cutaway=false;cap.children[0].castShadow=false;g.userData.facades.push(cap)
+    cap.children[0].castShadow=false;g.userData.facades.push(cap)
     for(const [x,y,z,w,h,len,c,rot] of gate){
      const run=mesh(g,cube,paint(c),d*x,Y+y,-b-z)
      run.scale.set(w,h,len);run.rotation.x=rot
@@ -430,12 +432,12 @@ export function makeScene(canvas,pack){
    if(r.city){wall.scale.z=.74;wall.position.z=-b-13.1}
    wall.visible=!!r.city||!r.train;wall.scale.x=d;wall.children[0].castShadow=false
    }
-   if(r.city||!r.train){
+   if(frontageSide===d){
     const profile=towerProfile(current.town?.node??skin,i,d)
     g.userData.towers.push(attachTower(g,r,d,profile,!!r.city,(x,y,z,w,h,len,c)=>{
      const part=mesh(g,cube,paint(c),x,y,z)
      part.scale.set(w,h,len)
-    },crown))
+    },ward))
    }
    const cue=routeMark(i,d,r.side,r.station,r.exit)
    if(cue==='pennant')place('flag',6.58*d,28.2,undefined,.72,d===1?Math.PI:0)
@@ -468,7 +470,7 @@ export function makeScene(canvas,pack){
   const recruits=r.people.map(p=>[p,borrow(g,p.skin,'recruit')])
   if(!r.city)for(let col=0;col<2;col++)for(const side of [-1,1])for(let q=0;q<3;q++){
    const v=i*18+col*6+(side>0?3:0)+q
-   const x=side*(25.3+col*11.39+v%4*.51),z=q*11.2+3+v%3
+   const x=side*((frontageSide===side?34.5:14.56)+col*11.39+v%4*.51),z=q*11.2+3+v%3
    const y=Y+(col===0?-3-(v*13)%6:col===1?(v*11)%15-5:(v*13)%23-2)
    const obj=place('spire-'+((v*17)%50),x,z,y,1.092)
    obj.children[0].castShadow=false;g.userData.facades.push(obj)
@@ -534,7 +536,7 @@ export function makeScene(canvas,pack){
    }
   }
  }
- const sightline=towerSightline(),leaderCenter=new T.Vector3()
+ const towerBounds=new T.Box3()
  const focus=new T.Vector3(),head=new T.Vector3(),ankle=new T.Vector3()
  let disk=0
  function coverage(o){
@@ -709,9 +711,9 @@ export function makeScene(canvas,pack){
   streetsGPU.begin()
   focus.set(0,1.18,0).applyMatrix4(hero.rig.matrixWorld)
   disk=((s.presentation?.poses?.clearance??1.09)+.18*smooth(s.h/1.2))*cam.projectionMatrix.elements[5]/Math.max(1,focus.distanceTo(cam.position))
-  leaderCenter.copy(focus)
+  const runnerDepth=-towerBounds.min.copy(focus).applyMatrix4(cam.matrixWorldInverse).z
   focus.project(cam)
-  batch.protect(focus,disk,canvas.width,canvas.height)
+  batch.protect(focus,disk,canvas.width,canvas.height,runnerDepth)
   let dimmed=0
   function drawRunner(o,crew=false){
    if(!o.spot.visible)return
@@ -722,9 +724,18 @@ export function makeScene(canvas,pack){
   function drawBlock(q){
    if(!q.g.visible)return
    trimDeck(q.slab.children[0],batch.frustum)
-   sightline(q.g,cam.position,leaderCenter)
-   for(const o of q.g.userData.supports)if(o.visible)batch.structure(o)
-   for(const o of q.g.userData.facades)if(!o.userData.cutaway)streetsGPU.tower(o,cam,tier,quality)
+   const {supports,towers}=q.g.userData
+   const tower=towers[0]
+   const visible=tower&&batch.frustum.intersectsBox(towerBounds.copy(tower.bounds).applyMatrix4(q.g.matrixWorld))
+   for(let k=0;k<supports.length;k++){
+    const o=supports[k]
+    if(!o.visible)continue
+    if(tower&&k>=tower.first&&k<tower.end){
+     if(visible)batch.structure(o,true)
+     else k=tower.end-1
+    }else batch.structure(o)
+   }
+   for(const o of q.g.userData.facades)streetsGPU.tower(o,cam,tier,quality)
    for(const [,o]of q.recruits)drawRunner(o)
   }
   for(const q of blocks.values())drawBlock(q)

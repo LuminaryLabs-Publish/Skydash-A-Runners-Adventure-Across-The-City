@@ -59,11 +59,11 @@ function make([dark,body,trim,bays],ward,{floors,crown},v,depth){
  return {top,depth,boxes,arcade:boxes.splice(front)}
 }
 const provider={id:'tower-profile',version:'1',inputs:{state:'object'},outputs:{state:'object'},fingerprint:Object.values(inputs).join(''),execute(){
- return {state:{towers:doc.depths.flatMap(depth=>palettes.flatMap((style,i)=>doc.variants.map((v,j)=>make(style,i,v,j,depth))))}}
+ return {state:{boulevard:doc.boulevard,towers:doc.depths.flatMap(depth=>palettes.flatMap((style,i)=>doc.variants.map((v,j)=>make(style,i,v,j,depth))))}}
 }}
-const {outputs:{state:{towers}}}=await createFactoryService(id=>id===provider.id?provider:null).openDocument(source).produce({state:{}})
+const {outputs:{state:{towers,boulevard}}}=await createFactoryService(id=>id===provider.id?provider:null).openDocument(source).produce({state:{}})
 assert.equal(new Set(towers.map(x=>JSON.stringify(x))).size,120)
-const body=JSON.stringify(towers)+'\n'
+const body=JSON.stringify({towers,boulevard})+'\n'
 const receipt={pin:pin.ref,inputs,profiles:towers.length,sha256:createHash('sha256').update(body).digest('hex')}
 for(const [path,text] of [['../src/towers.json',body],['towers-receipt.json',JSON.stringify(receipt,null,2)+'\n']]){
  if(process.env.VERIFY_ONLY)assert.equal(read(path),text)

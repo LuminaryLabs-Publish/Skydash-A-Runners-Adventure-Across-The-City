@@ -1,9 +1,9 @@
 import assert from 'node:assert/strict'
 import * as T from 'three'
 import fs from 'node:fs'
-import {towerProfile,attachTower,towerSightline} from '../src/towers.mjs'
+import {towerProfile,attachTower,frontage} from '../src/towers.mjs'
 import {panelSet} from '../src/precinct.mjs'
-const set=new Set(),check=towerSightline()
+const set=new Set()
 let max=0,placements=0,highest=0,lowest=Infinity
 for(let ward=0;ward<60;ward++)for(let i=0;i<20;i++)for(const side of [-1,1]){
  const p=towerProfile(ward,i,side)
@@ -23,28 +23,32 @@ for(let ward=0;ward<60;ward++)for(let i=0;i<20;i++)for(const side of [-1,1]){
   }
  }
  highest=Math.max(p.top,highest);lowest=Math.min(p.top,lowest)
- const group=new T.Group(),support=[]
- group.userData.supports=support
- const y=ward/10,b=i*34
- group.matrixAutoUpdate=false
- group.matrix.set(1,0,.17,2,0,1,0,-2,0,0,1,0,0,0,0,1)
- group.updateMatrixWorld(true)
- const cap=panelSet(ward,i,side)?new T.Group():null
- const roof=Object.freeze({y,base:b})
- const tower=attachTower(group,roof,side,p,true,(x,h,z,w,height,length)=>{if(Math.abs(x)>8.23&&h-height/2<y+9.09)assert(h-height/2>=y+2.6&&-z-b+length/2<7.5);support.push({visible:true})},cap)
- max=Math.max(max,support.length)
- group.userData.towers=[tower]
- const point=x=>new T.Vector3(side*x,y+6,-b-11).applyMatrix4(group.matrixWorld)
- for(const [a,h,hidden] of [[0,5.88,false],[3,13,true],[26,24,false],[7,12,true],[14,2,true],[0,2,false]]){
-  check(group,point(a),point(h))
-  assert.equal(tower.hidden,hidden)
-  assert(support.every(s=>s.visible!==hidden))
-  if(cap)assert.equal(cap.visible,!hidden)
+ const g=new T.Group()
+ g.userData.supports=[]
+ for(const city of [false,true]){
+  const r=Object.freeze({i,y:2,base:i*34})
+  const t=attachTower(g,r,side,p,city,(x,y,z,w,h,d)=>{
+   assert(Math.abs(x)-w/2>=(city?27.79:13.99))
+   assert(Math.abs(z+r.base+12)+d/2<10)
+   g.userData.supports.push(1)
+  },ward)
+  assert(t.end-t.first===p.boxes.length)
+  assert(!t.bounds.containsPoint(new T.Vector3(12.55,2,-r.base-6)))
+  assert(frontage(ward,i,city,false)===frontage(ward,i,city,false))
+  if(!i)assert(!frontage(ward,i,city,false))
+  assert(!frontage(ward,i,false,true))
+  placements++
  }
- placements++
 }
-assert.equal(set.size,120);assert.equal(placements,2400)
-assert(1024+12*max<=2304)
-const receipt={placements,profiles:set.size,highest,lowest,max,visibilityCases:placements*6}
+let placed=0
+for(let ward=0;ward<60;ward++)for(let i=0;i<20;i++){
+ const d=frontage(ward,i,true,false)
+ assert([-1,0,1].includes(d))
+ if(d){placed++;assert(!frontage(ward,i+1,true,false))}
+}
+assert(placed>320&&placed<=420)
+assert.equal(set.size,120);assert.equal(placements,4800)
+assert(12*max<=768)
+const receipt={placements,placed,addresses:1200,profiles:set.size,highest,lowest,max}
 console.log(receipt)
-fs.writeFileSync('proof/v47/towers.json',JSON.stringify(receipt,null,2))
+fs.writeFileSync('proof/v48/towers.json',JSON.stringify(receipt,null,2))

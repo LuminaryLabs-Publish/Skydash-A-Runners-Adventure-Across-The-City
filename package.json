@@ -1,6 +1,6 @@
 {
   "name": "skydash",
-  "version": "4.7.0",
+  "version": "4.8.0",
   "private": true,
   "type": "module",
   "engines": {
@@ -9,6 +9,7 @@
   "scripts": {
     "towers": "node kit/towers.mjs",
     "test:47": "npm run test:46 && node tests/deck47.mjs",
+    "test:48": "npm run test:47",
     "test:46": "VERIFY_ONLY=1 node kit/towers.mjs && node tests/towers46.mjs && npm run test:45",
     "build": "node build.mjs",
     "test": "node tests/route.mjs && node tests/rules.mjs && node tests/materials.mjs && node tests/quality.mjs && node tests/hazards.mjs && node tests/express.mjs && node tests/visibility.mjs && node tests/endless.mjs && node tests/parkour.mjs && node tests/playable.mjs",

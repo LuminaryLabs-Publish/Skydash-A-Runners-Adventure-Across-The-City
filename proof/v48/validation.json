@@ -1,0 +1,126 @@
+{
+  "status": "Private candidate passed local automated checks",
+  "phases": [
+    "Local tower fade",
+    "Side route clearance",
+    "Open skyline",
+    "Landmark setbacks",
+    "Traffic",
+    "Rendering cost"
+  ],
+  "baseline": "4.7",
+  "reference": "4.4",
+  "sha256": "d722234d6c4ef03331543640c3d8c32b1cadb1a2f14ca16d04f5384264dc5d5f",
+  "standalone": "16b80320ebd8ee3721605ae8a8229dc188787f66f528873b7161908d803c6f59",
+  "stagedFiles": {
+    "index.html": "4ee0a719f07270678d522da70c3b250fcabab42d8cf1d41cd74f4a46e874cfb9",
+    "models.js": "caa0ec2977fe801c659a273beef1e952db5f8b71ecf0f1f67db0e793132f93e8",
+    "score.js": "e7401a9fc3a0109b55e86ee68f65d176812397922ef6affd034425cced0bc2c5",
+    "visibility.js": "6f7c17588540d6a7a3dc6820c83b2c0bc4e61cfee3473747f9819419cd680100"
+  },
+  "changedRuntimeFiles": [
+    "src/batches.mjs",
+    "src/city-detail.mjs",
+    "src/metropolis.mjs",
+    "src/scene.mjs",
+    "src/towers.json",
+    "src/towers.mjs"
+  ],
+  "tests": [
+    "PASS npm test",
+    "PASS npm run test:48",
+    "PASS npm run test:calendar",
+    "PASS node tests/system4.mjs",
+    "PASS node tests/hour4.mjs",
+    "PASS node tests/trials.mjs"
+  ],
+  "towers": {
+    "placements": 4800,
+    "placed": 390,
+    "addresses": 1200,
+    "profiles": 120,
+    "highest": 18.939999999999998,
+    "lowest": 10.18,
+    "max": 62
+  },
+  "samples": {
+    "heli": {
+      "samples": 33,
+      "differences": {},
+      "medians": {
+        "44": [
+          299,
+          73969
+        ],
+        "47": [
+          298,
+          77075
+        ],
+        "48": [
+          299,
+          75107
+        ]
+      }
+    },
+    "airport": {
+      "samples": 30,
+      "differences": {},
+      "medians": {
+        "44": [
+          395.5,
+          93660.0
+        ],
+        "47": [
+          400.0,
+          98724.0
+        ],
+        "48": [
+          402.5,
+          95058.5
+        ]
+      }
+    },
+    "escape": {
+      "samples": 59,
+      "differences": {},
+      "medians": {
+        "44": [
+          309,
+          108977
+        ],
+        "47": [
+          301,
+          106922
+        ],
+        "48": [
+          309,
+          107267
+        ]
+      }
+    }
+  },
+  "metrics": "Median draw calls then triangles, SwiftShader. Additional helicopter screenshots use separate capture schedules and are excluded from parity.",
+  "checks": [
+    "122 shared observations matched tick, mode, ward, rescues, home, line, reported location, base, pose, ride, district, terrain and camera.",
+    "366/366 daily wins. Simulated hour save and next 7200 ticks match after reload.",
+    "Inspected snapshots of Escape at 2s intervals and frames 535,604,666,740. Retained deck partition and corrected beacon clearance.",
+    "CLI 0.1.3 clean on both viewports. Idle save check skipped by CLI. Separate automated desktop and emulated touch iframe flows verified reload and 4.7 migration."
+  ],
+  "outcomes": [
+    "Local depth-tested stipple on foreground tower fragments replaces whole tower hiding.",
+    "Clear helicopter approach at 1.93s and 2s. Playable wall and side paths unchanged.",
+    "Staggered full volumes leave both sides open at entries.",
+    "Deterministic tower profiles and setbacks preserve district variations.",
+    "Nearby ambient traffic restored separately from playable vehicles.",
+    "Shared instancing and frustum rejection. Fewer median triangles on Airport and helicopter, Escape increases by 345 triangles and 8 calls versus 4.7."
+  ],
+  "limits": [
+    "Sampled frames cannot exclude every transient artifact.",
+    "Physical phones, human playtest, private hosted upload and commercial rights review outstanding.",
+    "Existing Nexus runtime retained. No separate Monarch distribution verified."
+  ],
+  "baselines": {
+    "44": "0e29db91b4ca3c6f7ce634912210ab07152e050dccc1d51081e3c5b867b6ff55",
+    "47": "1bba02f1086b19b33a83e0ba56326ab445d564481d21c3868d744ff6c334ed2f"
+  }
+}
