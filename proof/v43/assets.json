@@ -1,0 +1,399 @@
+{
+  "build": "d5e8f13f99337b57cb27db46f909886bbbcb3fbfb9e59d8748cc2f687befc782",
+  "models": 2020,
+  "meshes": 2221,
+  "groups": {
+    "Rooftop": {
+      "assets": 200,
+      "receipt": "kit/receipt.json",
+      "families": {
+        "crew": {
+          "source": "kit/factories/crew.nexus",
+          "assets": 30,
+          "blenderMeshes": 210,
+          "triangles": 58872,
+          "changed": 0
+        },
+        "city": {
+          "source": "kit/factories/city.nexus",
+          "assets": 50,
+          "blenderMeshes": 50,
+          "triangles": 40164,
+          "changed": 0
+        },
+        "roofs": {
+          "source": "kit/factories/roofs.nexus",
+          "assets": 40,
+          "blenderMeshes": 40,
+          "triangles": 12144,
+          "changed": 0
+        },
+        "course": {
+          "source": "kit/factories/course.nexus",
+          "assets": 30,
+          "blenderMeshes": 30,
+          "triangles": 35420,
+          "changed": 0
+        },
+        "props": {
+          "source": "kit/factories/props.nexus",
+          "assets": 35,
+          "blenderMeshes": 35,
+          "triangles": 18200,
+          "changed": 0
+        },
+        "motion": {
+          "source": "kit/factories/motion.nexus",
+          "assets": 15,
+          "blenderMeshes": 15,
+          "triangles": 16580,
+          "changed": 0
+        }
+      }
+    },
+    "Expansion": {
+      "assets": 80,
+      "receipt": "kit/expansion-receipt.json",
+      "families": {
+        "hazards": {
+          "source": "kit/factories/hazards.nexus",
+          "assets": 30,
+          "blenderMeshes": 36,
+          "triangles": 36036,
+          "changed": 3
+        },
+        "landmarks": {
+          "source": "kit/factories/landmarks.nexus",
+          "assets": 50,
+          "blenderMeshes": 50,
+          "triangles": 47784,
+          "changed": 0
+        }
+      }
+    },
+    "Hover": {
+      "assets": 30,
+      "receipt": "kit/icons-receipt.json",
+      "families": {
+        "navigation": {
+          "source": "kit/factories/navigation.nexus",
+          "assets": 10,
+          "blenderMeshes": 10,
+          "triangles": 8436,
+          "changed": 0
+        },
+        "powers": {
+          "source": "kit/factories/powers.nexus",
+          "assets": 10,
+          "blenderMeshes": 10,
+          "triangles": 6292,
+          "changed": 0
+        },
+        "preferences": {
+          "source": "kit/factories/preferences.nexus",
+          "assets": 10,
+          "blenderMeshes": 10,
+          "triangles": 4108,
+          "changed": 0
+        }
+      }
+    },
+    "City": {
+      "assets": 160,
+      "receipt": "kit/city-receipt.json",
+      "families": {
+        "traversal": {
+          "source": "kit/factories/traversal.nexus",
+          "assets": 50,
+          "blenderMeshes": 50,
+          "triangles": 13412,
+          "changed": 0
+        },
+        "fleet": {
+          "source": "kit/factories/fleet.nexus",
+          "assets": 25,
+          "blenderMeshes": 25,
+          "triangles": 8220,
+          "changed": 0
+        },
+        "rigging": {
+          "source": "kit/factories/rigging.nexus",
+          "assets": 25,
+          "blenderMeshes": 25,
+          "triangles": 6440,
+          "changed": 0
+        },
+        "facades": {
+          "source": "kit/factories/facades.nexus",
+          "assets": 40,
+          "blenderMeshes": 40,
+          "triangles": 4260,
+          "changed": 0
+        },
+        "gear": {
+          "source": "kit/factories/gear.nexus",
+          "assets": 20,
+          "blenderMeshes": 20,
+          "triangles": 1580,
+          "changed": 0
+        }
+      }
+    },
+    "Playable": {
+      "assets": 300,
+      "receipt": "kit/playable-receipt.json",
+      "families": {
+        "motors": {
+          "source": "kit/factories/motors.nexus",
+          "assets": 35,
+          "blenderMeshes": 35,
+          "triangles": 23540,
+          "changed": 0
+        },
+        "railcars": {
+          "source": "kit/factories/railcars.nexus",
+          "assets": 20,
+          "blenderMeshes": 20,
+          "triangles": 11888,
+          "changed": 0
+        },
+        "aircraft": {
+          "source": "kit/factories/aircraft.nexus",
+          "assets": 15,
+          "blenderMeshes": 30,
+          "triangles": 11060,
+          "changed": 0
+        },
+        "elevators": {
+          "source": "kit/factories/elevators.nexus",
+          "assets": 20,
+          "blenderMeshes": 20,
+          "triangles": 4800,
+          "changed": 0
+        },
+        "blocks": {
+          "source": "kit/factories/blocks.nexus",
+          "assets": 70,
+          "blenderMeshes": 70,
+          "triangles": 45372,
+          "changed": 0
+        },
+        "landings": {
+          "source": "kit/factories/landings.nexus",
+          "assets": 35,
+          "blenderMeshes": 35,
+          "triangles": 8400,
+          "changed": 0
+        },
+        "links": {
+          "source": "kit/factories/links.nexus",
+          "assets": 20,
+          "blenderMeshes": 20,
+          "triangles": 5700,
+          "changed": 0
+        },
+        "roadbeds": {
+          "source": "kit/factories/roadbeds.nexus",
+          "assets": 40,
+          "blenderMeshes": 40,
+          "triangles": 9660,
+          "changed": 0
+        },
+        "fixtures": {
+          "source": "kit/factories/fixtures.nexus",
+          "assets": 25,
+          "blenderMeshes": 25,
+          "triangles": 2240,
+          "changed": 0
+        },
+        "beacons": {
+          "source": "kit/factories/beacons.nexus",
+          "assets": 20,
+          "blenderMeshes": 20,
+          "triangles": 2508,
+          "changed": 0
+        }
+      }
+    },
+    "LivingCity": {
+      "assets": 700,
+      "receipt": "kit/life-receipt.json",
+      "families": {
+        "ward": {
+          "source": "kit/Districts.nexus",
+          "assets": 100,
+          "blenderMeshes": 100,
+          "triangles": 28200,
+          "changed": 0
+        },
+        "vista": {
+          "source": "kit/Buildings.nexus",
+          "assets": 150,
+          "blenderMeshes": 150,
+          "triangles": 43968,
+          "changed": 0
+        },
+        "house": {
+          "source": "kit/Shelters.nexus",
+          "assets": 60,
+          "blenderMeshes": 60,
+          "triangles": 16488,
+          "changed": 0
+        },
+        "works": {
+          "source": "kit/Infrastructure.nexus",
+          "assets": 80,
+          "blenderMeshes": 80,
+          "triangles": 8064,
+          "changed": 0
+        },
+        "metro": {
+          "source": "kit/Transportation.nexus",
+          "assets": 60,
+          "blenderMeshes": 60,
+          "triangles": 9864,
+          "changed": 0
+        },
+        "locals": {
+          "source": "kit/Residents.nexus",
+          "assets": 50,
+          "blenderMeshes": 50,
+          "triangles": 8220,
+          "changed": 0
+        },
+        "crown": {
+          "source": "kit/Landmarks.nexus",
+          "assets": 40,
+          "blenderMeshes": 40,
+          "triangles": 4736,
+          "changed": 0
+        },
+        "market": {
+          "source": "kit/StreetLife.nexus",
+          "assets": 100,
+          "blenderMeshes": 100,
+          "triangles": 7480,
+          "changed": 0
+        },
+        "horizon": {
+          "source": "kit/Skyline.nexus",
+          "assets": 60,
+          "blenderMeshes": 60,
+          "triangles": 6444,
+          "changed": 0
+        }
+      }
+    },
+    "Boroughs": {
+      "assets": 300,
+      "receipt": "kit/boroughs-receipt.json",
+      "families": {
+        "roofscape": {
+          "source": "kit/Rooftops.nexus",
+          "assets": 60,
+          "blenderMeshes": 60,
+          "triangles": 13680,
+          "changed": 0
+        },
+        "pinnacle": {
+          "source": "kit/Spires.nexus",
+          "assets": 50,
+          "blenderMeshes": 50,
+          "triangles": 10320,
+          "changed": 0
+        },
+        "gantry": {
+          "source": "kit/Construction.nexus",
+          "assets": 40,
+          "blenderMeshes": 40,
+          "triangles": 6368,
+          "changed": 0
+        },
+        "motor": {
+          "source": "kit/Machinery.nexus",
+          "assets": 40,
+          "blenderMeshes": 40,
+          "triangles": 7808,
+          "changed": 0
+        },
+        "tram": {
+          "source": "kit/Transit.nexus",
+          "assets": 30,
+          "blenderMeshes": 30,
+          "triangles": 4696,
+          "changed": 0
+        },
+        "fixture": {
+          "source": "kit/Details.nexus",
+          "assets": 50,
+          "blenderMeshes": 50,
+          "triangles": 5800,
+          "changed": 0
+        },
+        "refuge": {
+          "source": "kit/Refuges.nexus",
+          "assets": 30,
+          "blenderMeshes": 30,
+          "triangles": 7016,
+          "changed": 0
+        }
+      }
+    },
+    "Outposts": {
+      "assets": 250,
+      "receipt": "kit/outposts-receipt.json",
+      "families": {
+        "roofyard": {
+          "source": "kit/Roofyards.nexus",
+          "assets": 60,
+          "blenderMeshes": 60,
+          "triangles": 15424,
+          "changed": 0
+        },
+        "highrise": {
+          "source": "kit/Highrises.nexus",
+          "assets": 50,
+          "blenderMeshes": 50,
+          "triangles": 12020,
+          "changed": 0
+        },
+        "frontage": {
+          "source": "kit/Frontages.nexus",
+          "assets": 40,
+          "blenderMeshes": 40,
+          "triangles": 9576,
+          "changed": 0
+        },
+        "foundry": {
+          "source": "kit/Foundries.nexus",
+          "assets": 30,
+          "blenderMeshes": 30,
+          "triangles": 7172,
+          "changed": 0
+        },
+        "monument": {
+          "source": "kit/Monuments.nexus",
+          "assets": 30,
+          "blenderMeshes": 30,
+          "triangles": 5812,
+          "changed": 0
+        },
+        "wayside": {
+          "source": "kit/Stations.nexus",
+          "assets": 20,
+          "blenderMeshes": 20,
+          "triangles": 4288,
+          "changed": 0
+        },
+        "vignette": {
+          "source": "kit/Vignettes.nexus",
+          "assets": 20,
+          "blenderMeshes": 20,
+          "triangles": 1948,
+          "changed": 0
+        }
+      }
+    }
+  },
+  "changed": 3
+}

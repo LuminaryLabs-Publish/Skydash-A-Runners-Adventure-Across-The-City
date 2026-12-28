@@ -4,6 +4,10 @@ import {skills} from './rules.mjs'
 
 const kits=['dash','leap','clock','hook','pulse']
 const hints={
+ city:['shoe','Living City','Build permanent rooftop shelters and find a way through 60 connected wards.'],
+ launchCity:['shoe','Start','Run from your selected station.'],
+ continueCity:['resume','Continue','Resume the saved run.'],
+ shelve:['home','Save and exit','Leave the city with your current run saved.'],
  dispatch:['clock','Rush routes','Play a 60-second escape, try today’s course or change your runner.'],
  escape:['shoe','Sky Escape','Lead 12 people to safety and cross the lift on roof 12.'],
  daily:['map','Daily run','A different route and bonus challenge every day at midnight UTC.'],
@@ -52,12 +56,12 @@ const hints={
 }
 const slot=id=>'<i aria-hidden="true" class="glyph" data-icon="'+id+'"></i>'
 export function home(save,stored,endlessKit){
- const button=k=>'<button class="station s-'+k+'" data-action="'+(k==='play'?'endless':k)+'">'+slot(hints[k][0])+'<span class="tag">'+hints[k==='play'?'endless':k][1]+(k==='play'?' <i>»</i>':'')+'</span></button>'
+ const button=k=>'<button class="station s-'+k+'" data-action="'+(k==='play'?'city':k)+'">'+slot(hints[k][0])+'<span class="tag">'+hints[k==='play'?'city':k][1]+(k==='play'?' <i>»</i>':'')+'</span></button>'
  return '<section class="title"><header class="brand"><h1 aria-label="Skydash">SKY<span>DASH</span></h1><div class="tagline">A Runner&#39;s Adventure Across The City</div></header>'+
  '<nav aria-label="Rooftop menu">'+['play','locker','guide','records','settings'].map(button).join('')+'</nav>'+
  '<button class="track" data-action="play">'+slot('clock')+'<strong>5 min shift</strong></button>'+
- '<button class="load" data-action="cycle" data-kit="'+endlessKit+'">'+slot(kits[endlessKit])+'<div><small>Endless skill ›</small><strong>'+skills[endlessKit][0]+'</strong></div></button>'+
- '<button class="hintline express" data-action="dispatch">'+slot('clock')+'<span>60s Escape　 /　 Daily</span></button>'+(!stored?'<div class="volatile">SESSION ONLY · Storage unavailable</div>':'')+'</section>'
+ '<button class="load" data-action="cycle" data-kit="'+endlessKit+'">'+slot(kits[endlessKit])+'<div><small>Power ›</small><strong>'+skills[endlessKit][0]+'</strong></div></button>'+
+ '<div class="journeys"><button class="express" data-action="endless"><span>Endless</span></button><button class="express" data-action="dispatch">'+slot('clock')+'<span>60s Escape　 /　 Daily</span></button></div>'+(!stored?'<div class="volatile">SESSION ONLY · Storage unavailable</div>':'')+'</section>'
 }
 export function makeFloating(models,finish,save){
  const canvas=document.getElementById('floating'),tip=document.getElementById('tooltip')
@@ -93,7 +97,7 @@ export function makeFloating(models,finish,save){
   const txt=button.innerText.trim()
   if(k==='act'||k==='cycle'){
    const i=Number(button.dataset.kit??save.kit)
-   return [kits[i],skills[i][0],(k==='cycle'?'Switch power for Endless. ':'')+skills[i][3]]
+   return [kits[i],skills[i][0],(k==='cycle'?'Switch the city and Endless power. ':'')+skills[i][3]]
   }
   if(k==='play'&&['win','loss','pause'].includes(page))return ['restart','Restart','Start this course again.']
   if(k==='accept')return txt.toLowerCase().includes('leave')?['home','Leave run','Discard this run and return to the menu.']:['restart','Restart','Start again from the first roof.']
@@ -151,7 +155,7 @@ export function makeFloating(models,finish,save){
   if(e.code==='Escape'&&target&&page==='title'){target.blur();tapped=null;highlight(null);return}
   if(page!=='title'||!e.code.startsWith('Arrow'))return
   e.preventDefault()
-  const names=['guide','locker','endless','records','settings']
+  const names=['guide','locker','city','records','settings']
   const i=names.indexOf(document.activeElement?.dataset?.action)
   const button=root.querySelector('[data-action='+names[i<0?2:(i+(['ArrowUp','ArrowRight'].includes(e.code)?1:4))%5]+']')
   button.focus();highlight(button)
@@ -170,6 +174,7 @@ export function makeFloating(models,finish,save){
    if(next==='guide')surface.querySelectorAll('.guide p').forEach((el,i)=>el.insertAdjacentHTML('afterbegin',slot(['map','controls','jump','bolt','rescue'][i])))
   }
   for(const b of surface.querySelectorAll('button,label.option')){
+   if(next==='planner'||b.closest('.connections'))continue
    const [id,name,note]=info(b)
    b.dataset.help=name;b.setAttribute('aria-description',note)
    if(!b.querySelector('.glyph'))b.insertAdjacentHTML('afterbegin',slot(id))

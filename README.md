@@ -1,6 +1,6 @@
 # Skydash: A Runner's Adventure Across The City
 
-![Skydash opening screen](proof/v30/title.jpg)
+![Skydash 4.4 title](proof/v44/title.png)
 
 Lead a line of runners across the city. Everyone behind you repeats your turns, jumps and wall kicks. Take a corner too sharply and you can run into your own train. Reach a green gate to get your followers to safety, then decide whether to take the short route or go back for more people.
 
@@ -8,15 +8,21 @@ Lead a line of runners across the city. Everyone behind you repeats your turns, 
 
 [Open Skydash on GitHub Pages](https://luminarylabs-publish.github.io/Skydash-A-Runners-Adventure-Across-The-City/) · [3.1 playable city](SKYDASH-31.md) · [3.0 routes, factory batches and tests](SKYDASH-30.md) · [2.3 changes and validation](SIGNAL-23.md) · [2.2 mobile results](MOBILE-22.md) · [Sky Escape and 2.1 test results](SKY-ESCAPE.md) · [Previous mobile tests](MOBILE.md) · [Deployment history](https://github.com/LuminaryLabs-Publish/Skydash-A-Runners-Adventure-Across-The-City/actions/workflows/deploy.yml)
 
-For offline play, download the repository ZIP, extract it and open **index.html** in a current browser with WebGL 2 and gzip DecompressionStream support. The HTML contains the entire game, 440 course and character models, 30 interface icons, both fonts, ten original music loops and the sound effects. You can also download just [index.html](index.html) with GitHub’s Download raw file control.
+For offline play, download the repository ZIP, extract it and open **index.html** in a current browser with WebGL 2 and gzip DecompressionStream support. The HTML contains the entire game, 2,320 models including 30 interface icons, both fonts, ten original music loops and the sound effects. You can also download just [index.html](index.html) with GitHub’s Download raw file control.
 
 Start with **Settings → Video → Graphics → Auto**. If your device gets warm, select Low and turn off dynamic shadows. High fixes the resolution and keeps the original runner geometry. Use a hardware-accelerated browser.
 
 For consistent local saves, serve the folder with `python3 -m http.server 8000 --bind 127.0.0.1` and visit http://127.0.0.1:8000/. Each browser and origin has its own records. If local storage is blocked the game keeps the current session in memory.
 
+### Living City in 4.4
+
+Choose **Living City** on the center roof. On a touchscreen, tap once to focus the shoe and again to open the city map. Pick a starting district, a project, an objective and a power. Select **Start run**. Follow the marked route and bring people through the first green shelter to restore a service.
+
+The city has 60 connected wards in ten districts. At each 680 m exit, steer left, straight or right. People who reach a shelter stay there across runs. Pause and choose **Save & exit** to suspend your current trip. Use **Continue** in the same browser to return. Settings and previous timed records use the original profile. Living City saves separately.
+
 ### Endless
 
-Choose **Endless** on the center roof or press Enter from the title. Tap **Endless skill** at the top right to cycle through all five abilities. They are immediately available in Endless. The **Abilities** locker handles unlocks for timed routes.
+Choose **Endless** at the bottom of the title screen. Tap **Power** at the top right to cycle through all five abilities. They are immediately available in Endless. The **Abilities** locker handles unlocks for timed routes.
 
 One crash ends an Endless run. Keep the line together and turn in recruits at green gates. Every 680 m the skyline changes and the next district gets harder. Your distance is the furthest point reached. Only your best distance carries over from Endless. Settings, outfits and timed records remain available. Use **Records** to see your best distance.
 
@@ -120,6 +126,7 @@ Use Node 24 and npm from the repository root. No build is needed to play the che
 npm ci
 npm run build
 npm test
+npm run test:44
 ```
 
 The build recovers the individual GLB files into `kit/models` from the compressed archive in the shipped index when starting from a clean checkout. Keep that index for the first build, or generate the models with Blender. The builder verifies the pinned engine, model fingerprints, file hashes and family receipts before embedding the assets. The same layout is used for the desktop and touch versions.
@@ -137,9 +144,20 @@ The build recovers the individual GLB files into `kit/models` from the compresse
 
 The [Express factory](kit/Express.nexus) runs the rooftop, city and daily route producers. To change their data, edit the recipes under `kit/factories`, run `npm run express`, then rebuild. Run `npm run test:calendar` for all 366 daily seeds. See the [release checks](SKY-ESCAPE.md#reproduce-the-checks) for the recording and browser tests.
 
-[Mobile.nexus](kit/Mobile.nexus) generates conservative face sets, outline index sharing and the runtime visibility pack across the 770 Blender models. Run `npm run mobile` after changing a model or the mobile recipes. The checked-in pack is verified on every build.
+[Mobile.nexus](kit/Mobile.nexus) generates conservative face sets, outline index sharing and the runtime visibility pack across the 2,320 models. Run `npm run mobile` after changing a model or the mobile recipes. The checked-in pack is verified on every build.
 
 ### Asset production
+
+The Living City models come from [LivingCity.nexus](kit/LivingCity.nexus), [Boroughs.nexus](kit/Boroughs.nexus), [Outposts.nexus](kit/Outposts.nexus) and [Precincts.nexus](kit/Precincts.nexus). [WallRuns.nexus](kit/WallRuns.nexus) supplies 40 painted wall layouts. These commands check the latest factories after the standard build.
+
+```sh
+VERIFY_ONLY=1 node kit/boroughs.mjs
+VERIFY_ONLY=1 node kit/outposts.mjs
+VERIFY_ONLY=1 node kit/precincts.mjs
+VERIFY_ONLY=1 node kit/walls.mjs
+```
+
+The earlier Blender libraries below cover the original sets. The shipped HTML contains every exported model used by 4.4.
 
 Run `blender -b --factory-startup -t 3 --python-exit-code 1 -P kit/mobile.py` after changing the runner factory. This regenerates `src/runner-parts.json` from the same `crew.nexus` recipes and Blender model provider. Commit the regenerated file with the source and rebuilt HTML.
 
@@ -184,7 +202,7 @@ The expansion adds [30 hazard variants](renders/hazards.jpg) and [50 skyline pro
 
 ### Portable shaded GLBs
 
-Build the game first. The following commands export all 770 models from the verified game with their projected UVs, vertex colors and three embedded PBR textures. They also write the 15 standalone surface PNGs. Blender reopens every model and checks that the images and normal-map nodes are present. The final step creates a portable ZIP with the game and the models.
+Build the game first. The following commands export all 2,320 models from the verified game with their projected UVs, vertex colors and three embedded PBR textures. They also write the 15 standalone surface PNGs. Blender reopens every model and checks that the images and normal-map nodes are present. The final step creates a portable ZIP with the game and the models.
 
 ```sh
 node kit/export-surfaces.mjs

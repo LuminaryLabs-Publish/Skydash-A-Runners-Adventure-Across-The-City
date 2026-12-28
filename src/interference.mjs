@@ -19,16 +19,16 @@ export function makeInterference(renderer){
   uniform float clock,hit,collapse;uniform vec2 origin;
   void main(){
    vec2 e=abs(at*2.-1.);
-   float edge=smoothstep(.58,.99,max(e.x,e.y));
+   float edge=smoothstep(.67,.99,max(e.x,e.y));
    float t=floor(clock*24.)/24.;
    float wave=texture2D(field,vec2(at.x*.29+t*.11,at.y*1.8+t*1.5)).r;
-   float mask=edge*.35*hit*(.67+.76*wave);
+   float mask=edge*.28*hit*(.67+.76*wave);
    float local=1.-smoothstep(.13,.52,distance(at,origin));
    mask=max(collapse,mask*(.88+.12*local));
    float block=1.+floor(mask*12.);
    vec2 grid=at*screenSize/block;
    float line=texture2D(field,vec2(.31+t*.71,floor(grid.y)*block/screenSize.y*3.+t)).r;
-   vec2 split=vec2((wave-.38)*20.*mask,1.5*mask)/screenSize;
+   vec2 split=vec2((wave-.42)*16.*mask,1.5*mask)/screenSize;
    vec2 offset=vec2((line-.5)*38.,(wave-.5)*16.)*mask/screenSize;
    vec2 q=(floor(grid)+.5)*block/screenSize+offset;
    q.y=mix(q.y,.5+(q.y-.5)*1.85,collapse);
@@ -48,14 +48,14 @@ export function makeInterference(renderer){
   const canvas=renderer.domElement
   if(active!==s||reduced){active=s;until=level=0;last=-1}
   if(!reduced)for(const e of events){
-   const force=e.k==='crash'?1:e.k==='fatal'?.58:e.k==='sector'?.45:e.impact>=.65?.3:0
+   const force=e.k==='crash'?1:e.k==='fatal'?.42:e.k==='sector'?.24:e.impact>=.65?.21:0
    const age=Math.max(0,s.active/60-e.at)
    if(force&&age<signal.ui.impactSeconds&&(force===1||time-last>.34)){
     const current=level*Math.max(0,(until-time)/signal.ui.impactSeconds)
     if(force>current){last=time;uniforms.origin.value.set(.5+e.pan*.22,.45);level=force;until=time+signal.ui.impactSeconds-age}
    }
   }
-  const collapse=reduced||!s.endless||!s.restart?0:Math.min(1,(59-s.restart)/43)
+  const collapse=reduced||!s.endless||!s.restart?0:Math.min(1,Math.max(0,(42-s.restart)/35))
   uniforms.collapse.value=collapse
   const hit=s.ended?0:Math.max(collapse,level*Math.max(0,(until-time)/signal.ui.impactSeconds))
   if(hit<.055){

@@ -1,0 +1,104 @@
+{
+  "build": "0e29db91b4ca3c6f7ce634912210ab07152e050dccc1d51081e3c5b867b6ff55",
+  "description": "Separate run after completing the video, with other Skydash browser jobs closed. Desktop Chromium SwiftShader with a touch viewport. Unstepped stationary Downtown opening. Two 10 second samples per orientation for standalone, reversed order on pass 2. One sample per viewport for staged files.",
+  "views": [
+    {
+      "gl": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "mode": "play",
+      "position": "0.00,0.00,1.55",
+      "css": [
+        390,
+        844
+      ],
+      "buffers": [
+        "257x557",
+        "261x565",
+        "292x633",
+        "323x700",
+        "390x844"
+      ],
+      "seconds": 10.03,
+      "renderedFps": 23.52,
+      "p95RafMs": 83.4,
+      "jsHeapMiB": [
+        56.4,
+        54.6
+      ]
+    },
+    {
+      "gl": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "mode": "play",
+      "position": "0.00,0.00,1.55",
+      "css": [
+        390,
+        844
+      ],
+      "buffers": [
+        "265x573",
+        "296x641",
+        "327x708",
+        "358x776",
+        "390x844"
+      ],
+      "seconds": 10.02,
+      "renderedFps": 21.17,
+      "p95RafMs": 100.0,
+      "jsHeapMiB": [
+        54.8,
+        50.4
+      ]
+    },
+    {
+      "gl": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "mode": "play",
+      "position": "0.00,0.00,1.55",
+      "css": [
+        844,
+        390
+      ],
+      "buffers": [
+        "557x257",
+        "700x323",
+        "844x390"
+      ],
+      "seconds": 10.05,
+      "renderedFps": 14.43,
+      "p95RafMs": 166.7,
+      "jsHeapMiB": [
+        56.7,
+        41.7
+      ]
+    },
+    {
+      "gl": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "mode": "play",
+      "position": "0.00,0.00,1.55",
+      "css": [
+        844,
+        390
+      ],
+      "buffers": [
+        "557x257",
+        "700x323",
+        "844x390"
+      ],
+      "seconds": 10.03,
+      "renderedFps": 16.25,
+      "p95RafMs": 133.2,
+      "jsHeapMiB": [
+        58.1,
+        48.4
+      ]
+    }
+  ],
+  "summary": {
+    "portrait": {
+      "averageFps": 22.34,
+      "p95msMax": 100.0
+    },
+    "landscape": {
+      "averageFps": 15.34,
+      "p95msMax": 166.7
+    }
+  }
+}

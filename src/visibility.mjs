@@ -63,14 +63,14 @@ export function viewCuts(models,pack){
  function apply(o,cam,frustum,shadow){
   const g=o.geometry
   if(o.userData.ink){
-   // Alpha is exactly zero past 46 world units in finish.mjs. Test the
+   // Alpha is exactly zero past 27 world units in finish.mjs. Test the
    // nearest corner in camera space, allowing for rotation and nonuniform scale.
    if(!g.boundingBox)g.computeBoundingBox()
    const v=toView.multiplyMatrices(cam.matrixWorldInverse,o.matrixWorld).elements
    g.boundingBox.getCenter(center);g.boundingBox.getSize(half).multiplyScalar(.5)
    const z=v[2]*center.x+v[6]*center.y+v[10]*center.z+v[14]
    const support=Math.abs(v[2])*half.x+Math.abs(v[6])*half.y+Math.abs(v[10])*half.z
-   o.layers.mask=z+support< -46.01?0:1
+   o.layers.mask=z+support< -27.01?0:1
    return
   }
   if(!info.has(g)||o.userData.skyline)return

@@ -338,7 +338,7 @@
     ],
     "meshes": 1,
     "triangles": 608,
-    "sha256": "972a5e18c78a21396add1338f57acb5b4da68385e78d038fb3d2ba0db7cf9d0c"
+    "sha256": "0a97d3567fd3d2c090921f997908a4261e53ec801dd87100ee8c17b22f6ce759"
   },
   "spire-1": {
     "family": "city",
@@ -349,7 +349,7 @@
     ],
     "meshes": 1,
     "triangles": 900,
-    "sha256": "82f884e20a6186dcb44c76f7838818f603bbad1d1471c159832ffd84c3b020af"
+    "sha256": "dae96ad0a1be8b9e0d3448394239ea7e6888e16bd2b32d81f162729cf3b609b2"
   },
   "spire-2": {
     "family": "city",
@@ -360,7 +360,7 @@
     ],
     "meshes": 1,
     "triangles": 780,
-    "sha256": "327c6113b65c48f4ef649ad6f8fd4e34386111c660ad6b89afa8b447b4e76732"
+    "sha256": "972de907ffcf9acd2ebb60471199b099fdeb61944c49343e7ade9038d5e9082f"
   },
   "spire-3": {
     "family": "city",
@@ -371,7 +371,7 @@
     ],
     "meshes": 1,
     "triangles": 740,
-    "sha256": "d42db9b5f97ff8b4262dacfe725ad90d6f599f1e065bd361eda1e614143c1f7e"
+    "sha256": "e89afa55ea8eed9f065d2ef63754257bfb7b2c9549477921c93ea7c82a806c01"
   },
   "spire-4": {
     "family": "city",
@@ -382,7 +382,7 @@
     ],
     "meshes": 1,
     "triangles": 588,
-    "sha256": "0ed5da2f1cc29eef7274fd59a0e0af7b05b6e6c7966551e93d34ccd36dd698b4"
+    "sha256": "0b14fd6ee09a96b4e94b474d8d78284446f329b27e7d71ab78ed4f1f89f4b73b"
   },
   "spire-5": {
     "family": "city",
@@ -393,7 +393,7 @@
     ],
     "meshes": 1,
     "triangles": 1020,
-    "sha256": "ec8539eac5743f83f1de35006b414a2a736c6f8b94b4b3e8095574572c98ab4b"
+    "sha256": "aeedc6116a6a5de3a4479c41ba339c3f4e32de2a643c2ed260ed2f2c2dd6b2a7"
   },
   "spire-6": {
     "family": "city",
@@ -404,7 +404,7 @@
     ],
     "meshes": 1,
     "triangles": 956,
-    "sha256": "9d1d6c723f99cfab6648be12086a64985b41eae9ac06bae8ff1ce782ca620bec"
+    "sha256": "2c0410075f9c22deb87f6ad3cb330928fb195285a2a44d7d917876c6776b1bed"
   },
   "spire-7": {
     "family": "city",
@@ -415,7 +415,7 @@
     ],
     "meshes": 1,
     "triangles": 804,
-    "sha256": "6de8bd4cb16f177f2f937b6ee77adec18cd8e31bb6c7d8091a5ce4c21b98b804"
+    "sha256": "3cba36f20f16d8afb142244911ab780f0b94d219d5001f1291b4de3e1221df81"
   },
   "spire-8": {
     "family": "city",
@@ -426,7 +426,7 @@
     ],
     "meshes": 1,
     "triangles": 684,
-    "sha256": "89db07e03591d46ba86ae3feaebf0de7b22f8b04ca95e7973ececfef299eef21"
+    "sha256": "c8bf5d8f07519767b736be9cc1eb282ee755aa608bf22ba9937d9d07d804ae84"
   },
   "spire-9": {
     "family": "city",
@@ -437,7 +437,7 @@
     ],
     "meshes": 1,
     "triangles": 692,
-    "sha256": "e1f65cade8e1deab77a3650345315ef2027a31e4b8bc5b26c70ad571d1b62b12"
+    "sha256": "30c86c67d629b400474497fc233aafee5cfff8788978d76bec3c153181b19fdc"
   },
   "spire-10": {
     "family": "city",
@@ -448,7 +448,7 @@
     ],
     "meshes": 1,
     "triangles": 932,
-    "sha256": "fb27f1964420f555f2b46a4fd2b77e3a32cb4b2e047355c55d1d10dcdb208a3a"
+    "sha256": "ee16fac52507ba8b43562cb255042c162f03edd29bf866511f0645f71a3c9b5b"
   },
   "spire-11": {
     "family": "city",
@@ -459,7 +459,7 @@
     ],
     "meshes": 1,
     "triangles": 860,
-    "sha256": "5499f9a083ad39684626233ab94d530eda28646d8b7c26b774ae146bcbf87000"
+    "sha256": "8c6aec3466b3addc6bb871a156488743773f872eea46ea9c1a5ec6e69dc09a84"
   },
   "spire-12": {
     "family": "city",
@@ -470,7 +470,7 @@
     ],
     "meshes": 1,
     "triangles": 844,
-    "sha256": "6b6324f85343dfe42ee954bab8b70536e9203924423e75c22d1bf82f1873d673"
+    "sha256": "83c8c9d1f489094fc29cc37d9369dee9237cd249fc81ed46403982ae9db25bb5"
   },
   "spire-13": {
     "family": "city",
@@ -481,7 +481,7 @@
     ],
     "meshes": 1,
     "triangles": 740,
-    "sha256": "cd4731869f12d54563696c103993ca80549822b4c497a98f01c0daad4cb67fc6"
+    "sha256": "08fbd740a7b6edc6f1cd4cc9959abc9fdde11180905c9286f8b0637675b32826"
   },
   "spire-14": {
     "family": "city",
@@ -492,7 +492,7 @@
     ],
     "meshes": 1,
     "triangles": 980,
-    "sha256": "4a7cc2f64e10bd934cc3166336019600fc092bf6cd5315f45e220265f64153c6"
+    "sha256": "e17aa71a98cccbd9aa55ec80d00ab506cdd54e746cc489f1bf88e32b12e14818"
   },
   "spire-15": {
     "family": "city",
@@ -503,7 +503,7 @@
     ],
     "meshes": 1,
     "triangles": 848,
-    "sha256": "ecd134087b040ac01f6d59731728b0682b94b2d1d3b18354899be8409b71a8ae"
+    "sha256": "c8a6f8fd6f03fa5e86b8d84b6c788175ba2a197513e0fa1929c6851145a0edf9"
   },
   "spire-16": {
     "family": "city",
@@ -514,18 +514,18 @@
     ],
     "meshes": 1,
     "triangles": 720,
-    "sha256": "b8d8d8d5cf05da012ae535d51b3e0fcaaea6a479023f3676fdeb3b370bba12ac"
+    "sha256": "14720a9d6b428bfe0b142cc27ec074fdd7ce41668ba9e933cc054c815478a7ff"
   },
   "spire-17": {
     "family": "city",
     "sizeXYZm": [
       8.0,
       8.268,
-      46.19
+      48.63
     ],
     "meshes": 1,
-    "triangles": 648,
-    "sha256": "b9358a9252f78eb7e0b91d31da0c6354ea22356d32257a1643f432fc748dea9f"
+    "triangles": 672,
+    "sha256": "3b76327ba507cceb5335c4d1fc47f073acc41744c1f5b1b8ddc972a46998ad33"
   },
   "spire-18": {
     "family": "city",
@@ -536,7 +536,7 @@
     ],
     "meshes": 1,
     "triangles": 632,
-    "sha256": "51c6638612bd7c1ee6b984d174d92f8b2679cf0201e6b9b6ddb76780f43af35c"
+    "sha256": "412dc9b08c275ff0c6f3612722a36d1ef2256c258cdb1ff4b3ff55ea0a405e25"
   },
   "spire-19": {
     "family": "city",
@@ -547,7 +547,7 @@
     ],
     "meshes": 1,
     "triangles": 816,
-    "sha256": "ec9cec542d4bbadc2db3e725fd7df397f8e5ce07f552a8d971cfb1635d3cb689"
+    "sha256": "fbccaa132aca215cb9b5428ea121dec0a8284ed7b5276bf4e8e9a3633cdeb14c"
   },
   "spire-20": {
     "family": "city",
@@ -558,7 +558,7 @@
     ],
     "meshes": 1,
     "triangles": 840,
-    "sha256": "5056286307bfcd93644c9ebb708e6f5024e33a7b544fc13413af677cc981ccc3"
+    "sha256": "0b8ab1c5ffa2a48784830e7294d09d14343c7fb6b55d0481accfcb32843ac322"
   },
   "spire-21": {
     "family": "city",
@@ -569,7 +569,7 @@
     ],
     "meshes": 1,
     "triangles": 824,
-    "sha256": "f9bccb9d97680d25fe34470124727d31c2cc56107bb5909aa2bf32b736cda526"
+    "sha256": "b049acd4fe0baecc6e9837167ae3c5f908c1a371c388528f7e338e533ebe20ff"
   },
   "spire-22": {
     "family": "city",
@@ -580,7 +580,7 @@
     ],
     "meshes": 1,
     "triangles": 648,
-    "sha256": "a4e9277304a3f39abb8bfb3e822207161f214d94d8715453ff3f3fa5b4179737"
+    "sha256": "f4b7e2ad34d6b0d653d943ab518164d07acb4623e5c059ccd57b3a52568b3ced"
   },
   "spire-23": {
     "family": "city",
@@ -591,7 +591,7 @@
     ],
     "meshes": 1,
     "triangles": 996,
-    "sha256": "17a869dfaa630f21e4a2ffff511775376b3c3acfa3407c2ca26b8f70d653a779"
+    "sha256": "4cc0654ad8b0c16b8c5be0a7dd3a655414358d0c8f867d14cd32a9efbce0740e"
   },
   "spire-24": {
     "family": "city",
@@ -602,7 +602,7 @@
     ],
     "meshes": 1,
     "triangles": 956,
-    "sha256": "70d388e6962b8a0e983dc61e1bc11877d000093b43f9800fb3a754111dbe6b78"
+    "sha256": "70031a2dcc5bb9a16b675d6c43cf388169ad674441f68ca4d1bff274e63fa786"
   },
   "spire-25": {
     "family": "city",
@@ -613,7 +613,7 @@
     ],
     "meshes": 1,
     "triangles": 804,
-    "sha256": "b690757d821c543ff04916ffd7ccaecde30d547fecd1fd4baa17b09c46ba6e50"
+    "sha256": "61a0b732239bb2481659e0c8da7c0db034f1cfbf50643eb851ac3d64a753b331"
   },
   "spire-26": {
     "family": "city",
@@ -624,7 +624,7 @@
     ],
     "meshes": 1,
     "triangles": 684,
-    "sha256": "725aef5fb14763b92ee43446a5e762d2fbd1dde743710187efddca7f6b122923"
+    "sha256": "e09f6805e351d1b4b99666df98125c004cc8b136b2721064e2bb922a19c38eb1"
   },
   "spire-27": {
     "family": "city",
@@ -635,7 +635,7 @@
     ],
     "meshes": 1,
     "triangles": 692,
-    "sha256": "5a47e961e6496645c3f97eafe5df6cd5ce72b3bccfbe8daa35cf20136523e355"
+    "sha256": "2ff7286cf13a93311c8fa2ca818fe4d8abf106130e5e31976934ffc6c7d249be"
   },
   "spire-28": {
     "family": "city",
@@ -646,7 +646,7 @@
     ],
     "meshes": 1,
     "triangles": 876,
-    "sha256": "c7816da4cae7c6c0ed3b41a3d7d12606f89f42ac6fadb6fd7b69cc175490dded"
+    "sha256": "c06dafdd86a1212e2129ca8d7d02adafef601f5bba96e90f36362f8f23d742e2"
   },
   "spire-29": {
     "family": "city",
@@ -657,7 +657,7 @@
     ],
     "meshes": 1,
     "triangles": 828,
-    "sha256": "1c648ee5bca6feb2f0c371cb390fbd7cc1a987a53ca81dac22438892bf535eee"
+    "sha256": "c73411cac210aeb968890d9a2c93d913cd13628d389ff04df1e1666eeead3d01"
   },
   "spire-30": {
     "family": "city",
@@ -668,7 +668,7 @@
     ],
     "meshes": 1,
     "triangles": 740,
-    "sha256": "fa610bcde5d7aa953d266d47d942ce1d3494277b257d0caa07368971cdafa6dc"
+    "sha256": "e8e2ed767d5119053d239421ddfe30b8f30125f97e818b50950166040a42a75b"
   },
   "spire-31": {
     "family": "city",
@@ -679,7 +679,7 @@
     ],
     "meshes": 1,
     "triangles": 588,
-    "sha256": "dc6592d04aac84700325702c8969f49abda599785d0fe6bc3d8cf22c34459c2c"
+    "sha256": "789d2cb1bb8a12cf41da1da0bdb96e2cb5adf7e7b69eafbae86bf26134bf4e47"
   },
   "spire-32": {
     "family": "city",
@@ -690,7 +690,7 @@
     ],
     "meshes": 1,
     "triangles": 936,
-    "sha256": "d743ee59445ae33fbf57de61f47187ed31024af1f3594fc6e7f57a36014237d3"
+    "sha256": "d263dae70ba3ffd76de46fcfcb4e2c4a8a228f6fd93b784c13eb1b7a1d771d62"
   },
   "spire-33": {
     "family": "city",
@@ -701,7 +701,7 @@
     ],
     "meshes": 1,
     "triangles": 920,
-    "sha256": "e985484886632a32a094c6de2cb7fb5aefa6dd7923b3858bfa6550f727a5dca0"
+    "sha256": "bc874b2577acaf4db7209ae2dcd8c156f0e201ec32d2c8da58400f7773d24741"
   },
   "spire-34": {
     "family": "city",
@@ -712,7 +712,7 @@
     ],
     "meshes": 1,
     "triangles": 744,
-    "sha256": "db464487c46de81d01485bd56ca4f6959e3cffa85396a3107381c392b6b60515"
+    "sha256": "055bdf99e4e6f8a834f66a0d698b77e5ee116c6518fba8184950ef5dd42ca3fe"
   },
   "spire-35": {
     "family": "city",
@@ -723,7 +723,7 @@
     ],
     "meshes": 1,
     "triangles": 732,
-    "sha256": "93fe68174a8f0e7d15abd6f58d4d54e4220f3284cedd4f49a52e3985501f68bc"
+    "sha256": "210122547e9c192ad301f3b790ace8ed2679fc0788133348ef76dd671ef4dbdd"
   },
   "spire-36": {
     "family": "city",
@@ -734,7 +734,7 @@
     ],
     "meshes": 1,
     "triangles": 716,
-    "sha256": "e5c340a34187e02511d19953417b5fec7b35c34a8ad09b9accd770c22646b48b"
+    "sha256": "bf65b5988a3f5da959fc310323c207ca6dd0f292be123af8ca14d632dd8097b7"
   },
   "spire-37": {
     "family": "city",
@@ -745,7 +745,7 @@
     ],
     "meshes": 1,
     "triangles": 1008,
-    "sha256": "d841dbf6b83b2f7ceeac39ed2ba88039b23522650a5630a2004e40c55c8e0f08"
+    "sha256": "f7618c5f3e989389c359ba10bee61a2146d26b11a79f6c55054b7f53064d2cc5"
   },
   "spire-38": {
     "family": "city",
@@ -756,7 +756,7 @@
     ],
     "meshes": 1,
     "triangles": 888,
-    "sha256": "7d414c5a90849db091a027b55537fbd7b8ca3f82dd5e02b391e48c61f293fbca"
+    "sha256": "8c651006260b59818c9caa8204cbe2c1afee4e245d39a7a195d2e265215048ec"
   },
   "spire-39": {
     "family": "city",
@@ -767,7 +767,7 @@
     ],
     "meshes": 1,
     "triangles": 848,
-    "sha256": "2d45e6295bb7875ad8b1366728000d59ccb80a5941ca5e26851845a91a6d6474"
+    "sha256": "ac59b19fc9eed04ec343fbe00c9e5cd434644297753e5eea0e623d9da246d694"
   },
   "spire-40": {
     "family": "city",
@@ -778,7 +778,7 @@
     ],
     "meshes": 1,
     "triangles": 696,
-    "sha256": "a242bd3ffbe5f816a426b03de2a3ec25a3cacfdc7d75c9e152b9fa904d82dd03"
+    "sha256": "c696a7d1f03727cc937d601db84db7c19fd4a92b145bdb36b99da3f57f698f6e"
   },
   "spire-41": {
     "family": "city",
@@ -789,7 +789,7 @@
     ],
     "meshes": 1,
     "triangles": 984,
-    "sha256": "09628131640a401f054cafbf9d03af52e463394f615fd8a3b0fe4d4f87916849"
+    "sha256": "bf6f7675d6bb646f25461dd1a5c98453d8d1986d12b114f0c04727666f888410"
   },
   "spire-42": {
     "family": "city",
@@ -800,7 +800,7 @@
     ],
     "meshes": 1,
     "triangles": 944,
-    "sha256": "b6fc0aea8bdbda96af6e05ce2867df6b451ce5d5637c87dea00d92c5e75dfe5f"
+    "sha256": "be0a62414b03c8e10897bdc3cf2e07d0d5f66f58d661c457be89bfa322dc81e5"
   },
   "spire-43": {
     "family": "city",
@@ -811,7 +811,7 @@
     ],
     "meshes": 1,
     "triangles": 816,
-    "sha256": "13aa1654604822b316963a6340eb94042c5fb5b43b6116dcbc24dd04818e46f2"
+    "sha256": "1939d45b4ff0f5f11d785e8a5a945d4cbd449624afbbcb95f6116ab544fccf1b"
   },
   "spire-44": {
     "family": "city",
@@ -822,7 +822,7 @@
     ],
     "meshes": 1,
     "triangles": 720,
-    "sha256": "63383ec797ea8b86dc632d355b1f630f4d20d3323f30065d0a01605684904843"
+    "sha256": "cf07bb5b55fcc631a8178316c5b02bc710f57111de1073fd438e2ad5567dc5f0"
   },
   "spire-45": {
     "family": "city",
@@ -833,7 +833,7 @@
     ],
     "meshes": 1,
     "triangles": 688,
-    "sha256": "d23cc9154688bd5fa6f8fa48cd87d2d6180a116dd6563a725e4f88de83d0d692"
+    "sha256": "b0fb300081f8719f9cd4a55f1fbd26b752adcfc9dff58b5bf88eeb5a41d81b2c"
   },
   "spire-46": {
     "family": "city",
@@ -844,7 +844,7 @@
     ],
     "meshes": 1,
     "triangles": 932,
-    "sha256": "d6b81dda83d7ba80fe0d9de9b95391e4e3a5955915ee1b47c9669cfb86ddbdc9"
+    "sha256": "4606f345a69b2c1fba871c0b794de0f9740fe6ee016d2d3666352633f644b4b3"
   },
   "spire-47": {
     "family": "city",
@@ -855,7 +855,7 @@
     ],
     "meshes": 1,
     "triangles": 836,
-    "sha256": "503c78ebc8c751793dbb0815dc8499c1e02e56c76254da74dd3e3ee628a41e97"
+    "sha256": "7b15e0bd59862d8631d89e5821d1b244b9798242623f0e64b273257f5904cf30"
   },
   "spire-48": {
     "family": "city",
@@ -866,7 +866,7 @@
     ],
     "meshes": 1,
     "triangles": 796,
-    "sha256": "e5de5f42bf197eea3735548204f1b6d5f4cb4d9c60e8870eb276d27d5c495213"
+    "sha256": "5c384f48256011e59d8e9a752ff0f32f91cb478d8f79ceb98689f75ab516558e"
   },
   "spire-49": {
     "family": "city",
@@ -877,7 +877,7 @@
     ],
     "meshes": 1,
     "triangles": 668,
-    "sha256": "d0541ca7cc6c700879ec7d94b245bcdfcb79efd913a3ce0061bb14604e3d4e63"
+    "sha256": "d128d27f3f4ec74686e1cf72db7fceb4c89bb9745efc32c8ba3409e8fb72ae8f"
   },
   "terrace-0": {
     "family": "roofs",
@@ -888,7 +888,7 @@
     ],
     "meshes": 1,
     "triangles": 396,
-    "sha256": "4daa1cf7978cfff899e067b76570d0a6f6d19491080ea73873fd35a02e3c5ce3"
+    "sha256": "7185e15b9998cf430db6d64adf55e81edbbe6eeca25c7cefc863cf8b5bc29f6c"
   },
   "terrace-1": {
     "family": "roofs",
@@ -899,7 +899,7 @@
     ],
     "meshes": 1,
     "triangles": 408,
-    "sha256": "d58ced084e293085e3dffe35c7eec226c33d41305564e7db9c5f35c95452bba0"
+    "sha256": "3664c3359dac328974042642c3e449cb15f9eb70ef731d2c0a04643762250182"
   },
   "terrace-2": {
     "family": "roofs",
@@ -910,7 +910,7 @@
     ],
     "meshes": 1,
     "triangles": 420,
-    "sha256": "3bc0698a834fddcacc38c3c17f59316469bd4e71341893d2b58a2f211be78d2c"
+    "sha256": "745583d6e3a0350f93dcfc12c94109b0551f16b4214f026b51db24c87cc49378"
   },
   "terrace-3": {
     "family": "roofs",
@@ -921,7 +921,7 @@
     ],
     "meshes": 1,
     "triangles": 432,
-    "sha256": "eb6d81b57128ac78380aeff1ef475658be7b3f6a18d67eb7049cd9fe3593cfd7"
+    "sha256": "901cd013db801a5bb4f25515f700a6bce03683bde8a7b8804a967313e5d5db11"
   },
   "terrace-4": {
     "family": "roofs",
@@ -932,7 +932,7 @@
     ],
     "meshes": 1,
     "triangles": 396,
-    "sha256": "57d3af2987c9234546c5b55d41404a6414c4a8c97fd61e9d458d4603620564b4"
+    "sha256": "1752035a651202edacdc67a2abf93ab3b6145331a913ac992661e803803c173b"
   },
   "terrace-5": {
     "family": "roofs",
@@ -943,7 +943,7 @@
     ],
     "meshes": 1,
     "triangles": 408,
-    "sha256": "95465336d645005063887373880002d6d6f59f06c8b3e5de2349637b1a23735b"
+    "sha256": "0b7976fa2eea08d02751bddc8a38b0c37a285f65a1047a95ba9837eb11d4af78"
   },
   "terrace-6": {
     "family": "roofs",
@@ -954,7 +954,7 @@
     ],
     "meshes": 1,
     "triangles": 420,
-    "sha256": "3e567001984b3cdab9bf0c66a81d9428fe8970536edd5008f3f8224b59b321cd"
+    "sha256": "22a8c15dcaeb7ee2e88eef5e09165fe16734ca0c3d76e0b64c7afb7d3a8a7f57"
   },
   "terrace-7": {
     "family": "roofs",
@@ -965,7 +965,7 @@
     ],
     "meshes": 1,
     "triangles": 432,
-    "sha256": "e0982ca5d0a4da1a32079dd6eb4af297a30d624b35be781af3a8ceab61a9da3e"
+    "sha256": "e5e7625e16deb99cf95640b53e621da0eda13dbd868315891e3bf302cbceb290"
   },
   "terrace-8": {
     "family": "roofs",
@@ -976,7 +976,7 @@
     ],
     "meshes": 1,
     "triangles": 396,
-    "sha256": "11629daa89382186b1303fef5f4bdb7d236f965d9fd12e7215fbfa9bc6212cd5"
+    "sha256": "3689e8d93fee4d3488442e3ad5d8d2ab855402c325d0412ea1aabc3b6af6fe25"
   },
   "terrace-9": {
     "family": "roofs",
@@ -987,7 +987,7 @@
     ],
     "meshes": 1,
     "triangles": 408,
-    "sha256": "df3a1bf9e4f548005f3bead723cbfb57d3204880670d5ae2d5062559c73ee78c"
+    "sha256": "5a2803bbca18218907a4e8f7e9083297ab56718dab31e50dc4a90569df71d37a"
   },
   "ramp-0": {
     "family": "roofs",
@@ -998,7 +998,7 @@
     ],
     "meshes": 1,
     "triangles": 144,
-    "sha256": "45c1fc8c5ab9d7dd6c4e898cc2de198fbc3e188a6f3481c5df94ac45b699df32"
+    "sha256": "80d07fb4754a895f17aac203cfe60f42dda500878c2a5c4479cd3b1e924b7803"
   },
   "ramp-1": {
     "family": "roofs",
@@ -1009,7 +1009,7 @@
     ],
     "meshes": 1,
     "triangles": 168,
-    "sha256": "9e7e345e204375be18988817c044eb56086c3095ce0f89751e36f2a4f6e85ef8"
+    "sha256": "2f3ec77ff85427bc138038d69f3175c8a45343f4b3cb25af28bfbbbaaae2992f"
   },
   "ramp-2": {
     "family": "roofs",
@@ -1020,7 +1020,7 @@
     ],
     "meshes": 1,
     "triangles": 192,
-    "sha256": "ce6b967f25bcf067567b9d3deb26bb7e9103026f908187e3a3ba503f73b92c80"
+    "sha256": "e12e03c0e078f2f8346ef274385bdd601b97d7b8dbf73b1f767f61c66336fc0a"
   },
   "ramp-3": {
     "family": "roofs",
@@ -1031,7 +1031,7 @@
     ],
     "meshes": 1,
     "triangles": 144,
-    "sha256": "fe37c2d2b133f1efef0fac3ed3409854a970d59d46ed666f716f05a0a9a9a327"
+    "sha256": "ca4fea98290f1e24fb8912fafa452604437c6e645fc41b77a3761c91a803f4ef"
   },
   "ramp-4": {
     "family": "roofs",
@@ -1042,7 +1042,7 @@
     ],
     "meshes": 1,
     "triangles": 168,
-    "sha256": "39e2b778e966a48230dd9f8be6e8559dfde0dd672e29c16e520325533e0d1d98"
+    "sha256": "fb5008f06a27722679b86d0878d40eaa3f283538db0fb03a41c951c711f93388"
   },
   "ramp-5": {
     "family": "roofs",
@@ -1053,7 +1053,7 @@
     ],
     "meshes": 1,
     "triangles": 192,
-    "sha256": "ee1f8a11fe2d136fa7f50c04a1bb83d97befa84d528f18a2f1c4efae007aff78"
+    "sha256": "a5e4f511459fb253a54357c22dd39502c12a51d03173a5edd26d10bbd715f64a"
   },
   "ramp-6": {
     "family": "roofs",
@@ -1064,7 +1064,7 @@
     ],
     "meshes": 1,
     "triangles": 144,
-    "sha256": "0759f741361301b387c5061c9fbdc3e6ffcb204c78b016063eaa7a2b63dfd99c"
+    "sha256": "f343090870a5e7f3325e52fe57cfc3cd3a199c978817ae15b413a810ef14ab5d"
   },
   "ramp-7": {
     "family": "roofs",
@@ -1075,7 +1075,7 @@
     ],
     "meshes": 1,
     "triangles": 168,
-    "sha256": "fd9a2e2b3e35f07b04b4cbae44068ed741e46bf393f22de2043700b01615ab24"
+    "sha256": "62c31abe04f16a29e873407cdfeb7d4836714bc4dcfc4e12e247bb7cb6c12228"
   },
   "ramp-8": {
     "family": "roofs",
@@ -1086,7 +1086,7 @@
     ],
     "meshes": 1,
     "triangles": 192,
-    "sha256": "6e090db3ac6ec4a7cf2669538743ac601c657b578606c3751b29031a3706365e"
+    "sha256": "6d464f729358ec991ca122c069acc71f33ede94bd4513a4f8bfea7f02ee5e787"
   },
   "ramp-9": {
     "family": "roofs",
@@ -1097,7 +1097,7 @@
     ],
     "meshes": 1,
     "triangles": 144,
-    "sha256": "830cb65a5547c583b484e53a656c87c898e6b9c4df3154670cd64f25e81eb6ba"
+    "sha256": "a26388a8f2e941c70578093e701848348b22954a34262e55afc7db01af71ba79"
   },
   "landing-0": {
     "family": "roofs",
@@ -1108,7 +1108,7 @@
     ],
     "meshes": 1,
     "triangles": 312,
-    "sha256": "a2c0df35d56718b68a483062eb68296afc57d23d1a935f7999408d46b4bb8156"
+    "sha256": "d0abc7896b9269d168152ce2070bc8b768baf6a4945fa96d307abc908e7b063f"
   },
   "landing-1": {
     "family": "roofs",
@@ -1119,7 +1119,7 @@
     ],
     "meshes": 1,
     "triangles": 336,
-    "sha256": "ff7b514de747edea78aa71f30bd9de528c97ad221263e73467d1ca4244b6cd88"
+    "sha256": "2df31ac3a1d1a5aa2b2942277365b1178d45388eddce5e7876c45baeef93d96d"
   },
   "landing-2": {
     "family": "roofs",
@@ -1130,7 +1130,7 @@
     ],
     "meshes": 1,
     "triangles": 360,
-    "sha256": "d1f387214ba0242206b1227a69a19eff659891bdc0b3033ab352a4b8cc542ca7"
+    "sha256": "59bb0dc98dea959152205ac412e8a4452c60e4ff8f3833bd751865506f270280"
   },
   "landing-3": {
     "family": "roofs",
@@ -1141,7 +1141,7 @@
     ],
     "meshes": 1,
     "triangles": 312,
-    "sha256": "eaf23ff3d16394c077ae8ebba88e56be583e4521dc98a416f35a428262ddf149"
+    "sha256": "fa352d501c51e9790549dc54c3a9fc046c8e21e93ec639309122ff9c6403ea5c"
   },
   "landing-4": {
     "family": "roofs",
@@ -1152,7 +1152,7 @@
     ],
     "meshes": 1,
     "triangles": 336,
-    "sha256": "32d2cb078b0bd50a39e6db3511735b4242a35a896ca47222f0df573bd6b998e3"
+    "sha256": "d0870b9bc6070e2e9f6495a6ff77e51df25bd79c8e6596eb8b2df04a15dbdc9e"
   },
   "landing-5": {
     "family": "roofs",
@@ -1163,7 +1163,7 @@
     ],
     "meshes": 1,
     "triangles": 360,
-    "sha256": "39ebc47b7b61552aa1c2aace427d861f9565a25dcda0e345384054658ca4fec2"
+    "sha256": "5a5f6cfe0269208923ad0b6a5137d149fa86be4b0aed04aeacdfaf0edc202359"
   },
   "landing-6": {
     "family": "roofs",
@@ -1174,7 +1174,7 @@
     ],
     "meshes": 1,
     "triangles": 312,
-    "sha256": "201383f674e6b4579732646ae87cd262180dbe9a8e802281d6646e0bb0965eb3"
+    "sha256": "b6878e7bd8b826b5640328c0d5a90d662cbfb8444a139be9f5189d2e47f41cb9"
   },
   "landing-7": {
     "family": "roofs",
@@ -1185,7 +1185,7 @@
     ],
     "meshes": 1,
     "triangles": 336,
-    "sha256": "9d30df6f9d13fa3e61c530f9a4881da68a637218422146c028a97780fcb91a90"
+    "sha256": "01c03fede1eb32103ac1373066bc4018c1d8eaa34b0c288c74567d7187469a5b"
   },
   "landing-8": {
     "family": "roofs",
@@ -1196,7 +1196,7 @@
     ],
     "meshes": 1,
     "triangles": 360,
-    "sha256": "e797d7e5c1ea3247d2776e78d221f001904629896b1f57e55259b5efdd03f9ef"
+    "sha256": "6bb273d9280df35c9f2b90d877940b49a7c4b772a61a5df4ffd4d9839eaabaef"
   },
   "landing-9": {
     "family": "roofs",
@@ -1207,117 +1207,117 @@
     ],
     "meshes": 1,
     "triangles": 312,
-    "sha256": "a0ef92e29c8070dad4de9b57249c30704c7ab06b4bd8bcd41c3eba7f2ceac40b"
+    "sha256": "aa8bdf65853df22e8cecafd7b7fbba112ecbeb80d77065760d3147177b9a4ba4"
   },
   "bridge-0": {
     "family": "roofs",
     "sizeXYZm": [
       4.707,
-      5.1,
+      4.9867,
       1.418
     ],
     "meshes": 1,
     "triangles": 288,
-    "sha256": "c9b4a839466452050a1e0318c9d674825e1d860abd68561446b1163465379a46"
+    "sha256": "07d31da9919f8f3de76da4f4dcf93374cfb770a9b269876570f8fa9071027e80"
   },
   "bridge-1": {
     "family": "roofs",
     "sizeXYZm": [
       4.707,
-      5.1,
+      4.988,
       1.418
     ],
     "meshes": 1,
     "triangles": 300,
-    "sha256": "ac343c43846e5c740a26c2bb2aac9728c9b0d65678eaf47bb5b86898f0f6d980"
+    "sha256": "16fabd55532593d1296467dcf442fbd62076415669b8cafc9c9dd7a988410a9e"
   },
   "bridge-2": {
     "family": "roofs",
     "sizeXYZm": [
       4.707,
-      5.1,
+      4.9891,
       1.418
     ],
     "meshes": 1,
     "triangles": 312,
-    "sha256": "4fd2de8f3c4132969c259ea9264931ca032d39b9310dbdf76ccbccd1cc1c9c8c"
+    "sha256": "8f53784cc4975efedd7d2a661c4e5f6e3a5ab5adad3a958bb43efd19ec4966ff"
   },
   "bridge-3": {
     "family": "roofs",
     "sizeXYZm": [
       4.707,
-      5.1,
+      4.99,
       1.418
     ],
     "meshes": 1,
     "triangles": 324,
-    "sha256": "35529dbd70038be43dc0e3811e8aec991811bc24d3e40fee90843c4d99642147"
+    "sha256": "61243592e3f7f863f1ec0ec208f4eea717879c8acdb6bfdb2cd4c408b6f2b30a"
   },
   "bridge-4": {
     "family": "roofs",
     "sizeXYZm": [
       4.707,
-      5.1,
+      4.9867,
       1.418
     ],
     "meshes": 1,
     "triangles": 288,
-    "sha256": "d129c19f9d725941bf93ac1b91d665bfff05724e51e3cd92d789362fa0ce6777"
+    "sha256": "1c6eef394a4595965cfb51a0df4782fcd8b898c27bcc4a3e8be32167c79989bc"
   },
   "bridge-5": {
     "family": "roofs",
     "sizeXYZm": [
       4.707,
-      5.1,
+      4.988,
       1.418
     ],
     "meshes": 1,
     "triangles": 300,
-    "sha256": "5591a0c00003cf047ceee569c8ef9f8a580eb36bec018142eadb2fb7fe5c669e"
+    "sha256": "33a30a09b21642441c17f82e8d28ed87ae757865c9b4e2e510dddda9fd4e5a88"
   },
   "bridge-6": {
     "family": "roofs",
     "sizeXYZm": [
       4.707,
-      5.1,
+      4.9891,
       1.418
     ],
     "meshes": 1,
     "triangles": 312,
-    "sha256": "24ddb330c80f3caef8de3cda38747e843a24114336e75db0657b8d337d371b3a"
+    "sha256": "1fe43e443f7c72cfba1dc5527a09e39c6be6b4ad56a4cdab9d85690f557ab624"
   },
   "bridge-7": {
     "family": "roofs",
     "sizeXYZm": [
       4.707,
-      5.1,
+      4.99,
       1.418
     ],
     "meshes": 1,
     "triangles": 324,
-    "sha256": "4ab5c19f4111e4b8b3eb7829007757f5b6fdd03edad3267bc9b60b1a66f3f6a1"
+    "sha256": "eead118c93fb0d9adddd9c4644a6a8b29127ee1738bba321b5254165ea535b94"
   },
   "bridge-8": {
     "family": "roofs",
     "sizeXYZm": [
       4.707,
-      5.1,
+      4.9867,
       1.418
     ],
     "meshes": 1,
     "triangles": 288,
-    "sha256": "d5898d3848bf560c116a02816e30299baebbdd615b46d850df6b57814c97f08a"
+    "sha256": "63eedd6822bc581bc16851724a429b5e7ccf5c6bfd8a48008f7c520cd102335f"
   },
   "bridge-9": {
     "family": "roofs",
     "sizeXYZm": [
       4.707,
-      5.1,
+      4.988,
       1.418
     ],
     "meshes": 1,
     "triangles": 300,
-    "sha256": "7ba21833e5e28ea5a0f534a899f8d450d7512529820b0a5adc20d8ed0eb879b5"
+    "sha256": "968250887fc8d9cfe7bb4b2ecacd285fd0103d5b290e0469d1979bed3f204f6a"
   },
   "hurdle-0": {
     "family": "course",
@@ -1328,7 +1328,7 @@
     ],
     "meshes": 1,
     "triangles": 1188,
-    "sha256": "9a47f263b535074ec4d133f9a8e22b0b955573918c1704b665b3011c4a22fe5d"
+    "sha256": "44cf3e14ec3d4632522ca1c320f10a7f49a59312649377e93feffdbcded05a37"
   },
   "hurdle-1": {
     "family": "course",
@@ -1339,7 +1339,7 @@
     ],
     "meshes": 1,
     "triangles": 1232,
-    "sha256": "cfd0859ae7dda44ec1766676a9f4a3f49e72f8a3a2b60fda91739e10ac5e052a"
+    "sha256": "4f1d76919a654df5f14bf8c07207e9d1625588c531ea0bf9d2ff13f5a6311e7d"
   },
   "hurdle-2": {
     "family": "course",
@@ -1350,7 +1350,7 @@
     ],
     "meshes": 1,
     "triangles": 1276,
-    "sha256": "3fd0d001034ed90f2c2c06ba67336dbdd2d495f78d141c3ec103cff6450e19c6"
+    "sha256": "1cb6a1c09020ac3932f98a6e9924b139ad0d99b1d5611f9f6d50df3f80924ac8"
   },
   "hurdle-3": {
     "family": "course",
@@ -1361,7 +1361,7 @@
     ],
     "meshes": 1,
     "triangles": 1320,
-    "sha256": "d450f4f83fe650a0fb42fee814621dacaf10907f1f91d7ccec427d7a8092f060"
+    "sha256": "97c0f44c719841a1d04dd35a4fa4ac6a61879a30a3b84723baee52edf157ec7b"
   },
   "hurdle-4": {
     "family": "course",
@@ -1372,7 +1372,7 @@
     ],
     "meshes": 1,
     "triangles": 1364,
-    "sha256": "17dd32a795116e2ec89774c1d4e464cb85a5cd417f804d7594a276ed6c526b45"
+    "sha256": "7854dbabd318dce7424dbef2b47dc75ee3f92cc24d5d2af89bacf4f64d2fa7b6"
   },
   "slide-0": {
     "family": "course",
@@ -1383,7 +1383,7 @@
     ],
     "meshes": 1,
     "triangles": 1012,
-    "sha256": "0a4639754e077caa40f6a3d7a203a1aac89c0cd1dc67ae29df66f8da24b5a083"
+    "sha256": "2cbd6812df62ef104d17ee2404871d7ad83cb54e780d635d6854320a999d5425"
   },
   "slide-1": {
     "family": "course",
@@ -1394,7 +1394,7 @@
     ],
     "meshes": 1,
     "triangles": 1056,
-    "sha256": "921be44a559dad4e92199ea653c8b2448c0273fe5fb884a8b21c8756659b314f"
+    "sha256": "659f82c5c6b1af441a5dbfc3a42365e9b2ae2aff260ca7c546c1bfdbd0b2d44c"
   },
   "slide-2": {
     "family": "course",
@@ -1405,7 +1405,7 @@
     ],
     "meshes": 1,
     "triangles": 1100,
-    "sha256": "896fea6f06a2233580b8d2a6580ceb27e42884230e43fe5f6e6ed80a316565d0"
+    "sha256": "a56cb4124f724e13545e9c042fdf327c33e7e0147cff704037e4f75eeca89864"
   },
   "slide-3": {
     "family": "course",
@@ -1416,7 +1416,7 @@
     ],
     "meshes": 1,
     "triangles": 1144,
-    "sha256": "8fc6aa7f1b1650ce54030178599fd5efacb75c59d87d1aa14bda9b36cd45d566"
+    "sha256": "105ca2d491e61b2825c5352fdd53f60625f133796f4e11615f1491a488c01dcd"
   },
   "slide-4": {
     "family": "course",
@@ -1427,7 +1427,7 @@
     ],
     "meshes": 1,
     "triangles": 1188,
-    "sha256": "985cb9d7ffc14782ab03a479040f41f156b8e5783fbf73a5dce474b209e16d03"
+    "sha256": "6d0607ba06bf8488ac3134509b8401fd0c6ba6c270a8d90f01f27c745c500e66"
   },
   "vault-0": {
     "family": "course",
@@ -1438,7 +1438,7 @@
     ],
     "meshes": 1,
     "triangles": 1188,
-    "sha256": "29aa2d8cdcddfccd5cf9d03cb0019355c43fefe2a4e59a2609ce597c9e8eb37e"
+    "sha256": "a421446733c80b41c582df77043771b78e6b1a9f4dcbc747fa5afdc2b692c324"
   },
   "vault-1": {
     "family": "course",
@@ -1449,7 +1449,7 @@
     ],
     "meshes": 1,
     "triangles": 1232,
-    "sha256": "e7bf5ec1c8f7bf42d37ddc924db6bcc272455e732cabea172b4e3730194d2763"
+    "sha256": "06d3aaa57fc7266ee625accecb486c3cc8fb2845dd10ff0877419987ffc6f1b8"
   },
   "vault-2": {
     "family": "course",
@@ -1460,7 +1460,7 @@
     ],
     "meshes": 1,
     "triangles": 1276,
-    "sha256": "a3df3ed27bdd9d1ff73ce55e537a5bbce2380fb8d1e6f26e36e89fdac833c787"
+    "sha256": "149da29bcf32cf5128969127c0e10f4be3d8624877df5057a0f832b56aa340ee"
   },
   "vault-3": {
     "family": "course",
@@ -1471,7 +1471,7 @@
     ],
     "meshes": 1,
     "triangles": 1320,
-    "sha256": "ed0a86ee479b1942b0e09bf4d52f07193385a9d0e4aae89184af37129331c5de"
+    "sha256": "78283f769180176b76e77f266cea855fc9f6935b43105ff8deb61426be39fb12"
   },
   "vault-4": {
     "family": "course",
@@ -1482,7 +1482,7 @@
     ],
     "meshes": 1,
     "triangles": 1364,
-    "sha256": "a2da5cc735b0f8ce6442af17877f27cbb2970874b639d6d23eefa24bf7150359"
+    "sha256": "7d3ef1cb8bc1bdb3f036fbd73d9155fea29324c8ac90f00433ee76a6c6e89b6c"
   },
   "wall-0": {
     "family": "course",
@@ -1669,7 +1669,7 @@
     ],
     "meshes": 1,
     "triangles": 1044,
-    "sha256": "5ea66af12806c16ad8f33e2fb2929d27723a132454a3511db155dfd5ffd83264"
+    "sha256": "d90d1c366e1f51a1ece685fc3de07a4372bb8d0bbc84201bcac0b6a34d744be2"
   },
   "solar": {
     "family": "props",
@@ -1873,12 +1873,12 @@
     "family": "props",
     "sizeXYZm": [
       1.3739,
-      0.299,
+      0.309,
       1.3739
     ],
     "meshes": 1,
     "triangles": 176,
-    "sha256": "6dea18303044c1faf669796337365c6ff80eec1b391b6101b737960c7b266e8c"
+    "sha256": "a2fd514183595ec0ee1e92042cc91d4ddde4b9e6afb17c184441eaa9f759ff17"
   },
   "arrow": {
     "family": "props",
@@ -1966,7 +1966,7 @@
     ],
     "meshes": 1,
     "triangles": 696,
-    "sha256": "16e9f0cf5ebef45080a374691e76ccbf0b66b1924dcfd2225b68d76ed3db6057"
+    "sha256": "fc92766a2a3bb973ec38e385835389323c61ece16925b2a593eda544d73498d3"
   },
   "sails": {
     "family": "props",
@@ -2153,7 +2153,7 @@
     ],
     "meshes": 1,
     "triangles": 492,
-    "sha256": "ed6bfe94dd61e7ead15045b0fd65a03d6efabf95ac69a9e1f6d54990b9e5cf2d"
+    "sha256": "e2bb60e31986c8a35bf34ef12019cf06ba7b017969d0ad72d40f5da9b43388dd"
   },
   "sweeper-1": {
     "family": "motion",
@@ -2164,7 +2164,7 @@
     ],
     "meshes": 1,
     "triangles": 536,
-    "sha256": "4ee5abc35972b2b103678f2fad518729fa493b04283429731ce83bc54044d8d7"
+    "sha256": "de24e87858d2f15ba3faa3ea61fb51fbce20483b3b005c1e0d644a4b8aaa65d9"
   },
   "sweeper-2": {
     "family": "motion",
@@ -2175,7 +2175,7 @@
     ],
     "meshes": 1,
     "triangles": 580,
-    "sha256": "c1b0366b8238546903cdf45fc70968c281cacccbaca5a845ff859acc6a47c8a0"
+    "sha256": "e108020295d05b10c97a6d260811ac13b9f62611345a7065b5cd4a0c0e5bc539"
   },
   "sweeper-3": {
     "family": "motion",
@@ -2186,7 +2186,7 @@
     ],
     "meshes": 1,
     "triangles": 624,
-    "sha256": "665ec0c4bf28fd2e27b372cf52f38006b397834b6a44dbc29cb748e15e3f0066"
+    "sha256": "5cbd12e5f3ec70f45465232589e78bccf411171dcc6ed6aa73f17eeca8651d7a"
   },
   "sweeper-4": {
     "family": "motion",
@@ -2197,6 +2197,6 @@
     ],
     "meshes": 1,
     "triangles": 668,
-    "sha256": "1798d10943e8825e8d0cffc82cf9e6ce779d706a0f2a82b62acedbe41b15d88e"
+    "sha256": "a020f7caa51d989d6148b91d5d513b5743dda8a88074a30b120e818714917630"
   }
 }

@@ -1,0 +1,446 @@
+{
+  "id": "life-horizon",
+  "kind": "producer",
+  "version": "1",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "produce-0",
+      "use": "blender-horizon",
+      "version": "1",
+      "bind": {
+        "state": "input.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "produce-0.state"
+  },
+  "recipes": [
+    {
+      "id": "horizon-0",
+      "variant": 0,
+      "style": 0,
+      "tint": "459fb0",
+      "pivot": "street"
+    },
+    {
+      "id": "horizon-1",
+      "variant": 0,
+      "style": 1,
+      "tint": "e58643",
+      "pivot": "street"
+    },
+    {
+      "id": "horizon-2",
+      "variant": 0,
+      "style": 2,
+      "tint": "4caaca",
+      "pivot": "street"
+    },
+    {
+      "id": "horizon-3",
+      "variant": 0,
+      "style": 3,
+      "tint": "8178b7",
+      "pivot": "street"
+    },
+    {
+      "id": "horizon-4",
+      "variant": 0,
+      "style": 4,
+      "tint": "187ead",
+      "pivot": "street"
+    },
+    {
+      "id": "horizon-5",
+      "variant": 0,
+      "style": 5,
+      "tint": "d09955",
+      "pivot": "street"
+    },
+    {
+      "id": "horizon-6",
+      "variant": 0,
+      "style": 6,
+      "tint": "3bab90",
+      "pivot": "street"
+    },
+    {
+      "id": "horizon-7",
+      "variant": 0,
+      "style": 7,
+      "tint": "ac69a1",
+      "pivot": "street"
+    },
+    {
+      "id": "horizon-8",
+      "variant": 0,
+      "style": 8,
+      "tint": "5786b5",
+      "pivot": "street"
+    },
+    {
+      "id": "horizon-9",
+      "variant": 0,
+      "style": 9,
+      "tint": "3d94af",
+      "pivot": "street"
+    },
+    {
+      "id": "horizon-10",
+      "variant": 1,
+      "style": 0,
+      "tint": "459fb0",
+      "pivot": "street"
+    },
+    {
+      "id": "horizon-11",
+      "variant": 1,
+      "style": 1,
+      "tint": "e58643",
+      "pivot": "street"
+    },
+    {
+      "id": "horizon-12",
+      "variant": 1,
+      "style": 2,
+      "tint": "4caaca",
+      "pivot": "street"
+    },
+    {
+      "id": "horizon-13",
+      "variant": 1,
+      "style": 3,
+      "tint": "8178b7",
+      "pivot": "street"
+    },
+    {
+      "id": "horizon-14",
+      "variant": 1,
+      "style": 4,
+      "tint": "187ead",
+      "pivot": "street"
+    },
+    {
+      "id": "horizon-15",
+      "variant": 1,
+      "style": 5,
+      "tint": "d09955",
+      "pivot": "street"
+    },
+    {
+      "id": "horizon-16",
+      "variant": 1,
+      "style": 6,
+      "tint": "3bab90",
+      "pivot": "street"
+    },
+    {
+      "id": "horizon-17",
+      "variant": 1,
+      "style": 7,
+      "tint": "ac69a1",
+      "pivot": "street"
+    },
+    {
+      "id": "horizon-18",
+      "variant": 1,
+      "style": 8,
+      "tint": "5786b5",
+      "pivot": "street"
+    },
+    {
+      "id": "horizon-19",
+      "variant": 1,
+      "style": 9,
+      "tint": "3d94af",
+      "pivot": "street"
+    },
+    {
+      "id": "horizon-20",
+      "variant": 2,
+      "style": 0,
+      "tint": "459fb0",
+      "pivot": "street"
+    },
+    {
+      "id": "horizon-21",
+      "variant": 2,
+      "style": 1,
+      "tint": "e58643",
+      "pivot": "street"
+    },
+    {
+      "id": "horizon-22",
+      "variant": 2,
+      "style": 2,
+      "tint": "4caaca",
+      "pivot": "street"
+    },
+    {
+      "id": "horizon-23",
+      "variant": 2,
+      "style": 3,
+      "tint": "8178b7",
+      "pivot": "street"
+    },
+    {
+      "id": "horizon-24",
+      "variant": 2,
+      "style": 4,
+      "tint": "187ead",
+      "pivot": "street"
+    },
+    {
+      "id": "horizon-25",
+      "variant": 2,
+      "style": 5,
+      "tint": "d09955",
+      "pivot": "street"
+    },
+    {
+      "id": "horizon-26",
+      "variant": 2,
+      "style": 6,
+      "tint": "3bab90",
+      "pivot": "street"
+    },
+    {
+      "id": "horizon-27",
+      "variant": 2,
+      "style": 7,
+      "tint": "ac69a1",
+      "pivot": "street"
+    },
+    {
+      "id": "horizon-28",
+      "variant": 2,
+      "style": 8,
+      "tint": "5786b5",
+      "pivot": "street"
+    },
+    {
+      "id": "horizon-29",
+      "variant": 2,
+      "style": 9,
+      "tint": "3d94af",
+      "pivot": "street"
+    },
+    {
+      "id": "horizon-30",
+      "variant": 3,
+      "style": 0,
+      "tint": "459fb0",
+      "pivot": "street"
+    },
+    {
+      "id": "horizon-31",
+      "variant": 3,
+      "style": 1,
+      "tint": "e58643",
+      "pivot": "street"
+    },
+    {
+      "id": "horizon-32",
+      "variant": 3,
+      "style": 2,
+      "tint": "4caaca",
+      "pivot": "street"
+    },
+    {
+      "id": "horizon-33",
+      "variant": 3,
+      "style": 3,
+      "tint": "8178b7",
+      "pivot": "street"
+    },
+    {
+      "id": "horizon-34",
+      "variant": 3,
+      "style": 4,
+      "tint": "187ead",
+      "pivot": "street"
+    },
+    {
+      "id": "horizon-35",
+      "variant": 3,
+      "style": 5,
+      "tint": "d09955",
+      "pivot": "street"
+    },
+    {
+      "id": "horizon-36",
+      "variant": 3,
+      "style": 6,
+      "tint": "3bab90",
+      "pivot": "street"
+    },
+    {
+      "id": "horizon-37",
+      "variant": 3,
+      "style": 7,
+      "tint": "ac69a1",
+      "pivot": "street"
+    },
+    {
+      "id": "horizon-38",
+      "variant": 3,
+      "style": 8,
+      "tint": "5786b5",
+      "pivot": "street"
+    },
+    {
+      "id": "horizon-39",
+      "variant": 3,
+      "style": 9,
+      "tint": "3d94af",
+      "pivot": "street"
+    },
+    {
+      "id": "horizon-40",
+      "variant": 4,
+      "style": 0,
+      "tint": "459fb0",
+      "pivot": "street"
+    },
+    {
+      "id": "horizon-41",
+      "variant": 4,
+      "style": 1,
+      "tint": "e58643",
+      "pivot": "street"
+    },
+    {
+      "id": "horizon-42",
+      "variant": 4,
+      "style": 2,
+      "tint": "4caaca",
+      "pivot": "street"
+    },
+    {
+      "id": "horizon-43",
+      "variant": 4,
+      "style": 3,
+      "tint": "8178b7",
+      "pivot": "street"
+    },
+    {
+      "id": "horizon-44",
+      "variant": 4,
+      "style": 4,
+      "tint": "187ead",
+      "pivot": "street"
+    },
+    {
+      "id": "horizon-45",
+      "variant": 4,
+      "style": 5,
+      "tint": "d09955",
+      "pivot": "street"
+    },
+    {
+      "id": "horizon-46",
+      "variant": 4,
+      "style": 6,
+      "tint": "3bab90",
+      "pivot": "street"
+    },
+    {
+      "id": "horizon-47",
+      "variant": 4,
+      "style": 7,
+      "tint": "ac69a1",
+      "pivot": "street"
+    },
+    {
+      "id": "horizon-48",
+      "variant": 4,
+      "style": 8,
+      "tint": "5786b5",
+      "pivot": "street"
+    },
+    {
+      "id": "horizon-49",
+      "variant": 4,
+      "style": 9,
+      "tint": "3d94af",
+      "pivot": "street"
+    },
+    {
+      "id": "horizon-50",
+      "variant": 5,
+      "style": 0,
+      "tint": "459fb0",
+      "pivot": "street"
+    },
+    {
+      "id": "horizon-51",
+      "variant": 5,
+      "style": 1,
+      "tint": "e58643",
+      "pivot": "street"
+    },
+    {
+      "id": "horizon-52",
+      "variant": 5,
+      "style": 2,
+      "tint": "4caaca",
+      "pivot": "street"
+    },
+    {
+      "id": "horizon-53",
+      "variant": 5,
+      "style": 3,
+      "tint": "8178b7",
+      "pivot": "street"
+    },
+    {
+      "id": "horizon-54",
+      "variant": 5,
+      "style": 4,
+      "tint": "187ead",
+      "pivot": "street"
+    },
+    {
+      "id": "horizon-55",
+      "variant": 5,
+      "style": 5,
+      "tint": "d09955",
+      "pivot": "street"
+    },
+    {
+      "id": "horizon-56",
+      "variant": 5,
+      "style": 6,
+      "tint": "3bab90",
+      "pivot": "street"
+    },
+    {
+      "id": "horizon-57",
+      "variant": 5,
+      "style": 7,
+      "tint": "ac69a1",
+      "pivot": "street"
+    },
+    {
+      "id": "horizon-58",
+      "variant": 5,
+      "style": 8,
+      "tint": "5786b5",
+      "pivot": "street"
+    },
+    {
+      "id": "horizon-59",
+      "variant": 5,
+      "style": 9,
+      "tint": "3d94af",
+      "pivot": "street"
+    }
+  ]
+}

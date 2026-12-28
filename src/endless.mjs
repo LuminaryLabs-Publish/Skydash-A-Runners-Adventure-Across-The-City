@@ -1,3 +1,4 @@
+import {configureStreet} from './city-state.mjs'
 import {attach} from './routes.mjs'
 // 20 normal 34 m roofs form a 680 m district. Only the previous, current and
 // upcoming districts remain resident. All collision and scene code read these
@@ -14,8 +15,8 @@ function mix(x){
  return (x^(x>>>16))>>>0
 }
 function generate(s,index,roof){
- const group=mix(s.seed+index),pool=cfg.choices,hard=index/(5+index)
- const level=Math.min(4,index)
+ const group=mix(s.seed+index),pool=cfg.choices,hard=s.town?s.intensity:index/(5+index)
+ const level=s.town?.level??Math.min(4,index)
  const rows=[]
  for(let j=0;j<cfg.roofs;j++){
   const i=index*cfg.roofs+j,src=roof(i)
@@ -26,9 +27,9 @@ function generate(s,index,roof){
   const side=i===0?1:v[7]?1:-1
   const people=src.people.map(p=>({...p,x:p.x*src.side*side}))
   const main=i===0?'hurdle':cfg.rails[v[0]]
-  rows.push(attach(s,{...src,main,gate,bonus:!gate&&j%5===1,exit,side,people,train,
+  rows.push(configureStreet(s,attach(s,{...src,main,gate,bonus:!gate&&j%5===1,exit,side,people,train,
    weak:!train&&!gate&&i>1&&v[6]<19+43*hard,level,encounter:i===0?0:v[2],phase:i===0?0:v[3],
-   cadence:1-.24*hard,variant:mix(group+i)%3},mix(group+i+8273)))
+   cadence:1-.24*hard,variant:mix(group+i)%3},mix(group+i+8273))))
  }
  return rows
 }

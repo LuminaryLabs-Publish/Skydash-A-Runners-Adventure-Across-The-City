@@ -1,0 +1,726 @@
+{
+  "id": "life-market",
+  "kind": "producer",
+  "version": "1",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "produce-0",
+      "use": "blender-market",
+      "version": "1",
+      "bind": {
+        "state": "input.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "produce-0.state"
+  },
+  "recipes": [
+    {
+      "id": "market-0",
+      "variant": 0,
+      "style": 0,
+      "tint": "459fb0",
+      "pivot": "base"
+    },
+    {
+      "id": "market-1",
+      "variant": 0,
+      "style": 1,
+      "tint": "e58643",
+      "pivot": "base"
+    },
+    {
+      "id": "market-2",
+      "variant": 0,
+      "style": 2,
+      "tint": "4caaca",
+      "pivot": "base"
+    },
+    {
+      "id": "market-3",
+      "variant": 0,
+      "style": 3,
+      "tint": "8178b7",
+      "pivot": "base"
+    },
+    {
+      "id": "market-4",
+      "variant": 0,
+      "style": 4,
+      "tint": "187ead",
+      "pivot": "base"
+    },
+    {
+      "id": "market-5",
+      "variant": 0,
+      "style": 5,
+      "tint": "d09955",
+      "pivot": "base"
+    },
+    {
+      "id": "market-6",
+      "variant": 0,
+      "style": 6,
+      "tint": "3bab90",
+      "pivot": "base"
+    },
+    {
+      "id": "market-7",
+      "variant": 0,
+      "style": 7,
+      "tint": "ac69a1",
+      "pivot": "base"
+    },
+    {
+      "id": "market-8",
+      "variant": 0,
+      "style": 8,
+      "tint": "5786b5",
+      "pivot": "base"
+    },
+    {
+      "id": "market-9",
+      "variant": 0,
+      "style": 9,
+      "tint": "3d94af",
+      "pivot": "base"
+    },
+    {
+      "id": "market-10",
+      "variant": 1,
+      "style": 0,
+      "tint": "459fb0",
+      "pivot": "base"
+    },
+    {
+      "id": "market-11",
+      "variant": 1,
+      "style": 1,
+      "tint": "e58643",
+      "pivot": "base"
+    },
+    {
+      "id": "market-12",
+      "variant": 1,
+      "style": 2,
+      "tint": "4caaca",
+      "pivot": "base"
+    },
+    {
+      "id": "market-13",
+      "variant": 1,
+      "style": 3,
+      "tint": "8178b7",
+      "pivot": "base"
+    },
+    {
+      "id": "market-14",
+      "variant": 1,
+      "style": 4,
+      "tint": "187ead",
+      "pivot": "base"
+    },
+    {
+      "id": "market-15",
+      "variant": 1,
+      "style": 5,
+      "tint": "d09955",
+      "pivot": "base"
+    },
+    {
+      "id": "market-16",
+      "variant": 1,
+      "style": 6,
+      "tint": "3bab90",
+      "pivot": "base"
+    },
+    {
+      "id": "market-17",
+      "variant": 1,
+      "style": 7,
+      "tint": "ac69a1",
+      "pivot": "base"
+    },
+    {
+      "id": "market-18",
+      "variant": 1,
+      "style": 8,
+      "tint": "5786b5",
+      "pivot": "base"
+    },
+    {
+      "id": "market-19",
+      "variant": 1,
+      "style": 9,
+      "tint": "3d94af",
+      "pivot": "base"
+    },
+    {
+      "id": "market-20",
+      "variant": 2,
+      "style": 0,
+      "tint": "459fb0",
+      "pivot": "base"
+    },
+    {
+      "id": "market-21",
+      "variant": 2,
+      "style": 1,
+      "tint": "e58643",
+      "pivot": "base"
+    },
+    {
+      "id": "market-22",
+      "variant": 2,
+      "style": 2,
+      "tint": "4caaca",
+      "pivot": "base"
+    },
+    {
+      "id": "market-23",
+      "variant": 2,
+      "style": 3,
+      "tint": "8178b7",
+      "pivot": "base"
+    },
+    {
+      "id": "market-24",
+      "variant": 2,
+      "style": 4,
+      "tint": "187ead",
+      "pivot": "base"
+    },
+    {
+      "id": "market-25",
+      "variant": 2,
+      "style": 5,
+      "tint": "d09955",
+      "pivot": "base"
+    },
+    {
+      "id": "market-26",
+      "variant": 2,
+      "style": 6,
+      "tint": "3bab90",
+      "pivot": "base"
+    },
+    {
+      "id": "market-27",
+      "variant": 2,
+      "style": 7,
+      "tint": "ac69a1",
+      "pivot": "base"
+    },
+    {
+      "id": "market-28",
+      "variant": 2,
+      "style": 8,
+      "tint": "5786b5",
+      "pivot": "base"
+    },
+    {
+      "id": "market-29",
+      "variant": 2,
+      "style": 9,
+      "tint": "3d94af",
+      "pivot": "base"
+    },
+    {
+      "id": "market-30",
+      "variant": 3,
+      "style": 0,
+      "tint": "459fb0",
+      "pivot": "base"
+    },
+    {
+      "id": "market-31",
+      "variant": 3,
+      "style": 1,
+      "tint": "e58643",
+      "pivot": "base"
+    },
+    {
+      "id": "market-32",
+      "variant": 3,
+      "style": 2,
+      "tint": "4caaca",
+      "pivot": "base"
+    },
+    {
+      "id": "market-33",
+      "variant": 3,
+      "style": 3,
+      "tint": "8178b7",
+      "pivot": "base"
+    },
+    {
+      "id": "market-34",
+      "variant": 3,
+      "style": 4,
+      "tint": "187ead",
+      "pivot": "base"
+    },
+    {
+      "id": "market-35",
+      "variant": 3,
+      "style": 5,
+      "tint": "d09955",
+      "pivot": "base"
+    },
+    {
+      "id": "market-36",
+      "variant": 3,
+      "style": 6,
+      "tint": "3bab90",
+      "pivot": "base"
+    },
+    {
+      "id": "market-37",
+      "variant": 3,
+      "style": 7,
+      "tint": "ac69a1",
+      "pivot": "base"
+    },
+    {
+      "id": "market-38",
+      "variant": 3,
+      "style": 8,
+      "tint": "5786b5",
+      "pivot": "base"
+    },
+    {
+      "id": "market-39",
+      "variant": 3,
+      "style": 9,
+      "tint": "3d94af",
+      "pivot": "base"
+    },
+    {
+      "id": "market-40",
+      "variant": 4,
+      "style": 0,
+      "tint": "459fb0",
+      "pivot": "base"
+    },
+    {
+      "id": "market-41",
+      "variant": 4,
+      "style": 1,
+      "tint": "e58643",
+      "pivot": "base"
+    },
+    {
+      "id": "market-42",
+      "variant": 4,
+      "style": 2,
+      "tint": "4caaca",
+      "pivot": "base"
+    },
+    {
+      "id": "market-43",
+      "variant": 4,
+      "style": 3,
+      "tint": "8178b7",
+      "pivot": "base"
+    },
+    {
+      "id": "market-44",
+      "variant": 4,
+      "style": 4,
+      "tint": "187ead",
+      "pivot": "base"
+    },
+    {
+      "id": "market-45",
+      "variant": 4,
+      "style": 5,
+      "tint": "d09955",
+      "pivot": "base"
+    },
+    {
+      "id": "market-46",
+      "variant": 4,
+      "style": 6,
+      "tint": "3bab90",
+      "pivot": "base"
+    },
+    {
+      "id": "market-47",
+      "variant": 4,
+      "style": 7,
+      "tint": "ac69a1",
+      "pivot": "base"
+    },
+    {
+      "id": "market-48",
+      "variant": 4,
+      "style": 8,
+      "tint": "5786b5",
+      "pivot": "base"
+    },
+    {
+      "id": "market-49",
+      "variant": 4,
+      "style": 9,
+      "tint": "3d94af",
+      "pivot": "base"
+    },
+    {
+      "id": "market-50",
+      "variant": 5,
+      "style": 0,
+      "tint": "459fb0",
+      "pivot": "base"
+    },
+    {
+      "id": "market-51",
+      "variant": 5,
+      "style": 1,
+      "tint": "e58643",
+      "pivot": "base"
+    },
+    {
+      "id": "market-52",
+      "variant": 5,
+      "style": 2,
+      "tint": "4caaca",
+      "pivot": "base"
+    },
+    {
+      "id": "market-53",
+      "variant": 5,
+      "style": 3,
+      "tint": "8178b7",
+      "pivot": "base"
+    },
+    {
+      "id": "market-54",
+      "variant": 5,
+      "style": 4,
+      "tint": "187ead",
+      "pivot": "base"
+    },
+    {
+      "id": "market-55",
+      "variant": 5,
+      "style": 5,
+      "tint": "d09955",
+      "pivot": "base"
+    },
+    {
+      "id": "market-56",
+      "variant": 5,
+      "style": 6,
+      "tint": "3bab90",
+      "pivot": "base"
+    },
+    {
+      "id": "market-57",
+      "variant": 5,
+      "style": 7,
+      "tint": "ac69a1",
+      "pivot": "base"
+    },
+    {
+      "id": "market-58",
+      "variant": 5,
+      "style": 8,
+      "tint": "5786b5",
+      "pivot": "base"
+    },
+    {
+      "id": "market-59",
+      "variant": 5,
+      "style": 9,
+      "tint": "3d94af",
+      "pivot": "base"
+    },
+    {
+      "id": "market-60",
+      "variant": 6,
+      "style": 0,
+      "tint": "459fb0",
+      "pivot": "base"
+    },
+    {
+      "id": "market-61",
+      "variant": 6,
+      "style": 1,
+      "tint": "e58643",
+      "pivot": "base"
+    },
+    {
+      "id": "market-62",
+      "variant": 6,
+      "style": 2,
+      "tint": "4caaca",
+      "pivot": "base"
+    },
+    {
+      "id": "market-63",
+      "variant": 6,
+      "style": 3,
+      "tint": "8178b7",
+      "pivot": "base"
+    },
+    {
+      "id": "market-64",
+      "variant": 6,
+      "style": 4,
+      "tint": "187ead",
+      "pivot": "base"
+    },
+    {
+      "id": "market-65",
+      "variant": 6,
+      "style": 5,
+      "tint": "d09955",
+      "pivot": "base"
+    },
+    {
+      "id": "market-66",
+      "variant": 6,
+      "style": 6,
+      "tint": "3bab90",
+      "pivot": "base"
+    },
+    {
+      "id": "market-67",
+      "variant": 6,
+      "style": 7,
+      "tint": "ac69a1",
+      "pivot": "base"
+    },
+    {
+      "id": "market-68",
+      "variant": 6,
+      "style": 8,
+      "tint": "5786b5",
+      "pivot": "base"
+    },
+    {
+      "id": "market-69",
+      "variant": 6,
+      "style": 9,
+      "tint": "3d94af",
+      "pivot": "base"
+    },
+    {
+      "id": "market-70",
+      "variant": 7,
+      "style": 0,
+      "tint": "459fb0",
+      "pivot": "base"
+    },
+    {
+      "id": "market-71",
+      "variant": 7,
+      "style": 1,
+      "tint": "e58643",
+      "pivot": "base"
+    },
+    {
+      "id": "market-72",
+      "variant": 7,
+      "style": 2,
+      "tint": "4caaca",
+      "pivot": "base"
+    },
+    {
+      "id": "market-73",
+      "variant": 7,
+      "style": 3,
+      "tint": "8178b7",
+      "pivot": "base"
+    },
+    {
+      "id": "market-74",
+      "variant": 7,
+      "style": 4,
+      "tint": "187ead",
+      "pivot": "base"
+    },
+    {
+      "id": "market-75",
+      "variant": 7,
+      "style": 5,
+      "tint": "d09955",
+      "pivot": "base"
+    },
+    {
+      "id": "market-76",
+      "variant": 7,
+      "style": 6,
+      "tint": "3bab90",
+      "pivot": "base"
+    },
+    {
+      "id": "market-77",
+      "variant": 7,
+      "style": 7,
+      "tint": "ac69a1",
+      "pivot": "base"
+    },
+    {
+      "id": "market-78",
+      "variant": 7,
+      "style": 8,
+      "tint": "5786b5",
+      "pivot": "base"
+    },
+    {
+      "id": "market-79",
+      "variant": 7,
+      "style": 9,
+      "tint": "3d94af",
+      "pivot": "base"
+    },
+    {
+      "id": "market-80",
+      "variant": 8,
+      "style": 0,
+      "tint": "459fb0",
+      "pivot": "base"
+    },
+    {
+      "id": "market-81",
+      "variant": 8,
+      "style": 1,
+      "tint": "e58643",
+      "pivot": "base"
+    },
+    {
+      "id": "market-82",
+      "variant": 8,
+      "style": 2,
+      "tint": "4caaca",
+      "pivot": "base"
+    },
+    {
+      "id": "market-83",
+      "variant": 8,
+      "style": 3,
+      "tint": "8178b7",
+      "pivot": "base"
+    },
+    {
+      "id": "market-84",
+      "variant": 8,
+      "style": 4,
+      "tint": "187ead",
+      "pivot": "base"
+    },
+    {
+      "id": "market-85",
+      "variant": 8,
+      "style": 5,
+      "tint": "d09955",
+      "pivot": "base"
+    },
+    {
+      "id": "market-86",
+      "variant": 8,
+      "style": 6,
+      "tint": "3bab90",
+      "pivot": "base"
+    },
+    {
+      "id": "market-87",
+      "variant": 8,
+      "style": 7,
+      "tint": "ac69a1",
+      "pivot": "base"
+    },
+    {
+      "id": "market-88",
+      "variant": 8,
+      "style": 8,
+      "tint": "5786b5",
+      "pivot": "base"
+    },
+    {
+      "id": "market-89",
+      "variant": 8,
+      "style": 9,
+      "tint": "3d94af",
+      "pivot": "base"
+    },
+    {
+      "id": "market-90",
+      "variant": 9,
+      "style": 0,
+      "tint": "459fb0",
+      "pivot": "base"
+    },
+    {
+      "id": "market-91",
+      "variant": 9,
+      "style": 1,
+      "tint": "e58643",
+      "pivot": "base"
+    },
+    {
+      "id": "market-92",
+      "variant": 9,
+      "style": 2,
+      "tint": "4caaca",
+      "pivot": "base"
+    },
+    {
+      "id": "market-93",
+      "variant": 9,
+      "style": 3,
+      "tint": "8178b7",
+      "pivot": "base"
+    },
+    {
+      "id": "market-94",
+      "variant": 9,
+      "style": 4,
+      "tint": "187ead",
+      "pivot": "base"
+    },
+    {
+      "id": "market-95",
+      "variant": 9,
+      "style": 5,
+      "tint": "d09955",
+      "pivot": "base"
+    },
+    {
+      "id": "market-96",
+      "variant": 9,
+      "style": 6,
+      "tint": "3bab90",
+      "pivot": "base"
+    },
+    {
+      "id": "market-97",
+      "variant": 9,
+      "style": 7,
+      "tint": "ac69a1",
+      "pivot": "base"
+    },
+    {
+      "id": "market-98",
+      "variant": 9,
+      "style": 8,
+      "tint": "5786b5",
+      "pivot": "base"
+    },
+    {
+      "id": "market-99",
+      "variant": 9,
+      "style": 9,
+      "tint": "3d94af",
+      "pivot": "base"
+    }
+  ]
+}

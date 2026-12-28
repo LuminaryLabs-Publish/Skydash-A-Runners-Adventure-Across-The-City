@@ -1,3 +1,4 @@
+import {depart,cityTick,routeChoice} from './city-state.mjs'
 import {support,rotor} from './lanes.mjs'
 import {carry,launch,outside,followRide} from './platforms.mjs'
 import {heading,climb} from './movement.mjs'
@@ -37,6 +38,12 @@ export function recover(raw){
 export function settle(s,save){
  if(s.settled||!s.ended)return false
  s.settled=true
+ if(s.town){
+  const a=s.town.memory
+  s.personalBest=s.meters>a.best
+  a.best=Math.max(a.best,s.meters);a.longest=Math.max(a.longest,s.active)
+  return true
+ }
  if(s.endless){
   s.personalBest=s.meters>save.bestMeters
   save.bestMeters=Math.max(s.meters,save.bestMeters)
@@ -66,7 +73,7 @@ export const bankX=r=>r.gate?0:r.bonus?r.side*4.91:Infinity
 export function shuttle(s,r){return 3.86*Math.sin(s.time*1.66+r.i*1.4)}
 export function sweeper(s,r){return r.side*(3.68+1.28*Math.sin(s.time*(1.8+zone(s)*.19)+r.i))}
 export function sink(s,i){const x=s.broken.get(i);return x===undefined?0:Math.min(9,Math.max(0,s.time-x-.38)**2*13)}
-export function fresh(kit=0,course="shift",day){return {...routeState(course,day),...(course==='endless'?journey():{}),doubleSpent:false,kit,active:0,wallTime:0,lease:LEASE,mode:'play',ended:false,settled:false,fraction:0,time:0,sub:0,
+export function fresh(kit=0,course="shift",day){return {...routeState(course,day),...(course==='endless'?journey():course==='city'?journey(1234):{}),doubleSpent:false,kit,active:0,wallTime:0,lease:LEASE,mode:'play',ended:false,settled:false,fraction:0,time:0,sub:0,
  x:0,z:1.55,y:0,h:0,vy:0,vx:0,vz:0,angle:Math.PI,dist:0,step:0,wall:0,hang:0,kick:0,vault:0,duck:0,fall:0,land:0,coyote:0,dash:0,rope:null,slow:0,cd:0,pulse:0,charge:0,
  safe:0,score:0,xp:0,combo:0,peak:0,since:0,crashes:0,best:0,restart:0,fail:'',tick:0,clean:true,dropped:false,lastSafe:0,wind:0,skid:0,stun:0,cool:new Map(),stranded:new Map(),entered:new Map(),aim:new Map(),taught:new Set(),destroyed:new Map(),blasts:[],chain:[],history:[],taken:new Set(),rewarded:new Set(),broken:new Map(),cleared:new Map(),events:[],notice:'',ttl:0,
  falls:[],stats:{boardings:0,airlifts:0,fatal:0,evades:0,grabs:0,climbs:0,catches:0,rides:0,transfers:0,precision:0,tricks:0,escapes:0,lost:0,stumbles:0,returns:0,impacts:0,jumps:0,wallRuns:0,kicks:0,slides:0,vaults:0,gaps:0,near:0,uses:0,deliveries:0,shortcuts:0,moving:0,collapses:0,blasts:0}}}
@@ -108,6 +115,7 @@ export function supported(s,r,x,z){
  if(r.city&&Math.abs(x)>7.02)return !!support(s,r,x,z)
  if(Math.abs(x)>7.06||s.express&&z<s.wave)return false
  if(a>29.05){
+  if(s.town&&r.i===19)return true
   if(r.exit==='bridge')return Math.abs(x)<2.36
   if(r.exit==='moving')return Math.abs(x-shuttle(s,r))<1.93
   return false
@@ -289,6 +297,7 @@ function use(s,input){
 }
 function step(s,input){
  s.tick++;blasts(s)
+ if(s.town)cityTick(s)
  while(s.falls.length&&s.tick-s.falls[0].at>=86)s.falls.shift()
  if(s.restart){if(!--s.restart){
    if(s.endless){s.ended=true;s.mode='loss';emit(s,'loss');return}
@@ -348,7 +357,8 @@ function step(s,input){
   if(Math.hypot(s.vx,s.vz)>.42)s.angle=Math.atan2(s.vx,-s.vz)
  }
  if(s.endless&&!s.rope)launch(s)
- if(s.endless&&advanceJourney(s,roof)){
+ if(s.town&&s.z>679.5)s.z=679.5
+ if(s.endless&&!s.town&&advanceJourney(s,roof)){
   emit(s,'sector',s.x,.45,'rush');popup(s,'District '+(s.section+1)+'  /  '+s.meters+' m',95)
  }
  const r=courseRoof(s,Math.floor(s.z/SPAN)),z=s.z-r.base,base=deck(r,s.z),isSide=r.city&&Math.abs(s.x)>7.02,floor=!isSide&&r.path&&!s.rope?climb(s,r,base,prev,dx):base
@@ -450,6 +460,12 @@ function step(s,input){
  if(s.express&&!s.lift&&r.gate&&r.i>=s.extract&&Math.abs(z-25.3)<1.28&&Math.abs(s.x)<4.93){
   s.lift=true;prize(s,'lift',400,'Sky lift')
  }
+ if(s.town){
+  if(s.chain.length&&r.station&&z>=23.7&&z<=27.1&&Math.abs(s.x)<5.3)depart(s,r,followers(s))
+  if(r.i===19&&z>27&&s.chain.length)depart(s,r,followers(s))
+  routeChoice(s,input,()=>fresh(s.kit,'city',s.day))
+  return
+ }
  if(s.chain.length&&Math.abs(z-25.3)<1.28&&Math.abs(s.x-bankX(r))<(r.gate?4.93:1.86)){
   const n=s.chain.length,bonus=zone(s)===4?2:1
   s.safe+=n;s.stats.deliveries++;s.score+=n*(100+(n-1)*10)*bonus;s.xp+=n*4
@@ -467,7 +483,7 @@ export function advance(s,seconds,input,readInput){
   s.wallTime++
   const before=s.active
   if(s.mode==='pause'){
-   if(--s.lease<=0){s.mode='play';popup(s,'Pause expired')}
+   if(!s.town&&--s.lease<=0){s.mode='play';popup(s,'Pause expired')}
   }else{
    if(readInput)readInput(s,input)
    s.active++;if(!s.endless&&s.active===14400){emit(s,'warning');popup(s,'Final minute  /  2× points',100)}

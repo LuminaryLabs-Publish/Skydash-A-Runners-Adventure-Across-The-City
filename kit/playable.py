@@ -9,25 +9,27 @@ with tempfile.TemporaryDirectory() as tmp:
 B,C,node,end=[lib[k] for k in ('B','C','node','end')]
 ink='132549';deep='234071';glass='1879a3';sun='ffbd2b';beam='49f6ee';snow='f4fff3';red='fc4760';slate='5973a2'
 def stripe(y,z,w=.65):
- for a in [-1,1]:B(.215*a*w,y,z,.53*w,.062,.024,ink,t=a*.54)
+ for a in [-1,1]:B(.245*a*w,y,z,.492*w,.101,.03,ink,t=a*.54)
 def roof(w,d,h=.2):
- B(0,0,-h/2,w,d,h,ink)
- B(0,0,-.026,w-.08,d-.07,.064,c)
+ # Sink the underlay below the contact surface. Keep paint higher than body panels.
+ B(0,0,-h/2-.022,w,d,h,ink)
+ # Keep the traversal strip brighter than either side lane.
+ B(0,0,-.033,w-.08,d-.07,.066,c)
  for sign in [-1,1]:B(sign*(w*.5-.083),0,.002,.073,d-.11,.021,snow)
 def block():
  w,d=7.8,8
  h=17.5+1.2*v+.32*k
  B(0,0,-h/2-.2,w-.27,d-.2,h,deep)
- B(0,0,-.25,w,d,.5,ink)
- B(0,0,-.033,w-.14,d-.14,.09,['94c9d1','b5dadd','8baedf','ffcf88','9de2cf'][k%5])
+ B(0,0,-.26,w,d,.48,ink)
+ B(0,0,-.043,w-.14,d-.14,.09,['94c9d1','b5dadd','8baedf','ffcf88','9de2cf'][k%5])
  for side in [-1,1]:
   B(side*3.69,0,.015,.18,7.86,.023,c)
-  B(0,side*3.83,.018,7.55,.12,.025,snow)
-  B(side*3.6,0,-h/2,.55,8,h,c)
+  B(0,side*3.83,.027,7.55,.12,.039,snow)
+  B(side*3.6,0,-h/2-.15,.49,7.84,h-.84,c)
   for row in range(5):
    z=-1.51-row*3.11
-   B(0,side*3.932,z,6.5,.07,1.82,glass if (row+k)%3 else slate)
-   B(side*3.816,0,z,.12,7.25,1.78,glass if row%3 else deep)
+   B(0,side*3.936,z,6.5,.084,1.82,glass if (row+k)%3 else slate)
+   B(side*3.816,0,z,.145,7.25,1.78,glass if row%3 else deep)
    if k%3==0 or row==0:B(0,side*3.99,z-.91,6.74,.18,.17,c)
   for col in range(2+v%4):
    x=(col/(1+v%4)-.5)*5.2
@@ -48,12 +50,12 @@ def walk():
  if f=='links':
   for j in range(4):B(0,(j-1.5)*1.15,-.49,2.58,.19,.26,snow,t=(-1)**j*(k+1)*.21)
  if k%2==0:
-  for j in range(1+v):B(0,-2+j*.74,.011,2.41,.095,.025,snow)
+  for j in range(1+v):B(0,-2+j*.74,.011,2.41,.15,.025,snow)
  else:
   stripe(-1,.01,2);stripe(.3,.01,2)
  if k>2:B(0,0,-.34,1.65,4.9,.42,deep)
 def sedan():
- # Greenhouse and landing rack share a top at local height 0.
+ # The greenhouse sits under the playable landing rack.
  w,d=2.45,4.1
  B(0,0,-1.194,2.31,4.1,.56,c)
  B(0,-.1,-.93,2.245,3.88,.28,c)
@@ -77,7 +79,7 @@ def sedan():
  roof(w,2.36,.13)
  for a in [-1,1]:
   B(a*1.13,0,-.04,.175,d,.1,c)
-  B(0,a*1.84,-.06,w,.24,.12,ink)
+  B(0,a*1.84,-.069,w-.06,.24,.12,ink)
   for j in range(2):B(0,a*(1.28+j*.32),-.041,2.2,.165,.08,snow if j else c)
  stripe(-.43,.026,1.4);stripe(.225,.026,1.4)
 def traffic():
@@ -89,7 +91,7 @@ def traffic():
  B(0,0,-h*.32,w-.07,d-.1,h*.34,glass)
  B(0,0,-h*.86,w,.91*d,.26,ink)
  if k in (1,3,6) and (train or k!=1):
-  for a in [-1,1]:B(a*(w*.47),-.48,-h*.51,.31,.34,h*.58,sun)
+  for a in [-1,1]:B(a*(w*.47),-.48,-h*.50,.31,.34,h*.58,sun)
  if train and k==3:
   for a in [-1,1]:B(0,a*2.01,-.215,3.27,.15,.35,c)
  if train or k>=5:
@@ -116,8 +118,8 @@ def aircraft():
   B(0,1.61*a,-.17,4.26,.18,.18,ink)
   B(2.23,a*1.19,.05,1.59,.14,.15,sun)
   B(0,a*(1.23+.07*v),.01,2.73,.17,.033,ink)
-  B(a*.54,0,.022,.185,1.63,.04,snow)
- B(0,0,.023,1.12,.17,.04,snow)
+  B(a*.54,0,.022,.22,1.63,.04,snow)
+ B(0,0,.022,.91,.224,.04,snow)
  x=3.38
  B(x,0,.83,1.98,3.25,1.36,c)
  B(x,-1.18,1.22,1.42,1.32,1.03,c,a=.19)
@@ -150,7 +152,7 @@ def lift():
   B(0,.94*a,-.44,3.74,.16,.58,deep,t=a*.19*k)
  stripe(-.62,.016,2.44);stripe(.76,.016,2.44)
 def road():
- B(0,0,-.56,8.3,15,1.12,ink)
+ B(0,0,-.575,8.3,15,1.09,ink)
  B(0,0,-.04,8.14,14.97,.08,slate if k%2 else deep)
  for a in [-1,1]:
   B(a*3.8,0,.011,.21,14.93,.034,c)
@@ -160,7 +162,7 @@ def road():
  if k>2:B(0,0,-1.15,5.38,14,.54,c)
 def equipment():
  w=1.83+.04*v;h=.51+.125*k
- B(0,0,-h/2,w,2,h,ink);B(0,0,-.064,w+.1,2.11,.14,c)
+ B(0,0,-h/2-.03,w,2,h,ink);B(0,0,-.064,w+.1,2.11,.14,c)
  for j in range(2+v):B(0,-.8+j*1.6/(1+v),.022,1.51,.084,.026,snow)
  if k%2:C(0,0,-h,.54,.46,slate)
 def sign():
@@ -168,7 +170,7 @@ def sign():
  for a in [-1,1]:B(a*.792,0,.116,.105,1.84,.03,c)
  if k==2:
   for a in [-1,1]:B(.32*a,0,.118,.16,1.37,.04,snow)
-  B(0,0,.118,.79,.18,.04,snow)
+  B(0,0,.118,.48,.18,.04,snow)
  else:
   for j in range(1+v%3):stripe(j*.53-.54,.136,1.24)
  for j in range(1+v):B(-.58+j*.27,-.87,.121,.105,.125,.04,c)
@@ -176,6 +178,9 @@ def sign():
 for row in doc['recipes']:
  bpy.ops.wm.read_factory_settings(use_empty=True)
  k,v,c,f=row['series'],row['variant'],row['tint'],doc['id']
+ if f in ('blocks','landings','links','roadbeds'):
+  c=['559ba6','589bbe','709ba9','669fc7','6393ae','5eacc1','5c90ae','849eac','63a09f','7997b8'][k%10]
+ elif f=='aircraft':c='eeaa39' if k!=2 else '459ca9'
  node('deck',bev=0)
  {'blocks':block,'landings':walk,'links':walk,'motors':traffic,'railcars':traffic,'aircraft':aircraft,'elevators':lift,'fixtures':equipment,'beacons':sign,'roadbeds':road}[f]()
  end()

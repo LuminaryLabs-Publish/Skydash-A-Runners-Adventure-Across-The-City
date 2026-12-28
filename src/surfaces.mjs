@@ -38,6 +38,9 @@ export function makeSurfaces(finish,sun,hemi,scene){
     uniform vec3 paint,lightDir,sunlight,up,down;
     uniform float metal;
     varying vec3 albedo;
+    #ifdef STONE
+     varying float deckX;
+    #endif
     varying vec2 tex;
     varying float depth;
     varying vec3 facing;
@@ -48,7 +51,8 @@ export function makeSurfaces(finish,sun,hemi,scene){
       #include <batching_vertex>
       #ifdef USE_BATCHING
        p=batchingMatrix*p;
-       n=mat3(batchingMatrix)*n;
+       mat3 bm=mat3(batchingMatrix);
+       n=bm*(n/vec3(dot(bm[0],bm[0]),dot(bm[1],bm[1]),dot(bm[2],bm[2])));
       #endif
       vec3 c=paint;
       #ifdef USE_COLOR
@@ -63,12 +67,16 @@ export function makeSurfaces(finish,sun,hemi,scene){
         n=a*(n/vec3(dot(a[0],a[0]),dot(a[1],a[1]),dot(a[2],a[2])));
       #endif
       vec4 world=modelMatrix*p;
-      vec4 mv=viewMatrix*world;
+      // Use the CPU-composed model-view transform for depth, just like the ink hull.
+      vec4 mv=modelViewMatrix*p;
       facing=normalize(transpose(mat3(viewMatrix))*(normalMatrix*n));eye=cameraPosition-world.xyz;
+      #ifdef STONE
+       deckX=position.x;
+      #endif
       tex=uv;depth=-mv.z;
       #ifdef FAR_TILE
         float b=cel(facing,lightDir);vec3 f=(mix(down,up,.5+.5*facing.y)*.932+sunlight*b)*tone(b);
-        albedo=c*f*(1.-metal)*.945+vec3(.002);
+        albedo=gradePaint(c*f*(1.-metal)*.955+vec3(.002));
       #else
         albedo=c;
       #endif
@@ -76,6 +84,9 @@ export function makeSurfaces(finish,sun,hemi,scene){
     }`,
    fragmentShader:`${bands}
     varying vec3 albedo,facing,eye;
+    #ifdef STONE
+     varying float deckX;
+    #endif
     varying vec2 tex;
     varying float depth;
     uniform sampler2D surface,orm;
@@ -90,9 +101,11 @@ export function makeSurfaces(finish,sun,hemi,scene){
         vec3 n=normalize(facing);
         vec3 axis=abs(n.y)>.74?vec3(1.,0.,0.):vec3(0.,1.,0.);
         vec3 tangent=normalize(cross(axis,n));
-        vec2 offset=(s.gb*2.-1.)*relief;
+        vec2 offset=(s.gb*2.-1.)*relief*(1.-.85*smoothstep(8.,25.,depth));
         n=normalize(n+offset.x*tangent+offset.y*cross(n,tangent));
-        float light=cel(n,lightDir);
+        // Preserve the large six-band silhouette. Fine normals affect the highlight,
+        // not a whole band on each side of the quantization boundary.
+        float light=cel(normalize(facing),lightDir);
         vec3 base=albedo*s.r;
         vec3 lit=base*tone(light)*(1.-rm.y)*(mix(down,up,.5+.5*n.y)*s.a+light*sunlight);
         vec3 halfDir=normalize(normalize(eye)+lightDir);
@@ -100,19 +113,30 @@ export function makeSurfaces(finish,sun,hemi,scene){
         float a=max(.055,rm.x*rm.x);float a2=a*a;
         float den=(a2-1.)*h*h+1.;
         lit+=mix(vec3(.04),base,rm.y)*sunlight*light*min(1.6,.39*a2/max(.001,den*den));
-        lit+=vec3(.074,.108,.146)*smoothstep(.74,.91,1.-dot(n,normalize(eye)))*(.32+light);
+        lit+=vec3(.062,.107,.134)*smoothstep(.76,.953,1.-dot(normalize(facing),normalize(eye)))*(.38+.62*light);
+        lit=gradePaint(lit);
       #endif
       #ifdef STONE
        vec3 wp=cameraPosition-eye;
-       float edge=abs(wp.x);
-       float shadeEdge=step(wp.x,-2.94+.65*fract(-wp.z*.068))+step(5.54,wp.x);
-       float border=step(5.94,edge)+.42*step(5.64,edge);
-       float joints=1.-step(.023,min(fract(wp.z*.4),fract(wp.x*.356)));
-       lit*=mix(vec3(1.),vec3(.55,.71,.93),clamp(shadeEdge*.71+border*.43+joints*.35,0.,1.));
+       // Keep edge shading attached to the curving deck, independent of world X.
+       float edge=abs(deckX);
+       float shadeEdge=smoothstep(4.82,5.53,edge);
+       float border=smoothstep(5.895,5.985,edge)+.42*smoothstep(5.60,5.68,edge);
+       // Filter thin panel joints over the pixel footprint. Suppress subpixel seams in the distance.
+       vec2 coord=vec2(wp.z*.4,wp.x*.356);
+       vec2 r=abs(fract(coord+.5)-.5);
+       vec2 aa=clamp(.74*fwidth(coord),.003,.17);
+       vec2 seam=1.-smoothstep(vec2(.012)-aa,vec2(.012)+aa,r);
+       float joints=max(seam.x,seam.y)*(1.-smoothstep(9.,22.,depth));
+       lit*=mix(vec3(1.),vec3(.59,.745,.915),clamp(shadeEdge*.48+border*.43+joints*.27,0.,1.));
       #endif
       gl_FragColor=vec4(lit,1.);
       #include <colorspace_fragment>
-      float d=depth*density;
+      // Preserve nearby paint. Pull the far field toward a restrained blue ramp.
+      float haze=smoothstep(26.,85.,depth);
+      float lum=dot(gl_FragColor.rgb,vec3(.21,.72,.07));
+      gl_FragColor.rgb=mix(gl_FragColor.rgb,vec3(lum)*vec3(.81,.97,1.10),.32*haze);
+      float d=depth*density*(1.+.105*smoothstep(35.,84.,depth));
       gl_FragColor.rgb=mix(sky,gl_FragColor.rgb,exp(-d*d));
     }`
   })

@@ -140,7 +140,7 @@
     ],
     "meshes": 1,
     "triangles": 1492,
-    "sha256": "e3e5031fbfcc7ece74cd7244bb4c912537f9326023cd268bbe8770c73fc1f654"
+    "sha256": "37214b4142f613c04cd667bfaabe9b425edefd5e0f629e8d085945e95cb08b18"
   },
   "ui-hook": {
     "family": "powers",
@@ -228,7 +228,7 @@
     ],
     "meshes": 1,
     "triangles": 264,
-    "sha256": "f7d5536a77a03d486fe17a572c61f75d45d5f0bade5c2064f83d324326c8a33d"
+    "sha256": "28e8f14f318c25a85a04de8d192ced0271640714fa95ef844256bd920b586e4f"
   },
   "ui-sound": {
     "family": "preferences",

@@ -1,0 +1,446 @@
+{
+  "id": "life-house",
+  "kind": "producer",
+  "version": "1",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "produce-0",
+      "use": "blender-house",
+      "version": "1",
+      "bind": {
+        "state": "input.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "produce-0.state"
+  },
+  "recipes": [
+    {
+      "id": "house-0",
+      "variant": 0,
+      "style": 0,
+      "tint": "50d698",
+      "pivot": "base"
+    },
+    {
+      "id": "house-1",
+      "variant": 0,
+      "style": 1,
+      "tint": "50d698",
+      "pivot": "base"
+    },
+    {
+      "id": "house-2",
+      "variant": 0,
+      "style": 2,
+      "tint": "50d698",
+      "pivot": "base"
+    },
+    {
+      "id": "house-3",
+      "variant": 0,
+      "style": 3,
+      "tint": "50d698",
+      "pivot": "base"
+    },
+    {
+      "id": "house-4",
+      "variant": 0,
+      "style": 4,
+      "tint": "50d698",
+      "pivot": "base"
+    },
+    {
+      "id": "house-5",
+      "variant": 0,
+      "style": 5,
+      "tint": "50d698",
+      "pivot": "base"
+    },
+    {
+      "id": "house-6",
+      "variant": 0,
+      "style": 6,
+      "tint": "50d698",
+      "pivot": "base"
+    },
+    {
+      "id": "house-7",
+      "variant": 0,
+      "style": 7,
+      "tint": "50d698",
+      "pivot": "base"
+    },
+    {
+      "id": "house-8",
+      "variant": 0,
+      "style": 8,
+      "tint": "50d698",
+      "pivot": "base"
+    },
+    {
+      "id": "house-9",
+      "variant": 0,
+      "style": 9,
+      "tint": "50d698",
+      "pivot": "base"
+    },
+    {
+      "id": "house-10",
+      "variant": 1,
+      "style": 0,
+      "tint": "50d698",
+      "pivot": "base"
+    },
+    {
+      "id": "house-11",
+      "variant": 1,
+      "style": 1,
+      "tint": "50d698",
+      "pivot": "base"
+    },
+    {
+      "id": "house-12",
+      "variant": 1,
+      "style": 2,
+      "tint": "50d698",
+      "pivot": "base"
+    },
+    {
+      "id": "house-13",
+      "variant": 1,
+      "style": 3,
+      "tint": "50d698",
+      "pivot": "base"
+    },
+    {
+      "id": "house-14",
+      "variant": 1,
+      "style": 4,
+      "tint": "50d698",
+      "pivot": "base"
+    },
+    {
+      "id": "house-15",
+      "variant": 1,
+      "style": 5,
+      "tint": "50d698",
+      "pivot": "base"
+    },
+    {
+      "id": "house-16",
+      "variant": 1,
+      "style": 6,
+      "tint": "50d698",
+      "pivot": "base"
+    },
+    {
+      "id": "house-17",
+      "variant": 1,
+      "style": 7,
+      "tint": "50d698",
+      "pivot": "base"
+    },
+    {
+      "id": "house-18",
+      "variant": 1,
+      "style": 8,
+      "tint": "50d698",
+      "pivot": "base"
+    },
+    {
+      "id": "house-19",
+      "variant": 1,
+      "style": 9,
+      "tint": "50d698",
+      "pivot": "base"
+    },
+    {
+      "id": "house-20",
+      "variant": 2,
+      "style": 0,
+      "tint": "50d698",
+      "pivot": "base"
+    },
+    {
+      "id": "house-21",
+      "variant": 2,
+      "style": 1,
+      "tint": "50d698",
+      "pivot": "base"
+    },
+    {
+      "id": "house-22",
+      "variant": 2,
+      "style": 2,
+      "tint": "50d698",
+      "pivot": "base"
+    },
+    {
+      "id": "house-23",
+      "variant": 2,
+      "style": 3,
+      "tint": "50d698",
+      "pivot": "base"
+    },
+    {
+      "id": "house-24",
+      "variant": 2,
+      "style": 4,
+      "tint": "50d698",
+      "pivot": "base"
+    },
+    {
+      "id": "house-25",
+      "variant": 2,
+      "style": 5,
+      "tint": "50d698",
+      "pivot": "base"
+    },
+    {
+      "id": "house-26",
+      "variant": 2,
+      "style": 6,
+      "tint": "50d698",
+      "pivot": "base"
+    },
+    {
+      "id": "house-27",
+      "variant": 2,
+      "style": 7,
+      "tint": "50d698",
+      "pivot": "base"
+    },
+    {
+      "id": "house-28",
+      "variant": 2,
+      "style": 8,
+      "tint": "50d698",
+      "pivot": "base"
+    },
+    {
+      "id": "house-29",
+      "variant": 2,
+      "style": 9,
+      "tint": "50d698",
+      "pivot": "base"
+    },
+    {
+      "id": "house-30",
+      "variant": 3,
+      "style": 0,
+      "tint": "50d698",
+      "pivot": "base"
+    },
+    {
+      "id": "house-31",
+      "variant": 3,
+      "style": 1,
+      "tint": "50d698",
+      "pivot": "base"
+    },
+    {
+      "id": "house-32",
+      "variant": 3,
+      "style": 2,
+      "tint": "50d698",
+      "pivot": "base"
+    },
+    {
+      "id": "house-33",
+      "variant": 3,
+      "style": 3,
+      "tint": "50d698",
+      "pivot": "base"
+    },
+    {
+      "id": "house-34",
+      "variant": 3,
+      "style": 4,
+      "tint": "50d698",
+      "pivot": "base"
+    },
+    {
+      "id": "house-35",
+      "variant": 3,
+      "style": 5,
+      "tint": "50d698",
+      "pivot": "base"
+    },
+    {
+      "id": "house-36",
+      "variant": 3,
+      "style": 6,
+      "tint": "50d698",
+      "pivot": "base"
+    },
+    {
+      "id": "house-37",
+      "variant": 3,
+      "style": 7,
+      "tint": "50d698",
+      "pivot": "base"
+    },
+    {
+      "id": "house-38",
+      "variant": 3,
+      "style": 8,
+      "tint": "50d698",
+      "pivot": "base"
+    },
+    {
+      "id": "house-39",
+      "variant": 3,
+      "style": 9,
+      "tint": "50d698",
+      "pivot": "base"
+    },
+    {
+      "id": "house-40",
+      "variant": 4,
+      "style": 0,
+      "tint": "50d698",
+      "pivot": "base"
+    },
+    {
+      "id": "house-41",
+      "variant": 4,
+      "style": 1,
+      "tint": "50d698",
+      "pivot": "base"
+    },
+    {
+      "id": "house-42",
+      "variant": 4,
+      "style": 2,
+      "tint": "50d698",
+      "pivot": "base"
+    },
+    {
+      "id": "house-43",
+      "variant": 4,
+      "style": 3,
+      "tint": "50d698",
+      "pivot": "base"
+    },
+    {
+      "id": "house-44",
+      "variant": 4,
+      "style": 4,
+      "tint": "50d698",
+      "pivot": "base"
+    },
+    {
+      "id": "house-45",
+      "variant": 4,
+      "style": 5,
+      "tint": "50d698",
+      "pivot": "base"
+    },
+    {
+      "id": "house-46",
+      "variant": 4,
+      "style": 6,
+      "tint": "50d698",
+      "pivot": "base"
+    },
+    {
+      "id": "house-47",
+      "variant": 4,
+      "style": 7,
+      "tint": "50d698",
+      "pivot": "base"
+    },
+    {
+      "id": "house-48",
+      "variant": 4,
+      "style": 8,
+      "tint": "50d698",
+      "pivot": "base"
+    },
+    {
+      "id": "house-49",
+      "variant": 4,
+      "style": 9,
+      "tint": "50d698",
+      "pivot": "base"
+    },
+    {
+      "id": "house-50",
+      "variant": 5,
+      "style": 0,
+      "tint": "50d698",
+      "pivot": "base"
+    },
+    {
+      "id": "house-51",
+      "variant": 5,
+      "style": 1,
+      "tint": "50d698",
+      "pivot": "base"
+    },
+    {
+      "id": "house-52",
+      "variant": 5,
+      "style": 2,
+      "tint": "50d698",
+      "pivot": "base"
+    },
+    {
+      "id": "house-53",
+      "variant": 5,
+      "style": 3,
+      "tint": "50d698",
+      "pivot": "base"
+    },
+    {
+      "id": "house-54",
+      "variant": 5,
+      "style": 4,
+      "tint": "50d698",
+      "pivot": "base"
+    },
+    {
+      "id": "house-55",
+      "variant": 5,
+      "style": 5,
+      "tint": "50d698",
+      "pivot": "base"
+    },
+    {
+      "id": "house-56",
+      "variant": 5,
+      "style": 6,
+      "tint": "50d698",
+      "pivot": "base"
+    },
+    {
+      "id": "house-57",
+      "variant": 5,
+      "style": 7,
+      "tint": "50d698",
+      "pivot": "base"
+    },
+    {
+      "id": "house-58",
+      "variant": 5,
+      "style": 8,
+      "tint": "50d698",
+      "pivot": "base"
+    },
+    {
+      "id": "house-59",
+      "variant": 5,
+      "style": 9,
+      "tint": "50d698",
+      "pivot": "base"
+    }
+  ]
+}

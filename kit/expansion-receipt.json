@@ -4,9 +4,9 @@
     "state": {
       "hazards": {
         "files": {
-          "sd-electric-0": "3d73e43e6efee7e641114e175c0002509c922dc64d47fa33bf0ea00f775c0895",
-          "sd-electric-1": "d65cd36c264462b323b0c51eecd2c4aa012a97393ec687ffa1ed9db672376af8",
-          "sd-electric-2": "82f5e2ac9febebab6338d3235310690c428f727bad7a4679cd55938917bd44e5",
+          "sd-electric-0": "cfbbd637e094eaf75d2fbf3f9c449c3fdeafa0b83760d063b21069262cb31605",
+          "sd-electric-1": "58a45f8077dd4f82332cacd5ce500a458eb435176969bc8e31fa1bd297007de1",
+          "sd-electric-2": "000036252bae6721e6689e78c202905afcb01c29e444b4454116dc3fb345c2da",
           "sd-fan-0": "7171de14f78ad661e6725fce849f39a294e42f823b5a2103f93a509589e1bf12",
           "sd-fan-1": "8ba59652cec09b1199acc58674e5ecd33644bc02d5e044fa2156316fc4410a56",
           "sd-fan-2": "4fa685481c1a612f1046abbf9f864b9fd08dec6aac3a453bdd561167856bdc9c",
@@ -16,9 +16,9 @@
           "sd-crane-0": "2a8fc7c4eb36a45ad92c9dde35a03ac19f561ee189007be529dceee28a82314b",
           "sd-crane-1": "dce2bfc051f79bc4860d7533085b40b786b0702dadf230ae4e79ab8598e4c5cb",
           "sd-crane-2": "945394b6696223f7e022a1ed08758875b45229b86b15ac84cb8efecce0752664",
-          "sd-glass-0": "e4b5d13649fb5b79255182e7a33a20655fafa4dd07421cc0215e82926321cf11",
-          "sd-glass-1": "47cbff855c10118770ad1726b1d2906adde38c1e383b61de8b3b83f665e15989",
-          "sd-glass-2": "cfc538123ad26ace6ab94aa542bbee5bb5f8c5f923a57fa69d5b751288195951",
+          "sd-glass-0": "cd6bfa130e8777058f17215eef71904a8292f65454af030ce0fa5c2dffe93dbf",
+          "sd-glass-1": "2188ddcb25a31dcb9b6fe9c7865471663a0718d3f80261dc89f7e84e4164f705",
+          "sd-glass-2": "f70a5436d5061ef85a9666f816ebbd8c751b051362397e75810d5e8b0f2d8edc",
           "sd-drone-0": "26bf6c3fa9f69e87b32f6dd0f22c82d9071654e6f79af91d0f5b5e7bac99c544",
           "sd-drone-1": "63d20a8b5d91c59de611a1157d5c6304cb9d0210c9595838ba66a0525433d9d6",
           "sd-drone-2": "46f22f49e42f932326d1348ec0e1fc59b227f1a088d1da4884eb7a0bf653fc97",
@@ -35,7 +35,7 @@
           "sd-barrel-1": "d41a3254656b0a3dea5b8189c1971cea8a25ec0a4c043582d1eccd236f558585",
           "sd-barrel-2": "0550ba9bad99df3c7201ceea4d22a31b8227659841a40d5c1c3ff73c55fa0693"
         },
-        "fingerprint": "4c51ad158cbef4faaa0910b7f4e45c081ab545bcd2ee70500d497187de4c3dcd348d25cf260e44b461012c8f26d2da50f1adf6d656783dcaaa7bfba92b917d3d"
+        "fingerprint": "4c51ad158cbef4faaa0910b7f4e45c081ab545bcd2ee70500d497187de4c3dcdcb244c6a38688451d34801169a04e685feccee834847b2e430a285d4c85fd623"
       },
       "landmarks": {
         "files": {
@@ -90,7 +90,7 @@
           "sd-arcade-3": "b3400f3e48eba283595c0ebe2924c838ce535e2363adb16a802a3de7f3092888",
           "sd-arcade-4": "b759f27e5bc86428b7e2cbe34ef4600997897dfda3d9220c86eacc54a445be0e"
         },
-        "fingerprint": "0a2afaafbeb0e5955337d3226b16965182b28e13443230e88e489f3d7160f213348d25cf260e44b461012c8f26d2da50f1adf6d656783dcaaa7bfba92b917d3d"
+        "fingerprint": "0a2afaafbeb0e5955337d3226b16965182b28e13443230e88e489f3d7160f213cb244c6a38688451d34801169a04e685feccee834847b2e430a285d4c85fd623"
       }
     }
   },
@@ -98,12 +98,12 @@
     "schema": "nexusengine.production/1",
     "id": "skydash-expansion",
     "version": "1",
-    "lock": "a522a92cd988cdaa",
+    "lock": "97d7c03153f4f2f2",
     "inputs": {
       "state": {}
     },
-    "output": "d6c3a226abf4fff7",
-    "digest": "f758d6d0e0658287"
+    "output": "2006211d0bff3691",
+    "digest": "a7e4ebd21cd61faa"
   },
   "trace": [
     {

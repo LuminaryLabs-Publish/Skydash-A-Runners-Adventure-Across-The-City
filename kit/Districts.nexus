@@ -1,0 +1,726 @@
+{
+  "id": "life-ward",
+  "kind": "producer",
+  "version": "1",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "produce-0",
+      "use": "blender-ward",
+      "version": "1",
+      "bind": {
+        "state": "input.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "produce-0.state"
+  },
+  "recipes": [
+    {
+      "id": "ward-0",
+      "variant": 0,
+      "style": 0,
+      "tint": "459fb0",
+      "pivot": "street"
+    },
+    {
+      "id": "ward-1",
+      "variant": 0,
+      "style": 1,
+      "tint": "e58643",
+      "pivot": "street"
+    },
+    {
+      "id": "ward-2",
+      "variant": 0,
+      "style": 2,
+      "tint": "4caaca",
+      "pivot": "street"
+    },
+    {
+      "id": "ward-3",
+      "variant": 0,
+      "style": 3,
+      "tint": "8178b7",
+      "pivot": "street"
+    },
+    {
+      "id": "ward-4",
+      "variant": 0,
+      "style": 4,
+      "tint": "187ead",
+      "pivot": "street"
+    },
+    {
+      "id": "ward-5",
+      "variant": 0,
+      "style": 5,
+      "tint": "d09955",
+      "pivot": "street"
+    },
+    {
+      "id": "ward-6",
+      "variant": 0,
+      "style": 6,
+      "tint": "3bab90",
+      "pivot": "street"
+    },
+    {
+      "id": "ward-7",
+      "variant": 0,
+      "style": 7,
+      "tint": "ac69a1",
+      "pivot": "street"
+    },
+    {
+      "id": "ward-8",
+      "variant": 0,
+      "style": 8,
+      "tint": "5786b5",
+      "pivot": "street"
+    },
+    {
+      "id": "ward-9",
+      "variant": 0,
+      "style": 9,
+      "tint": "3d94af",
+      "pivot": "street"
+    },
+    {
+      "id": "ward-10",
+      "variant": 1,
+      "style": 0,
+      "tint": "459fb0",
+      "pivot": "street"
+    },
+    {
+      "id": "ward-11",
+      "variant": 1,
+      "style": 1,
+      "tint": "e58643",
+      "pivot": "street"
+    },
+    {
+      "id": "ward-12",
+      "variant": 1,
+      "style": 2,
+      "tint": "4caaca",
+      "pivot": "street"
+    },
+    {
+      "id": "ward-13",
+      "variant": 1,
+      "style": 3,
+      "tint": "8178b7",
+      "pivot": "street"
+    },
+    {
+      "id": "ward-14",
+      "variant": 1,
+      "style": 4,
+      "tint": "187ead",
+      "pivot": "street"
+    },
+    {
+      "id": "ward-15",
+      "variant": 1,
+      "style": 5,
+      "tint": "d09955",
+      "pivot": "street"
+    },
+    {
+      "id": "ward-16",
+      "variant": 1,
+      "style": 6,
+      "tint": "3bab90",
+      "pivot": "street"
+    },
+    {
+      "id": "ward-17",
+      "variant": 1,
+      "style": 7,
+      "tint": "ac69a1",
+      "pivot": "street"
+    },
+    {
+      "id": "ward-18",
+      "variant": 1,
+      "style": 8,
+      "tint": "5786b5",
+      "pivot": "street"
+    },
+    {
+      "id": "ward-19",
+      "variant": 1,
+      "style": 9,
+      "tint": "3d94af",
+      "pivot": "street"
+    },
+    {
+      "id": "ward-20",
+      "variant": 2,
+      "style": 0,
+      "tint": "459fb0",
+      "pivot": "street"
+    },
+    {
+      "id": "ward-21",
+      "variant": 2,
+      "style": 1,
+      "tint": "e58643",
+      "pivot": "street"
+    },
+    {
+      "id": "ward-22",
+      "variant": 2,
+      "style": 2,
+      "tint": "4caaca",
+      "pivot": "street"
+    },
+    {
+      "id": "ward-23",
+      "variant": 2,
+      "style": 3,
+      "tint": "8178b7",
+      "pivot": "street"
+    },
+    {
+      "id": "ward-24",
+      "variant": 2,
+      "style": 4,
+      "tint": "187ead",
+      "pivot": "street"
+    },
+    {
+      "id": "ward-25",
+      "variant": 2,
+      "style": 5,
+      "tint": "d09955",
+      "pivot": "street"
+    },
+    {
+      "id": "ward-26",
+      "variant": 2,
+      "style": 6,
+      "tint": "3bab90",
+      "pivot": "street"
+    },
+    {
+      "id": "ward-27",
+      "variant": 2,
+      "style": 7,
+      "tint": "ac69a1",
+      "pivot": "street"
+    },
+    {
+      "id": "ward-28",
+      "variant": 2,
+      "style": 8,
+      "tint": "5786b5",
+      "pivot": "street"
+    },
+    {
+      "id": "ward-29",
+      "variant": 2,
+      "style": 9,
+      "tint": "3d94af",
+      "pivot": "street"
+    },
+    {
+      "id": "ward-30",
+      "variant": 3,
+      "style": 0,
+      "tint": "459fb0",
+      "pivot": "street"
+    },
+    {
+      "id": "ward-31",
+      "variant": 3,
+      "style": 1,
+      "tint": "e58643",
+      "pivot": "street"
+    },
+    {
+      "id": "ward-32",
+      "variant": 3,
+      "style": 2,
+      "tint": "4caaca",
+      "pivot": "street"
+    },
+    {
+      "id": "ward-33",
+      "variant": 3,
+      "style": 3,
+      "tint": "8178b7",
+      "pivot": "street"
+    },
+    {
+      "id": "ward-34",
+      "variant": 3,
+      "style": 4,
+      "tint": "187ead",
+      "pivot": "street"
+    },
+    {
+      "id": "ward-35",
+      "variant": 3,
+      "style": 5,
+      "tint": "d09955",
+      "pivot": "street"
+    },
+    {
+      "id": "ward-36",
+      "variant": 3,
+      "style": 6,
+      "tint": "3bab90",
+      "pivot": "street"
+    },
+    {
+      "id": "ward-37",
+      "variant": 3,
+      "style": 7,
+      "tint": "ac69a1",
+      "pivot": "street"
+    },
+    {
+      "id": "ward-38",
+      "variant": 3,
+      "style": 8,
+      "tint": "5786b5",
+      "pivot": "street"
+    },
+    {
+      "id": "ward-39",
+      "variant": 3,
+      "style": 9,
+      "tint": "3d94af",
+      "pivot": "street"
+    },
+    {
+      "id": "ward-40",
+      "variant": 4,
+      "style": 0,
+      "tint": "459fb0",
+      "pivot": "street"
+    },
+    {
+      "id": "ward-41",
+      "variant": 4,
+      "style": 1,
+      "tint": "e58643",
+      "pivot": "street"
+    },
+    {
+      "id": "ward-42",
+      "variant": 4,
+      "style": 2,
+      "tint": "4caaca",
+      "pivot": "street"
+    },
+    {
+      "id": "ward-43",
+      "variant": 4,
+      "style": 3,
+      "tint": "8178b7",
+      "pivot": "street"
+    },
+    {
+      "id": "ward-44",
+      "variant": 4,
+      "style": 4,
+      "tint": "187ead",
+      "pivot": "street"
+    },
+    {
+      "id": "ward-45",
+      "variant": 4,
+      "style": 5,
+      "tint": "d09955",
+      "pivot": "street"
+    },
+    {
+      "id": "ward-46",
+      "variant": 4,
+      "style": 6,
+      "tint": "3bab90",
+      "pivot": "street"
+    },
+    {
+      "id": "ward-47",
+      "variant": 4,
+      "style": 7,
+      "tint": "ac69a1",
+      "pivot": "street"
+    },
+    {
+      "id": "ward-48",
+      "variant": 4,
+      "style": 8,
+      "tint": "5786b5",
+      "pivot": "street"
+    },
+    {
+      "id": "ward-49",
+      "variant": 4,
+      "style": 9,
+      "tint": "3d94af",
+      "pivot": "street"
+    },
+    {
+      "id": "ward-50",
+      "variant": 5,
+      "style": 0,
+      "tint": "459fb0",
+      "pivot": "street"
+    },
+    {
+      "id": "ward-51",
+      "variant": 5,
+      "style": 1,
+      "tint": "e58643",
+      "pivot": "street"
+    },
+    {
+      "id": "ward-52",
+      "variant": 5,
+      "style": 2,
+      "tint": "4caaca",
+      "pivot": "street"
+    },
+    {
+      "id": "ward-53",
+      "variant": 5,
+      "style": 3,
+      "tint": "8178b7",
+      "pivot": "street"
+    },
+    {
+      "id": "ward-54",
+      "variant": 5,
+      "style": 4,
+      "tint": "187ead",
+      "pivot": "street"
+    },
+    {
+      "id": "ward-55",
+      "variant": 5,
+      "style": 5,
+      "tint": "d09955",
+      "pivot": "street"
+    },
+    {
+      "id": "ward-56",
+      "variant": 5,
+      "style": 6,
+      "tint": "3bab90",
+      "pivot": "street"
+    },
+    {
+      "id": "ward-57",
+      "variant": 5,
+      "style": 7,
+      "tint": "ac69a1",
+      "pivot": "street"
+    },
+    {
+      "id": "ward-58",
+      "variant": 5,
+      "style": 8,
+      "tint": "5786b5",
+      "pivot": "street"
+    },
+    {
+      "id": "ward-59",
+      "variant": 5,
+      "style": 9,
+      "tint": "3d94af",
+      "pivot": "street"
+    },
+    {
+      "id": "ward-60",
+      "variant": 6,
+      "style": 0,
+      "tint": "459fb0",
+      "pivot": "street"
+    },
+    {
+      "id": "ward-61",
+      "variant": 6,
+      "style": 1,
+      "tint": "e58643",
+      "pivot": "street"
+    },
+    {
+      "id": "ward-62",
+      "variant": 6,
+      "style": 2,
+      "tint": "4caaca",
+      "pivot": "street"
+    },
+    {
+      "id": "ward-63",
+      "variant": 6,
+      "style": 3,
+      "tint": "8178b7",
+      "pivot": "street"
+    },
+    {
+      "id": "ward-64",
+      "variant": 6,
+      "style": 4,
+      "tint": "187ead",
+      "pivot": "street"
+    },
+    {
+      "id": "ward-65",
+      "variant": 6,
+      "style": 5,
+      "tint": "d09955",
+      "pivot": "street"
+    },
+    {
+      "id": "ward-66",
+      "variant": 6,
+      "style": 6,
+      "tint": "3bab90",
+      "pivot": "street"
+    },
+    {
+      "id": "ward-67",
+      "variant": 6,
+      "style": 7,
+      "tint": "ac69a1",
+      "pivot": "street"
+    },
+    {
+      "id": "ward-68",
+      "variant": 6,
+      "style": 8,
+      "tint": "5786b5",
+      "pivot": "street"
+    },
+    {
+      "id": "ward-69",
+      "variant": 6,
+      "style": 9,
+      "tint": "3d94af",
+      "pivot": "street"
+    },
+    {
+      "id": "ward-70",
+      "variant": 7,
+      "style": 0,
+      "tint": "459fb0",
+      "pivot": "street"
+    },
+    {
+      "id": "ward-71",
+      "variant": 7,
+      "style": 1,
+      "tint": "e58643",
+      "pivot": "street"
+    },
+    {
+      "id": "ward-72",
+      "variant": 7,
+      "style": 2,
+      "tint": "4caaca",
+      "pivot": "street"
+    },
+    {
+      "id": "ward-73",
+      "variant": 7,
+      "style": 3,
+      "tint": "8178b7",
+      "pivot": "street"
+    },
+    {
+      "id": "ward-74",
+      "variant": 7,
+      "style": 4,
+      "tint": "187ead",
+      "pivot": "street"
+    },
+    {
+      "id": "ward-75",
+      "variant": 7,
+      "style": 5,
+      "tint": "d09955",
+      "pivot": "street"
+    },
+    {
+      "id": "ward-76",
+      "variant": 7,
+      "style": 6,
+      "tint": "3bab90",
+      "pivot": "street"
+    },
+    {
+      "id": "ward-77",
+      "variant": 7,
+      "style": 7,
+      "tint": "ac69a1",
+      "pivot": "street"
+    },
+    {
+      "id": "ward-78",
+      "variant": 7,
+      "style": 8,
+      "tint": "5786b5",
+      "pivot": "street"
+    },
+    {
+      "id": "ward-79",
+      "variant": 7,
+      "style": 9,
+      "tint": "3d94af",
+      "pivot": "street"
+    },
+    {
+      "id": "ward-80",
+      "variant": 8,
+      "style": 0,
+      "tint": "459fb0",
+      "pivot": "street"
+    },
+    {
+      "id": "ward-81",
+      "variant": 8,
+      "style": 1,
+      "tint": "e58643",
+      "pivot": "street"
+    },
+    {
+      "id": "ward-82",
+      "variant": 8,
+      "style": 2,
+      "tint": "4caaca",
+      "pivot": "street"
+    },
+    {
+      "id": "ward-83",
+      "variant": 8,
+      "style": 3,
+      "tint": "8178b7",
+      "pivot": "street"
+    },
+    {
+      "id": "ward-84",
+      "variant": 8,
+      "style": 4,
+      "tint": "187ead",
+      "pivot": "street"
+    },
+    {
+      "id": "ward-85",
+      "variant": 8,
+      "style": 5,
+      "tint": "d09955",
+      "pivot": "street"
+    },
+    {
+      "id": "ward-86",
+      "variant": 8,
+      "style": 6,
+      "tint": "3bab90",
+      "pivot": "street"
+    },
+    {
+      "id": "ward-87",
+      "variant": 8,
+      "style": 7,
+      "tint": "ac69a1",
+      "pivot": "street"
+    },
+    {
+      "id": "ward-88",
+      "variant": 8,
+      "style": 8,
+      "tint": "5786b5",
+      "pivot": "street"
+    },
+    {
+      "id": "ward-89",
+      "variant": 8,
+      "style": 9,
+      "tint": "3d94af",
+      "pivot": "street"
+    },
+    {
+      "id": "ward-90",
+      "variant": 9,
+      "style": 0,
+      "tint": "459fb0",
+      "pivot": "street"
+    },
+    {
+      "id": "ward-91",
+      "variant": 9,
+      "style": 1,
+      "tint": "e58643",
+      "pivot": "street"
+    },
+    {
+      "id": "ward-92",
+      "variant": 9,
+      "style": 2,
+      "tint": "4caaca",
+      "pivot": "street"
+    },
+    {
+      "id": "ward-93",
+      "variant": 9,
+      "style": 3,
+      "tint": "8178b7",
+      "pivot": "street"
+    },
+    {
+      "id": "ward-94",
+      "variant": 9,
+      "style": 4,
+      "tint": "187ead",
+      "pivot": "street"
+    },
+    {
+      "id": "ward-95",
+      "variant": 9,
+      "style": 5,
+      "tint": "d09955",
+      "pivot": "street"
+    },
+    {
+      "id": "ward-96",
+      "variant": 9,
+      "style": 6,
+      "tint": "3bab90",
+      "pivot": "street"
+    },
+    {
+      "id": "ward-97",
+      "variant": 9,
+      "style": 7,
+      "tint": "ac69a1",
+      "pivot": "street"
+    },
+    {
+      "id": "ward-98",
+      "variant": 9,
+      "style": 8,
+      "tint": "5786b5",
+      "pivot": "street"
+    },
+    {
+      "id": "ward-99",
+      "variant": 9,
+      "style": 9,
+      "tint": "3d94af",
+      "pivot": "street"
+    }
+  ]
+}

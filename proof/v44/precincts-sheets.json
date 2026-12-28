@@ -1,0 +1,42 @@
+{
+  "Patios": {
+    "objects": 60,
+    "sheet": "036ab76d98fc86e49c06d3087e7e4afd62eae73a55983977d177f3eae4f5328c",
+    "preview": "423c1a01c4d88ae2d325c37be9d875004cc3fe141255813fefabf127daf7bbe0"
+  },
+  "Citadels": {
+    "objects": 50,
+    "sheet": "a6ea1f2037f9d88e54c7a32cf1c60a1c30bad4f575a74a1666efed85ef2b0b48",
+    "preview": "53180966aab98d5a65cf7afad031c156f65122ffbeca59079ae77b682297f968"
+  },
+  "Utilities": {
+    "objects": 40,
+    "sheet": "ff21779d45912f8a407ad77a1b986a80f1794eaa103ca9f97bab11bda1db0ae9",
+    "preview": "57ce90864b2d535bb5ec0923c50477af19994052d3f65037f68c5e559b1b2890"
+  },
+  "Markers": {
+    "objects": 40,
+    "sheet": "ae2e2740aff03390920961570ff77b96f579014cc1001b11d6da44e14bb61ba9",
+    "preview": "6b42b6641b6cfceb709fc04fa4783a58575707bc33476dfb707dfa939f888e7d"
+  },
+  "Gardens": {
+    "objects": 30,
+    "sheet": "c58f80527668614efaa6876f0502d31cc5a7058314c24cb18cfd6e1ce11a551d",
+    "preview": "b189a2dcb21901fa268d582f06cd563c817676c5225e8c261a9fd90daaf4ab4c"
+  },
+  "Carriages": {
+    "objects": 30,
+    "sheet": "525598d1f165a5182c021a2447f8b4475211fab122bd7554c47680a16e7a49dc",
+    "preview": "3cbebd374fec519efa3475d491ae0efaf61ef978cd5da21c7cb89dcb1465e11c"
+  },
+  "Havens": {
+    "objects": 25,
+    "sheet": "d57077485fad37dec781d54fa720690e426b2ea7b22d051d7479178f238f9493",
+    "preview": "08b6eed70992af764441ecadffde9b7bf7a6350fcc22c89cd5d1c975d02b5dfd"
+  },
+  "Keepsakes": {
+    "objects": 25,
+    "sheet": "d6c85ebd97607fe34140c9885610b71cdb6345d3911b88f6673d8aabe0cf1e37",
+    "preview": "972b5f28688358741e9c2484396c685e0205d2b82eedd0f2562180d504905081"
+  }
+}

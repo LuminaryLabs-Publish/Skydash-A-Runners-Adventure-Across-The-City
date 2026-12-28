@@ -1,0 +1,101 @@
+{
+  "method": "Controlled 960x540 camera at simulated tick 2248. Dark pixels from native WebGL readback on the dynamically scaled color buffer. Value changes after removing the right wall inverted hull, while frustum bypass and a remapped index had no effect. See tests/probe327.py. Counts are distinct from the post-encode JPEG screen.",
+  "target": "wall-4",
+  "tick": 2248,
+  "before": [
+    [
+      "wall-4",
+      [
+        6.69,
+        0,
+        -319.1
+      ],
+      322,
+      3564,
+      1,
+      "steel compact",
+      true,
+      1,
+      2295,
+      [
+        9.468099639646463,
+        7.376501479576538,
+        -314.69957018086296
+      ]
+    ],
+    [
+      [
+        "baseline",
+        22444
+      ],
+      [
+        "nocull",
+        22444
+      ],
+      [
+        "noline",
+        2318
+      ],
+      [
+        "remap",
+        22444
+      ],
+      [
+        "wall ink only",
+        20345
+      ],
+      [
+        "no inks",
+        52
+      ]
+    ]
+  ],
+  "after": [
+    [
+      "wall-4",
+      [
+        6.69,
+        0,
+        -319.1
+      ],
+      322,
+      3564,
+      1,
+      "steel compact",
+      true,
+      1,
+      2295,
+      [
+        9.468099639646463,
+        7.376501479576538,
+        -314.69957018086296
+      ]
+    ],
+    [
+      [
+        "baseline",
+        2908
+      ],
+      [
+        "nocull",
+        2908
+      ],
+      [
+        "noline",
+        2274
+      ],
+      [
+        "remap",
+        2908
+      ],
+      [
+        "wall ink only",
+        705
+      ],
+      [
+        "no inks",
+        52
+      ]
+    ]
+  ]
+}

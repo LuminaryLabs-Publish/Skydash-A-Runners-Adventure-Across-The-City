@@ -1,0 +1,426 @@
+{
+  "id": "zone-utility",
+  "kind": "producer",
+  "version": "1",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "step-0",
+      "use": "blender-utility",
+      "version": "1",
+      "bind": {
+        "state": "input.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "step-0.state"
+  },
+  "recipes": [
+    {
+      "id": "utility-0",
+      "variant": 0,
+      "design": "hopper",
+      "style": 0,
+      "borough": "Downtown",
+      "motif": "sunrise",
+      "tint": "3985ba",
+      "pivot": "base"
+    },
+    {
+      "id": "utility-1",
+      "variant": 0,
+      "design": "hopper",
+      "style": 1,
+      "borough": "Ironworks",
+      "motif": "forge",
+      "tint": "c96a44",
+      "pivot": "base"
+    },
+    {
+      "id": "utility-2",
+      "variant": 0,
+      "design": "hopper",
+      "style": 2,
+      "borough": "Airport",
+      "motif": "wing",
+      "tint": "57aecb",
+      "pivot": "base"
+    },
+    {
+      "id": "utility-3",
+      "variant": 0,
+      "design": "hopper",
+      "style": 3,
+      "borough": "Highrise",
+      "motif": "helix",
+      "tint": "8374ca",
+      "pivot": "base"
+    },
+    {
+      "id": "utility-4",
+      "variant": 0,
+      "design": "hopper",
+      "style": 4,
+      "borough": "Harbour",
+      "motif": "wave",
+      "tint": "238eb5",
+      "pivot": "base"
+    },
+    {
+      "id": "utility-5",
+      "variant": 0,
+      "design": "hopper",
+      "style": 5,
+      "borough": "Railyard",
+      "motif": "trestle",
+      "tint": "c88a51",
+      "pivot": "base"
+    },
+    {
+      "id": "utility-6",
+      "variant": 0,
+      "design": "hopper",
+      "style": 6,
+      "borough": "Gardens",
+      "motif": "bloom",
+      "tint": "369b82",
+      "pivot": "base"
+    },
+    {
+      "id": "utility-7",
+      "variant": 0,
+      "design": "hopper",
+      "style": 7,
+      "borough": "Night Market",
+      "motif": "fan",
+      "tint": "c46596",
+      "pivot": "base"
+    },
+    {
+      "id": "utility-8",
+      "variant": 0,
+      "design": "hopper",
+      "style": 8,
+      "borough": "Mercy Hill",
+      "motif": "star",
+      "tint": "758bbd",
+      "pivot": "base"
+    },
+    {
+      "id": "utility-9",
+      "variant": 0,
+      "design": "hopper",
+      "style": 9,
+      "borough": "Skybridge",
+      "motif": "arc",
+      "tint": "468ca9",
+      "pivot": "base"
+    },
+    {
+      "id": "utility-10",
+      "variant": 1,
+      "design": "flypress",
+      "style": 0,
+      "borough": "Downtown",
+      "motif": "sunrise",
+      "tint": "3985ba",
+      "pivot": "base"
+    },
+    {
+      "id": "utility-11",
+      "variant": 1,
+      "design": "flypress",
+      "style": 1,
+      "borough": "Ironworks",
+      "motif": "forge",
+      "tint": "c96a44",
+      "pivot": "base"
+    },
+    {
+      "id": "utility-12",
+      "variant": 1,
+      "design": "flypress",
+      "style": 2,
+      "borough": "Airport",
+      "motif": "wing",
+      "tint": "57aecb",
+      "pivot": "base"
+    },
+    {
+      "id": "utility-13",
+      "variant": 1,
+      "design": "flypress",
+      "style": 3,
+      "borough": "Highrise",
+      "motif": "helix",
+      "tint": "8374ca",
+      "pivot": "base"
+    },
+    {
+      "id": "utility-14",
+      "variant": 1,
+      "design": "flypress",
+      "style": 4,
+      "borough": "Harbour",
+      "motif": "wave",
+      "tint": "238eb5",
+      "pivot": "base"
+    },
+    {
+      "id": "utility-15",
+      "variant": 1,
+      "design": "flypress",
+      "style": 5,
+      "borough": "Railyard",
+      "motif": "trestle",
+      "tint": "c88a51",
+      "pivot": "base"
+    },
+    {
+      "id": "utility-16",
+      "variant": 1,
+      "design": "flypress",
+      "style": 6,
+      "borough": "Gardens",
+      "motif": "bloom",
+      "tint": "369b82",
+      "pivot": "base"
+    },
+    {
+      "id": "utility-17",
+      "variant": 1,
+      "design": "flypress",
+      "style": 7,
+      "borough": "Night Market",
+      "motif": "fan",
+      "tint": "c46596",
+      "pivot": "base"
+    },
+    {
+      "id": "utility-18",
+      "variant": 1,
+      "design": "flypress",
+      "style": 8,
+      "borough": "Mercy Hill",
+      "motif": "star",
+      "tint": "758bbd",
+      "pivot": "base"
+    },
+    {
+      "id": "utility-19",
+      "variant": 1,
+      "design": "flypress",
+      "style": 9,
+      "borough": "Skybridge",
+      "motif": "arc",
+      "tint": "468ca9",
+      "pivot": "base"
+    },
+    {
+      "id": "utility-20",
+      "variant": 2,
+      "design": "blower",
+      "style": 0,
+      "borough": "Downtown",
+      "motif": "sunrise",
+      "tint": "3985ba",
+      "pivot": "base"
+    },
+    {
+      "id": "utility-21",
+      "variant": 2,
+      "design": "blower",
+      "style": 1,
+      "borough": "Ironworks",
+      "motif": "forge",
+      "tint": "c96a44",
+      "pivot": "base"
+    },
+    {
+      "id": "utility-22",
+      "variant": 2,
+      "design": "blower",
+      "style": 2,
+      "borough": "Airport",
+      "motif": "wing",
+      "tint": "57aecb",
+      "pivot": "base"
+    },
+    {
+      "id": "utility-23",
+      "variant": 2,
+      "design": "blower",
+      "style": 3,
+      "borough": "Highrise",
+      "motif": "helix",
+      "tint": "8374ca",
+      "pivot": "base"
+    },
+    {
+      "id": "utility-24",
+      "variant": 2,
+      "design": "blower",
+      "style": 4,
+      "borough": "Harbour",
+      "motif": "wave",
+      "tint": "238eb5",
+      "pivot": "base"
+    },
+    {
+      "id": "utility-25",
+      "variant": 2,
+      "design": "blower",
+      "style": 5,
+      "borough": "Railyard",
+      "motif": "trestle",
+      "tint": "c88a51",
+      "pivot": "base"
+    },
+    {
+      "id": "utility-26",
+      "variant": 2,
+      "design": "blower",
+      "style": 6,
+      "borough": "Gardens",
+      "motif": "bloom",
+      "tint": "369b82",
+      "pivot": "base"
+    },
+    {
+      "id": "utility-27",
+      "variant": 2,
+      "design": "blower",
+      "style": 7,
+      "borough": "Night Market",
+      "motif": "fan",
+      "tint": "c46596",
+      "pivot": "base"
+    },
+    {
+      "id": "utility-28",
+      "variant": 2,
+      "design": "blower",
+      "style": 8,
+      "borough": "Mercy Hill",
+      "motif": "star",
+      "tint": "758bbd",
+      "pivot": "base"
+    },
+    {
+      "id": "utility-29",
+      "variant": 2,
+      "design": "blower",
+      "style": 9,
+      "borough": "Skybridge",
+      "motif": "arc",
+      "tint": "468ca9",
+      "pivot": "base"
+    },
+    {
+      "id": "utility-30",
+      "variant": 3,
+      "design": "winch",
+      "style": 0,
+      "borough": "Downtown",
+      "motif": "sunrise",
+      "tint": "3985ba",
+      "pivot": "base"
+    },
+    {
+      "id": "utility-31",
+      "variant": 3,
+      "design": "winch",
+      "style": 1,
+      "borough": "Ironworks",
+      "motif": "forge",
+      "tint": "c96a44",
+      "pivot": "base"
+    },
+    {
+      "id": "utility-32",
+      "variant": 3,
+      "design": "winch",
+      "style": 2,
+      "borough": "Airport",
+      "motif": "wing",
+      "tint": "57aecb",
+      "pivot": "base"
+    },
+    {
+      "id": "utility-33",
+      "variant": 3,
+      "design": "winch",
+      "style": 3,
+      "borough": "Highrise",
+      "motif": "helix",
+      "tint": "8374ca",
+      "pivot": "base"
+    },
+    {
+      "id": "utility-34",
+      "variant": 3,
+      "design": "winch",
+      "style": 4,
+      "borough": "Harbour",
+      "motif": "wave",
+      "tint": "238eb5",
+      "pivot": "base"
+    },
+    {
+      "id": "utility-35",
+      "variant": 3,
+      "design": "winch",
+      "style": 5,
+      "borough": "Railyard",
+      "motif": "trestle",
+      "tint": "c88a51",
+      "pivot": "base"
+    },
+    {
+      "id": "utility-36",
+      "variant": 3,
+      "design": "winch",
+      "style": 6,
+      "borough": "Gardens",
+      "motif": "bloom",
+      "tint": "369b82",
+      "pivot": "base"
+    },
+    {
+      "id": "utility-37",
+      "variant": 3,
+      "design": "winch",
+      "style": 7,
+      "borough": "Night Market",
+      "motif": "fan",
+      "tint": "c46596",
+      "pivot": "base"
+    },
+    {
+      "id": "utility-38",
+      "variant": 3,
+      "design": "winch",
+      "style": 8,
+      "borough": "Mercy Hill",
+      "motif": "star",
+      "tint": "758bbd",
+      "pivot": "base"
+    },
+    {
+      "id": "utility-39",
+      "variant": 3,
+      "design": "winch",
+      "style": 9,
+      "borough": "Skybridge",
+      "motif": "arc",
+      "tint": "468ca9",
+      "pivot": "base"
+    }
+  ]
+}

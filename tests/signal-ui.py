@@ -85,7 +85,7 @@ with sync_playwright() as pw:
  act('settings');finish();snap('phone-settings')
  act('tab3');act('reduced');act('back');finish()
  p.locator('.load').tap();finish()
- p.locator('.s-play').tap();tick(200);p.locator('.s-play').tap();finish()
+ p.locator('[data-action=endless]').tap();finish()
  check(state()['course']=='endless' and p.evaluate("!outgoing.getAnimations().length"),'Reduced motion bypasses arrival and CRT transitions')
  check_jump(True)
  snap('phone-play');crash()

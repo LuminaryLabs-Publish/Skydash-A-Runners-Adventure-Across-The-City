@@ -7,8 +7,8 @@
       0.215
     ],
     "meshes": 1,
-    "triangles": 1144,
-    "sha256": "3d73e43e6efee7e641114e175c0002509c922dc64d47fa33bf0ea00f775c0895"
+    "triangles": 1100,
+    "sha256": "cfbbd637e094eaf75d2fbf3f9c449c3fdeafa0b83760d063b21069262cb31605"
   },
   "sd-electric-1": {
     "family": "hazards",
@@ -18,8 +18,8 @@
       0.215
     ],
     "meshes": 1,
-    "triangles": 1188,
-    "sha256": "d65cd36c264462b323b0c51eecd2c4aa012a97393ec687ffa1ed9db672376af8"
+    "triangles": 1144,
+    "sha256": "58a45f8077dd4f82332cacd5ce500a458eb435176969bc8e31fa1bd297007de1"
   },
   "sd-electric-2": {
     "family": "hazards",
@@ -29,8 +29,8 @@
       0.215
     ],
     "meshes": 1,
-    "triangles": 1232,
-    "sha256": "82f5e2ac9febebab6338d3235310690c428f727bad7a4679cd55938917bd44e5"
+    "triangles": 1188,
+    "sha256": "000036252bae6721e6689e78c202905afcb01c29e444b4454116dc3fb345c2da"
   },
   "sd-fan-0": {
     "family": "hazards",
@@ -140,7 +140,7 @@
     ],
     "meshes": 1,
     "triangles": 792,
-    "sha256": "e4b5d13649fb5b79255182e7a33a20655fafa4dd07421cc0215e82926321cf11"
+    "sha256": "cd6bfa130e8777058f17215eef71904a8292f65454af030ce0fa5c2dffe93dbf"
   },
   "sd-glass-1": {
     "family": "hazards",
@@ -151,7 +151,7 @@
     ],
     "meshes": 1,
     "triangles": 836,
-    "sha256": "47cbff855c10118770ad1726b1d2906adde38c1e383b61de8b3b83f665e15989"
+    "sha256": "2188ddcb25a31dcb9b6fe9c7865471663a0718d3f80261dc89f7e84e4164f705"
   },
   "sd-glass-2": {
     "family": "hazards",
@@ -162,7 +162,7 @@
     ],
     "meshes": 1,
     "triangles": 880,
-    "sha256": "cfc538123ad26ace6ab94aa542bbee5bb5f8c5f923a57fa69d5b751288195951"
+    "sha256": "f70a5436d5061ef85a9666f816ebbd8c751b051362397e75810d5e8b0f2d8edc"
   },
   "sd-drone-0": {
     "family": "hazards",

@@ -1,0 +1,238 @@
+{
+  "build": "0e29db91b4ca3c6f7ce634912210ab07152e050dccc1d51081e3c5b867b6ff55",
+  "route": "endless",
+  "repeated": 0,
+  "changed": 18,
+  "mild": 20,
+  "center": 8,
+  "samples": [
+    {
+      "position": "0.00,0.00,1.55",
+      "near": 1.58,
+      "far": 124,
+      "w": 768,
+      "h": 432,
+      "repeat": {
+        "changed": 0,
+        "small": 0,
+        "centre": 0
+      },
+      "sensitive": {
+        "changed": 1,
+        "small": 1,
+        "centre": 0
+      },
+      "draws": 99,
+      "triangles": 54922
+    },
+    {
+      "position": "0.00,0.00,3.27",
+      "near": 1.58,
+      "far": 124,
+      "w": 768,
+      "h": 432,
+      "repeat": {
+        "changed": 0,
+        "small": 0,
+        "centre": 0
+      },
+      "sensitive": {
+        "changed": 3,
+        "small": 3,
+        "centre": 3
+      },
+      "draws": 102,
+      "triangles": 55386
+    },
+    {
+      "position": "0.00,0.00,6.01",
+      "near": 1.58,
+      "far": 124,
+      "w": 768,
+      "h": 432,
+      "repeat": {
+        "changed": 0,
+        "small": 0,
+        "centre": 0
+      },
+      "sensitive": {
+        "changed": 2,
+        "small": 2,
+        "centre": 1
+      },
+      "draws": 105,
+      "triangles": 54950
+    },
+    {
+      "position": "0.00,0.00,9.62",
+      "near": 1.58,
+      "far": 124,
+      "w": 768,
+      "h": 432,
+      "repeat": {
+        "changed": 0,
+        "small": 0,
+        "centre": 0
+      },
+      "sensitive": {
+        "changed": 0,
+        "small": 1,
+        "centre": 0
+      },
+      "draws": 106,
+      "triangles": 54694
+    },
+    {
+      "position": "0.00,1.33,10.91",
+      "near": 1.58,
+      "far": 124,
+      "w": 768,
+      "h": 432,
+      "repeat": {
+        "changed": 0,
+        "small": 0,
+        "centre": 0
+      },
+      "sensitive": {
+        "changed": 2,
+        "small": 2,
+        "centre": 1
+      },
+      "draws": 111,
+      "triangles": 55982
+    },
+    {
+      "position": "0.00,2.40,12.50",
+      "near": 1.58,
+      "far": 124,
+      "w": 768,
+      "h": 432,
+      "repeat": {
+        "changed": 0,
+        "small": 0,
+        "centre": 0
+      },
+      "sensitive": {
+        "changed": 3,
+        "small": 4,
+        "centre": 1
+      },
+      "draws": 120,
+      "triangles": 66320
+    },
+    {
+      "position": "0.00,2.85,14.23",
+      "near": 1.58,
+      "far": 124,
+      "w": 768,
+      "h": 432,
+      "repeat": {
+        "changed": 0,
+        "small": 0,
+        "centre": 0
+      },
+      "sensitive": {
+        "changed": 1,
+        "small": 1,
+        "centre": 0
+      },
+      "draws": 118,
+      "triangles": 65547
+    },
+    {
+      "position": "0.00,2.49,16.12",
+      "near": 1.58,
+      "far": 124,
+      "w": 768,
+      "h": 432,
+      "repeat": {
+        "changed": 0,
+        "small": 0,
+        "centre": 0
+      },
+      "sensitive": {
+        "changed": 2,
+        "small": 2,
+        "centre": 0
+      },
+      "draws": 114,
+      "triangles": 61672
+    },
+    {
+      "position": "0.00,1.51,17.72",
+      "near": 1.58,
+      "far": 124,
+      "w": 768,
+      "h": 432,
+      "repeat": {
+        "changed": 0,
+        "small": 0,
+        "centre": 0
+      },
+      "sensitive": {
+        "changed": 1,
+        "small": 1,
+        "centre": 0
+      },
+      "draws": 112,
+      "triangles": 61512
+    },
+    {
+      "position": "0.00,0.00,19.75",
+      "near": 1.58,
+      "far": 124,
+      "w": 768,
+      "h": 432,
+      "repeat": {
+        "changed": 0,
+        "small": 0,
+        "centre": 0
+      },
+      "sensitive": {
+        "changed": 1,
+        "small": 1,
+        "centre": 0
+      },
+      "draws": 111,
+      "triangles": 63291
+    },
+    {
+      "position": "0.00,0.00,21.64",
+      "near": 1.58,
+      "far": 124,
+      "w": 768,
+      "h": 432,
+      "repeat": {
+        "changed": 0,
+        "small": 0,
+        "centre": 0
+      },
+      "sensitive": {
+        "changed": 2,
+        "small": 2,
+        "centre": 2
+      },
+      "draws": 112,
+      "triangles": 64581
+    },
+    {
+      "position": "0.00,0.00,23.38",
+      "near": 1.58,
+      "far": 124,
+      "w": 637,
+      "h": 358,
+      "repeat": {
+        "changed": 0,
+        "small": 0,
+        "centre": 0
+      },
+      "sensitive": {
+        "changed": 0,
+        "small": 0,
+        "centre": 0
+      },
+      "draws": 103,
+      "triangles": 59738
+    }
+  ]
+}

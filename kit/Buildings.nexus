@@ -1,0 +1,1076 @@
+{
+  "id": "life-vista",
+  "kind": "producer",
+  "version": "1",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "produce-0",
+      "use": "blender-vista",
+      "version": "1",
+      "bind": {
+        "state": "input.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "produce-0.state"
+  },
+  "recipes": [
+    {
+      "id": "vista-0",
+      "variant": 0,
+      "style": 0,
+      "tint": "459fb0",
+      "pivot": "street"
+    },
+    {
+      "id": "vista-1",
+      "variant": 0,
+      "style": 1,
+      "tint": "e58643",
+      "pivot": "street"
+    },
+    {
+      "id": "vista-2",
+      "variant": 0,
+      "style": 2,
+      "tint": "4caaca",
+      "pivot": "street"
+    },
+    {
+      "id": "vista-3",
+      "variant": 0,
+      "style": 3,
+      "tint": "8178b7",
+      "pivot": "street"
+    },
+    {
+      "id": "vista-4",
+      "variant": 0,
+      "style": 4,
+      "tint": "187ead",
+      "pivot": "street"
+    },
+    {
+      "id": "vista-5",
+      "variant": 0,
+      "style": 5,
+      "tint": "d09955",
+      "pivot": "street"
+    },
+    {
+      "id": "vista-6",
+      "variant": 0,
+      "style": 6,
+      "tint": "3bab90",
+      "pivot": "street"
+    },
+    {
+      "id": "vista-7",
+      "variant": 0,
+      "style": 7,
+      "tint": "ac69a1",
+      "pivot": "street"
+    },
+    {
+      "id": "vista-8",
+      "variant": 0,
+      "style": 8,
+      "tint": "5786b5",
+      "pivot": "street"
+    },
+    {
+      "id": "vista-9",
+      "variant": 0,
+      "style": 9,
+      "tint": "3d94af",
+      "pivot": "street"
+    },
+    {
+      "id": "vista-10",
+      "variant": 1,
+      "style": 0,
+      "tint": "459fb0",
+      "pivot": "street"
+    },
+    {
+      "id": "vista-11",
+      "variant": 1,
+      "style": 1,
+      "tint": "e58643",
+      "pivot": "street"
+    },
+    {
+      "id": "vista-12",
+      "variant": 1,
+      "style": 2,
+      "tint": "4caaca",
+      "pivot": "street"
+    },
+    {
+      "id": "vista-13",
+      "variant": 1,
+      "style": 3,
+      "tint": "8178b7",
+      "pivot": "street"
+    },
+    {
+      "id": "vista-14",
+      "variant": 1,
+      "style": 4,
+      "tint": "187ead",
+      "pivot": "street"
+    },
+    {
+      "id": "vista-15",
+      "variant": 1,
+      "style": 5,
+      "tint": "d09955",
+      "pivot": "street"
+    },
+    {
+      "id": "vista-16",
+      "variant": 1,
+      "style": 6,
+      "tint": "3bab90",
+      "pivot": "street"
+    },
+    {
+      "id": "vista-17",
+      "variant": 1,
+      "style": 7,
+      "tint": "ac69a1",
+      "pivot": "street"
+    },
+    {
+      "id": "vista-18",
+      "variant": 1,
+      "style": 8,
+      "tint": "5786b5",
+      "pivot": "street"
+    },
+    {
+      "id": "vista-19",
+      "variant": 1,
+      "style": 9,
+      "tint": "3d94af",
+      "pivot": "street"
+    },
+    {
+      "id": "vista-20",
+      "variant": 2,
+      "style": 0,
+      "tint": "459fb0",
+      "pivot": "street"
+    },
+    {
+      "id": "vista-21",
+      "variant": 2,
+      "style": 1,
+      "tint": "e58643",
+      "pivot": "street"
+    },
+    {
+      "id": "vista-22",
+      "variant": 2,
+      "style": 2,
+      "tint": "4caaca",
+      "pivot": "street"
+    },
+    {
+      "id": "vista-23",
+      "variant": 2,
+      "style": 3,
+      "tint": "8178b7",
+      "pivot": "street"
+    },
+    {
+      "id": "vista-24",
+      "variant": 2,
+      "style": 4,
+      "tint": "187ead",
+      "pivot": "street"
+    },
+    {
+      "id": "vista-25",
+      "variant": 2,
+      "style": 5,
+      "tint": "d09955",
+      "pivot": "street"
+    },
+    {
+      "id": "vista-26",
+      "variant": 2,
+      "style": 6,
+      "tint": "3bab90",
+      "pivot": "street"
+    },
+    {
+      "id": "vista-27",
+      "variant": 2,
+      "style": 7,
+      "tint": "ac69a1",
+      "pivot": "street"
+    },
+    {
+      "id": "vista-28",
+      "variant": 2,
+      "style": 8,
+      "tint": "5786b5",
+      "pivot": "street"
+    },
+    {
+      "id": "vista-29",
+      "variant": 2,
+      "style": 9,
+      "tint": "3d94af",
+      "pivot": "street"
+    },
+    {
+      "id": "vista-30",
+      "variant": 3,
+      "style": 0,
+      "tint": "459fb0",
+      "pivot": "street"
+    },
+    {
+      "id": "vista-31",
+      "variant": 3,
+      "style": 1,
+      "tint": "e58643",
+      "pivot": "street"
+    },
+    {
+      "id": "vista-32",
+      "variant": 3,
+      "style": 2,
+      "tint": "4caaca",
+      "pivot": "street"
+    },
+    {
+      "id": "vista-33",
+      "variant": 3,
+      "style": 3,
+      "tint": "8178b7",
+      "pivot": "street"
+    },
+    {
+      "id": "vista-34",
+      "variant": 3,
+      "style": 4,
+      "tint": "187ead",
+      "pivot": "street"
+    },
+    {
+      "id": "vista-35",
+      "variant": 3,
+      "style": 5,
+      "tint": "d09955",
+      "pivot": "street"
+    },
+    {
+      "id": "vista-36",
+      "variant": 3,
+      "style": 6,
+      "tint": "3bab90",
+      "pivot": "street"
+    },
+    {
+      "id": "vista-37",
+      "variant": 3,
+      "style": 7,
+      "tint": "ac69a1",
+      "pivot": "street"
+    },
+    {
+      "id": "vista-38",
+      "variant": 3,
+      "style": 8,
+      "tint": "5786b5",
+      "pivot": "street"
+    },
+    {
+      "id": "vista-39",
+      "variant": 3,
+      "style": 9,
+      "tint": "3d94af",
+      "pivot": "street"
+    },
+    {
+      "id": "vista-40",
+      "variant": 4,
+      "style": 0,
+      "tint": "459fb0",
+      "pivot": "street"
+    },
+    {
+      "id": "vista-41",
+      "variant": 4,
+      "style": 1,
+      "tint": "e58643",
+      "pivot": "street"
+    },
+    {
+      "id": "vista-42",
+      "variant": 4,
+      "style": 2,
+      "tint": "4caaca",
+      "pivot": "street"
+    },
+    {
+      "id": "vista-43",
+      "variant": 4,
+      "style": 3,
+      "tint": "8178b7",
+      "pivot": "street"
+    },
+    {
+      "id": "vista-44",
+      "variant": 4,
+      "style": 4,
+      "tint": "187ead",
+      "pivot": "street"
+    },
+    {
+      "id": "vista-45",
+      "variant": 4,
+      "style": 5,
+      "tint": "d09955",
+      "pivot": "street"
+    },
+    {
+      "id": "vista-46",
+      "variant": 4,
+      "style": 6,
+      "tint": "3bab90",
+      "pivot": "street"
+    },
+    {
+      "id": "vista-47",
+      "variant": 4,
+      "style": 7,
+      "tint": "ac69a1",
+      "pivot": "street"
+    },
+    {
+      "id": "vista-48",
+      "variant": 4,
+      "style": 8,
+      "tint": "5786b5",
+      "pivot": "street"
+    },
+    {
+      "id": "vista-49",
+      "variant": 4,
+      "style": 9,
+      "tint": "3d94af",
+      "pivot": "street"
+    },
+    {
+      "id": "vista-50",
+      "variant": 5,
+      "style": 0,
+      "tint": "459fb0",
+      "pivot": "street"
+    },
+    {
+      "id": "vista-51",
+      "variant": 5,
+      "style": 1,
+      "tint": "e58643",
+      "pivot": "street"
+    },
+    {
+      "id": "vista-52",
+      "variant": 5,
+      "style": 2,
+      "tint": "4caaca",
+      "pivot": "street"
+    },
+    {
+      "id": "vista-53",
+      "variant": 5,
+      "style": 3,
+      "tint": "8178b7",
+      "pivot": "street"
+    },
+    {
+      "id": "vista-54",
+      "variant": 5,
+      "style": 4,
+      "tint": "187ead",
+      "pivot": "street"
+    },
+    {
+      "id": "vista-55",
+      "variant": 5,
+      "style": 5,
+      "tint": "d09955",
+      "pivot": "street"
+    },
+    {
+      "id": "vista-56",
+      "variant": 5,
+      "style": 6,
+      "tint": "3bab90",
+      "pivot": "street"
+    },
+    {
+      "id": "vista-57",
+      "variant": 5,
+      "style": 7,
+      "tint": "ac69a1",
+      "pivot": "street"
+    },
+    {
+      "id": "vista-58",
+      "variant": 5,
+      "style": 8,
+      "tint": "5786b5",
+      "pivot": "street"
+    },
+    {
+      "id": "vista-59",
+      "variant": 5,
+      "style": 9,
+      "tint": "3d94af",
+      "pivot": "street"
+    },
+    {
+      "id": "vista-60",
+      "variant": 6,
+      "style": 0,
+      "tint": "459fb0",
+      "pivot": "street"
+    },
+    {
+      "id": "vista-61",
+      "variant": 6,
+      "style": 1,
+      "tint": "e58643",
+      "pivot": "street"
+    },
+    {
+      "id": "vista-62",
+      "variant": 6,
+      "style": 2,
+      "tint": "4caaca",
+      "pivot": "street"
+    },
+    {
+      "id": "vista-63",
+      "variant": 6,
+      "style": 3,
+      "tint": "8178b7",
+      "pivot": "street"
+    },
+    {
+      "id": "vista-64",
+      "variant": 6,
+      "style": 4,
+      "tint": "187ead",
+      "pivot": "street"
+    },
+    {
+      "id": "vista-65",
+      "variant": 6,
+      "style": 5,
+      "tint": "d09955",
+      "pivot": "street"
+    },
+    {
+      "id": "vista-66",
+      "variant": 6,
+      "style": 6,
+      "tint": "3bab90",
+      "pivot": "street"
+    },
+    {
+      "id": "vista-67",
+      "variant": 6,
+      "style": 7,
+      "tint": "ac69a1",
+      "pivot": "street"
+    },
+    {
+      "id": "vista-68",
+      "variant": 6,
+      "style": 8,
+      "tint": "5786b5",
+      "pivot": "street"
+    },
+    {
+      "id": "vista-69",
+      "variant": 6,
+      "style": 9,
+      "tint": "3d94af",
+      "pivot": "street"
+    },
+    {
+      "id": "vista-70",
+      "variant": 7,
+      "style": 0,
+      "tint": "459fb0",
+      "pivot": "street"
+    },
+    {
+      "id": "vista-71",
+      "variant": 7,
+      "style": 1,
+      "tint": "e58643",
+      "pivot": "street"
+    },
+    {
+      "id": "vista-72",
+      "variant": 7,
+      "style": 2,
+      "tint": "4caaca",
+      "pivot": "street"
+    },
+    {
+      "id": "vista-73",
+      "variant": 7,
+      "style": 3,
+      "tint": "8178b7",
+      "pivot": "street"
+    },
+    {
+      "id": "vista-74",
+      "variant": 7,
+      "style": 4,
+      "tint": "187ead",
+      "pivot": "street"
+    },
+    {
+      "id": "vista-75",
+      "variant": 7,
+      "style": 5,
+      "tint": "d09955",
+      "pivot": "street"
+    },
+    {
+      "id": "vista-76",
+      "variant": 7,
+      "style": 6,
+      "tint": "3bab90",
+      "pivot": "street"
+    },
+    {
+      "id": "vista-77",
+      "variant": 7,
+      "style": 7,
+      "tint": "ac69a1",
+      "pivot": "street"
+    },
+    {
+      "id": "vista-78",
+      "variant": 7,
+      "style": 8,
+      "tint": "5786b5",
+      "pivot": "street"
+    },
+    {
+      "id": "vista-79",
+      "variant": 7,
+      "style": 9,
+      "tint": "3d94af",
+      "pivot": "street"
+    },
+    {
+      "id": "vista-80",
+      "variant": 8,
+      "style": 0,
+      "tint": "459fb0",
+      "pivot": "street"
+    },
+    {
+      "id": "vista-81",
+      "variant": 8,
+      "style": 1,
+      "tint": "e58643",
+      "pivot": "street"
+    },
+    {
+      "id": "vista-82",
+      "variant": 8,
+      "style": 2,
+      "tint": "4caaca",
+      "pivot": "street"
+    },
+    {
+      "id": "vista-83",
+      "variant": 8,
+      "style": 3,
+      "tint": "8178b7",
+      "pivot": "street"
+    },
+    {
+      "id": "vista-84",
+      "variant": 8,
+      "style": 4,
+      "tint": "187ead",
+      "pivot": "street"
+    },
+    {
+      "id": "vista-85",
+      "variant": 8,
+      "style": 5,
+      "tint": "d09955",
+      "pivot": "street"
+    },
+    {
+      "id": "vista-86",
+      "variant": 8,
+      "style": 6,
+      "tint": "3bab90",
+      "pivot": "street"
+    },
+    {
+      "id": "vista-87",
+      "variant": 8,
+      "style": 7,
+      "tint": "ac69a1",
+      "pivot": "street"
+    },
+    {
+      "id": "vista-88",
+      "variant": 8,
+      "style": 8,
+      "tint": "5786b5",
+      "pivot": "street"
+    },
+    {
+      "id": "vista-89",
+      "variant": 8,
+      "style": 9,
+      "tint": "3d94af",
+      "pivot": "street"
+    },
+    {
+      "id": "vista-90",
+      "variant": 9,
+      "style": 0,
+      "tint": "459fb0",
+      "pivot": "street"
+    },
+    {
+      "id": "vista-91",
+      "variant": 9,
+      "style": 1,
+      "tint": "e58643",
+      "pivot": "street"
+    },
+    {
+      "id": "vista-92",
+      "variant": 9,
+      "style": 2,
+      "tint": "4caaca",
+      "pivot": "street"
+    },
+    {
+      "id": "vista-93",
+      "variant": 9,
+      "style": 3,
+      "tint": "8178b7",
+      "pivot": "street"
+    },
+    {
+      "id": "vista-94",
+      "variant": 9,
+      "style": 4,
+      "tint": "187ead",
+      "pivot": "street"
+    },
+    {
+      "id": "vista-95",
+      "variant": 9,
+      "style": 5,
+      "tint": "d09955",
+      "pivot": "street"
+    },
+    {
+      "id": "vista-96",
+      "variant": 9,
+      "style": 6,
+      "tint": "3bab90",
+      "pivot": "street"
+    },
+    {
+      "id": "vista-97",
+      "variant": 9,
+      "style": 7,
+      "tint": "ac69a1",
+      "pivot": "street"
+    },
+    {
+      "id": "vista-98",
+      "variant": 9,
+      "style": 8,
+      "tint": "5786b5",
+      "pivot": "street"
+    },
+    {
+      "id": "vista-99",
+      "variant": 9,
+      "style": 9,
+      "tint": "3d94af",
+      "pivot": "street"
+    },
+    {
+      "id": "vista-100",
+      "variant": 10,
+      "style": 0,
+      "tint": "459fb0",
+      "pivot": "street"
+    },
+    {
+      "id": "vista-101",
+      "variant": 10,
+      "style": 1,
+      "tint": "e58643",
+      "pivot": "street"
+    },
+    {
+      "id": "vista-102",
+      "variant": 10,
+      "style": 2,
+      "tint": "4caaca",
+      "pivot": "street"
+    },
+    {
+      "id": "vista-103",
+      "variant": 10,
+      "style": 3,
+      "tint": "8178b7",
+      "pivot": "street"
+    },
+    {
+      "id": "vista-104",
+      "variant": 10,
+      "style": 4,
+      "tint": "187ead",
+      "pivot": "street"
+    },
+    {
+      "id": "vista-105",
+      "variant": 10,
+      "style": 5,
+      "tint": "d09955",
+      "pivot": "street"
+    },
+    {
+      "id": "vista-106",
+      "variant": 10,
+      "style": 6,
+      "tint": "3bab90",
+      "pivot": "street"
+    },
+    {
+      "id": "vista-107",
+      "variant": 10,
+      "style": 7,
+      "tint": "ac69a1",
+      "pivot": "street"
+    },
+    {
+      "id": "vista-108",
+      "variant": 10,
+      "style": 8,
+      "tint": "5786b5",
+      "pivot": "street"
+    },
+    {
+      "id": "vista-109",
+      "variant": 10,
+      "style": 9,
+      "tint": "3d94af",
+      "pivot": "street"
+    },
+    {
+      "id": "vista-110",
+      "variant": 11,
+      "style": 0,
+      "tint": "459fb0",
+      "pivot": "street"
+    },
+    {
+      "id": "vista-111",
+      "variant": 11,
+      "style": 1,
+      "tint": "e58643",
+      "pivot": "street"
+    },
+    {
+      "id": "vista-112",
+      "variant": 11,
+      "style": 2,
+      "tint": "4caaca",
+      "pivot": "street"
+    },
+    {
+      "id": "vista-113",
+      "variant": 11,
+      "style": 3,
+      "tint": "8178b7",
+      "pivot": "street"
+    },
+    {
+      "id": "vista-114",
+      "variant": 11,
+      "style": 4,
+      "tint": "187ead",
+      "pivot": "street"
+    },
+    {
+      "id": "vista-115",
+      "variant": 11,
+      "style": 5,
+      "tint": "d09955",
+      "pivot": "street"
+    },
+    {
+      "id": "vista-116",
+      "variant": 11,
+      "style": 6,
+      "tint": "3bab90",
+      "pivot": "street"
+    },
+    {
+      "id": "vista-117",
+      "variant": 11,
+      "style": 7,
+      "tint": "ac69a1",
+      "pivot": "street"
+    },
+    {
+      "id": "vista-118",
+      "variant": 11,
+      "style": 8,
+      "tint": "5786b5",
+      "pivot": "street"
+    },
+    {
+      "id": "vista-119",
+      "variant": 11,
+      "style": 9,
+      "tint": "3d94af",
+      "pivot": "street"
+    },
+    {
+      "id": "vista-120",
+      "variant": 12,
+      "style": 0,
+      "tint": "459fb0",
+      "pivot": "street"
+    },
+    {
+      "id": "vista-121",
+      "variant": 12,
+      "style": 1,
+      "tint": "e58643",
+      "pivot": "street"
+    },
+    {
+      "id": "vista-122",
+      "variant": 12,
+      "style": 2,
+      "tint": "4caaca",
+      "pivot": "street"
+    },
+    {
+      "id": "vista-123",
+      "variant": 12,
+      "style": 3,
+      "tint": "8178b7",
+      "pivot": "street"
+    },
+    {
+      "id": "vista-124",
+      "variant": 12,
+      "style": 4,
+      "tint": "187ead",
+      "pivot": "street"
+    },
+    {
+      "id": "vista-125",
+      "variant": 12,
+      "style": 5,
+      "tint": "d09955",
+      "pivot": "street"
+    },
+    {
+      "id": "vista-126",
+      "variant": 12,
+      "style": 6,
+      "tint": "3bab90",
+      "pivot": "street"
+    },
+    {
+      "id": "vista-127",
+      "variant": 12,
+      "style": 7,
+      "tint": "ac69a1",
+      "pivot": "street"
+    },
+    {
+      "id": "vista-128",
+      "variant": 12,
+      "style": 8,
+      "tint": "5786b5",
+      "pivot": "street"
+    },
+    {
+      "id": "vista-129",
+      "variant": 12,
+      "style": 9,
+      "tint": "3d94af",
+      "pivot": "street"
+    },
+    {
+      "id": "vista-130",
+      "variant": 13,
+      "style": 0,
+      "tint": "459fb0",
+      "pivot": "street"
+    },
+    {
+      "id": "vista-131",
+      "variant": 13,
+      "style": 1,
+      "tint": "e58643",
+      "pivot": "street"
+    },
+    {
+      "id": "vista-132",
+      "variant": 13,
+      "style": 2,
+      "tint": "4caaca",
+      "pivot": "street"
+    },
+    {
+      "id": "vista-133",
+      "variant": 13,
+      "style": 3,
+      "tint": "8178b7",
+      "pivot": "street"
+    },
+    {
+      "id": "vista-134",
+      "variant": 13,
+      "style": 4,
+      "tint": "187ead",
+      "pivot": "street"
+    },
+    {
+      "id": "vista-135",
+      "variant": 13,
+      "style": 5,
+      "tint": "d09955",
+      "pivot": "street"
+    },
+    {
+      "id": "vista-136",
+      "variant": 13,
+      "style": 6,
+      "tint": "3bab90",
+      "pivot": "street"
+    },
+    {
+      "id": "vista-137",
+      "variant": 13,
+      "style": 7,
+      "tint": "ac69a1",
+      "pivot": "street"
+    },
+    {
+      "id": "vista-138",
+      "variant": 13,
+      "style": 8,
+      "tint": "5786b5",
+      "pivot": "street"
+    },
+    {
+      "id": "vista-139",
+      "variant": 13,
+      "style": 9,
+      "tint": "3d94af",
+      "pivot": "street"
+    },
+    {
+      "id": "vista-140",
+      "variant": 14,
+      "style": 0,
+      "tint": "459fb0",
+      "pivot": "street"
+    },
+    {
+      "id": "vista-141",
+      "variant": 14,
+      "style": 1,
+      "tint": "e58643",
+      "pivot": "street"
+    },
+    {
+      "id": "vista-142",
+      "variant": 14,
+      "style": 2,
+      "tint": "4caaca",
+      "pivot": "street"
+    },
+    {
+      "id": "vista-143",
+      "variant": 14,
+      "style": 3,
+      "tint": "8178b7",
+      "pivot": "street"
+    },
+    {
+      "id": "vista-144",
+      "variant": 14,
+      "style": 4,
+      "tint": "187ead",
+      "pivot": "street"
+    },
+    {
+      "id": "vista-145",
+      "variant": 14,
+      "style": 5,
+      "tint": "d09955",
+      "pivot": "street"
+    },
+    {
+      "id": "vista-146",
+      "variant": 14,
+      "style": 6,
+      "tint": "3bab90",
+      "pivot": "street"
+    },
+    {
+      "id": "vista-147",
+      "variant": 14,
+      "style": 7,
+      "tint": "ac69a1",
+      "pivot": "street"
+    },
+    {
+      "id": "vista-148",
+      "variant": 14,
+      "style": 8,
+      "tint": "5786b5",
+      "pivot": "street"
+    },
+    {
+      "id": "vista-149",
+      "variant": 14,
+      "style": 9,
+      "tint": "3d94af",
+      "pivot": "street"
+    }
+  ]
+}

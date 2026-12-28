@@ -1,3 +1,9 @@
+import * as T from 'three'
+// A short transparent exposure arc around each rotor. Both samples reuse
+// its geometry and hub. Collision and motion of the landing deck stay exact.
+const swept=new T.MeshBasicMaterial({vertexColors:true,transparent:true,opacity:.56,depthWrite:false})
+const trail=new T.MeshBasicMaterial({vertexColors:true,transparent:true,opacity:.19,depthWrite:false})
+export const rotorRate=9.4
 import {platform,chord} from './lanes.mjs'
 import {center} from './bezier.mjs'
 
@@ -32,11 +38,23 @@ export function cityBlock(s,r,g,put){
  }
  for(const p of r.city.surfaces){
   const [id,w,d]=surfaceModel(p)
-  fixed(put(g,id),p,p.w/w,p.d/d)
+  // Separate facing end caps of adjoining buildings by 8 mm. Do not
+  // move the top contact plane, the simulation or any moving vehicle.
+  const inset=p.kind==='roof'||p.kind==='tower'?.008:p.kind==='road'?.012:0
+  fixed(put(g,id),p,p.w/w,(p.d-inset)/d,p.kind==='bridge'?.044:0)
   if(p.kind==='roof'&&!p.index)fixed(put(g,'beacons-'+(p.j%20)),p,1,1,.055)
  }
  for(const q of r.city.rides){
   const body=put(g,vehicleId(q)),rotor=body.children.find(m=>m.name.startsWith('Rotor'))
+  let tail
+  if(rotor){
+   // Stored on the original armature so recycled bodies never accumulate samples.
+   tail=rotor.children.find(o=>o.name==='Shutter')
+   if(!tail){
+    tail=new T.Mesh(rotor.geometry,trail);tail.name='Shutter';tail.rotation.y=-.19;rotor.add(tail)
+    rotor.userData.restMaterial=rotor.material
+   }
+  }
   const side=rotor?q.side:1,service=q.kind==='service'
   body.matrixAutoUpdate=false
   if(!rotor)g.userData.facades.push(body)
@@ -44,7 +62,12 @@ export function cityBlock(s,r,g,put){
    const p=platform(s,q,t),x=p.x+center(s,p.z)-r.origin-r.bend*p.z
    body.matrix.set(side,0,r.bend,x,0,1,0,p.y-(service?1.58:0),0,0,1,-p.z,0,0,0,1)
    body.matrixWorldNeedsUpdate=true
-   if(rotor)rotor.rotation.y=reduce?0:t*14
+   if(rotor){
+    rotor.rotation.y=reduce?0:t*rotorRate
+    rotor.material=reduce?rotor.userData.restMaterial:swept
+    rotor.children[0].visible=reduce;rotor.castShadow=reduce;tail.visible=!reduce
+    rotor.userData.fullDetail=true;tail.userData.fullDetail=true
+   }
   })
  }
  return (t,reduce)=>{for(const move of moving)move(t,reduce)}

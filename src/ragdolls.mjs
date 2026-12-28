@@ -1,3 +1,4 @@
+import {smooth} from './bezier.mjs'
 import {articulationTree,normalizeConstraintDescriptor,jointLimit} from './engine-runtime.mjs'
 
 // Render-only falls. The outcome and retirement tick belong to the run.
@@ -17,7 +18,10 @@ export function newBody(){
 export function impact(body,event){
  body.event=event;body.drop=body.age=body.roll=0;body.vy=1.68
  body.spin=(event.key%2?-1:1)*(2.4+event.key%4*.45)
- body.a.fill(0)
+ // Begin with the braced, bent-elbow pose used by a slipping runner.
+ // Mirroring by identity keeps simultaneous falls distinguishable.
+ const side=Math.sign(body.spin)
+ body.a.set([-.13,-.58-.45*side,-.58+.45*side,-.61,-.61,-.29-.45*side,-.29+.45*side,.49+.28*side,.49-.28*side])
  for(let i=0;i<9;i++)body.v[i]=Math.sin((event.key+1)*3.25+i*5.4)*8
 }
 export function advanceFall(body,age){
@@ -38,6 +42,34 @@ export function advanceFall(body,age){
  }
  return body
 }
+// Restart is already counted down in the fixed-step rules. The fatal burst
+// reaches maximum width at ~8.6 ticks. Clear its core at tick 9, and keep a
+// solid, recoverable runner whenever the burst is disabled.
+export function crashPose(hero,restart,fall,burst){
+ const ticks=59-restart,t=ticks/60,rig=hero.rig,a=hero.pivots
+ const recoil=Math.sin(Math.PI*Math.min(1,ticks/12))
+ const tumble=smooth(ticks/13)
+ const recover=!fall&&!burst?smooth((ticks-31)/25):0
+ const splay=(1-recover)*(.4+.6*smooth(ticks/4))
+ if(burst){
+  const keep=1-smooth((ticks-2)/7)
+  rig.scale.multiplyScalar(Math.max(.001,keep))
+  rig.position.y+=(1-keep)*1.04
+  if(ticks>=4)hero.foot.visible=hero.oval.visible=false
+  if(!keep)rig.visible=false
+ }
+ rig.rotation.z=(fall?t*3.9:.98*tumble)*(1-recover)
+ rig.rotation.x-=fall?t*3.13:(.52*recoil+1.04*tumble)*(1-recover)
+ rig.position.y+=.094*recoil-(fall?t*t*10:0)
+ a.Head.rotation.x+=recoil*.42-recover*(1-recover)*.51
+ for(const d of ['L','R']){
+  const f=d==='L'?-1:1,arm=a['Arm'+d]
+  arm.rotation.x+=(-.45-f*.55-arm.rotation.x)*splay
+  arm.rotation.z+=(f*(1.41+recoil*.76)-arm.rotation.z)*splay
+  a['Leg'+d].rotation.x+=f*(.46+.31*recoil)*splay
+  a['Knee'+d].rotation.x+=(.58+.31*f)*splay
+ }
+}
 export function fallingCrew(play,borrow,stash){
  const bodies=Array.from({length:4},newBody)
  return (s,time,reduce,tier)=>{
@@ -55,9 +87,18 @@ export function fallingCrew(play,borrow,stash){
    advanceFall(b,s.tick-e.at)
    const o=b.actor,pose=o.spot.userData.actor.pivots
    o.pose(e,time,false);o.oval.visible=false
-   o.rig.position.y+=b.drop;o.rig.position.z=-b.age*e.vz*.005
-   o.rig.rotation.set(b.roll,Math.PI+.3*b.roll,.55*b.roll)
+   // Start broad, clear the flash and let the limbs fold into the tumble.
+   // Root and joint offsets are reconstructed from age, not the last draw.
+   const release=smooth(b.age/11),side=Math.sign(b.spin),lift=1-release
+   o.rig.position.y+=b.drop+.15*Math.sin(release*Math.PI)
+   o.rig.position.z=-b.age*(e.vz||0)*.005
+   o.rig.position.x+=side*.43*release
+   o.rig.rotation.set(b.roll*(.35+.65*release),Math.PI+.3*b.roll,.55*b.roll)
    for(let i=0;i<links.length;i++)pose[links[i].name].rotation.x=b.a[i]
+   pose.ArmL.rotation.z=-.4-1.52*lift+.29*Math.sin(b.roll)
+   pose.ArmR.rotation.z=.4+1.52*lift+.29*Math.sin(b.roll)
+   pose.LegL.rotation.z=-.15-.14*release
+   pose.LegR.rotation.z=.15+.14*release
    visible++
   }
   return visible

@@ -1,20 +1,20 @@
 {
   "sd-electric-0": {
-    "triangles": 1144,
+    "triangles": 1100,
     "meshes": 1,
     "nodes": [
       "Housing"
     ]
   },
   "sd-electric-1": {
-    "triangles": 1188,
+    "triangles": 1144,
     "meshes": 1,
     "nodes": [
       "Housing.001"
     ]
   },
   "sd-electric-2": {
-    "triangles": 1232,
+    "triangles": 1188,
     "meshes": 1,
     "nodes": [
       "Housing.002"

@@ -53,7 +53,7 @@ for(const model of Object.values(models)){
   }
  }
 }
-assert.equal(nodes,971);assert.ok(hulls>100000&&rejected>300000)
+assert.equal(nodes,2521);assert.ok(hulls>100000&&rejected>300000)
 const s={history:[]}
 for(let i=0;i<2600;i++){s.dist=i;writeSample(s)}
 assert.equal(s.history.length,850)

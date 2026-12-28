@@ -1,0 +1,56 @@
+{
+  "before": "42aadd5ef82b16a54d58b3c271ccb5037aca1ff9b488e55cfef3ef1ea7065e2d",
+  "after": "ca989be31b704a511e03cfe90b171c8cf9e84148dfffb535d9ea16c799cc39b5",
+  "lens": "Identical keyboard replay, camera and simulation tick for each row. Darkness count includes all legitimate dark pixels below RGB (22,30,53) on a decoded 960x540 JPEG.",
+  "rows": [
+    {
+      "name": "4.2-2248.jpg",
+      "tick": 2248,
+      "nights": [
+        46987,
+        1529
+      ],
+      "digests": [
+        "4d56a8c6432192096c5d7e60c333729991387d0d11f4e4e44c3951cf7a55d7df",
+        "8efe5ed2cc9ec437c1d861f3f3b81cbdadf722ffb595e718d2b3bf8ba86616cd"
+      ]
+    },
+    {
+      "name": "ironworks-0320.jpg",
+      "tick": 320,
+      "nights": [
+        77290,
+        17772
+      ],
+      "digests": [
+        "7cfd531a626290c7f88f55b06d979e614f96fb5f3fa9cfd9d444d855ee9eaf7a",
+        "de11c2aca246e26e93c956dd50e37ae74ce8d75ec4191843d0f9f3009fee2fe0"
+      ]
+    },
+    {
+      "name": "car-0338.jpg",
+      "tick": 338,
+      "nights": [
+        67913,
+        14007
+      ],
+      "digests": [
+        "9978566bca4fda1a0060ea20c392f6ec898cf25912a414fb2bea520db7f53920",
+        "870f9ed8aa830ff7f7ae7628fad35070b3bbdbfe3d6073ddd0102e8a527a8ca2"
+      ]
+    },
+    {
+      "name": "heli-0260.jpg",
+      "tick": 260,
+      "nights": [
+        31267,
+        8368
+      ],
+      "digests": [
+        "2b1606b2d3ab574f676cdf08de867c6a9ff73773c1d8400836fd053c8d959ea7",
+        "41e1b0fbf423b3c2ddc567eb3ccdff23ff469318527aa66bfb7289839ea3e0e7"
+      ]
+    }
+  ],
+  "grid": "75a2b60a2b6f57e58bbf8a532c3cb42b638cf738f847b727dc0052cf1c6c8aab"
+}

@@ -66,11 +66,12 @@ export function cityMix(ctx){
   }
   if(!run)return
   const speed=Math.min(1,Math.hypot(s.vx,s.vz)/12)
+  const bustle=s.town?Math.min(4,Math.ceil(s.town.population/12)):0
   const rush=Math.round(Math.min(1,speed*.38+s.combo*.06+(s.dash||s.flow?config.boost:0))*10)
-  const key=(((save.music*101+save.ambience)*11+rush)*6+Math.round(speed*5))*2+Number(!!active)
+  const key=bustle*4000000+(((save.music*101+save.ambience)*11+rush)*6+Math.round(speed*5))*2+Number(!!active)
   if(lastMix!==key){
-   ramp(wind.gain,save.ambience*(.00014+speed*.00073),.32)
-   ramp(filter.frequency,310+speed*920,.27)
+   ramp(wind.gain,save.ambience*(.00014+speed*.00073+bustle*.000027),.32)
+   ramp(filter.frequency,310+speed*920+bustle*86,.27)
    ramp(bus.gain,save.music*.0039,.26)
    if(active){
     const v=rush*Math.PI/20

@@ -1,0 +1,37 @@
+{
+  "Roofyards": {
+    "objects": 60,
+    "sheet": "e4e9ee8adb35656df0c20f3209b3909bf308d001ce74343bb252b9d89df834ee",
+    "preview": "57c5d90422e26f1a05e0a1f38c8a49da3d5381bbd7f9500287352af4fb1c5777"
+  },
+  "Highrises": {
+    "objects": 50,
+    "sheet": "3635fb403dd2b27014dab03f07472889bcd2c25ec12b880e3e1d8b836914b034",
+    "preview": "e17b14172e0ee7ba0cf9d4ee8f9b15caec913cf5e996d1c1181a6c10855501fb"
+  },
+  "Frontages": {
+    "objects": 40,
+    "sheet": "7ad993458d92ab711f1fdeef04adf352e763ff2d9dfdea0d16d206232a1f9c4c",
+    "preview": "4b1aab6664a5f78a9340c0ed8aad75cdb6b89da8e8283d5702e528323ef75f9f"
+  },
+  "Foundries": {
+    "objects": 30,
+    "sheet": "c7ef98c19cd2191439fc065ecff0c49dba77f45be19cb4976a93874c9e3a679e",
+    "preview": "67510ee4f6c3a0de27894957857ef91c09f4f3dd8914f9074209b92adce6dfe6"
+  },
+  "Monuments": {
+    "objects": 30,
+    "sheet": "b61be73543450e642ec67edba4a5a9f7c430fa7219aeb11eb2a790e3e6b35b18",
+    "preview": "db83b8b0de38f76d3b832724fe82de53cb49a44be063ebb27e4a2092eec65ff2"
+  },
+  "Stations": {
+    "objects": 20,
+    "sheet": "5bda617baef2d0f6b3ff33f3dd62c1b636a3c583b5190fbef2425ce8ba4aec5e",
+    "preview": "0806988113f2abfc827c30fcfc35bd4340319f5d311c2639e21d24f0e2748467"
+  },
+  "Vignettes": {
+    "objects": 20,
+    "sheet": "947b1e50c03d12e27b85d95766dbe43ee4b95baa32466e1fba409bb5956d1a11",
+    "preview": "8755eff5390d0a33d7f32b6ec2ea4e753fdc4f0a4f9d9ac0f1ace4417470e082"
+  }
+}

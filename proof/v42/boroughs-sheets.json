@@ -1,0 +1,37 @@
+{
+  "Rooftops": {
+    "objects": 60,
+    "sheet": "dc839c3f68e2f14e69ad08443af567e354a2bac61db53840097cb63e45c7600f",
+    "preview": "ba5f454ccbf2d19d6c541c65e3f701223278b2a61ece204b366b0bffddbf6a53"
+  },
+  "Spires": {
+    "objects": 50,
+    "sheet": "54b95a93902b1d4e79658493282c704db522e20af408996cb6b1ef9d39836a82",
+    "preview": "4a638cb53f7ae751083ce8fa285280b900dc924e6702a72daaa2f1859303c687"
+  },
+  "Construction": {
+    "objects": 40,
+    "sheet": "64cd2f58660b2a68c69e085abcb5ef67789ef6f5475a8e8925bf02b3f446a38b",
+    "preview": "c494420df55614d0bc125c7ac993ec63d16ff302ff6840a6e23b00e0aebde7d1"
+  },
+  "Machinery": {
+    "objects": 40,
+    "sheet": "d497e289c74e309bf4caeea55412f64d0ffd76fe7dbb104b5453856247d74951",
+    "preview": "512e842e5f031adf47f5e24ce413c5e7a3757cf5e5a34a5ca6fb1e7478b20354"
+  },
+  "Transit": {
+    "objects": 30,
+    "sheet": "458c67baf24eebfb2c286ec1010818defc2cb28876fedc54ada696e28d36a90c",
+    "preview": "9d3b685b089e39853b2c9674d22f965881042999d497c1db6567404b789350d0"
+  },
+  "Details": {
+    "objects": 50,
+    "sheet": "8e5741979229cbe54848809714b95ddf265b624ccf9aeccf5c900d37bf28ce12",
+    "preview": "ed3a94eefc11c8f7907d0f273950524621fa4651b88804cb5d6902b080c5329d"
+  },
+  "Refuges": {
+    "objects": 30,
+    "sheet": "4f16719c64ae57c5386c9e7eefe91bec3d0d54bb1285e261218440f32343ffe8",
+    "preview": "192509a6be97de6678836293fe8690d3dabb8ad9f446ebd41f96ceeb8f304fd8"
+  }
+}

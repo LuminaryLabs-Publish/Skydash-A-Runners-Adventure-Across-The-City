@@ -30,6 +30,12 @@ function make(){
 // Bundle only documented entry points from the checked-out commit.
 const entry = Object.entries({
  '.':['createEngine'],
+ './domains/spatial':['createSpatialKit'],
+ './domains/runtime/data':['createDataKit'],
+ './domains/world/runtime':['createWorldDomain'],
+ './domains/runtime/persistence':['createPersistenceKit'],
+ './domains/world/generation':['createProceduralGenerationKit'],
+ './domains/world/navigation/landmark-guidance':['createLandmarkGuidanceKit'],
  './domains/camera/adapters/camera-world-occlusion':['constrainCameraDescriptor'],
  './domains/camera/third-person':['createThirdPersonCameraDescriptor'],
  './domains/simulation/motion/locomotion':['advanceActionLocomotion'],

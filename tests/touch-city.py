@@ -19,7 +19,7 @@ with sync_playwright() as pw:
   d=p.context.new_cdp_session(p)
   p.evaluate('step(1150)');settle()
   p.evaluate('window.rand=Math.random;Math.random=()=>1234/4294967296')
-  tap('.s-play');p.evaluate('step(200)');tap('.s-play');settle()
+  tap('[data-action=endless]');settle()
   p.evaluate('Math.random=rand')
   if p.locator('#arrive').is_visible():tap('#arrive button');settle()
   assert p.locator('#pad').is_visible() and p.evaluate("ink.dataset.course==='endless'")

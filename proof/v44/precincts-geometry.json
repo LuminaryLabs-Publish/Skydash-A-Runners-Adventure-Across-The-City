@@ -1,0 +1,97 @@
+{
+  "receipt": "2773fbb5d45c361cef95c0eb380a5ad1c66e73d511d3319d68eed6fff1a04b9b",
+  "grid": "00aa9944ecc18c287ca74298186c3224e38bdd7620f92259d691ed9a54ca9811",
+  "models": 300,
+  "triangles": 64608,
+  "families": {
+    "patio": {
+      "models": 60,
+      "triangles": 13320,
+      "maxTriangles": 312,
+      "maxWDHm": [
+        4.37,
+        4.09,
+        4.62555
+      ]
+    },
+    "citadel": {
+      "models": 50,
+      "triangles": 11020,
+      "maxTriangles": 304,
+      "maxWDHm": [
+        9.40658,
+        8.56,
+        73.27533
+      ]
+    },
+    "utility": {
+      "models": 40,
+      "triangles": 7720,
+      "maxTriangles": 244,
+      "maxWDHm": [
+        2.87,
+        2.44,
+        3.8481
+      ]
+    },
+    "obelisk": {
+      "models": 40,
+      "triangles": 6600,
+      "maxTriangles": 296,
+      "maxWDHm": [
+        6.30454,
+        5.61123,
+        10.0248
+      ]
+    },
+    "garden": {
+      "models": 30,
+      "triangles": 9464,
+      "maxTriangles": 352,
+      "maxWDHm": [
+        4.18,
+        3.89,
+        3.972
+      ]
+    },
+    "carriage": {
+      "models": 30,
+      "triangles": 6332,
+      "maxTriangles": 256,
+      "maxWDHm": [
+        2.41,
+        5.93,
+        2.7452
+      ]
+    },
+    "haven": {
+      "models": 25,
+      "triangles": 7140,
+      "maxTriangles": 348,
+      "maxWDHm": [
+        3.57,
+        3.07,
+        5.29665
+      ]
+    },
+    "keepsake": {
+      "models": 25,
+      "triangles": 3012,
+      "maxTriangles": 180,
+      "maxWDHm": [
+        2.11,
+        1.77,
+        2.2514
+      ]
+    }
+  },
+  "samePlaneOverlaps": 0,
+  "duplicateTriangles": 0,
+  "degenerateTriangles": 0,
+  "shelterClearance": {
+    "count": 25,
+    "width": 1.816,
+    "height": 2.58,
+    "depthFromCenter": 0.74
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "id": "skydash-viaducts",
+  "version": "1",
+  "kind": "producer",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "emit",
+      "use": "wall-profile",
+      "version": "1",
+      "bind": {
+        "state": "input.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "emit.state"
+  },
+  "styles": [
+    [
+      "145069",
+      "248da5",
+      "68d2db",
+      4
+    ],
+    [
+      "663744",
+      "a94835",
+      "ffab46",
+      3
+    ],
+    [
+      "124b78",
+      "247eb3",
+      "ffc558",
+      5
+    ],
+    [
+      "3d3567",
+      "6744a8",
+      "c08af0",
+      4
+    ],
+    [
+      "14465a",
+      "118597",
+      "ffbd65",
+      3
+    ],
+    [
+      "543750",
+      "974f42",
+      "eda545",
+      5
+    ],
+    [
+      "195759",
+      "21816c",
+      "b9dc62",
+      4
+    ],
+    [
+      "552c62",
+      "8d407b",
+      "ff85a4",
+      5
+    ],
+    [
+      "553c65",
+      "77589e",
+      "f9a2cd",
+      3
+    ],
+    [
+      "254576",
+      "2a79b2",
+      "69cbff",
+      4
+    ]
+  ]
+}

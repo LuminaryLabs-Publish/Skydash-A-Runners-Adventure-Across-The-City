@@ -4,58 +4,58 @@
     "state": {
       "traversal": {
         "files": {
-          "line-spire-steps": "31c13c55389ce37ca6e8bfc5770bb8eb0b1c98c507c66f8f69ea575fa7b35e3e",
-          "line-signal-stack": "3e137ab9717196473e90469c100bacab14dc28badfa214188f99167be6a1fd49",
-          "line-crown-rise": "12884788678727d2f87092b88843e8175413b0a5175a50078d9170ac156611bc",
-          "line-canal-stairs": "94bcea5eeea8457e19571396b2fb6eb9339e97ab143fd4f10690a8850ca5c48f",
-          "line-glass-tower": "231090bc875f763d02bc2222f71fe1b92ec68c1a8cb89129bd145d8abbb8d3c2",
-          "line-lightshaft": "2e5986a4dcce431bf887425879cd4e4dd5b7cb3f5218cff42087ab9e5217f18d",
-          "line-high-garden": "0fbbf3e96405bc4172ffed516b115216e435678eb0530c49bdf4ee0e7793655b",
-          "line-sky-ladder": "df809b71f74fc1f2105b989a79a893ff3715eff3a48bfd722499bfdea2257a03",
-          "line-wharf-split": "83d49131130c493c8767d7d1f11cf6daa231e09cd3e040a03453aedce064d51a",
-          "line-kite-crossing": "2aa7deb46a713d257f333290be71e137e4ebcf8a9437b867ec111e186944e28e",
-          "line-south-hook": "e8b754c6f36d1fae966e0e29d1229c50051e34cf98736fe8ff752b7a0a069cbe",
-          "line-sail-turn": "30cc6476eb9ac0b0028bbe0c924066c3bd27f56f492e0b7f4ac29469f79f3a6a",
-          "line-west-loop": "f5b02147c2191d13e64f5c4ac60ac47020cc6f96f16addd0163e8468421c0804",
-          "line-ferry-bend": "b457d6e4102ffb6562fab271c9bf770c81558beafff9c34d0263109fd0b70a7c",
-          "line-beacon-cut": "664f9f13663dd759fa283829bef752b4094a838c83bb425732878af679d08cda",
-          "line-delta": "87e39195a4aee13ebf4a7cfa51ab0ecde3509119da85078fb39f1dd743cea94f",
-          "line-gantry": "6374dc56b352db90c58b657fc5453b9f049a0060f3baf98e8e392a140ed8b14b",
-          "line-chain-lift": "986aca8ce5d439395e1fecee7ec2043d63b84cfc010583528577aa3b56e31aa2",
-          "line-cargo-hook": "be448384b44217d8a1dca9fcde7cdf23e42e9623e6db8500e1fff02912d86f4e",
-          "line-counterweight": "0e4f368b0bbdf0e5491452654b9e6b962f4bcd886e46d537150cabe234a6349e",
-          "line-pick-up": "87970e93f6dbdf2cd0f64ddb576002eeca00abc9960d1a9dacc59a682ac76734",
-          "line-port-swing": "5acceeb055d46fcf6afe8de9c1660ec958192cabd4d3c7a8a25c6d0bd297dd5a",
-          "line-beam-walk": "99f1e9ba7a69ecb9554bb083edbbcd233f43f68e6a32e42dca9e46fae905b8b4",
-          "line-bank-shot": "92fad6de532f9fe9938d71092e6ebfddd216f38f0c72a37c5340b501ead40d84",
-          "line-billboard": "49339c3fd3f62899064f2e3d7b22f2571aca7ebd926bf868ae838cfa36c7db2c",
-          "line-canyon-rim": "6042aaa424346b0a2cf9c26d8f5842d5eff805134ae4c9db871d505977e20709",
-          "line-sky-rail": "9d0e67164794b217d947edae6724bde377a83e12bd514feddb54db681cae0873",
-          "line-catwalk": "ab6adedbad6216a5246f70c4b7969589785eda656d26214594b6191df767715d",
-          "line-shoulder-pass": "de8c5df339d3044e0f20d43c474a739d6bc3d9bc039f90b53b28b784547bf3cc",
-          "line-elevator": "4ea22884c5ad90c7d518de5a0eb140ab78837f1065dab96b3e58890d433fcc27",
-          "line-lift-bridge": "05c54240f9561ed345996d8b6fffa8e6906ca94d8c0bfcece18474f00938d0a7",
-          "line-neon-tide": "63d7c7db38d5d68940987ba29c2fdf4ccb4a483be26baea66ae9aff44c7401ec",
-          "line-buoy": "4df35bd9daf522ce3aaee0d9e72377e4a15d0c4ba5c14e847a9a71e90ca50701",
-          "line-piston": "e4ecd331f28288763363a59862f84b297ea988a1a1a1870f3f6a4959de6826cb",
-          "line-balancing-act": "3da347f773df4326a8145bc6c5910394ccf3dfe87e45f08860f21e35d39271e1",
-          "line-broken-wharf": "e90afcf9e4d049f887cdb6a8a269fcb4b57258cb183a141ca26e775c177ad274",
-          "line-tile-fall": "fb4ba32cf6230463497444482dcaf0ed052a3af5692c6e464199d45a94a34637",
-          "line-cable-drop": "fe3b1546d4a41b8c9b33f14f6b52f343545e0fb111de9fe6fc81e8e18a1354e5",
-          "line-hollow-roof": "a79fb6dc012f4f2cc56021e04ba6c24b57c901542ccf775e13ee7a678e9d74fb",
-          "line-quarry": "3199d368c6f80e022d80fe52f4bc5017c69627017397d1bc1bc08e42ad743e2b",
-          "line-freight": "725427298e6a59fc48aba4378eb4884c4e561baa00ea1909d8c73a17961409e4",
-          "line-local": "df501726f720eb656d186fd304c8e9cd6f159184f2ed581ede199beec5330cda",
-          "line-express": "9b88e8b745d89338d8043602777551ba966cf90f65b53886d54f7d72285d60ab",
-          "line-night-train": "2393f6bb921af743e993ee937f54c01313741b1b9dd13e6462475ec91528d969",
-          "line-monorail": "c66b8dfa0fa8816c87e2042432fbeceaf405c6ebf3e386a460e78306c08941f9",
-          "line-storm-eye": "fae043a0a4bcbb2561987d8a480ccf482be15312d38fe9a6518af77f585470b9",
-          "line-night-ferry": "9f3e22d37280c8f0cd26b8e80bb515b9c233928756d9dd82ba16240a106b1f09",
-          "line-twin-hoist": "d47b26ecbe5894e516ef77b690fdaef88829425c9f85bf15fbab476607428858",
-          "line-switchyard": "9719a736c1957c9db05dbb8fdbf69caf75e78675be36b6113b0343dd6a41a9a5",
-          "line-thunderhead": "c9b7bec1a509e4c5c564a3380c4852f5bd10c960c4584e4dea0a309367967015"
+          "line-spire-steps": "71efb270c37a9dd0da94598a7fc4285b8e562aa899d9064bf3837429f3ec18a4",
+          "line-signal-stack": "9b2c777622329dcca25b8d9451fd9b1142acf0903bc8eb286bf302d3fff2f835",
+          "line-crown-rise": "e6a21afb76ebbbf27c0218fd3521159073011cb0a7de4eaf3148f155c907d841",
+          "line-canal-stairs": "f7a767eb2950c656d41c59a26bebb27d1f6aa6a7688324cec89f30922ff28bba",
+          "line-glass-tower": "97daec279b964397b618bcc3cc7cca6c6be895fa810bb0148544d204c72fdf64",
+          "line-lightshaft": "9deec5b7b6c3837428b185e7e72fa08ef87a476b4799f59ecfbfe6fe83a7022e",
+          "line-high-garden": "6ea37d4cded2457d4a52f86ddf48f306508aafe7e6506127bd4381503a3192e8",
+          "line-sky-ladder": "b307e0fcc1ae5b02c30ee6f4f969a9eab37d7fe011c7615d12ff343ad004112c",
+          "line-wharf-split": "746e2612508c6eec6748c9b7c3dce8f1ca5cb76c522902ac91b9ee9d315f21fe",
+          "line-kite-crossing": "428d0a70777a8da7ec0793dbcac10d20cf429f694e496db0dd431ccabd26f3b5",
+          "line-south-hook": "05ec0a04c53d54235da256c5544d6774afa8275ac11f6df8362c7ced18123f4f",
+          "line-sail-turn": "4e8f29b74a4153867436e365bff9a40a64b3c955b41aba00f1cf41cdabfc7b84",
+          "line-west-loop": "6acf673d6058fc8c093bd452ba044158e43b45fe7cd2e7dbda112a73c6cc3382",
+          "line-ferry-bend": "05bcdd5092bc71b4df3fa35334999b2e804ada0ef483fd97fd7f50b240c30405",
+          "line-beacon-cut": "831bc60dc2b3636bbdec1ccc3cf4a2eca1bb338c636cead95dc9869bebaac0cc",
+          "line-delta": "44ce76876262a3e26dafc75becc632f5f4b46ebb47a002ad6833cc0edef9be21",
+          "line-gantry": "c658358c9bcf30c501218a9d1e4b6f3f45b2f50b73cace8ecff96690513fa4af",
+          "line-chain-lift": "281f552ebd1cd867687f2b1a57f38b7c85aa5404265a410cfc925491adf3c2ec",
+          "line-cargo-hook": "2b9242e635c11870eccc87f743fba745e8813471f4eecd1d152596e500fd5ca9",
+          "line-counterweight": "e58b33cfa1da601ad708f5882247302af76433f712e1b07132e6a8c53bd43942",
+          "line-pick-up": "2c034a244b60947f6d6fe2bcd8ab26466e05d8fefc495b8056eae39b6df9ae62",
+          "line-port-swing": "036faabed74da611eaafc49b4edf15884706669d74c51382ec063ef1cdeca1fe",
+          "line-beam-walk": "00f609f95c4153a97139ccf043fca3ae0fa27d2a15ec24267d785d8638995bf5",
+          "line-bank-shot": "98238e4ed972c13397ce105b133e46dfad911bed751ca9fcb02749d488ac2c01",
+          "line-billboard": "06a2f4126ee33c184bfd6b6f151c4fdf74720932d84d10fc165390fe582ef653",
+          "line-canyon-rim": "dac5abd09ce6bfacfb241cf05b93246473477994c80cb3bca2f0f218853d3019",
+          "line-sky-rail": "0a21c3444c772c803355fe1ef9df9dfe60d1a971c599ac460ac1d1385ce5969d",
+          "line-catwalk": "745833b4117f5237bd9dcaade922a157c67a89ae1c834dd76a1caf03fbb915be",
+          "line-shoulder-pass": "c2ddc83397a91651600a7ec86da73a4e261eaf526d1cacb8315663cdd3b5b812",
+          "line-elevator": "283c0f88693535158f3a0ff69b135ddb9092900e59a76390ad27198f308279eb",
+          "line-lift-bridge": "74d206cf7358a44888b7ba7a7edbe1c1fffe4be3b67546a99ccbe07c2944fcc4",
+          "line-neon-tide": "9af2d5ec1e1cada4c77fd093ff96d578d22317c808ad4ffc1e8c012ffacb1d54",
+          "line-buoy": "b31c6bb200d1fce747b9a9e636b98dd71b2e84c4ea924558836f78c65745c983",
+          "line-piston": "9ef668cf6600900cd974d3d7dea4593b5da05e496fd6b38d0c2968e05c7ba7ce",
+          "line-balancing-act": "8d1a1c94f48636d398c81a487b8e71989fce5588df5788275a0a2b7ffa1ecc1f",
+          "line-broken-wharf": "6395dafa5322412ad83e837a1cc6d1f112badb07d1813635dc6f023a30da4c03",
+          "line-tile-fall": "bc4f22d3993d8025bf4dbb021aed949397b7ff97ec33c9c5f31a4cf967f52ca2",
+          "line-cable-drop": "ee4005a8716e016ef05fb8e37617c8b1c5cc2628fb5d664285b4a83c8d3271a9",
+          "line-hollow-roof": "02b6f5ab1f374286a3339c62b8a194535edc5dea7f5947f2457f8d2fa202f2dc",
+          "line-quarry": "1ccd0579dbe680635ce1762125fe5641ecbe3ceb0a0f1b0ea79a821a97f9bdc6",
+          "line-freight": "00a77244aac6328ecf22839b5366ce2242eaf9e47a0a63e55ee8b1ed6fc3b33e",
+          "line-local": "c945cda9217cfdf1ac97e135cd18cb302def1fc8ba2904ab9aebd1f695fa18b6",
+          "line-express": "9bba612c46fa8e6e1c8bc9843ed77b7af0d1e9ab15252cb127eabba77678d5ea",
+          "line-night-train": "f2e0df62de5a1da62db07d645b186120b53e13d03e160fbe44d580541498225d",
+          "line-monorail": "e671e18b14b4be9612a7d546b38aac43e8cfe81a8b7b293abf999c8660840b8d",
+          "line-storm-eye": "aa7832e02a60102a9a72c8c46b4d952dbf71bf90518e4c2920a0bc8500ff1d35",
+          "line-night-ferry": "5449b98163919014c1f851c91dc396078661dfa4432512b616785a5cf40bb8d5",
+          "line-twin-hoist": "d71de77fb58fbee961812a985d6b7795a3d238d4ccd3aeb1c4db7165ab718102",
+          "line-switchyard": "36cb876fe0ccb9e0574b35b0741d3b784c5ca62db9f48702fc4e0d2c3981f617",
+          "line-thunderhead": "dbde38c09316f36d061080aa1272573dbf0eb61856bc72a2bfd6ca03ebc54767"
         },
-        "fingerprint": "5c80686c472fce7b91d26c0298b1d1dc8cf9a7bb9cf2cf2e8cd9a5ffd62109a450ff15e0447190cd6d7d1d0283d6fa2afb25708c6eae359856a27fe7779a928604ed31d3a4555ae4d8e83cdf3efcbf788f7cb43b551dbcbc78b044fb756c304c"
+        "fingerprint": "5c80686c472fce7b91d26c0298b1d1dc8cf9a7bb9cf2cf2e8cd9a5ffd62109a433cc39bcaa14c652e619a3fd9883a6af02aee34be79a3421332ee912e3bcfe67c0f66b4f031d8af9ee2fa9fa5c719a1e7f5ba18f15ec8abe0bf730f6b12fb4a5"
       },
       "fleet": {
         "files": {
@@ -85,7 +85,7 @@
           "fleet-23": "251e969734e78385ba43fee968c7d53ab727c649cc8822a8294b0aec00da64bd",
           "fleet-24": "9d0d749e9d57cfc1e8c55a2d51d91fe508aa206a37b7d6dfb123a5e8c2cf5fc5"
         },
-        "fingerprint": "e9d22e7c8d0ef30dd5ea9c43eef8db8408fc351fb2a332a9e534d55ff81bcd1d50ff15e0447190cd6d7d1d0283d6fa2afb25708c6eae359856a27fe7779a928604ed31d3a4555ae4d8e83cdf3efcbf788f7cb43b551dbcbc78b044fb756c304c"
+        "fingerprint": "e9d22e7c8d0ef30dd5ea9c43eef8db8408fc351fb2a332a9e534d55ff81bcd1d33cc39bcaa14c652e619a3fd9883a6af02aee34be79a3421332ee912e3bcfe67c0f66b4f031d8af9ee2fa9fa5c719a1e7f5ba18f15ec8abe0bf730f6b12fb4a5"
       },
       "rigging": {
         "files": {
@@ -109,13 +109,13 @@
           "rigging-17": "ed6605e6856cb18cdac298132413b495079f01e2a011e7d68fe70d9aace1d259",
           "rigging-18": "4d985c6c27d2757ecce94077874a2763f051c7725ea0f25bdaa507c2916278bd",
           "rigging-19": "a9730436ff4adaab80d25fe63b817074c73924839c03a547aaa4b5d1b6fa3cff",
-          "rigging-20": "a5e4b7b3176fcb62bfcc6a0dd25af9ac44ec2400267cbcec600a45929c541599",
-          "rigging-21": "2c80e7c5b001b30abf9f31cedaf148e91109ca8675863f67d2e609366fa8e53c",
-          "rigging-22": "c01bc05aef483c1e3477aebd4a3276d936b7d43ca71ca7e8a1d7394e0432b2e3",
-          "rigging-23": "80866f266f22df6c6201e5064edf4f5c8c2ffa168c0e6a1c7dab21e1303d291a",
-          "rigging-24": "d30d60a0605d88b507731cf08f6296061d7dbcb666cb041cd31125e774456d0b"
+          "rigging-20": "5d866932dbd7b6eb16844049130a60f94bd7f52c3de9945ce93f90e25ab79068",
+          "rigging-21": "ad4874c6940edd6a5cf63b3a8607b5186ad4a788ecadd21c7c5c9453e7804fb0",
+          "rigging-22": "65d8a7ce83d0fe76d158e2134af121ae88c98850e12415279b44d5ab9c663d9c",
+          "rigging-23": "7a70413e8be52b4096dc9c57bcade1d48822cf13d035f072e5ea858c8e463eab",
+          "rigging-24": "ea1e1e86288ec677f4596a30fc3c2fa22931ec61134085e9da09a231e02e660c"
         },
-        "fingerprint": "5a60c6d499990bff2f9d51931ac68bec02af34dd488ece93b8db9300983c764e50ff15e0447190cd6d7d1d0283d6fa2afb25708c6eae359856a27fe7779a928604ed31d3a4555ae4d8e83cdf3efcbf788f7cb43b551dbcbc78b044fb756c304c"
+        "fingerprint": "5a60c6d499990bff2f9d51931ac68bec02af34dd488ece93b8db9300983c764e33cc39bcaa14c652e619a3fd9883a6af02aee34be79a3421332ee912e3bcfe67c0f66b4f031d8af9ee2fa9fa5c719a1e7f5ba18f15ec8abe0bf730f6b12fb4a5"
       },
       "facades": {
         "files": {
@@ -149,18 +149,18 @@
           "facades-27": "1e455bec467da4f533fdf725b58667e43633d0704a0d695ca5435e08f92449d6",
           "facades-28": "81a0cfaf0a3753be02306d7e67109a53813f5bb714b460147a3e3895145930d4",
           "facades-29": "611deea8506b861e80594ebe1b91141956244a7d9b87ee34820b6a6c82eac178",
-          "facades-30": "f983dc23c5317e81c66561b32c6df13c8fde4128ab0f475ea0a952f4a0f997b1",
-          "facades-31": "80a7935dd2eca3b6e653f5f530672f35c95700cad2697442c43d056d527441c2",
-          "facades-32": "f71882ca390b44d7b44e4bded9a5ad571843550143a13057d714985ac271d2c9",
-          "facades-33": "7b4b27c0ea31e89c5a59fccb6750112bfa22e5feabcc113ec8cf7da3faec88d7",
-          "facades-34": "669905b203a37dd53e156090a5c540a6d590cb5420c11d737a223847ca3286f7",
-          "facades-35": "221c92f06216b4ada9ff8ecd1baf9e55bed6c014a29914ab74cbef6a031e07ba",
-          "facades-36": "220442655912aee3c17affb989634737c112b33c8b7794fbc2d1fdb537f43ba6",
-          "facades-37": "3d8742ef7165269bbbbf7edfb705fc83adae2762fc97c594ac0a63fc4395ef78",
-          "facades-38": "d65bc8d18d137a9100774f0ff9dd46b074eb2a7d681b0b76af8982b62a3da7f9",
-          "facades-39": "7219960c3663a59ef241f02ea30b4959d4c6622e24dc2db6cd48350968675810"
+          "facades-30": "2466882dd42825ddee642039fdedb0192b2457c3933dee8f85d51cdd256e10d7",
+          "facades-31": "01c77d9fccd56709d6a87a97c358d2c1f6f4c3fc9c45c08b8b3a26cdfd43f0b8",
+          "facades-32": "6c9d6738129a423d0eacb284b129264244cac0c6d5c1ff67dce42617f7347d93",
+          "facades-33": "18cc22c24f6b1a26b9b58643e3b90da123506919b6d0aa741c9e4d3a9c13cbef",
+          "facades-34": "2b1928d47b20ec2f903de56174be9e1a1402c4f470189bf160e7bc8bfb9c8107",
+          "facades-35": "8ade027d9bcdacbdabfd0c88f3085462eff65092491ee8d0446fe928431236bf",
+          "facades-36": "1da85ec1a37ffa76511050cdbd3b99805345ba54d4d497131c67e9e22595f1a4",
+          "facades-37": "4fe8b019096f61a469e2245aaef35ce3e5440b82ab8c2a1ea4f1cb5e64309f49",
+          "facades-38": "7958577d21477b421fdd0daa724465018dbc3253162e6dffd4fb591c07dbfde0",
+          "facades-39": "845871afdefa56bff89cf97f4630875598b1ea96a0f2798440b901e4b9a3eacd"
         },
-        "fingerprint": "18efe943078beab6dd1f1c28ee6894f61edf6f069a75091289be11664867c29850ff15e0447190cd6d7d1d0283d6fa2afb25708c6eae359856a27fe7779a928604ed31d3a4555ae4d8e83cdf3efcbf788f7cb43b551dbcbc78b044fb756c304c"
+        "fingerprint": "18efe943078beab6dd1f1c28ee6894f61edf6f069a75091289be11664867c29833cc39bcaa14c652e619a3fd9883a6af02aee34be79a3421332ee912e3bcfe67c0f66b4f031d8af9ee2fa9fa5c719a1e7f5ba18f15ec8abe0bf730f6b12fb4a5"
       },
       "gear": {
         "files": {
@@ -185,7 +185,7 @@
           "gear-18": "b119fc33d4ad53d569d62ce1222fc075d727378919d3d6130d482c54dfd80c2e",
           "gear-19": "63ea04f2f884e9be28224d65ff3114850a3963580f6afff597497f8c4b3830d4"
         },
-        "fingerprint": "bed186cc03c3f1cac68b2b801c6d779b0efc66519b588326635f639b3fb726ae50ff15e0447190cd6d7d1d0283d6fa2afb25708c6eae359856a27fe7779a928604ed31d3a4555ae4d8e83cdf3efcbf788f7cb43b551dbcbc78b044fb756c304c"
+        "fingerprint": "bed186cc03c3f1cac68b2b801c6d779b0efc66519b588326635f639b3fb726ae33cc39bcaa14c652e619a3fd9883a6af02aee34be79a3421332ee912e3bcfe67c0f66b4f031d8af9ee2fa9fa5c719a1e7f5ba18f15ec8abe0bf730f6b12fb4a5"
       }
     }
   },
@@ -193,12 +193,12 @@
     "schema": "nexusengine.production/1",
     "id": "city-works",
     "version": "1",
-    "lock": "c4d3a8d080ea3e78",
+    "lock": "f2ed928812e30cc6",
     "inputs": {
       "state": {}
     },
-    "output": "12c77ae5c0d6e74f",
-    "digest": "319af44802c46e1a"
+    "output": "56ed742bd40d6c8f",
+    "digest": "628144f07d2b1d41"
   },
   "trace": [
     {

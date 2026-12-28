@@ -4,7 +4,7 @@ import routes from './terrain.json' with {type:'json'}
 export const designs=routes
 export const offset=center
 export function attach(s,r,roll){
- const n=Math.floor(r.i/20)
+ const n=s.town?Math.min(4,1+Math.floor(s.town.node/10)):Math.floor(r.i/20)
  const pool=routes.filter(t=>t.level<=n||!n&&t.id===routes[0].id)
  const d=pool[(r.i===0?0:roll%pool.length)]
  const start=center(s,r.base)

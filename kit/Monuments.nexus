@@ -1,0 +1,326 @@
+{
+  "id": "site-monument",
+  "kind": "producer",
+  "version": "1",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "step-0",
+      "use": "blender-monument",
+      "version": "1",
+      "bind": {
+        "state": "input.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "step-0.state"
+  },
+  "recipes": [
+    {
+      "id": "monument-0",
+      "variant": 0,
+      "design": "plaza",
+      "style": 0,
+      "borough": "Downtown",
+      "motif": "clock",
+      "tint": "3985ba",
+      "pivot": "base"
+    },
+    {
+      "id": "monument-1",
+      "variant": 0,
+      "design": "plaza",
+      "style": 1,
+      "borough": "Ironworks",
+      "motif": "smokestacks",
+      "tint": "c96a44",
+      "pivot": "base"
+    },
+    {
+      "id": "monument-2",
+      "variant": 0,
+      "design": "plaza",
+      "style": 2,
+      "borough": "Airport",
+      "motif": "windsock",
+      "tint": "57aecb",
+      "pivot": "base"
+    },
+    {
+      "id": "monument-3",
+      "variant": 0,
+      "design": "plaza",
+      "style": 3,
+      "borough": "Highrise",
+      "motif": "obelisk",
+      "tint": "8374ca",
+      "pivot": "base"
+    },
+    {
+      "id": "monument-4",
+      "variant": 0,
+      "design": "plaza",
+      "style": 4,
+      "borough": "Harbour",
+      "motif": "lighthouse",
+      "tint": "238eb5",
+      "pivot": "base"
+    },
+    {
+      "id": "monument-5",
+      "variant": 0,
+      "design": "plaza",
+      "style": 5,
+      "borough": "Railyard",
+      "motif": "viaduct",
+      "tint": "c88a51",
+      "pivot": "base"
+    },
+    {
+      "id": "monument-6",
+      "variant": 0,
+      "design": "plaza",
+      "style": 6,
+      "borough": "Gardens",
+      "motif": "topiary",
+      "tint": "369b82",
+      "pivot": "base"
+    },
+    {
+      "id": "monument-7",
+      "variant": 0,
+      "design": "plaza",
+      "style": 7,
+      "borough": "Night Market",
+      "motif": "lantern",
+      "tint": "c46596",
+      "pivot": "base"
+    },
+    {
+      "id": "monument-8",
+      "variant": 0,
+      "design": "plaza",
+      "style": 8,
+      "borough": "Mercy Hill",
+      "motif": "medical",
+      "tint": "758bbd",
+      "pivot": "base"
+    },
+    {
+      "id": "monument-9",
+      "variant": 0,
+      "design": "plaza",
+      "style": 9,
+      "borough": "Skybridge",
+      "motif": "skywheel",
+      "tint": "468ca9",
+      "pivot": "base"
+    },
+    {
+      "id": "monument-10",
+      "variant": 1,
+      "design": "podium",
+      "style": 0,
+      "borough": "Downtown",
+      "motif": "clock",
+      "tint": "3985ba",
+      "pivot": "base"
+    },
+    {
+      "id": "monument-11",
+      "variant": 1,
+      "design": "podium",
+      "style": 1,
+      "borough": "Ironworks",
+      "motif": "smokestacks",
+      "tint": "c96a44",
+      "pivot": "base"
+    },
+    {
+      "id": "monument-12",
+      "variant": 1,
+      "design": "podium",
+      "style": 2,
+      "borough": "Airport",
+      "motif": "windsock",
+      "tint": "57aecb",
+      "pivot": "base"
+    },
+    {
+      "id": "monument-13",
+      "variant": 1,
+      "design": "podium",
+      "style": 3,
+      "borough": "Highrise",
+      "motif": "obelisk",
+      "tint": "8374ca",
+      "pivot": "base"
+    },
+    {
+      "id": "monument-14",
+      "variant": 1,
+      "design": "podium",
+      "style": 4,
+      "borough": "Harbour",
+      "motif": "lighthouse",
+      "tint": "238eb5",
+      "pivot": "base"
+    },
+    {
+      "id": "monument-15",
+      "variant": 1,
+      "design": "podium",
+      "style": 5,
+      "borough": "Railyard",
+      "motif": "viaduct",
+      "tint": "c88a51",
+      "pivot": "base"
+    },
+    {
+      "id": "monument-16",
+      "variant": 1,
+      "design": "podium",
+      "style": 6,
+      "borough": "Gardens",
+      "motif": "topiary",
+      "tint": "369b82",
+      "pivot": "base"
+    },
+    {
+      "id": "monument-17",
+      "variant": 1,
+      "design": "podium",
+      "style": 7,
+      "borough": "Night Market",
+      "motif": "lantern",
+      "tint": "c46596",
+      "pivot": "base"
+    },
+    {
+      "id": "monument-18",
+      "variant": 1,
+      "design": "podium",
+      "style": 8,
+      "borough": "Mercy Hill",
+      "motif": "medical",
+      "tint": "758bbd",
+      "pivot": "base"
+    },
+    {
+      "id": "monument-19",
+      "variant": 1,
+      "design": "podium",
+      "style": 9,
+      "borough": "Skybridge",
+      "motif": "skywheel",
+      "tint": "468ca9",
+      "pivot": "base"
+    },
+    {
+      "id": "monument-20",
+      "variant": 2,
+      "design": "colonnade",
+      "style": 0,
+      "borough": "Downtown",
+      "motif": "clock",
+      "tint": "3985ba",
+      "pivot": "base"
+    },
+    {
+      "id": "monument-21",
+      "variant": 2,
+      "design": "colonnade",
+      "style": 1,
+      "borough": "Ironworks",
+      "motif": "smokestacks",
+      "tint": "c96a44",
+      "pivot": "base"
+    },
+    {
+      "id": "monument-22",
+      "variant": 2,
+      "design": "colonnade",
+      "style": 2,
+      "borough": "Airport",
+      "motif": "windsock",
+      "tint": "57aecb",
+      "pivot": "base"
+    },
+    {
+      "id": "monument-23",
+      "variant": 2,
+      "design": "colonnade",
+      "style": 3,
+      "borough": "Highrise",
+      "motif": "obelisk",
+      "tint": "8374ca",
+      "pivot": "base"
+    },
+    {
+      "id": "monument-24",
+      "variant": 2,
+      "design": "colonnade",
+      "style": 4,
+      "borough": "Harbour",
+      "motif": "lighthouse",
+      "tint": "238eb5",
+      "pivot": "base"
+    },
+    {
+      "id": "monument-25",
+      "variant": 2,
+      "design": "colonnade",
+      "style": 5,
+      "borough": "Railyard",
+      "motif": "viaduct",
+      "tint": "c88a51",
+      "pivot": "base"
+    },
+    {
+      "id": "monument-26",
+      "variant": 2,
+      "design": "colonnade",
+      "style": 6,
+      "borough": "Gardens",
+      "motif": "topiary",
+      "tint": "369b82",
+      "pivot": "base"
+    },
+    {
+      "id": "monument-27",
+      "variant": 2,
+      "design": "colonnade",
+      "style": 7,
+      "borough": "Night Market",
+      "motif": "lantern",
+      "tint": "c46596",
+      "pivot": "base"
+    },
+    {
+      "id": "monument-28",
+      "variant": 2,
+      "design": "colonnade",
+      "style": 8,
+      "borough": "Mercy Hill",
+      "motif": "medical",
+      "tint": "758bbd",
+      "pivot": "base"
+    },
+    {
+      "id": "monument-29",
+      "variant": 2,
+      "design": "colonnade",
+      "style": 9,
+      "borough": "Skybridge",
+      "motif": "skywheel",
+      "tint": "468ca9",
+      "pivot": "base"
+    }
+  ]
+}

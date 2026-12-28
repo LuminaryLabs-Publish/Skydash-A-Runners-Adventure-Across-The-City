@@ -1,0 +1,9 @@
+{
+  "pin": "2b3e3f85bf61306cba5ce73358c48ad7564c842c",
+  "inputs": {
+    "WallRuns.nexus": "71ecd0e751598ed616bef501cf0043b126c826aabad0ca5811e174b5af928a18",
+    "walls.mjs": "4a22b8d0dbd6bd3e4032fa111617f02773cbe338a94d41702ef5d6a39ac66b05"
+  },
+  "sha256": "57a79ec3ce8ef41781f1923543338ac329876b34d813af459665a4a31bf9fc3e",
+  "panels": 40
+}

@@ -25,11 +25,11 @@ export function finishKit(){
     }else if(kind==='stone'){
      const join=seam||y===64
      relief=(join?-.41:0)+.052*a-(pore?.079:0)
-     lum=(join?.672:.912)+a*.084-(pore?.132:0);rough=join?.989:.8+.16*a
+     lum=(join?.748:.926)+a*.084-(pore?.132:0);rough=join?.989:.8+.16*a
     }else if(kind==='steel'){
      const slot=(x-6)**2+(y-6)**2<9
      relief=(slot?-.31:seam?-.18:0)+.041*brush+.018*a
-     lum=(seam?.62:slot?.55:.823)+brush*.138+b*.058;metal=(seam||slot)?.09:.29;rough=.32+b*.23
+     lum=(seam?.72:slot?.62:.844)+brush*.138+b*.058;metal=(seam||slot)?.09:.29;rough=.32+b*.23
     }else if(kind==='tread'){
      const ridge=(x+Math.abs(y-64))%16<4
      relief=(ridge?-.28:.04)+.026*a;lum=(ridge?.72:.935)+.06*b;rough=ridge?.89:.71
@@ -54,15 +54,15 @@ export function finishKit(){
   if(materials.has(key))return materials.get(key)
   const {map,normalMap,mask}=tile(kind)
   const m=new T.MeshStandardMaterial({vertexColors:paint===null,color:paint??0xffffff,roughness:1,metalness:1,map,normalMap,aoMap:mask,roughnessMap:mask,metalnessMap:mask})
-  m.name=kind;m.normalScale.setScalar(kind==='stone'?1.18:.84)
+  m.name=kind;m.normalScale.setScalar(kind==='stone'?.63:kind==='weave'?.56:.58)
   m.onBeforeCompile=inkLight
   materials.set(key,m);return m
  }
  function ink(name,thickness,weight){
   if(inks[name])return inks[name]
   const m=new T.ShaderMaterial({
-   side:T.BackSide,depthWrite:false,transparent:true,uniforms:{viewport,impact,contrast,width:{value:thickness},weight:{value:weight}},
-   vertexShader:`varying float alpha;attribute vec3 hullNormal; uniform vec2 viewport; uniform float impact,contrast,width,weight;
+   side:T.BackSide,depthWrite:false,transparent:true,uniforms:{viewport,impact,contrast,width:{value:thickness},weight:{value:weight},deckInk:{value:name==='slab'?1:0}},
+   vertexShader:`varying float alpha;attribute vec3 hullNormal; uniform vec2 viewport; uniform float impact,contrast,width,weight,deckInk;
     void main(){
      vec4 pos=vec4(position,1.);
      vec3 axis=hullNormal;
@@ -75,12 +75,25 @@ export function finishKit(){
      vec4 clip=projectionMatrix*p;
      vec3 n=normalize(normalMatrix*axis);
      vec2 dir=n.xy/max(.32,length(n.xy));
-     float range=projectionMatrix[2][3]==0. ? 1. : clamp(20./max(1.,-p.z),.16,1.);
-     alpha=projectionMatrix[2][3]==0. ? 1. : 1.-smoothstep(20.,46.,-p.z);
-     clip.xy+=dir*2.*width*range*contrast*(1.+impact*weight)*clip.w/viewport;
-     clip.z+=.00018*clip.w;
+     float range=projectionMatrix[2][3]==0. ? 1. : mix(1.,.76,smoothstep(11.,26.,-p.z));
+     alpha=projectionMatrix[2][3]==0. ? 1. : 1.-smoothstep(12.,27.,-p.z);
+     // The raised lane markings are only millimetres tall. Expanding
+     // their underside generates dark pinholes at grazing angles.
+     float paint=deckInk*step(-.024,position.y)*(1.-smoothstep(5.8,6.6,abs(position.x)));
+     alpha*=1.-.88*paint;
+     clip.xy+=dir*2.*width*range*contrast*(1.-.8*paint)*(1.+impact*weight)*clip.w/viewport;
+     // Push outlines away in camera units. Retain the same separation
+     // across perspective clipping ranges, including during the fly-in.
+     if(projectionMatrix[2][3]!=0.){
+      float distanceBias=.008+.000195*clip.w*clip.w;
+      // The rear endpoint of a wall can pass the eye while the wall is
+      // still visible. Never let that endpoint reverse the depth offset
+      // or approach the pole at w = -distanceBias. The gameplay near plane is 1.48.
+      float stableDepth=max(1.48,abs(clip.w));
+      clip.z-=projectionMatrix[3][2]*distanceBias/(stableDepth+distanceBias);
+     }else clip.z+=.00018*clip.w;
      gl_Position=clip;
-    }`,fragmentShader:'varying float alpha;void main(){gl_FragColor=vec4(.037,.063,.145,alpha);}'
+    }`,fragmentShader:'varying float alpha;void main(){gl_FragColor=vec4(.035,.077,.153,alpha);}'
   })
   m.name='Ink '+name;return inks[name]=m
  }
@@ -108,9 +121,9 @@ export function finishKit(){
  }
  function prepare(id,mesh,runner){
   const isIcon=id.startsWith('ui-'),slab=/^(line|terrace|ramp|landing|bridge|fracture)-/.test(id)
-  const structural=/^(spire|facades)-/.test(id),metal=/^(sd-(electric|crane|rotor|steam|fan|drone|barrel)|fleet|rigging|gear|glove|battery|ui-(gear|trophy|bolt|hook|clock|lock|medal|screen|sound)|wall|gate|shuttle|slide|hurdle|sweeper|crane|tower|pipe|vent|duct|tank|mast)/.test(id)
+  const structural=/^(patio|citadel|utility|obelisk|haven|carriage|spire|facades|ward|vista|horizon|pinnacle|roofscape|refuge|highrise|frontage|roofyard|monument)-/.test(id),metal=/^(sd-(electric|crane|rotor|steam|fan|drone|barrel)|fleet|rigging|gear|glove|battery|ui-(gear|trophy|bolt|hook|clock|lock|medal|screen|sound)|wall|gate|shuttle|slide|hurdle|sweeper|crane|tower|pipe|vent|duct|tank|mast|tram|gantry|motor|fixture|foundry|wayside|carriage)/.test(id)
   const kind=slab?'stone':runner&&mesh.name!=='Head'?'weave':metal||structural?'steel':/^(pad|vault)-/.test(id)?'tread':'enamel'
-  const style=isIcon?ink('glyph',2.45,.82):runner?ink('runner',1.68,1.36):structural||slab?ink('district',.66,.095):ink('object',1.04,.48)
+  const style=isIcon?ink('glyph',2.45,.82):runner?ink('runner',1.52,1.08):slab?ink('slab',.81,.07):structural?ink('district',.77,.07):ink('object',1.04,.34)
   coat(mesh,kind,style,slab?3.6:structural?6:runner?.37:isIcon?1.44:1.65)
  }
  function set(w,h,value,strong=false){

@@ -47,7 +47,7 @@ hr{height:1px;border:none;background:#ffffff22}
 @media(max-width:780px),(max-height:560px){
  .panel{min-width:52px;height:53px;padding:6px 9px;font-size:8px}.bar{gap:4px;top:10px}
  .panel strong,.rescued strong{font-size:21px}.timer{height:55px;min-width:100px}.timer strong{font-size:26px}
- .pause{height:43px;width:43px}.rescued{min-width:85px}.meter{height:3px}#perks{top:69px}#perks button{font-size:16px;padding:6px 8px}#perks small{max-width:96px;font-size:10px}
+ #hud .pause{height:43px;width:43px}.rescued{min-width:85px}.meter{height:3px}#perks{top:69px}#perks button{font-size:16px;padding:6px 8px}#perks small{max-width:96px;font-size:10px}
  .best{margin-top:5px}.layer.modal section{padding:16px 22px}.layer.modal p{margin:8px 0}.stats{margin:8px 0}.wide{margin:6px 0;padding:8px 14px}
  .layer .flag{font-size:10px}.layer:not(.modal) section{width:53vw}.layer:not(.modal) p{font-size:13px}
  .actions button{font-size:19px;padding:.49em .73em;min-height:39px}h1{font-size:min(12.3vw,17vh)}#banner{top:20%}
@@ -310,3 +310,74 @@ body:not(.reduce) .modal .option.lit{border-color:var(--sd-cyan)}
 #hud button{min-width:44px;min-height:44px}
 @media(max-width:450px){.home .station .tag{max-width:43vw}.home .station:not(.s-play) .tag{font-size:clamp(14px,4.45vw,18px)}}
 .reduce .home .station:is(.lit,:focus-visible) .tag{transform:none}
+
+/* Optional trial collection stays outside the running view. */
+.records .trials {margin:.45em 0;padding:0;color:#e3f5ff;background:#102743;border:1px solid #477590}
+.records .trials summary{padding:12px 14px;color:#d3ff45;font:italic bold 21px/1 Relay,sans-serif;text-transform:uppercase;cursor:pointer}
+.records .trials summary:focus-visible{outline:2px solid #50faff;outline-offset:1px}
+.records .trials ol{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,215px),1fr));gap:1px;background:#345473;margin:0;padding:0}
+.records .trials li{display:flex;gap:9px;align-items:center;padding:9px 12px;background:#132e50;font:13px/1.35 DM,sans-serif}
+.records .trials b{flex:none;color:#91b9db}
+.records .trials strong{font-size:14px;color:#fff}
+.records .trials .complete{background:#0b4245}
+.records .trials .complete b,.trialNote{color:#d3ff45}
+.records .trials p{padding:0 14px;margin:.7em 0;font:14px/1.45 DM,sans-serif}
+
+
+/* Living City. The poster and the route board share the same ink palette. */
+.home .station.s-play .tag{white-space:nowrap;width:max-content;padding-inline:.68em;font-size:clamp(18px,min(4.2vh,3.25vw),46px)}
+.home .journeys{position:absolute;display:flex;align-items:center;bottom:max(2.5vh,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);gap:6px}
+.home .journeys .express{position:relative;display:flex;align-items:center;left:auto;top:auto;bottom:auto;right:auto;margin:0;white-space:nowrap;transform:none;gap:6px;padding:7px 11px;font:clamp(16px,2.6vh,23px) Relay;border:1px solid #6cefff;background:#091b3c;color:white}
+.home .journeys .express .glyph{width:1.2em;height:1.2em}
+.layer.modal section.planner{width:min(94vw,915px);max-height:95dvh;padding:clamp(14px,3.2vw,32px);border:1px solid #66e4ea;background:linear-gradient(120deg,#102855 0%,#101e41 52%,#0d1b36);box-shadow:7px 7px #02092b}
+.planner>.flag,.planner>.actions,.planner .glyph,.connections .glyph{display:none}
+.planner .worldTop,.planner .worldActions,.planner .pick,.planner .circuit{display:flex;justify-content:space-between;align-items:center}
+.planner .worldTop b,.planner small,.connections small{font:700 11px DM;color:#76e8ef;letter-spacing:.1em;text-transform:uppercase}
+.layer .planner h2{font:clamp(35px,5vw,62px)/.98 Relay;margin:4px 0 0;letter-spacing:0}.planner h2 span{color:var(--acid)}
+.planner .worldStat{font:18px Relay;text-align:right;line-height:1.2;color:white}.planner .worldStat strong{font:29px Relay;color:var(--acid)}
+.planner .worldGrid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(260px,1fr);gap:23px;align-items:center;margin-top:19px}
+.railmap{width:100%;aspect-ratio:490/276;background-color:#071938;background-image:linear-gradient(90deg,#4577ab24 1px,transparent 1px),linear-gradient(#4577ab24 1px,transparent 1px);background-size:6.25% 11.1%;border:1px solid #4b7096;position:relative;isolation:isolate}
+.railmap svg{width:100%;height:100%}
+.layer .planner button.place{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;padding:3px 5px;display:flex;flex-direction:column;justify-content:center;align-items:center;min-height:42px;color:#fff;border:none;background:#0b1e40eb;font:clamp(15px,1.72vw,20px) Relay;line-height:1;box-shadow:none}
+.planner .place b{height:11px;width:11px;background:var(--line);border:2px solid #fff;display:block;margin-bottom:4px}
+.planner .place:disabled{opacity:.58;cursor:default}
+.planner .place:disabled b{background:#142855;border:2px solid #a3b5cb}
+.layer .planner button.place[aria-pressed=true]{background:var(--acid);color:#081633;box-shadow:3px 3px #0093ba}
+.planner button.place[aria-pressed=true] b{background:#081633;border-color:#081633}
+.planner .circuit{font:28px Relay;text-transform:uppercase;color:var(--zone);line-height:1.1;margin-bottom:8px}
+.planner .circuit em{font:18px Relay;color:#8dd4fa}
+.layer .planner .pick{padding:9px 12px;gap:4px;width:100%;background:#193663;color:white;text-align:left;border:1px solid #34568a;margin:4px 0;height:47px}
+.planner .pick small{font:700 10px DM;letter-spacing:.03em;color:#bacdea;flex:1}.planner .pick strong{font:21px Relay;text-transform:uppercase}.planner .pick u{font:26px Relay;color:var(--acid);text-decoration:none}
+.layer .tiny,.planner .how{font:600 13px/1.4 DM;color:#bed8ef;margin:9px 0}.planner .how{font-size:12px;color:#afeef8}
+.planner .worldActions{gap:7px;flex-wrap:wrap;margin-top:18px;border-top:1px solid #32547d;padding-top:15px}
+.planner .worldActions button,.connections button{min-height:43px;font:23px Relay;text-transform:uppercase;padding:9px 18px;border:1px solid #557bb3;background:#183262;color:white}
+.planner .worldActions .fly{background:var(--acid);color:#081733;border-color:var(--acid);box-shadow:3px 3px #74a542}
+.planner .worldActions .returnTrip{margin-left:auto;color:#70ebef}
+.connections{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}.connections small{width:100%}
+.connections button{font:18px Relay;padding:5px}
+@media(max-width:695px){
+ .planner .worldGrid{grid-template-columns:1fr;gap:4px;margin-top:12px}
+ .layer.modal section.planner{width:min(97vw,490px);padding:14px}
+ .planner .worldStat{font-size:14px}.planner .worldStat strong{font-size:20px}
+ .planner .worldTop b{font-size:10px}.planner .pick strong{font-size:19px}
+ .layer .planner .pick{height:42px}
+ .planner .circuit{font-size:22px}.planner .worldActions{margin-top:8px;padding-top:10px}
+ .layer .planner .worldActions button{font-size:17px;padding:6px 9px}
+ .layer .planner button.place{font-size:clamp(12px,3.55vw,16px);padding:2px;min-height:34px}
+ .planner .tiny,.planner .how{font-size:11px;margin:6px 0}
+ .home .journeys .express{font-size:16px}
+}
+@media(max-height:490px) and (orientation:landscape){
+ .layer.modal section.planner{padding:12px}.planner .worldGrid{margin-top:7px;grid-template-columns:1.3fr 1fr;gap:14px}
+ .layer .planner h2{font-size:28px}.planner .worldTop b{display:none}.planner .worldStat{font-size:13px}.planner .worldStat strong{font-size:15px}
+ .layer .planner .pick{height:34px;margin:2px 0}.planner .pick strong{font-size:17px}
+ .planner .circuit{font-size:19px;margin-bottom:4px}.planner .tiny,.planner .how{font-size:10px;margin:4px 0}
+ .planner .worldActions{margin-top:6px;padding-top:6px}.layer .planner .worldActions button{font-size:18px;min-height:36px;padding:6px 12px}
+ .layer .planner button.place{font-size:13px;min-height:33px}.home .journeys .express{font-size:14px;padding:4px 9px}
+}
+
+.layer.modal section.pause{height:auto;max-height:94dvh}
+.layer.modal section.pause h2{white-space:normal;overflow-wrap:anywhere}
+.pause .connections button{font-size:17px;min-height:44px}
+@media(max-width:510px){.pause .connections{gap:5px}.pause .connections button{font-size:16px;flex:1 1 41%}.pause .actions button{min-height:44px;flex:1 1 40%}}
+@media(max-height:490px) and (orientation:landscape){.layer.modal section.pause{width:min(95vw,790px);padding:11px 15px}.layer.modal section.pause h2{font-size:26px;margin:5px 0}.layer.modal section.pause p{margin:4px 0;font-size:13px}.pause .tiny{font-size:11px;margin:5px 0}.pause .connections{margin:7px 0;gap:4px}.pause .connections button{font-size:15px;min-height:38px}.pause .actions{margin:5px 0 0}}

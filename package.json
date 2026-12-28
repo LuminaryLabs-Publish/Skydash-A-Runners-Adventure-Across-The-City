@@ -1,6 +1,6 @@
 {
   "name": "skydash",
-  "version": "3.1.0",
+  "version": "4.4.0",
   "private": true,
   "type": "module",
   "engines": {
@@ -25,7 +25,14 @@
     "test:device": "python3 tests/trace.py",
     "city": "cd kit && SHEETS=1 node build.mjs city3",
     "terrain": "node kit/terrain.mjs",
-    "playable": "cd kit && SHEETS=1 node build.mjs playable"
+    "playable": "cd kit && SHEETS=1 node build.mjs playable",
+    "boroughs": "node kit/boroughs.mjs",
+    "test:42": "node tests/runners42.mjs && node tests/boroughs42.mjs",
+    "outposts": "node kit/outposts.mjs",
+    "walls": "node kit/walls.mjs",
+    "precincts": "node kit/precincts.mjs",
+    "test:44": "npm run test:43 && node tests/runners44.mjs && node tests/precincts44.mjs",
+    "test:43": "npm run test:42 && node tests/runners43.mjs && node tests/outposts43.mjs"
   },
   "dependencies": {
     "three": "0.180.0"

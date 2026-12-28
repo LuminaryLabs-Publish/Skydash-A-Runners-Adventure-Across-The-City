@@ -1,0 +1,22 @@
+{
+  "assertion": "Saved at one simulated hour. Resumed into a new engine. The next 7,200 ticks agree with the uninterrupted run.",
+  "first": {
+    "ward": 40,
+    "wards": 60,
+    "seconds": 3600,
+    "meters": 43851,
+    "people": 3482,
+    "x": 0,
+    "z": 331.9032318840617
+  },
+  "sizes": {
+    "skydash.city.v4": 297831,
+    "skydash.city.v4.old": 288488
+  },
+  "final": {
+    "node": 1,
+    "meters": 45351,
+    "seconds": 3720,
+    "safe": 3482
+  }
+}

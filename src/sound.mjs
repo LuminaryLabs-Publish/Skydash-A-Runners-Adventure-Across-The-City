@@ -18,7 +18,7 @@ export function sfx(ctx,e,t=ctx.currentTime,volume=1,stereo=true){
  if(!preset||volume<=0)return
  const [a,b,d,g]=preset
  const pan=ctx.createStereoPanner(),amp=ctx.createGain(),o=ctx.createOscillator()
- pan.pan.setValueAtTime(stereo?e.pan*.81:0,t);const bus=ctx.createGain();bus.gain.value=volume;pan.connect(bus);bus.connect(ctx.destination)
+ pan.pan.setValueAtTime(stereo&&Number.isFinite(e.pan)?e.pan*.81:0,t);const bus=ctx.createGain();bus.gain.value=volume;pan.connect(bus);bus.connect(ctx.destination)
  o.type=['rumble','rail','crash','break','ability4','land','wall','slide'].includes(e.k)?'triangle':'sine'
  o.frequency.setValueAtTime(a,t);o.frequency.exponentialRampToValueAtTime(b,t+d)
  amp.gain.setValueAtTime(.0001,t);amp.gain.exponentialRampToValueAtTime(g*(1+e.stage*.088),t+.009)

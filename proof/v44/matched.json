@@ -1,0 +1,681 @@
+{
+  "before": "d5e8f13f99337b57cb27db46f909886bbbcb3fbfb9e59d8748cc2f687befc782",
+  "after": "23e28d697e1f878716a1685601870abd2f9a93e537d21651a217e2d45552f64c",
+  "clock": "Same keyboard events. 160 simulation ticks per 2 seconds of matched playback. Near plane shifted 3.125% on frozen WebGL frames. Count of pixels changing by more than 36 in any channel. Calls and triangles are medians.",
+  "stats": {
+    "pixels": [
+      40,
+      27
+    ],
+    "calls": [
+      111.0,
+      98.5
+    ],
+    "triangles": [
+      74879.5,
+      66122.0
+    ]
+  },
+  "frames": [
+    {
+      "second": 0,
+      "position": "0.00,0.00,1.55",
+      "people": 0,
+      "ward": 0,
+      "pixels": [
+        0,
+        2
+      ],
+      "calls": [
+        116,
+        103
+      ],
+      "triangles": [
+        71677,
+        66258
+      ],
+      "lenses": [
+        52,
+        52
+      ]
+    },
+    {
+      "second": 2,
+      "position": "0.00,0.00,23.96",
+      "people": 0,
+      "ward": 0,
+      "pixels": [
+        0,
+        2
+      ],
+      "calls": [
+        110,
+        95
+      ],
+      "triangles": [
+        68823,
+        58738
+      ],
+      "lenses": [
+        68.25,
+        68.25
+      ]
+    },
+    {
+      "second": 4,
+      "position": "0.00,2.40,47.19",
+      "people": 3,
+      "ward": 0,
+      "pixels": [
+        3,
+        0
+      ],
+      "calls": [
+        117,
+        102
+      ],
+      "triangles": [
+        75340,
+        66351
+      ],
+      "lenses": [
+        68.3,
+        68.3
+      ]
+    },
+    {
+      "second": 6,
+      "position": "0.00,1.70,70.42",
+      "people": 3,
+      "ward": 0,
+      "pixels": [
+        0,
+        1
+      ],
+      "calls": [
+        105,
+        97
+      ],
+      "triangles": [
+        67442,
+        63692
+      ],
+      "lenses": [
+        66.78,
+        66.78
+      ]
+    },
+    {
+      "second": 8,
+      "position": "0.00,3.40,93.66",
+      "people": 3,
+      "ward": 0,
+      "pixels": [
+        1,
+        0
+      ],
+      "calls": [
+        115,
+        102
+      ],
+      "triangles": [
+        76970,
+        68158
+      ],
+      "lenses": [
+        68.32,
+        68.32
+      ]
+    },
+    {
+      "second": 10,
+      "position": "0.00,6.25,116.88",
+      "people": 3,
+      "ward": 0,
+      "pixels": [
+        2,
+        0
+      ],
+      "calls": [
+        116,
+        104
+      ],
+      "triangles": [
+        80947,
+        74460
+      ],
+      "lenses": [
+        68.31,
+        68.31
+      ]
+    },
+    {
+      "second": 12,
+      "position": "0.00,3.40,140.12",
+      "people": 3,
+      "ward": 0,
+      "pixels": [
+        0,
+        2
+      ],
+      "calls": [
+        111,
+        98
+      ],
+      "triangles": [
+        72329,
+        65184
+      ],
+      "lenses": [
+        66.4,
+        66.4
+      ]
+    },
+    {
+      "second": 14,
+      "position": "0.00,1.70,163.36",
+      "people": 3,
+      "ward": 0,
+      "pixels": [
+        1,
+        1
+      ],
+      "calls": [
+        117,
+        103
+      ],
+      "triangles": [
+        75339,
+        65986
+      ],
+      "lenses": [
+        68.32,
+        68.32
+      ]
+    },
+    {
+      "second": 16,
+      "position": "0.00,1.70,186.61",
+      "people": 15,
+      "ward": 0,
+      "pixels": [
+        4,
+        0
+      ],
+      "calls": [
+        101,
+        87
+      ],
+      "triangles": [
+        66476,
+        58703
+      ],
+      "lenses": [
+        68.32,
+        68.32
+      ]
+    },
+    {
+      "second": 18,
+      "position": "0.00,0.00,209.84",
+      "people": 15,
+      "ward": 0,
+      "pixels": [
+        0,
+        0
+      ],
+      "calls": [
+        101,
+        89
+      ],
+      "triangles": [
+        68412,
+        61991
+      ],
+      "lenses": [
+        67.17,
+        67.17
+      ]
+    },
+    {
+      "second": 20,
+      "position": "0.00,1.70,233.09",
+      "people": 15,
+      "ward": 0,
+      "pixels": [
+        0,
+        0
+      ],
+      "calls": [
+        112,
+        99
+      ],
+      "triangles": [
+        74420,
+        65150
+      ],
+      "lenses": [
+        68.32,
+        68.32
+      ]
+    },
+    {
+      "second": 22,
+      "position": "0.00,3.32,256.31",
+      "people": 15,
+      "ward": 0,
+      "pixels": [
+        1,
+        2
+      ],
+      "calls": [
+        108,
+        95
+      ],
+      "triangles": [
+        77217,
+        67639
+      ],
+      "lenses": [
+        68.32,
+        68.32
+      ]
+    },
+    {
+      "second": 24,
+      "position": "0.00,0.00,279.60",
+      "people": 15,
+      "ward": 0,
+      "pixels": [
+        4,
+        2
+      ],
+      "calls": [
+        107,
+        99
+      ],
+      "triangles": [
+        76365,
+        71985
+      ],
+      "lenses": [
+        68.58,
+        68.58
+      ]
+    },
+    {
+      "second": 26,
+      "position": "0.00,0.00,303.16",
+      "people": 20,
+      "ward": 0,
+      "pixels": [
+        1,
+        0
+      ],
+      "calls": [
+        110,
+        98
+      ],
+      "triangles": [
+        67180,
+        61165
+      ],
+      "lenses": [
+        69.96,
+        69.96
+      ]
+    },
+    {
+      "second": 28,
+      "position": "0.00,0.63,326.59",
+      "people": 27,
+      "ward": 0,
+      "pixels": [
+        1,
+        2
+      ],
+      "calls": [
+        109,
+        94
+      ],
+      "triangles": [
+        67420,
+        57245
+      ],
+      "lenses": [
+        69.96,
+        69.96
+      ]
+    },
+    {
+      "second": 30,
+      "position": "0.00,1.70,349.83",
+      "people": 27,
+      "ward": 0,
+      "pixels": [
+        2,
+        0
+      ],
+      "calls": [
+        117,
+        101
+      ],
+      "triangles": [
+        78781,
+        70680
+      ],
+      "lenses": [
+        68.17,
+        68.17
+      ]
+    },
+    {
+      "second": 32,
+      "position": "0.00,1.70,373.07",
+      "people": 27,
+      "ward": 0,
+      "pixels": [
+        0,
+        1
+      ],
+      "calls": [
+        107,
+        95
+      ],
+      "triangles": [
+        71551,
+        64698
+      ],
+      "lenses": [
+        68.26,
+        68.26
+      ]
+    },
+    {
+      "second": 34,
+      "position": "0.00,0.65,396.32",
+      "people": 27,
+      "ward": 0,
+      "pixels": [
+        4,
+        1
+      ],
+      "calls": [
+        104,
+        91
+      ],
+      "triangles": [
+        77660,
+        68615
+      ],
+      "lenses": [
+        68.32,
+        68.32
+      ]
+    },
+    {
+      "second": 36,
+      "position": "0.00,0.00,419.58",
+      "people": 27,
+      "ward": 0,
+      "pixels": [
+        1,
+        2
+      ],
+      "calls": [
+        116,
+        102
+      ],
+      "triangles": [
+        83202,
+        74357
+      ],
+      "lenses": [
+        68.27,
+        68.27
+      ]
+    },
+    {
+      "second": 38,
+      "position": "0.00,0.00,442.80",
+      "people": 39,
+      "ward": 0,
+      "pixels": [
+        1,
+        1
+      ],
+      "calls": [
+        109,
+        102
+      ],
+      "triangles": [
+        66167,
+        62923
+      ],
+      "lenses": [
+        67.48,
+        67.48
+      ]
+    },
+    {
+      "second": 40,
+      "position": "0.00,1.46,466.02",
+      "people": 39,
+      "ward": 0,
+      "pixels": [
+        1,
+        0
+      ],
+      "calls": [
+        111,
+        100
+      ],
+      "triangles": [
+        70459,
+        63491
+      ],
+      "lenses": [
+        68.32,
+        68.32
+      ]
+    },
+    {
+      "second": 42,
+      "position": "0.00,1.70,489.27",
+      "people": 39,
+      "ward": 0,
+      "pixels": [
+        3,
+        1
+      ],
+      "calls": [
+        113,
+        98
+      ],
+      "triangles": [
+        76565,
+        66621
+      ],
+      "lenses": [
+        68.3,
+        68.3
+      ]
+    },
+    {
+      "second": 44,
+      "position": "0.00,3.40,512.50",
+      "people": 39,
+      "ward": 0,
+      "pixels": [
+        0,
+        1
+      ],
+      "calls": [
+        109,
+        98
+      ],
+      "triangles": [
+        75381,
+        70263
+      ],
+      "lenses": [
+        66.73,
+        66.73
+      ]
+    },
+    {
+      "second": 46,
+      "position": "0.00,3.73,536.58",
+      "people": 39,
+      "ward": 0,
+      "pixels": [
+        0,
+        1
+      ],
+      "calls": [
+        112,
+        95
+      ],
+      "triangles": [
+        81558,
+        70306
+      ],
+      "lenses": [
+        70,
+        70
+      ]
+    },
+    {
+      "second": 48,
+      "position": "0.00,3.40,559.98",
+      "people": 39,
+      "ward": 0,
+      "pixels": [
+        1,
+        1
+      ],
+      "calls": [
+        111,
+        97
+      ],
+      "triangles": [
+        81684,
+        71818
+      ],
+      "lenses": [
+        69.14,
+        69.14
+      ]
+    },
+    {
+      "second": 50,
+      "position": "0.00,1.70,583.56",
+      "people": 51,
+      "ward": 0,
+      "pixels": [
+        3,
+        1
+      ],
+      "calls": [
+        108,
+        100
+      ],
+      "triangles": [
+        66354,
+        61926
+      ],
+      "lenses": [
+        68.7,
+        68.7
+      ]
+    },
+    {
+      "second": 52,
+      "position": "0.00,0.00,607.73",
+      "people": 51,
+      "ward": 0,
+      "pixels": [
+        1,
+        0
+      ],
+      "calls": [
+        112,
+        101
+      ],
+      "triangles": [
+        70618,
+        64277
+      ],
+      "lenses": [
+        68.96,
+        68.96
+      ]
+    },
+    {
+      "second": 54,
+      "position": "0.00,1.46,631.82",
+      "people": 51,
+      "ward": 0,
+      "pixels": [
+        2,
+        2
+      ],
+      "calls": [
+        117,
+        107
+      ],
+      "triangles": [
+        77011,
+        69706
+      ],
+      "lenses": [
+        69.82,
+        69.82
+      ]
+    },
+    {
+      "second": 56,
+      "position": "0.00,1.70,655.06",
+      "people": 51,
+      "ward": 0,
+      "pixels": [
+        1,
+        0
+      ],
+      "calls": [
+        127,
+        110
+      ],
+      "triangles": [
+        88040,
+        78563
+      ],
+      "lenses": [
+        68.06,
+        68.06
+      ]
+    },
+    {
+      "second": 58,
+      "position": "0.00,0.00,1.70",
+      "people": 60,
+      "ward": 10,
+      "pixels": [
+        2,
+        1
+      ],
+      "calls": [
+        101,
+        90
+      ],
+      "triangles": [
+        58756,
+        54582
+      ],
+      "lenses": [
+        66.73,
+        66.73
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1674 @@
+{
+ "stage": {
+  "score.js": "e7401a9fc3a0109b55e86ee68f65d176812397922ef6affd034425cced0bc2c5",
+  "models.js": "ce34eaba6840ebd8bfa2c09964979882ca1094557b1fb1be5b841bd29729f2dc",
+  "visibility.js": "32a283e53a8ad535b918403b47ce77f84fd7fb2e3f074db8b913bcf60a11a2bd",
+  "index.html": "7a5890801b58a38b7e317fc47d7d932b2913fc9f7f8611144bef8671db73fd66"
+ },
+ "method": "Frozen redraw, then +3.125% projection near. Eight-neighbour components of RGB deltas over 36 at identical positions. No time advancement between reads.",
+ "endless": [
+  {
+   "build": "b5224f605f386c9eae0a2b5cfe2581859a026247ab5035c86ec079602fd95863",
+   "route": "endless",
+   "repeated": 0,
+   "changed": 30,
+   "mild": 35,
+   "center": 11,
+   "samples": [
+    {
+     "position": "0.00,0.00,1.55",
+     "near": 1.04,
+     "far": 124,
+     "w": 768,
+     "h": 432,
+     "repeat": {
+      "changed": 0,
+      "small": 0,
+      "centre": 0,
+      "points": []
+     },
+     "sensitive": {
+      "changed": 2,
+      "small": 2,
+      "centre": 1,
+      "points": [
+       [
+        102,
+        361
+       ],
+       [
+        188,
+        104
+       ]
+      ]
+     },
+     "draws": 115,
+     "triangles": 57702
+    },
+    {
+     "position": "0.00,0.00,3.27",
+     "near": 1.04,
+     "far": 124,
+     "w": 768,
+     "h": 432,
+     "repeat": {
+      "changed": 0,
+      "small": 0,
+      "centre": 0,
+      "points": []
+     },
+     "sensitive": {
+      "changed": 1,
+      "small": 2,
+      "centre": 1,
+      "points": [
+       [
+        254,
+        167
+       ]
+      ]
+     },
+     "draws": 120,
+     "triangles": 60136
+    },
+    {
+     "position": "0.00,0.00,6.01",
+     "near": 1.04,
+     "far": 124,
+     "w": 768,
+     "h": 432,
+     "repeat": {
+      "changed": 0,
+      "small": 0,
+      "centre": 0,
+      "points": []
+     },
+     "sensitive": {
+      "changed": 4,
+      "small": 4,
+      "centre": 3,
+      "points": [
+       [
+        291,
+        310
+       ],
+       [
+        2,
+        296
+       ],
+       [
+        401,
+        215
+       ],
+       [
+        335,
+        135
+       ]
+      ]
+     },
+     "draws": 124,
+     "triangles": 60690
+    },
+    {
+     "position": "0.00,0.00,9.62",
+     "near": 1.04,
+     "far": 124,
+     "w": 768,
+     "h": 432,
+     "repeat": {
+      "changed": 0,
+      "small": 0,
+      "centre": 0,
+      "points": []
+     },
+     "sensitive": {
+      "changed": 2,
+      "small": 2,
+      "centre": 1,
+      "points": [
+       [
+        100,
+        410
+       ],
+       [
+        347,
+        119
+       ]
+      ]
+     },
+     "draws": 128,
+     "triangles": 60607
+    },
+    {
+     "position": "0.00,1.33,10.91",
+     "near": 1.04,
+     "far": 124,
+     "w": 768,
+     "h": 432,
+     "repeat": {
+      "changed": 0,
+      "small": 0,
+      "centre": 0,
+      "points": []
+     },
+     "sensitive": {
+      "changed": 5,
+      "small": 5,
+      "centre": 2,
+      "points": [
+       [
+        196,
+        265
+       ],
+       [
+        548,
+        238
+       ],
+       [
+        108,
+        196
+       ],
+       [
+        109,
+        196
+       ],
+       [
+        110,
+        196
+       ]
+      ]
+     },
+     "draws": 130,
+     "triangles": 61542
+    },
+    {
+     "position": "0.00,2.40,12.50",
+     "near": 1.04,
+     "far": 124,
+     "w": 768,
+     "h": 432,
+     "repeat": {
+      "changed": 0,
+      "small": 0,
+      "centre": 0,
+      "points": []
+     },
+     "sensitive": {
+      "changed": 2,
+      "small": 4,
+      "centre": 1,
+      "points": [
+       [
+        184,
+        291
+       ],
+       [
+        649,
+        279
+       ]
+      ]
+     },
+     "draws": 142,
+     "triangles": 72340
+    },
+    {
+     "position": "0.00,2.85,14.23",
+     "near": 1.04,
+     "far": 124,
+     "w": 768,
+     "h": 432,
+     "repeat": {
+      "changed": 0,
+      "small": 0,
+      "centre": 0,
+      "points": []
+     },
+     "sensitive": {
+      "changed": 2,
+      "small": 3,
+      "centre": 1,
+      "points": [
+       [
+        669,
+        174
+       ],
+       [
+        507,
+        150
+       ]
+      ]
+     },
+     "draws": 138,
+     "triangles": 71831
+    },
+    {
+     "position": "0.00,2.49,16.12",
+     "near": 1.04,
+     "far": 124,
+     "w": 768,
+     "h": 432,
+     "repeat": {
+      "changed": 0,
+      "small": 0,
+      "centre": 0,
+      "points": []
+     },
+     "sensitive": {
+      "changed": 5,
+      "small": 5,
+      "centre": 1,
+      "points": [
+       [
+        75,
+        424
+       ],
+       [
+        742,
+        341
+       ],
+       [
+        174,
+        310
+       ],
+       [
+        656,
+        285
+       ],
+       [
+        422,
+        149
+       ]
+      ]
+     },
+     "draws": 133,
+     "triangles": 67978
+    },
+    {
+     "position": "0.00,1.51,17.72",
+     "near": 1.04,
+     "far": 124,
+     "w": 768,
+     "h": 432,
+     "repeat": {
+      "changed": 0,
+      "small": 0,
+      "centre": 0,
+      "points": []
+     },
+     "sensitive": {
+      "changed": 0,
+      "small": 0,
+      "centre": 0,
+      "points": []
+     },
+     "draws": 133,
+     "triangles": 67826
+    },
+    {
+     "position": "0.00,0.00,19.75",
+     "near": 1.04,
+     "far": 124,
+     "w": 768,
+     "h": 432,
+     "repeat": {
+      "changed": 0,
+      "small": 0,
+      "centre": 0,
+      "points": []
+     },
+     "sensitive": {
+      "changed": 0,
+      "small": 0,
+      "centre": 0,
+      "points": []
+     },
+     "draws": 133,
+     "triangles": 69565
+    },
+    {
+     "position": "0.00,0.00,21.64",
+     "near": 1.04,
+     "far": 124,
+     "w": 768,
+     "h": 432,
+     "repeat": {
+      "changed": 0,
+      "small": 0,
+      "centre": 0,
+      "points": []
+     },
+     "sensitive": {
+      "changed": 0,
+      "small": 0,
+      "centre": 0,
+      "points": []
+     },
+     "draws": 131,
+     "triangles": 70375
+    },
+    {
+     "position": "0.00,0.00,23.38",
+     "near": 1.04,
+     "far": 124,
+     "w": 637,
+     "h": 358,
+     "repeat": {
+      "changed": 0,
+      "small": 0,
+      "centre": 0,
+      "points": []
+     },
+     "sensitive": {
+      "changed": 7,
+      "small": 8,
+      "centre": 0,
+      "points": [
+       [
+        8,
+        291
+       ],
+       [
+        15,
+        286
+       ],
+       [
+        22,
+        281
+       ],
+       [
+        29,
+        276
+       ],
+       [
+        36,
+        271
+       ],
+       [
+        102,
+        224
+       ],
+       [
+        109,
+        219
+       ]
+      ]
+     },
+     "draws": 124,
+     "triangles": 65606
+    }
+   ],
+   "largestCluster": 3
+  },
+  {
+   "build": "7a5890801b58a38b7e317fc47d7d932b2913fc9f7f8611144bef8671db73fd66",
+   "route": "endless",
+   "repeated": 0,
+   "changed": 40,
+   "mild": 44,
+   "center": 16,
+   "samples": [
+    {
+     "position": "0.00,0.00,1.55",
+     "near": 1.04,
+     "far": 124,
+     "w": 768,
+     "h": 432,
+     "repeat": {
+      "changed": 0,
+      "small": 0,
+      "centre": 0,
+      "points": []
+     },
+     "sensitive": {
+      "changed": 2,
+      "small": 2,
+      "centre": 1,
+      "points": [
+       [
+        733,
+        93
+       ],
+       [
+        584,
+        70
+       ]
+      ]
+     },
+     "draws": 104,
+     "triangles": 56492
+    },
+    {
+     "position": "0.00,0.00,3.27",
+     "near": 1.04,
+     "far": 124,
+     "w": 768,
+     "h": 432,
+     "repeat": {
+      "changed": 0,
+      "small": 0,
+      "centre": 0,
+      "points": []
+     },
+     "sensitive": {
+      "changed": 1,
+      "small": 1,
+      "centre": 1,
+      "points": [
+       [
+        254,
+        167
+       ]
+      ]
+     },
+     "draws": 108,
+     "triangles": 58748
+    },
+    {
+     "position": "0.00,0.00,6.01",
+     "near": 1.04,
+     "far": 124,
+     "w": 768,
+     "h": 432,
+     "repeat": {
+      "changed": 0,
+      "small": 0,
+      "centre": 0,
+      "points": []
+     },
+     "sensitive": {
+      "changed": 2,
+      "small": 2,
+      "centre": 1,
+      "points": [
+       [
+        335,
+        135
+       ],
+       [
+        163,
+        122
+       ]
+      ]
+     },
+     "draws": 112,
+     "triangles": 59356
+    },
+    {
+     "position": "0.00,0.00,9.62",
+     "near": 1.04,
+     "far": 124,
+     "w": 768,
+     "h": 432,
+     "repeat": {
+      "changed": 0,
+      "small": 0,
+      "centre": 0,
+      "points": []
+     },
+     "sensitive": {
+      "changed": 2,
+      "small": 2,
+      "centre": 1,
+      "points": [
+       [
+        100,
+        410
+       ],
+       [
+        347,
+        119
+       ]
+      ]
+     },
+     "draws": 114,
+     "triangles": 59244
+    },
+    {
+     "position": "0.00,1.33,10.91",
+     "near": 1.04,
+     "far": 124,
+     "w": 768,
+     "h": 432,
+     "repeat": {
+      "changed": 0,
+      "small": 0,
+      "centre": 0,
+      "points": []
+     },
+     "sensitive": {
+      "changed": 6,
+      "small": 6,
+      "centre": 2,
+      "points": [
+       [
+        9,
+        411
+       ],
+       [
+        196,
+        265
+       ],
+       [
+        548,
+        238
+       ],
+       [
+        108,
+        196
+       ],
+       [
+        109,
+        196
+       ],
+       [
+        110,
+        196
+       ]
+      ]
+     },
+     "draws": 118,
+     "triangles": 60178
+    },
+    {
+     "position": "0.00,2.40,12.50",
+     "near": 1.04,
+     "far": 124,
+     "w": 768,
+     "h": 432,
+     "repeat": {
+      "changed": 0,
+      "small": 0,
+      "centre": 0,
+      "points": []
+     },
+     "sensitive": {
+      "changed": 2,
+      "small": 3,
+      "centre": 0,
+      "points": [
+       [
+        649,
+        279
+       ],
+       [
+        679,
+        193
+       ]
+      ]
+     },
+     "draws": 128,
+     "triangles": 70774
+    },
+    {
+     "position": "0.00,2.85,14.23",
+     "near": 1.04,
+     "far": 124,
+     "w": 768,
+     "h": 432,
+     "repeat": {
+      "changed": 0,
+      "small": 0,
+      "centre": 0,
+      "points": []
+     },
+     "sensitive": {
+      "changed": 2,
+      "small": 3,
+      "centre": 2,
+      "points": [
+       [
+        395,
+        180
+       ],
+       [
+        463,
+        179
+       ]
+      ]
+     },
+     "draws": 126,
+     "triangles": 70529
+    },
+    {
+     "position": "0.00,2.49,16.12",
+     "near": 1.04,
+     "far": 124,
+     "w": 768,
+     "h": 432,
+     "repeat": {
+      "changed": 0,
+      "small": 0,
+      "centre": 0,
+      "points": []
+     },
+     "sensitive": {
+      "changed": 7,
+      "small": 7,
+      "centre": 3,
+      "points": [
+       [
+        85,
+        413
+       ],
+       [
+        742,
+        341
+       ],
+       [
+        174,
+        310
+       ],
+       [
+        656,
+        285
+       ],
+       [
+        416,
+        209
+       ],
+       [
+        501,
+        188
+       ],
+       [
+        422,
+        149
+       ]
+      ]
+     },
+     "draws": 121,
+     "triangles": 66522
+    },
+    {
+     "position": "0.00,1.51,17.72",
+     "near": 1.04,
+     "far": 124,
+     "w": 768,
+     "h": 432,
+     "repeat": {
+      "changed": 0,
+      "small": 0,
+      "centre": 0,
+      "points": []
+     },
+     "sensitive": {
+      "changed": 1,
+      "small": 1,
+      "centre": 0,
+      "points": [
+       [
+        724,
+        235
+       ]
+      ]
+     },
+     "draws": 119,
+     "triangles": 66526
+    },
+    {
+     "position": "0.00,0.00,19.75",
+     "near": 1.04,
+     "far": 124,
+     "w": 768,
+     "h": 432,
+     "repeat": {
+      "changed": 0,
+      "small": 0,
+      "centre": 0,
+      "points": []
+     },
+     "sensitive": {
+      "changed": 2,
+      "small": 3,
+      "centre": 2,
+      "points": [
+       [
+        535,
+        419
+       ],
+       [
+        305,
+        189
+       ]
+      ]
+     },
+     "draws": 119,
+     "triangles": 68263
+    },
+    {
+     "position": "0.00,0.00,21.64",
+     "near": 1.04,
+     "far": 124,
+     "w": 768,
+     "h": 432,
+     "repeat": {
+      "changed": 0,
+      "small": 0,
+      "centre": 0,
+      "points": []
+     },
+     "sensitive": {
+      "changed": 5,
+      "small": 5,
+      "centre": 3,
+      "points": [
+       [
+        40,
+        328
+       ],
+       [
+        378,
+        241
+       ],
+       [
+        351,
+        238
+       ],
+       [
+        301,
+        195
+       ],
+       [
+        154,
+        174
+       ]
+      ]
+     },
+     "draws": 119,
+     "triangles": 69035
+    },
+    {
+     "position": "0.00,0.00,23.38",
+     "near": 1.04,
+     "far": 124,
+     "w": 637,
+     "h": 358,
+     "repeat": {
+      "changed": 0,
+      "small": 0,
+      "centre": 0,
+      "points": []
+     },
+     "sensitive": {
+      "changed": 8,
+      "small": 9,
+      "centre": 0,
+      "points": [
+       [
+        20,
+        296
+       ],
+       [
+        8,
+        291
+       ],
+       [
+        15,
+        286
+       ],
+       [
+        22,
+        281
+       ],
+       [
+        29,
+        276
+       ],
+       [
+        36,
+        271
+       ],
+       [
+        102,
+        224
+       ],
+       [
+        109,
+        219
+       ]
+      ]
+     },
+     "draws": 110,
+     "triangles": 64302
+    }
+   ],
+   "largestCluster": 3
+  }
+ ],
+ "city": [
+  {
+   "build": "b5224f605f386c9eae0a2b5cfe2581859a026247ab5035c86ec079602fd95863",
+   "route": "living",
+   "repeated": 0,
+   "changed": 32,
+   "mild": 44,
+   "center": 18,
+   "samples": [
+    {
+     "position": "0.00,0.00,1.55",
+     "near": 1.04,
+     "far": 124,
+     "w": 768,
+     "h": 432,
+     "repeat": {
+      "changed": 0,
+      "small": 0,
+      "centre": 0,
+      "points": []
+     },
+     "sensitive": {
+      "changed": 3,
+      "small": 4,
+      "centre": 2,
+      "points": [
+       [
+        129,
+        325
+       ],
+       [
+        500,
+        124
+       ],
+       [
+        386,
+        72
+       ]
+      ]
+     },
+     "draws": 133,
+     "triangles": 72801
+    },
+    {
+     "position": "0.00,0.00,3.27",
+     "near": 1.04,
+     "far": 124,
+     "w": 768,
+     "h": 432,
+     "repeat": {
+      "changed": 0,
+      "small": 0,
+      "centre": 0,
+      "points": []
+     },
+     "sensitive": {
+      "changed": 3,
+      "small": 5,
+      "centre": 1,
+      "points": [
+       [
+        106,
+        360
+       ],
+       [
+        530,
+        189
+       ],
+       [
+        693,
+        159
+       ]
+      ]
+     },
+     "draws": 137,
+     "triangles": 74453
+    },
+    {
+     "position": "0.00,0.00,6.01",
+     "near": 1.04,
+     "far": 124,
+     "w": 768,
+     "h": 432,
+     "repeat": {
+      "changed": 0,
+      "small": 0,
+      "centre": 0,
+      "points": []
+     },
+     "sensitive": {
+      "changed": 2,
+      "small": 2,
+      "centre": 2,
+      "points": [
+       [
+        248,
+        185
+       ],
+       [
+        498,
+        116
+       ]
+      ]
+     },
+     "draws": 145,
+     "triangles": 76860
+    },
+    {
+     "position": "0.00,0.00,9.62",
+     "near": 1.04,
+     "far": 124,
+     "w": 768,
+     "h": 432,
+     "repeat": {
+      "changed": 0,
+      "small": 0,
+      "centre": 0,
+      "points": []
+     },
+     "sensitive": {
+      "changed": 3,
+      "small": 3,
+      "centre": 1,
+      "points": [
+       [
+        99,
+        257
+       ],
+       [
+        681,
+        198
+       ],
+       [
+        360,
+        162
+       ]
+      ]
+     },
+     "draws": 147,
+     "triangles": 77128
+    },
+    {
+     "position": "0.00,1.33,10.91",
+     "near": 1.04,
+     "far": 124,
+     "w": 768,
+     "h": 432,
+     "repeat": {
+      "changed": 0,
+      "small": 0,
+      "centre": 0,
+      "points": []
+     },
+     "sensitive": {
+      "changed": 3,
+      "small": 4,
+      "centre": 2,
+      "points": [
+       [
+        529,
+        220
+       ],
+       [
+        430,
+        123
+       ],
+       [
+        606,
+        84
+       ]
+      ]
+     },
+     "draws": 149,
+     "triangles": 78301
+    },
+    {
+     "position": "0.00,2.40,12.50",
+     "near": 1.04,
+     "far": 124,
+     "w": 768,
+     "h": 432,
+     "repeat": {
+      "changed": 0,
+      "small": 0,
+      "centre": 0,
+      "points": []
+     },
+     "sensitive": {
+      "changed": 2,
+      "small": 2,
+      "centre": 2,
+      "points": [
+       [
+        210,
+        266
+       ],
+       [
+        260,
+        215
+       ]
+      ]
+     },
+     "draws": 144,
+     "triangles": 76037
+    },
+    {
+     "position": "0.00,2.85,14.23",
+     "near": 1.04,
+     "far": 124,
+     "w": 768,
+     "h": 432,
+     "repeat": {
+      "changed": 0,
+      "small": 0,
+      "centre": 0,
+      "points": []
+     },
+     "sensitive": {
+      "changed": 2,
+      "small": 3,
+      "centre": 1,
+      "points": [
+       [
+        336,
+        267
+       ],
+       [
+        32,
+        236
+       ]
+      ]
+     },
+     "draws": 141,
+     "triangles": 75802
+    },
+    {
+     "position": "0.00,2.49,16.12",
+     "near": 1.04,
+     "far": 124,
+     "w": 768,
+     "h": 432,
+     "repeat": {
+      "changed": 0,
+      "small": 0,
+      "centre": 0,
+      "points": []
+     },
+     "sensitive": {
+      "changed": 2,
+      "small": 3,
+      "centre": 1,
+      "points": [
+       [
+        632,
+        298
+       ],
+       [
+        412,
+        128
+       ]
+      ]
+     },
+     "draws": 136,
+     "triangles": 71793
+    },
+    {
+     "position": "0.00,1.51,17.72",
+     "near": 1.04,
+     "far": 124,
+     "w": 768,
+     "h": 432,
+     "repeat": {
+      "changed": 0,
+      "small": 0,
+      "centre": 0,
+      "points": []
+     },
+     "sensitive": {
+      "changed": 2,
+      "small": 2,
+      "centre": 1,
+      "points": [
+       [
+        11,
+        232
+       ],
+       [
+        428,
+        142
+       ]
+      ]
+     },
+     "draws": 135,
+     "triangles": 70489
+    },
+    {
+     "position": "0.00,0.00,19.75",
+     "near": 1.04,
+     "far": 124,
+     "w": 768,
+     "h": 432,
+     "repeat": {
+      "changed": 0,
+      "small": 0,
+      "centre": 0,
+      "points": []
+     },
+     "sensitive": {
+      "changed": 3,
+      "small": 7,
+      "centre": 1,
+      "points": [
+       [
+        409,
+        130
+       ],
+       [
+        761,
+        13
+       ],
+       [
+        103,
+        9
+       ]
+      ]
+     },
+     "draws": 137,
+     "triangles": 73134
+    },
+    {
+     "position": "0.00,0.00,21.64",
+     "near": 1.04,
+     "far": 124,
+     "w": 768,
+     "h": 432,
+     "repeat": {
+      "changed": 0,
+      "small": 0,
+      "centre": 0,
+      "points": []
+     },
+     "sensitive": {
+      "changed": 5,
+      "small": 6,
+      "centre": 2,
+      "points": [
+       [
+        744,
+        415
+       ],
+       [
+        577,
+        337
+       ],
+       [
+        684,
+        181
+       ],
+       [
+        506,
+        120
+       ],
+       [
+        765,
+        28
+       ]
+      ]
+     },
+     "draws": 135,
+     "triangles": 73990
+    },
+    {
+     "position": "0.00,0.00,23.38",
+     "near": 1.04,
+     "far": 124,
+     "w": 637,
+     "h": 358,
+     "repeat": {
+      "changed": 0,
+      "small": 0,
+      "centre": 0,
+      "points": []
+     },
+     "sensitive": {
+      "changed": 2,
+      "small": 3,
+      "centre": 2,
+      "points": [
+       [
+        245,
+        166
+       ],
+       [
+        177,
+        104
+       ]
+      ]
+     },
+     "draws": 127,
+     "triangles": 69091
+    }
+   ],
+   "largestCluster": 1
+  },
+  {
+   "build": "7a5890801b58a38b7e317fc47d7d932b2913fc9f7f8611144bef8671db73fd66",
+   "route": "living",
+   "repeated": 0,
+   "changed": 37,
+   "mild": 48,
+   "center": 22,
+   "samples": [
+    {
+     "position": "0.00,0.00,1.55",
+     "near": 1.04,
+     "far": 124,
+     "w": 768,
+     "h": 432,
+     "repeat": {
+      "changed": 0,
+      "small": 0,
+      "centre": 0,
+      "points": []
+     },
+     "sensitive": {
+      "changed": 5,
+      "small": 6,
+      "centre": 3,
+      "points": [
+       [
+        129,
+        325
+       ],
+       [
+        3,
+        158
+       ],
+       [
+        500,
+        124
+       ],
+       [
+        501,
+        119
+       ],
+       [
+        386,
+        72
+       ]
+      ]
+     },
+     "draws": 116,
+     "triangles": 71677
+    },
+    {
+     "position": "0.00,0.00,3.27",
+     "near": 1.04,
+     "far": 124,
+     "w": 768,
+     "h": 432,
+     "repeat": {
+      "changed": 0,
+      "small": 0,
+      "centre": 0,
+      "points": []
+     },
+     "sensitive": {
+      "changed": 2,
+      "small": 4,
+      "centre": 1,
+      "points": [
+       [
+        106,
+        360
+       ],
+       [
+        530,
+        189
+       ]
+      ]
+     },
+     "draws": 119,
+     "triangles": 73161
+    },
+    {
+     "position": "0.00,0.00,6.01",
+     "near": 1.04,
+     "far": 124,
+     "w": 768,
+     "h": 432,
+     "repeat": {
+      "changed": 0,
+      "small": 0,
+      "centre": 0,
+      "points": []
+     },
+     "sensitive": {
+      "changed": 4,
+      "small": 5,
+      "centre": 2,
+      "points": [
+       [
+        737,
+        335
+       ],
+       [
+        248,
+        185
+       ],
+       [
+        498,
+        116
+       ],
+       [
+        605,
+        106
+       ]
+      ]
+     },
+     "draws": 125,
+     "triangles": 75609
+    },
+    {
+     "position": "0.00,0.00,9.62",
+     "near": 1.04,
+     "far": 124,
+     "w": 768,
+     "h": 432,
+     "repeat": {
+      "changed": 0,
+      "small": 0,
+      "centre": 0,
+      "points": []
+     },
+     "sensitive": {
+      "changed": 3,
+      "small": 3,
+      "centre": 1,
+      "points": [
+       [
+        99,
+        257
+       ],
+       [
+        681,
+        198
+       ],
+       [
+        360,
+        162
+       ]
+      ]
+     },
+     "draws": 127,
+     "triangles": 75949
+    },
+    {
+     "position": "0.00,1.33,10.91",
+     "near": 1.04,
+     "far": 124,
+     "w": 768,
+     "h": 432,
+     "repeat": {
+      "changed": 0,
+      "small": 0,
+      "centre": 0,
+      "points": []
+     },
+     "sensitive": {
+      "changed": 5,
+      "small": 6,
+      "centre": 4,
+      "points": [
+       [
+        295,
+        213
+       ],
+       [
+        365,
+        209
+       ],
+       [
+        400,
+        207
+       ],
+       [
+        430,
+        123
+       ],
+       [
+        606,
+        84
+       ]
+      ]
+     },
+     "draws": 131,
+     "triangles": 77107
+    },
+    {
+     "position": "0.00,2.40,12.50",
+     "near": 1.04,
+     "far": 124,
+     "w": 768,
+     "h": 432,
+     "repeat": {
+      "changed": 0,
+      "small": 0,
+      "centre": 0,
+      "points": []
+     },
+     "sensitive": {
+      "changed": 3,
+      "small": 3,
+      "centre": 2,
+      "points": [
+       [
+        210,
+        266
+       ],
+       [
+        260,
+        215
+       ],
+       [
+        618,
+        157
+       ]
+      ]
+     },
+     "draws": 128,
+     "triangles": 75113
+    },
+    {
+     "position": "0.00,2.85,14.23",
+     "near": 1.04,
+     "far": 124,
+     "w": 768,
+     "h": 432,
+     "repeat": {
+      "changed": 0,
+      "small": 0,
+      "centre": 0,
+      "points": []
+     },
+     "sensitive": {
+      "changed": 3,
+      "small": 4,
+      "centre": 2,
+      "points": [
+       [
+        336,
+        267
+       ],
+       [
+        32,
+        236
+       ],
+       [
+        536,
+        129
+       ]
+      ]
+     },
+     "draws": 127,
+     "triangles": 75340
+    },
+    {
+     "position": "0.00,2.49,16.12",
+     "near": 1.04,
+     "far": 124,
+     "w": 768,
+     "h": 432,
+     "repeat": {
+      "changed": 0,
+      "small": 0,
+      "centre": 0,
+      "points": []
+     },
+     "sensitive": {
+      "changed": 3,
+      "small": 3,
+      "centre": 1,
+      "points": [
+       [
+        632,
+        298
+       ],
+       [
+        28,
+        273
+       ],
+       [
+        412,
+        128
+       ]
+      ]
+     },
+     "draws": 122,
+     "triangles": 71207
+    },
+    {
+     "position": "0.00,1.51,17.72",
+     "near": 1.04,
+     "far": 124,
+     "w": 768,
+     "h": 432,
+     "repeat": {
+      "changed": 0,
+      "small": 0,
+      "centre": 0,
+      "points": []
+     },
+     "sensitive": {
+      "changed": 1,
+      "small": 1,
+      "centre": 1,
+      "points": [
+       [
+        428,
+        142
+       ]
+      ]
+     },
+     "draws": 119,
+     "triangles": 69789
+    },
+    {
+     "position": "0.00,0.00,19.75",
+     "near": 1.04,
+     "far": 124,
+     "w": 768,
+     "h": 432,
+     "repeat": {
+      "changed": 0,
+      "small": 0,
+      "centre": 0,
+      "points": []
+     },
+     "sensitive": {
+      "changed": 5,
+      "small": 7,
+      "centre": 4,
+      "points": [
+       [
+        306,
+        190
+       ],
+       [
+        307,
+        190
+       ],
+       [
+        208,
+        157
+       ],
+       [
+        409,
+        130
+       ],
+       [
+        103,
+        9
+       ]
+      ]
+     },
+     "draws": 121,
+     "triangles": 72428
+    },
+    {
+     "position": "0.00,0.00,21.64",
+     "near": 1.04,
+     "far": 124,
+     "w": 768,
+     "h": 432,
+     "repeat": {
+      "changed": 0,
+      "small": 0,
+      "centre": 0,
+      "points": []
+     },
+     "sensitive": {
+      "changed": 1,
+      "small": 2,
+      "centre": 0,
+      "points": [
+       [
+        744,
+        415
+       ]
+      ]
+     },
+     "draws": 121,
+     "triangles": 73222
+    },
+    {
+     "position": "0.00,0.00,23.38",
+     "near": 1.04,
+     "far": 124,
+     "w": 637,
+     "h": 358,
+     "repeat": {
+      "changed": 0,
+      "small": 0,
+      "centre": 0,
+      "points": []
+     },
+     "sensitive": {
+      "changed": 2,
+      "small": 4,
+      "centre": 1,
+      "points": [
+       [
+        501,
+        266
+       ],
+       [
+        245,
+        166
+       ]
+      ]
+     },
+     "draws": 111,
+     "triangles": 68231
+    }
+   ],
+   "largestCluster": 2
+  }
+ ],
+ "original": {
+  "largestCluster": 1,
+  "points": 51
+ },
+ "candidate": {
+  "largestCluster": 1,
+  "points": 40
+ }
+}

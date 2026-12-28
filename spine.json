@@ -1,32 +1,40 @@
 {
   "intent": "Skydash: A Runner's Adventure Across The City",
-  "goal": "Make a train of rescued people copy every turn, leap and slide. Route them to evacuation arches in an endless city or on a timed 3D rooftop course. Jump across the tail or steer clear. Touch another runner at matching height and break the chain. A follower can stumble, lag behind, or wait at an impact site or the nearest stable landing until rescued again. In Endless, climb an outside wall onto an upper route. Runners try to avoid danger and can catch a ledge or fall out of the line permanently.",
-  "scope": "Endless starts at the center roof. One crash ends the run. Only best distance persists, and seeded districts change every 680 m. All five skills are available immediately in Endless. Timed options remain available. Five minutes of active play, two minutes of cumulative pause time and 60 rescues. One equipped skill, five abilities, 200 world and character models plus 30 interface models, 30 hazards, 50 landmarks, 50 traversal modules, 25 vehicles, 25 rigs, 40 facades and 20 wearables. Orthographic menu and indicators, perspective gameplay, responsive controls and adjustable motion and contrast. Mobile rendering presets, swipe input, safe touch placement and a deployable Pages artifact. Ten new hazard families join the original nine. One hundred variations and 200 effect presets support five timed districts. Sky Escape and the daily course add a one-minute challenge. Save 12 people and reach the lift. Five lighting and weather phases follow the same clock as the full shift. Endless now has three free-running Bézier routes, building ledges and vehicle decks. Timed modes keep their original routes. There are 300 new models across ten families.",
+  "goal": "Learn one stable city. Every delivery changes the skyline and physical routes across runs. A fall costs the run, never the settlement.",
+  "scope": "Skydash 4.4 for GitHub Pages. 60 stable 680 m wards, persistent residents and services. Same run rules and save keys. Shift, Escape, Daily and Endless remain separate.",
   "production": [
-    "Build the parkour and follower rules. Replay all five ability routes.",
-    "Generate six .nexus families and verify the 200 individual GLBs and editable Blender scene.",
-    "Exercise the standalone build in a browser, inspect representative frames and review recovery paths.",
-    "Animate the title-to-run transition, persist settings, confirm the byte-identical rebuild and deliver the tested game.",
-    "Generate the three icon families, texture and outline the full roster, then verify the shipped HTML with a clean rebuild, controlled shader probes, browser interaction checks and six complete shifts.",
-    "Measure matched frames, optimize the 3D renderer, test phone inputs and run complete shifts. Verify and publish the same standalone HTML through GitHub Pages.",
-    "Verify the 0.0.7 branch, bake the public particle model and validate every sample before packing.",
-    "Resolve each runner against the current hazard timing, preserve the leader's input trail and prevent repeat rescue awards.",
-    "Review six light bands, animated fog, model placement, GPU batches, both touch orientations and the exact standalone build.",
-    "Exercise complete runs and compare release bytes with the verified local artifact.",
-    "Profile the original shift, batch repeated geometry and reproduce identical input sequences.",
-    "Build a continuous one-minute escape with wall transfers, an advancing collapse and a moving rail section.",
-    "Keep each follower’s collision cursor independent of the comeback animation.",
-    "Apply the district palette to animated traffic, aircraft, trains and weather.",
-    "Test precision, focus, sound and the reduced-motion path.",
-    "Rotate 366 daily courses and store the best ghost, medals and outfit in the existing profile.",
-    "Rebuild in a clean checkout, inspect browser captures and verify the exact release bytes.",
-    "2.2 • profile, bake conservative geometry, consolidate shading, reuse simulation storage, check paired frames and validate the release.",
-    "2.3 • Build three producers for 1,920 roof choices, eight 32 by 48 panel frames and a four-octave noise map. Keep a single simulation clock. Check all inputs, saves and route types before release.",
-    "3.0. Prove the 680 m pilot. Batch 50 routes and 110 city parts, refresh 310 assets, and verify the timed and Endless routes against the same standalone game.",
-    "3.1. Prove the camera and first district. Check connected lanes, deck contacts, follower timing, final model placement, all timed modes and the deployment digest."
+    "Depth stability",
+    "Visual cohesion",
+    "Vehicle continuity",
+    "City art",
+    "Runner motion",
+    "Atmosphere",
+    "Commercial validation",
+    "Final review"
   ],
   "sources": [
+    "kit/city.py",
+    "kit/model.py",
+    "kit/life.py",
+    "kit/playable.py",
+    "src/scene.mjs",
+    "src/batches.mjs",
+    "src/camera.mjs",
     "src/sim.mjs",
+    "src/toon.mjs",
+    "src/surfaces.mjs",
+    "src/finish.mjs",
+    "src/main.mjs",
+    "src/effects.mjs",
+    "src/interference.mjs",
+    "src/express.mjs",
+    "tests/release41.py",
+    "src/city-state.mjs",
+    "src/city-save.mjs",
+    "src/city-screen.mjs",
+    "src/city-detail.mjs",
+    "kit/LivingCity.nexus",
+    "tests/release4.py",
     "src/rules.mjs",
     "kit/Engine/pinned-source.json",
     "kit/Rooftop.nexus",
@@ -34,7 +42,6 @@
     "proof/candidate.json",
     "kit/Hover.nexus",
     "kit/icons-receipt.json",
-    "src/finish.mjs",
     "src/district.mjs",
     "src/floating.mjs",
     "proof/ui.json",
@@ -47,8 +54,6 @@
     "proof/perf.json",
     "kit/mobile.py",
     "src/runner-parts.json",
-    "src/batches.mjs",
-    "src/surfaces.mjs",
     "src/quality.mjs",
     "proof/mobile/comparison.json",
     "proof/mobile/checks.json",
@@ -63,15 +68,12 @@
     "kit/expansion-receipt.json",
     "kit/Encounters.nexus",
     "src/hazards.mjs",
-    "src/toon.mjs",
-    "src/effects.mjs",
     "proof/v2/contact.json",
     "proof/v2/gallery.json",
     "proof/mobile/final.json",
     "UPGRADE.md",
     "kit/Express.nexus",
     "kit/express-receipt.json",
-    "src/express.mjs",
     "src/metropolis.mjs",
     "src/street-batches.mjs",
     "tests/express.mjs",
@@ -88,7 +90,6 @@
     "tests/visibility.mjs",
     "MOBILE-22.md",
     "src/signal-ui.mjs",
-    "src/interference.mjs",
     "src/endless.mjs",
     "kit/Signal.nexus",
     "kit/signal-receipt.json",
@@ -97,7 +98,6 @@
     "tests/signal-ui.py",
     "src/routes.mjs",
     "src/movement.mjs",
-    "src/camera.mjs",
     "src/followers.mjs",
     "src/ragdolls.mjs",
     "kit/City.nexus",
@@ -110,7 +110,49 @@
     "proof/v30/browser-city.json",
     "proof/v30/city-gallery.json",
     "proof/v30/realtime.json",
-    "SKYDASH-30.md"
+    "SKYDASH-30.md",
+    "kit/Boroughs.nexus",
+    "kit/boroughs.mjs",
+    "src/mesh.mjs",
+    "kit/expansion.py",
+    "kit/recipes.py",
+    "kit/icons.py",
+    "src/art-direction.mjs",
+    "src/city-view.mjs",
+    "kit/Outposts.nexus",
+    "kit/outposts.py",
+    "kit/outposts.mjs",
+    "kit/author-outposts.py",
+    "kit/outposts-verify.py",
+    "kit/outposts-audit.py",
+    "tests/faces43.py",
+    "tests/electric43.py",
+    "kit/Precincts.nexus",
+    "kit/precincts.mjs",
+    "kit/precincts.py",
+    "kit/WallRuns.nexus",
+    "kit/walls.mjs",
+    "src/precinct.mjs",
+    "tests/review44.py",
+    "tests/release44.py",
+    "proof/v44/brightness.json",
+    "proof/v44/assets.json",
+    "proof/v44/art.json",
+    "proof/v44/faces.json",
+    "proof/v44/precincts-geometry.json",
+    "proof/v44/sites.json",
+    "proof/v44/timeline.json",
+    "proof/v44/rights.json",
+    "proof/v44/wards.json",
+    "proof/v44/replay44.json",
+    "proof/v44/matched.json",
+    "proof/v44/components.json",
+    "proof/v44/quiet.json",
+    "proof/v44/upgrade.json",
+    "proof/v44/trailer.json",
+    "proof/v44/screen.json",
+    "proof/v44/inspection.json",
+    "proof/v44/release.json"
   ],
   "evidence": [
     {
@@ -740,11 +782,46 @@
     "proof/v31/playable-gallery.json",
     "proof/v31/touch-city.json",
     "proof/v31/clarity.json",
-    "proof/v31/city/paired.json"
+    "proof/v31/city/paired.json",
+    {
+      "phase": "4.0",
+      "batch": "Living City",
+      "outcome": "Exact four-file release ZIP verified by SHA-256, local CLI and scripted Chromium. See livingCity and proof/v4."
+    },
+    {
+      "phase": "4.1",
+      "batch": "Commercial polish",
+      "outcome": "Verified locally against the exact private release archive. See polish41.",
+      "proof": "proof/v41/release.json"
+    },
+    {
+      "phase": "4.2",
+      "batch": "Commercial polish",
+      "outcome": "Local automation passed on the release archive. See polish42.",
+      "proof": "proof/v42/release.json"
+    },
+    {
+      "phase": "4.3",
+      "batch": "Commercial polish",
+      "outcome": "Local automation passed on the release archive. See polish43.",
+      "proof": "proof/v43/release.json"
+    },
+    {
+      "phase": "4.4",
+      "batch": "Commercial polish",
+      "outcome": "Local automation passed on the release archive. See polish44.",
+      "proof": "proof/v44/release.json"
+    },
+    {
+      "phase": "4.4",
+      "batch": "GitHub Pages",
+      "outcome": "Node 24 rebuild, signal, mobile, npm test, test:44 and factory verification passed. Public game matches the 4.4 standalone.",
+      "proof": "proof/candidate.json"
+    }
   ],
   "priorWork": "The original 200 models and the tested parkour rules carry forward. Model factory IDs are stable across changes to the game title.",
   "build": {
-    "game": "ae77bec21ddf2d2527625990a17188a6199fd1daa2f884e63636501be7ead896",
+    "game": "0e29db91b4ca3c6f7ce634912210ab07152e050dccc1d51081e3c5b867b6ff55",
     "music": [
       "9f69a5f6cb3b6af2e1a14bc202394368344ce2671da5683cb4324891b883e221",
       "dc230b48e19e6a8b47b5b899f969ddee6138251ec466c9cea2078c484e3a6adc",
@@ -758,39 +835,35 @@
       "df228c7e281c14ca49bb912db5e2f532684a1233c2c33216fbcecd0162d4594c"
     ],
     "signal": "08bd9dc7b3893baeef49ee42fda5dbdab1f225ebe5b1b31ddfc4156d55d8c371",
-    "mobile": "c1669f61a58c17d8e1de709e8a18de535c6a166a69f18c2adba6060ba00facc3",
+    "mobile": "216c405c811418c08702baeb719dd6f856e929c2a38ebc1b0e95f479ca724cfc",
     "express": "4eef2899dd5158911cb732ba899f38ade50b6c98e34c2c41740b0dca40b9c9f2",
     "nexus": "a671e5427b605448f72f4fadd4411ea7d4c13abf",
-    "effects": "7ccbf4a5facc7f73a37d750545b6be28b2d26ecf84d0f00fdb35e7c8e96c4165",
+    "effects": "b977f9ae43cfdf9a22c294352008279c951781bf3774ee55c7241d5926a3230f",
     "courses": "909bdd244f7d55712fb9cfb8fc2b7624c110cbd14bf84dc7ae83d88f5d4b001e",
-    "expansion": "0c5affd46cf4aad81636ec7aeacaca64b57e399487b1527e7d79b5835c38c2ff",
+    "expansion": "b897394734e0e1fd54bb0864ef25c8277472c423ecd90aa617064a0897cd8692",
     "runnerParts": "cecf25db6189ec224f7b2df8745d5ff3892de28e82109d0f0e21464be60c9216",
-    "engine": "f6539af64c134f03f4c97309ea597a49fd9d3dac4f75f06a8d422b5b62d01f97",
-    "factories": "e3acaecf836f130d123f1fbddeba887e9876bc539c9f60642a82c333b5885b86",
-    "iconFactory": "6d6fa6dae636f09cfb733df8b2e1c042075c19b82d93bcc835e8353ec0339778",
-    "playable": "b1b4536b1673d04db64bfe1a676687bfb08cde97b7b794bad51b6e6784898967",
-    "city": "165397a8f5c5826970990fc72f426b7e61f3a5c7b2206f6d2dfc797c383ba1a6",
-    "terrain": "050d1f59a62dcdebfb655175a33e409903ea011132a006d40adb7bc2ddc110a4",
+    "engine": "114eb814c2035d890c810d91abfae3e882b662b1afc07728a04b98e7ef03378c",
+    "factories": "48662ec4ef791378832e4f52ddceecd0b7cfa305570a7dd4bd197e3e44110ab3",
+    "iconFactory": "7d7532d421d5c5631ae727721eea68bd6c200851f4ce880ad8bb318220bff0cb",
+    "playable": "b739b46ba848f4001c5f9bc0a10f67f924668841ac71e75ed228cf8aff5feedc",
+    "city": "0dc0a29b11df40c6115fe552d8cc9e683b82e5a607881ec05eb6a06ee9c8fcb5",
+    "terrain": "d35c04a2ede67b7591b4675bfeb11700de9c77d853be6811a00089add84e8cd4",
     "icons": 30,
-    "glbs": 770
+    "living": "dc353e170340c9b4a184847f18015a59a3e3ad3caa8c0655099a267b15b8bad3",
+    "outposts": "495ddf8a811964a65f70d3bc835f1882bf5b3ecfea2c642e53760dc14708c8c5",
+    "boroughs": "4cc3b30187ae02c43739969ec280e947a3971818428928156bd70623224e0ad7",
+    "precincts": "2773fbb5d45c361cef95c0eb380a5ad1c66e73d511d3319d68eed6fff1a04b9b",
+    "panels": "69c1b67dcd4f560d86db6102212148bd92dae30a8ba2dc40cc961666851b334a",
+    "glbs": 2320
   },
   "publication": {
-    "source": "gh-pages",
-    "workflow": ".github/workflows/deploy.yml",
+    "target": "GitHub Pages",
     "url": "https://luminarylabs-publish.github.io/Skydash-A-Runners-Adventure-Across-The-City/",
-    "deployedSha256": "ae77bec21ddf2d2527625990a17188a6199fd1daa2f884e63636501be7ead896",
-    "gameCommit": "7539b6b52617d8b18b500134e1011c0ca52c7920",
-    "gameTree": "214f3b0fa7862193c9b228bd45bbf99a69eb96f2",
-    "pagesCommit": "24a3ba314cbb486435566372e7cd7744dbf35dd1",
-    "workflowRun": "https://github.com/LuminaryLabs-Publish/Skydash-A-Runners-Adventure-Across-The-City/actions/runs/52142799061",
-    "workflowStatus": "success",
-    "deploymentStatus": "success",
-    "liveStatus": 200,
-    "proof": "proof/mobile/live.json",
-    "screenshots": {
-      "proof/v31/live-menu.jpg": "0870162d19ac5693719fc3f3ee136a56abfdbb86fd7b7c8b1365b76c91adea33",
-      "proof/v31/live-play.jpg": "a2d1c3eccb94d0f719a7fcb337cadbc80ac64d15118f181185188734d345bf59"
-    }
+    "workflow": ".github/workflows/deploy.yml",
+    "source": "main",
+    "branch": "gh-pages",
+    "game": "0e29db91b4ca3c6f7ce634912210ab07152e050dccc1d51081e3c5b867b6ff55",
+    "state": "Verified standalone, deploy on main push. See Actions for live status."
   },
   "previousDeployment": {
     "source": "gh-pages",
@@ -1552,5 +1625,1802 @@
       "New routes apply to the streamed Endless course. Timed modes preserve existing geometry and rescue timing.",
       "The full text of the pasted plan was unavailable in the sandbox. Coverage follows the eleven tracked phases and visible requests."
     ]
+  },
+  "supporterRelease": {
+    "intent": "Give the rescue crew more readable silhouettes, make losses and landings distinct, reduce depth shimmer, compare matched gameplay and prepare a private Nimble Fox release.",
+    "status": "Private candidate. Owner commercial setup and live platform verification outstanding.",
+    "base": {
+      "commit": "3acf052e7d39eaedf6e37d5ef71cac0f36988a88",
+      "status": 200,
+      "sha256": "ae77bec21ddf2d2527625990a17188a6199fd1daa2f884e63636501be7ead896",
+      "url": "https://luminarylabs-publish.github.io/Skydash-A-Runners-Adventure-Across-The-City/"
+    },
+    "edition": "3.1 Supporter Edition",
+    "proposedPriceEUR": 2.99,
+    "htmlSHA256": "dac6672c7c607d3bb9cd4c783f0567953ccd5378713879512327578a51c4c4aa",
+    "nimbleZipSHA256": "728c5eca40ea898915cad56e5a4d472564df873128f6770e9eec27530d62cbef",
+    "offlineZipSHA256": "6a8f178322202dbc00bae9cc73c5de25d8cf22a0a651ca93140abd6d4d350254",
+    "changes": [
+      "Separate overlapping rooftop and roadway surfaces, recess facade details, increase depth precision and offset contact shadows.",
+      "Rebuild 300 playable models, refresh the mobile pack and verify 770 GLBs.",
+      "Narrow runtime rigs by 13.5 percent with bigger knee drive and arm swing.",
+      "Add outlined fatal bursts, a slope-aware touchdown ring and reduced motion support.",
+      "Add 12 optional trials in Records and an opening route guide. Preserve scoring, movement and simulation timing.",
+      "Stage the standalone assets as four local HTML5 files for Nimble Fox."
+    ],
+    "checks": {
+      "automation": [
+        "npm test",
+        "node tests/trials.mjs",
+        "npm run test:calendar (366/366)",
+        "Nexus physics ground queries 784 + 3800",
+        "Nimble Fox 0.1.4 CLI smoke tests at 390x844 and 1280x800",
+        "Extracted ZIP iframe keyboard, touch, reduced motion, loss, restart and trial reload",
+        "Extracted offline game, all four modes, pause and reload settings"
+      ],
+      "visual": "60 matched frame pairs at 30 frames per second over two seconds. Separate crash and landing takes. Capture rate is independent of actual frame rate.",
+      "diagnostic": "Strong RGB changes above 36/255 over 12 frozen views. The bake row uses the geometry fix alone.",
+      "counts": {
+        "before": {
+          "perturb": 18106,
+          "ties": 21204,
+          "repeat": 0
+        },
+        "bake": {
+          "perturb": 4113,
+          "ties": 2373,
+          "repeat": 0
+        },
+        "after": {
+          "perturb": 1393,
+          "ties": 509,
+          "repeat": 0
+        }
+      }
+    },
+    "open": [
+      "Confirm rights, naming and commercial agreement.",
+      "Check physical devices, thin edges, late districts, purchases, saves and audio on the actual host.",
+      "Only the owner can approve the launch, provide payout data and set the actual price."
+    ]
+  },
+  "livingCity": {
+    "edition": "4.0",
+    "status": "Packaged and verified locally",
+    "baseline": "dac6672c7c607d3bb9cd4c783f0567953ccd5378713879512327578a51c4c4aa",
+    "intent": "Learn one stable city. Every delivery changes the skyline and physical routes across runs. A fall costs the run, never the settlement.",
+    "steps": [
+      "Native simulation and institutional memory",
+      "680 m Downtown and world topology",
+      "Infrastructure and consequences",
+      "Rooftop handoff",
+      "Starting choices",
+      "Endurance and recovery",
+      "700 batch models",
+      "Depth and seams",
+      "Residents and skyline",
+      "Mobile bounds",
+      "Release validation"
+    ],
+    "history": [
+      {
+        "report": 1,
+        "verified": "Private 3.1 rebuilt exactly. Same engine pin, one scheduler.",
+        "next": "Pilot, death, restart and load."
+      },
+      {
+        "report": 2,
+        "verified": "680 m Downtown pilot, three residents, repair, failed run, repeat start and recovery passed.",
+        "next": "Check connected wards."
+      },
+      {
+        "report": 3,
+        "verified": "60 starts and the 864,000 tick engine test passed. Main route now visits all 60 wards.",
+        "next": "Validate the factory output."
+      },
+      {
+        "report": 4,
+        "verified": "Blender reimported all 700 outputs from nine .nexus families. 1,470 GLBs in the build.",
+        "next": "Connect the scene."
+      },
+      {
+        "report": 5,
+        "verified": "Found nonfinite audio pan on first admission. Routed event through effectEvent and guarded panning.",
+        "next": "Replay under Chromium."
+      },
+      {
+        "report": 6,
+        "verified": "Browser showed three approaching, three home, a bridge, then loss. 366 daily wins. Arrival effects obscure hero.",
+        "next": "Localize burst, inspect depth, check release."
+      },
+      {
+        "report": 7,
+        "verified": "Matched 12-view depth check registered 496 to 147 strongly changed pixels. Frozen repeats identical. 40 focused menu layouts passed.",
+        "next": "Verify package, endurance, input and reload."
+      },
+      {
+        "report": 8,
+        "verified": "Official local 0.1.4 test passed with no errors or warnings. Test does not start a run.",
+        "next": "Exercise desktop and touch in a local iframe."
+      },
+      {
+        "report": 9,
+        "verified": "Three arrivals, pause, reload and continuation confirmed on both. Small-screen pause inherited a 43 px height. Corrected selector and added a size assertion. Arrival now names the actual ward.",
+        "next": "Recheck the exact four-file package."
+      },
+      {
+        "report": 10,
+        "verified": "Verified extracted archive, local CLI and both input runs. Rechecked pause layout. Compared depth and inspected HUD on the staged release.",
+        "next": "Complete one-hour save replay, 680 m video and clean source rebuild."
+      },
+      {
+        "report": 11,
+        "verified": "80 s keyboard trace crossed Downtown into East, 60 safe, 705 m. One-hour snapshot matched 7,200 more ticks. Empty model folder and npm ci reproduced exact HTML and factory receipt.",
+        "next": "Package source, media, store copy and complete audit."
+      },
+      {
+        "report": 12,
+        "verified": "CLI, 9 browser suites, 366 calendar wins, simulated endurance, real-time sandbox idle test, Blender re-import, clean rebuild and ZIP payload verification passed. Software GL measured 23.76 and 20.27 FPS.",
+        "next": "Owner review on the real host, physical devices, human playtest and commercial clearance."
+      }
+    ],
+    "candidate": "2a6bc4e307aa2dcfa9ee9c46406fb837719e540ec3e68fe627dae1476c546558",
+    "engine": "a671e5427b605448f72f4fadd4411ea7d4c13abf",
+    "proof": "proof/v4",
+    "factory": "kit/LivingCity.nexus",
+    "schedule": "60 Hz engine simulate. Local ward coordinates. No second scheduler.",
+    "artifact": {
+      "game": "2a6bc4e307aa2dcfa9ee9c46406fb837719e540ec3e68fe627dae1476c546558",
+      "package": "2af1d9382bbb8c3a45e2eb83836a7c763f2eb3b816dfb1580348440be8201f7d",
+      "bytes": 8395659,
+      "extractedBytes": 13245221,
+      "files": {
+        "score.js": "e7401a9fc3a0109b55e86ee68f65d176812397922ef6affd034425cced0bc2c5",
+        "models.js": "5f8e83a86f068f5c7a1aa03fde2250da75c55c6f64ca21bc65be08785c2768c5",
+        "visibility.js": "95672b5b7c6c4d916c261a7ef37bc758113e64cf0a1658187e14c1f166512704",
+        "index.html": "5e715eb84aff86039070620f0e7e20084d0f2fbb52e57192f22ed9450e803a4b"
+      },
+      "verified": "Automated simulation, Chromium and local Nimble Fox CLI",
+      "open": [
+        "Real host and device checks",
+        "Human playtest",
+        "Owner commercial review"
+      ]
+    },
+    "version": "4.0.0",
+    "limits": [
+      "No independent Monarch build verified. Existing pinned Nexus runtime retained.",
+      "No commercial rights determination, remote upload, human playtest or physical-device benchmark.",
+      "City data is local to one browser and origin. No cloud sync.",
+      "The depth perturbation still yields 147 high-contrast changes over 12 matched views.",
+      "A single center path eventually exhausts its available recruits. Side routes still hold other people."
+    ],
+    "factories": {
+      "Districts": {
+        "assets": 100,
+        "triangles": 28200,
+        "source": "kit/Districts.nexus",
+        "reopened": 100
+      },
+      "Buildings": {
+        "assets": 150,
+        "triangles": 39840,
+        "source": "kit/Buildings.nexus",
+        "reopened": 150
+      },
+      "Shelters": {
+        "assets": 60,
+        "triangles": 14328,
+        "source": "kit/Shelters.nexus",
+        "reopened": 60
+      },
+      "Infrastructure": {
+        "assets": 80,
+        "triangles": 8064,
+        "source": "kit/Infrastructure.nexus",
+        "reopened": 80
+      },
+      "Transportation": {
+        "assets": 60,
+        "triangles": 9864,
+        "source": "kit/Transportation.nexus",
+        "reopened": 60
+      },
+      "Residents": {
+        "assets": 50,
+        "triangles": 8220,
+        "source": "kit/Residents.nexus",
+        "reopened": 50
+      },
+      "Landmarks": {
+        "assets": 40,
+        "triangles": 4736,
+        "source": "kit/Landmarks.nexus",
+        "reopened": 40
+      },
+      "StreetLife": {
+        "assets": 100,
+        "triangles": 7480,
+        "source": "kit/StreetLife.nexus",
+        "reopened": 100
+      },
+      "Skyline": {
+        "assets": 60,
+        "triangles": 4896,
+        "source": "kit/Skyline.nexus",
+        "reopened": 60
+      }
+    },
+    "tests": {
+      "browserSuites": [
+        "wedge",
+        "menus",
+        "interface",
+        "touch-city",
+        "browser",
+        "mobile",
+        "surfaces",
+        "signal-ui",
+        "escape"
+      ],
+      "simulation": {
+        "ticks": 864000,
+        "node": 0,
+        "kit": 0,
+        "meters": 179447,
+        "active": 864000,
+        "safe": 3482,
+        "entered": 263,
+        "visited": 60,
+        "regions": 1,
+        "history": 850,
+        "followers": 12,
+        "snapshot": 249644,
+        "marks": [
+          [
+            54000,
+            10288,
+            879,
+            15,
+            879
+          ],
+          [
+            108000,
+            21448,
+            1830,
+            31,
+            1830
+          ],
+          [
+            162000,
+            32637,
+            2779,
+            47,
+            2779
+          ],
+          [
+            216000,
+            43851,
+            3482,
+            64,
+            3482
+          ],
+          [
+            270000,
+            55134,
+            3482,
+            81,
+            3482
+          ],
+          [
+            324000,
+            66431,
+            3482,
+            97,
+            3482
+          ],
+          [
+            378000,
+            77723,
+            3482,
+            114,
+            3482
+          ],
+          [
+            432000,
+            89014,
+            3482,
+            130,
+            3482
+          ],
+          [
+            486000,
+            100320,
+            3482,
+            147,
+            3482
+          ],
+          [
+            540000,
+            111627,
+            3482,
+            164,
+            3482
+          ],
+          [
+            594000,
+            122925,
+            3482,
+            180,
+            3482
+          ],
+          [
+            648000,
+            134221,
+            3482,
+            197,
+            3482
+          ],
+          [
+            702000,
+            145534,
+            3482,
+            214,
+            3482
+          ],
+          [
+            756000,
+            156837,
+            3482,
+            230,
+            3482
+          ],
+          [
+            810000,
+            168137,
+            3482,
+            247,
+            3482
+          ],
+          [
+            864000,
+            179447,
+            3482,
+            263,
+            3482
+          ]
+        ]
+      },
+      "checkpoint": {
+        "assertion": "Saved at one simulated hour. Resumed into a new engine. The next 7,200 ticks agree with the uninterrupted run.",
+        "first": {
+          "ward": 40,
+          "wards": 60,
+          "seconds": 3600,
+          "meters": 43851,
+          "people": 3482,
+          "x": 0,
+          "z": 331.9032318840617
+        },
+        "sizes": {
+          "skydash.city.v4": 297831,
+          "skydash.city.v4.old": 288488
+        },
+        "final": {
+          "node": 1,
+          "meters": 45351,
+          "seconds": 3720,
+          "safe": 3482
+        }
+      },
+      "locations": {
+        "topology": {
+          "seedCount": 60,
+          "pairs": 1200,
+          "exits": 180
+        },
+        "newAssetsAddressable": 700,
+        "projects": [
+          {
+            "plan": 0,
+            "n": 3,
+            "systems": 1
+          },
+          {
+            "plan": 1,
+            "n": 3,
+            "systems": 2
+          },
+          {
+            "plan": 2,
+            "n": 3,
+            "systems": 4
+          },
+          {
+            "plan": 3,
+            "n": 3,
+            "systems": 8
+          },
+          {
+            "plan": 4,
+            "n": 4,
+            "systems": 16
+          }
+        ],
+        "steering": [
+          9,
+          10,
+          1
+        ],
+        "storage": "Stale writer refused. Invalid snapshot discarded. Mid-admission resume matches the original."
+      },
+      "views": [
+        {
+          "gl": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+          "mode": "play",
+          "position": "0.00,0.00,1.55",
+          "css": [
+            390,
+            844
+          ],
+          "buffers": [
+            "257x557",
+            "261x565",
+            "292x633",
+            "323x700",
+            "390x844"
+          ],
+          "seconds": 10.02,
+          "renderedFps": 23.76,
+          "p95RafMs": 83.3,
+          "jsHeapMiB": [
+            48.6,
+            46.7
+          ]
+        },
+        {
+          "gl": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+          "mode": "play",
+          "position": "0.00,0.00,1.55",
+          "css": [
+            844,
+            390
+          ],
+          "buffers": [
+            "557x257",
+            "700x323",
+            "844x390"
+          ],
+          "seconds": 10.02,
+          "renderedFps": 20.27,
+          "p95RafMs": 83.4,
+          "jsHeapMiB": [
+            45.1,
+            40.0
+          ]
+        }
+      ],
+      "geometry": {
+        "build": "2a6bc4e307aa2dcfa9ee9c46406fb837719e540ec3e68fe627dae1476c546558",
+        "models": 1470,
+        "nodes": 1671,
+        "weldedCorners": 1170167,
+        "triangleChecks": 4550816,
+        "rejected": 1642280,
+        "frontFacesRemoved": 0,
+        "historyWraps": 3,
+        "benchmarkHz": [
+          7,
+          60,
+          90,
+          120
+        ]
+      }
+    },
+    "engineNote": "Branch 0.0.7 at the recorded immutable pin. The package itself reports 0.0.5. Authoring subset is separate.",
+    "checks": [
+      [
+        "01",
+        "Native simulation",
+        "Pinned Engine with one 60 Hz simulation system. Named kits supply procedural points, landmark and persistence state, camera and presentation.",
+        "src/sim.mjs"
+      ],
+      [
+        "02",
+        "The first 680 m",
+        "Downtown Central leads to Downtown East. A key replay crossed at tick 4,639 with 60 people home. The map has 60 connected wards.",
+        "proof/v4/crossing.json"
+      ],
+      [
+        "03",
+        "Lasting decisions",
+        "Five borough services were tested separately. A repair changes subsequent crossings and stationary transfers. Occupied shelters retain their job.",
+        "proof/v4/system.json"
+      ],
+      [
+        "04",
+        "Rooftop handoff",
+        "Three residents walked into the workshop. Leaving a run after death kept the residents, removed the active crew and prevented duplicate rescues.",
+        "proof/v4/web.json"
+      ],
+      [
+        "05",
+        "Starts and goals",
+        "Five initial boroughs, discovered stops, four objectives, a service priority and one of five abilities. Steering, alternate starts and travel were checked.",
+        "src/city-screen.mjs"
+      ],
+      [
+        "06",
+        "Long runs",
+        "Four simulated hours completed 864,000 ticks, 179,447 m and 263 transitions. At one hour a saved copy matched the next 7,200 uninterrupted ticks.",
+        "proof/v4/hour.json"
+      ],
+      [
+        "07",
+        "Production",
+        "Nine .nexus families added 700 assets. Blender re-imported all 700. The builder verified 1,470 GLBs and 1,671 mesh nodes.",
+        "proof/v4/families.json"
+      ],
+      [
+        "08",
+        "Depth and seams",
+        "Bridge surfaces separate from adjacent decks. The camera and outline bias changed. Strongly affected pixels fell from 496 to 147 across 12 comparable views.",
+        "proof/v4/depth-candidate.json"
+      ],
+      [
+        "09",
+        "City life",
+        "Landmarks, district colors, skyline layers, moving traffic, active windows and staffed shelters show progress. Arrival effects moved to the doorway.",
+        "src/city-detail.mjs"
+      ],
+      [
+        "10",
+        "Mobile and resource limits",
+        "A clipped mobile pause menu was fixed and regression tested. The crossing sampled 122 median draws and 73,022 median triangles. Simulation history stayed within 850 entries.",
+        "proof/v4/perf.json"
+      ],
+      [
+        "11",
+        "Local release",
+        "The four extracted files matched a fresh staging pass byte for byte. Local Nimble Fox CLI and keyboard and touch flows passed. Remote release remains separate.",
+        "proof/v4/release.json"
+      ]
+    ]
+  },
+  "historicalPublic31": {
+    "goal": "Make a train of rescued people copy every turn, leap and slide. Route them to evacuation arches in an endless city or on a timed 3D rooftop course. Jump across the tail or steer clear. Touch another runner at matching height and break the chain. A follower can stumble, lag behind, or wait at an impact site or the nearest stable landing until rescued again. In Endless, climb an outside wall onto an upper route. Runners try to avoid danger and can catch a ledge or fall out of the line permanently.",
+    "scope": "Endless starts at the center roof. One crash ends the run. Only best distance persists, and seeded districts change every 680 m. All five skills are available immediately in Endless. Timed options remain available. Five minutes of active play, two minutes of cumulative pause time and 60 rescues. One equipped skill, five abilities, 200 world and character models plus 30 interface models, 30 hazards, 50 landmarks, 50 traversal modules, 25 vehicles, 25 rigs, 40 facades and 20 wearables. Orthographic menu and indicators, perspective gameplay, responsive controls and adjustable motion and contrast. Mobile rendering presets, swipe input, safe touch placement and a deployable Pages artifact. Ten new hazard families join the original nine. One hundred variations and 200 effect presets support five timed districts. Sky Escape and the daily course add a one-minute challenge. Save 12 people and reach the lift. Five lighting and weather phases follow the same clock as the full shift. Endless now has three free-running Bézier routes, building ledges and vehicle decks. Timed modes keep their original routes. There are 300 new models across ten families.",
+    "publication": {
+      "source": "gh-pages",
+      "workflow": ".github/workflows/deploy.yml",
+      "url": "https://luminarylabs-publish.github.io/Skydash-A-Runners-Adventure-Across-The-City/",
+      "deployedSha256": "ae77bec21ddf2d2527625990a17188a6199fd1daa2f884e63636501be7ead896",
+      "gameCommit": "7539b6b52617d8b18b500134e1011c0ca52c7920",
+      "gameTree": "214f3b0fa7862193c9b228bd45bbf99a69eb96f2",
+      "pagesCommit": "24a3ba314cbb486435566372e7cd7744dbf35dd1",
+      "workflowRun": "https://github.com/LuminaryLabs-Publish/Skydash-A-Runners-Adventure-Across-The-City/actions/runs/52142799061",
+      "workflowStatus": "success",
+      "deploymentStatus": "success",
+      "liveStatus": 200,
+      "proof": "proof/mobile/live.json",
+      "screenshots": {
+        "proof/v31/live-menu.jpg": "0870162d19ac5693719fc3f3ee136a56abfdbb86fd7b7c8b1365b76c91adea33",
+        "proof/v31/live-play.jpg": "a2d1c3eccb94d0f719a7fcb337cadbc80ac64d15118f181185188734d345bf59"
+      }
+    },
+    "build": {
+      "game": "ae77bec21ddf2d2527625990a17188a6199fd1daa2f884e63636501be7ead896",
+      "music": [
+        "9f69a5f6cb3b6af2e1a14bc202394368344ce2671da5683cb4324891b883e221",
+        "dc230b48e19e6a8b47b5b899f969ddee6138251ec466c9cea2078c484e3a6adc",
+        "f8e43ed1773e533960be89653180dea512d3d8b599fc207aed54ccd78df4d443",
+        "84f339e78bbd0540494dbfe42117cce2db67457ae74ccbad606632bd129f4bc5",
+        "6120d5eb28cc2b4b378ad436cdfb6f17ca3b2a1e1af8523d82fbfb8444af9602",
+        "ab6a8d43578b6a70d27711f0729603bf292f0c909011f84fffce76753241be4f",
+        "3e77f911a11a2eb3e8d9e4383ac5be79b6545b69c07f9b2a70c4678302b3b031",
+        "81b5a29414bebe955dca711769dd0ccb5aae629fe8139ada7aa7734164d14219",
+        "144f5cfc2c27324dc3d001c9e7dd5c1417044488b64e006a896d928da3d58721",
+        "df228c7e281c14ca49bb912db5e2f532684a1233c2c33216fbcecd0162d4594c"
+      ],
+      "signal": "08bd9dc7b3893baeef49ee42fda5dbdab1f225ebe5b1b31ddfc4156d55d8c371",
+      "mobile": "c1669f61a58c17d8e1de709e8a18de535c6a166a69f18c2adba6060ba00facc3",
+      "express": "4eef2899dd5158911cb732ba899f38ade50b6c98e34c2c41740b0dca40b9c9f2",
+      "nexus": "a671e5427b605448f72f4fadd4411ea7d4c13abf",
+      "effects": "7ccbf4a5facc7f73a37d750545b6be28b2d26ecf84d0f00fdb35e7c8e96c4165",
+      "courses": "909bdd244f7d55712fb9cfb8fc2b7624c110cbd14bf84dc7ae83d88f5d4b001e",
+      "expansion": "0c5affd46cf4aad81636ec7aeacaca64b57e399487b1527e7d79b5835c38c2ff",
+      "runnerParts": "cecf25db6189ec224f7b2df8745d5ff3892de28e82109d0f0e21464be60c9216",
+      "engine": "f6539af64c134f03f4c97309ea597a49fd9d3dac4f75f06a8d422b5b62d01f97",
+      "factories": "e3acaecf836f130d123f1fbddeba887e9876bc539c9f60642a82c333b5885b86",
+      "iconFactory": "6d6fa6dae636f09cfb733df8b2e1c042075c19b82d93bcc835e8353ec0339778",
+      "playable": "b1b4536b1673d04db64bfe1a676687bfb08cde97b7b794bad51b6e6784898967",
+      "city": "165397a8f5c5826970990fc72f426b7e61f3a5c7b2206f6d2dfc797c383ba1a6",
+      "terrain": "050d1f59a62dcdebfb655175a33e409903ea011132a006d40adb7bc2ddc110a4",
+      "icons": 30,
+      "glbs": 770
+    },
+    "production": [
+      "Build the parkour and follower rules. Replay all five ability routes.",
+      "Generate six .nexus families and verify the 200 individual GLBs and editable Blender scene.",
+      "Exercise the standalone build in a browser, inspect representative frames and review recovery paths.",
+      "Animate the title-to-run transition, persist settings, confirm the byte-identical rebuild and deliver the tested game.",
+      "Generate the three icon families, texture and outline the full roster, then verify the shipped HTML with a clean rebuild, controlled shader probes, browser interaction checks and six complete shifts.",
+      "Measure matched frames, optimize the 3D renderer, test phone inputs and run complete shifts. Verify and publish the same standalone HTML through GitHub Pages.",
+      "Verify the 0.0.7 branch, bake the public particle model and validate every sample before packing.",
+      "Resolve each runner against the current hazard timing, preserve the leader's input trail and prevent repeat rescue awards.",
+      "Review six light bands, animated fog, model placement, GPU batches, both touch orientations and the exact standalone build.",
+      "Exercise complete runs and compare release bytes with the verified local artifact.",
+      "Profile the original shift, batch repeated geometry and reproduce identical input sequences.",
+      "Build a continuous one-minute escape with wall transfers, an advancing collapse and a moving rail section.",
+      "Keep each follower’s collision cursor independent of the comeback animation.",
+      "Apply the district palette to animated traffic, aircraft, trains and weather.",
+      "Test precision, focus, sound and the reduced-motion path.",
+      "Rotate 366 daily courses and store the best ghost, medals and outfit in the existing profile.",
+      "Rebuild in a clean checkout, inspect browser captures and verify the exact release bytes.",
+      "2.2 • profile, bake conservative geometry, consolidate shading, reuse simulation storage, check paired frames and validate the release.",
+      "2.3 • Build three producers for 1,920 roof choices, eight 32 by 48 panel frames and a four-octave noise map. Keep a single simulation clock. Check all inputs, saves and route types before release.",
+      "3.0. Prove the 680 m pilot. Batch 50 routes and 110 city parts, refresh 310 assets, and verify the timed and Endless routes against the same standalone game.",
+      "3.1. Prove the camera and first district. Check connected lanes, deck contacts, follower timing, final model placement, all timed modes and the deployment digest."
+    ]
+  },
+  "polish41": {
+    "intent": "Improve sightlines, surface stability and district identity without changing the saved city, movement rules or the 60 Hz clock.",
+    "scope": "Offline build and private HTML5 package only",
+    "base": "2a6bc4e307aa2dcfa9ee9c46406fb837719e540ec3e68fe627dae1476c546558",
+    "pin": "a671e5427b605448f72f4fadd4411ea7d4c13abf",
+    "phases": [
+      {
+        "id": 1,
+        "name": "Surface stability",
+        "outcome": "Removed duplicate deck faces, recessed the backing by 28 mm and inset the front roof trim. The deck-only pass scored 95, the first full pass 110 and the final pass 61. All 50 exported decks now have two walking triangles and two recessed backing triangles.",
+        "evidence": "proof/v41/decks-after.json",
+        "status": "sandbox checks passed"
+      },
+      {
+        "id": 2,
+        "name": "Toon shading",
+        "outcome": "Kept six lighting bands, adjusted rim contrast and filtered the distant material seams. Material checks covered 1,671 mesh nodes with hulls and five material classes.",
+        "evidence": "proof/materials.json",
+        "status": "sandbox checks passed"
+      },
+      {
+        "id": 3,
+        "name": "Color and navigation",
+        "outcome": "Cool landings and mint door glyphs separate the route from hazard red, slide purple and the orange lifts. The matched views at 00:02 and 00:26 show shelter approaches.",
+        "evidence": "kit/playable.py",
+        "status": "sandbox checks passed"
+      },
+      {
+        "id": 4,
+        "name": "Camera clearance",
+        "outcome": "Smoothed the crowd offset. Followers between camera and leader fade in one instanced pass. An early ordered pattern looked grainy, so the shipped pass uses transparency. Shelter signage folds away on approach.",
+        "evidence": "src/batches.mjs",
+        "status": "sandbox checks passed"
+      },
+      {
+        "id": 5,
+        "name": "Runner and residents",
+        "outcome": "Added a two-part animated scarf, adjusted poses and narrowed residents. The leader retains a separate marker. Check silhouettes in motion when a crowd closes in.",
+        "evidence": "src/scene.mjs",
+        "status": "sandbox checks passed"
+      },
+      {
+        "id": 6,
+        "name": "District variety",
+        "outcome": "Updated rooflines, tower crowns, landing markers and skyline silhouettes. Six factory batches rebuilt 1,470 GLBs in 35 families. Of those, 1,050 files changed.",
+        "evidence": "proof/v41/assets.json",
+        "status": "sandbox checks passed"
+      },
+      {
+        "id": 7,
+        "name": "District crossing",
+        "outcome": "The next two blocks appear before the boundary. Lighting blends across the crossing and the lens keeps its momentum. A keyboard replay reached 705 m with 60 people safely inside.",
+        "evidence": "proof/v4/crossing.json",
+        "status": "sandbox checks passed"
+      },
+      {
+        "id": 8,
+        "name": "Effects",
+        "outcome": "Localized shelter and impact particles and kept the center clearer during interference. Automated checks covered particle limits, shader compilation, crash, recovery and reduced motion.",
+        "evidence": "proof/v31/signal.json",
+        "status": "sandbox checks passed"
+      },
+      {
+        "id": 9,
+        "name": "Interface",
+        "outcome": "Separated RUN totals from HERE occupancy and arrival messages. Forty focus layouts passed. Keyboard, touch, remapping, reduced motion, storage failures and restart were exercised.",
+        "evidence": "proof/v31/wedge.json",
+        "status": "sandbox checks passed"
+      },
+      {
+        "id": 10,
+        "name": "Commercial checks",
+        "outcome": "Automated QA passed on the private ZIP. Testing on physical devices, independent human review, the real host and owner sign-off are still open.",
+        "evidence": "proof/v41/release.json",
+        "status": "local gate passed, external review open"
+      }
+    ],
+    "batches": {
+      "Rooftop.nexus": 200,
+      "Expansion.nexus": 80,
+      "Hover.nexus": 30,
+      "City.nexus": 160,
+      "Playable.nexus": 300,
+      "LivingCity.nexus": 700,
+      "Mobile.nexus": 1470
+    },
+    "firstPass": {
+      "before": 253,
+      "decksOnly": 95,
+      "views": 30,
+      "scan": "tests/pair41.py"
+    },
+    "priorBuild4": {
+      "build": {
+        "game": "2a6bc4e307aa2dcfa9ee9c46406fb837719e540ec3e68fe627dae1476c546558",
+        "music": [
+          "9f69a5f6cb3b6af2e1a14bc202394368344ce2671da5683cb4324891b883e221",
+          "dc230b48e19e6a8b47b5b899f969ddee6138251ec466c9cea2078c484e3a6adc",
+          "f8e43ed1773e533960be89653180dea512d3d8b599fc207aed54ccd78df4d443",
+          "84f339e78bbd0540494dbfe42117cce2db67457ae74ccbad606632bd129f4bc5",
+          "6120d5eb28cc2b4b378ad436cdfb6f17ca3b2a1e1af8523d82fbfb8444af9602",
+          "ab6a8d43578b6a70d27711f0729603bf292f0c909011f84fffce76753241be4f",
+          "3e77f911a11a2eb3e8d9e4383ac5be79b6545b69c07f9b2a70c4678302b3b031",
+          "81b5a29414bebe955dca711769dd0ccb5aae629fe8139ada7aa7734164d14219",
+          "144f5cfc2c27324dc3d001c9e7dd5c1417044488b64e006a896d928da3d58721",
+          "df228c7e281c14ca49bb912db5e2f532684a1233c2c33216fbcecd0162d4594c"
+        ],
+        "signal": "08bd9dc7b3893baeef49ee42fda5dbdab1f225ebe5b1b31ddfc4156d55d8c371",
+        "mobile": "5ee1cad3c886df8861e834b56d74fdc67db449a4fe274a2f22a1605bfa15b61d",
+        "express": "4eef2899dd5158911cb732ba899f38ade50b6c98e34c2c41740b0dca40b9c9f2",
+        "nexus": "a671e5427b605448f72f4fadd4411ea7d4c13abf",
+        "effects": "b977f9ae43cfdf9a22c294352008279c951781bf3774ee55c7241d5926a3230f",
+        "courses": "909bdd244f7d55712fb9cfb8fc2b7624c110cbd14bf84dc7ae83d88f5d4b001e",
+        "expansion": "0c5affd46cf4aad81636ec7aeacaca64b57e399487b1527e7d79b5835c38c2ff",
+        "runnerParts": "cecf25db6189ec224f7b2df8745d5ff3892de28e82109d0f0e21464be60c9216",
+        "engine": "114eb814c2035d890c810d91abfae3e882b662b1afc07728a04b98e7ef03378c",
+        "factories": "e3acaecf836f130d123f1fbddeba887e9876bc539c9f60642a82c333b5885b86",
+        "iconFactory": "6d6fa6dae636f09cfb733df8b2e1c042075c19b82d93bcc835e8353ec0339778",
+        "playable": "4bfdb3807dbe598bcc878e6a49773719688a1627913467a29a6ed7b665450dec",
+        "city": "165397a8f5c5826970990fc72f426b7e61f3a5c7b2206f6d2dfc797c383ba1a6",
+        "terrain": "f3961ba54918777afecbf829ee48c714a1a1839e411aa6b66658b37b2205d36c",
+        "icons": 30,
+        "living": "ce6c75d3ffe93d90770bf0b9af740ba757605ec0a67ac3d44f70d5a0048e3276",
+        "glbs": 1470
+      },
+      "publication": {
+        "status": "Private package tested locally. No public release or remote upload.",
+        "target": "Nimble Fox HTML5",
+        "sha256": "2af1d9382bbb8c3a45e2eb83836a7c763f2eb3b816dfb1580348440be8201f7d"
+      },
+      "scope": "Private 4.0 browser build. Living City links 60 stable 680 m wards in ten boroughs. Shelters, services and discoveries persist. Single-run score, active crew and risk end on failure. Shift, Escape, Daily and Endless remain separate.",
+      "production": [
+        "Native simulation and institutional memory",
+        "680 m Downtown and world topology",
+        "Infrastructure and consequences",
+        "Rooftop handoff",
+        "Starting choices",
+        "Endurance and recovery",
+        "700 batch models",
+        "Depth and seams",
+        "Residents and skyline",
+        "Mobile bounds",
+        "Release validation"
+      ]
+    },
+    "version": "4.1.0",
+    "candidate": "6c357ce88c09655d357419e6ece4a753f2f97171522e3d650b2befeeed343ff5",
+    "release": {
+      "game": "6c357ce88c09655d357419e6ece4a753f2f97171522e3d650b2befeeed343ff5",
+      "package": "4b1442137670928f5d0759e3faf7ea847b078ac544e17c671fd96c5f192ea47e",
+      "bytes": 8278765,
+      "extractedBytes": 13102744,
+      "files": {
+        "score.js": "e7401a9fc3a0109b55e86ee68f65d176812397922ef6affd034425cced0bc2c5",
+        "models.js": "3e47108c1a49483a997046626005d344ca1b139a36c5d9ecd4c7e643a3388cb2",
+        "visibility.js": "a67ba0e91a2475dbe0a366d78a5364f1412d560f0fd4bdd2892e39c81c96499e",
+        "index.html": "9a82db874f19ef58b58b718df1ce7882547f8b21a258611967518b59b9ad498b"
+      },
+      "verified": "Automated simulation, Chromium and local Nimble Fox CLI",
+      "open": [
+        "Real host and device checks",
+        "Human playtest",
+        "Owner commercial review"
+      ],
+      "version": "4.1.0",
+      "pins": {
+        "game": "a671e5427b605448f72f4fadd4411ea7d4c13abf",
+        "factory": "2b3e3f85bf61306cba5ce73358c48ad7564c842c"
+      },
+      "screens": {
+        "Skydash-4.1-00-18.jpg": "7ae7757fd872e177b0e16d4050047dfad45d2bf071228a81340b54eae321b877",
+        "Skydash-4.1-20-38.jpg": "a366b76bb6187c4b780b77712b889b7eeed0b1a52fcc4e70cea2ad6b7baf79cc",
+        "Skydash-4.1-40-58.jpg": "354ef97d24d9cb5ae6193cd836ae08d65c40b7f287a1a213c973b4aad24f3403",
+        "Skydash-4.1-Preview.jpg": "ddaefc463c05645a1e54719dd5f0a635d6a1b1e4b754c4596c589a75a9e4399c",
+        "Skydash-4.1-Trailer-Grid.jpg": "aa62d3d6fb010f028f76828cd7270b4c9be416ad9923879fc97420ded14e4606"
+      },
+      "trailer": "ac7d7fc7d2b183220c37a54c516c216300abcbdd0081dcf512089eccc2a85883",
+      "cli": "0.1.3",
+      "depth": {
+        "pixels": [
+          253,
+          61
+        ],
+        "calls": [
+          122.0,
+          125.0
+        ],
+        "triangles": [
+          73436.0,
+          73525.0
+        ]
+      },
+      "automated": true,
+      "public": false
+    },
+    "art": 1050,
+    "performance": {
+      "before": {
+        "portrait": {
+          "averageFps": 20.25,
+          "p95msMax": 116.7
+        },
+        "landscape": {
+          "averageFps": 9.96,
+          "p95msMax": 950.0
+        }
+      },
+      "after": {
+        "portrait": {
+          "averageFps": 22.27,
+          "p95msMax": 116.6
+        },
+        "landscape": {
+          "averageFps": 10.25,
+          "p95msMax": 566.7
+        }
+      },
+      "zip": {
+        "portrait": {
+          "averageFps": 10.57,
+          "p95msMax": 349.9
+        },
+        "landscape": {
+          "averageFps": 16.02,
+          "p95msMax": 133.4
+        }
+      }
+    },
+    "status": "Packaged privately. No store submission.",
+    "limits": [
+      "A depth perturbation is a proxy. The maximum remaining sensitivity was six pixels at 00:50.",
+      "Browser tests used SwiftShader and emulated touch. They are not human playtests or device qualification.",
+      "No separate Monarch distribution verified. Native pinned Nexus runtime retained.",
+      "The CLI cold load did not exercise saving. A separate local iframe test did.",
+      "Live platform, device tests and commercial review remain open."
+    ],
+    "history": [
+      {
+        "report": 1,
+        "summary": "Reproduced 4.0 from user source and retained exact keyboard and camera evidence."
+      },
+      {
+        "report": 2,
+        "summary": "Recorded 30 original states and isolated duplicate deck geometry."
+      },
+      {
+        "report": 3,
+        "summary": "Verified deck-only output. Rebuilt the 300 playable and 700 Living City assets."
+      },
+      {
+        "report": 4,
+        "summary": "Repaired the fascia and changed the transparency pass. Rebuilt all six batches."
+      },
+      {
+        "report": 5,
+        "summary": "Matched all 30 states. Depth sensitivity fell from 253 to 61. Passed 366 Daily courses."
+      },
+      {
+        "report": 6,
+        "summary": "Local package and save continuity passed. Simulated 60 ward starts and four hours."
+      },
+      {
+        "report": 7,
+        "summary": "Captured a 680 m crossing, car and helicopter boardings. Detected one missing frame in the first encode."
+      },
+      {
+        "report": 8,
+        "summary": "Reimported the 35 families in Blender and reopened five full catalogs."
+      },
+      {
+        "report": 9,
+        "summary": "Measured actual browser frame timing and byte-checked the private ZIP."
+      },
+      {
+        "report": 10,
+        "summary": "Re-encoded and decoded 1,800 video frames, attached the review evidence and assembled the source handoff."
+      }
+    ],
+    "baselineFiles": {
+      "source": "393f3681aacf70b7adc55d501b48c9b7dae65da0c09dd3dccecef1ea5ea7269f",
+      "video": "acfc5b49a4abb11d7d5d03e9e910e07fc4ed54ae9b773e3ea0782cd59efdc09a"
+    }
+  },
+  "polish42": {
+    "baseline": "6c357ce88c09655d357419e6ece4a753f2f97171522e3d650b2befeeed343ff5",
+    "engine": "a671e5427b605448f72f4fadd4411ea7d4c13abf",
+    "clock": "Existing 60 Hz simulation and game-owned visual interpolation",
+    "factory": "2b3e3f85bf61306cba5ce73358c48ad7564c842c",
+    "reports": [
+      "Recovered 4.1 and reproduced its exact standalone hash.",
+      "Scanned 1800 prior frames and captured a common 30-view route. Motion reversals require visual inspection.",
+      "Repaired coplanar trim, façade, plate and spire recipes, removed redundant bridge geometry and revised depth handling.",
+      "Zero hits on the single-node rectangle test across 1770 models. Verified a one-hour save and deterministic two-minute continuation.",
+      "At 23 m the two nearest followers use opposite shoulders. All 300 new IDs reached at deterministic addresses.",
+      "The calendar cleared 366 daily seeds. The exact extracted ZIP passed both local host views and resumed a city save.",
+      "Thirty paired timestamps agreed. Identical draws changed 0 pixels. The near-plane sensitivity total declined from 61 to 51.",
+      "Local Nimble Fox CLI passed at both viewports. Reopened 42 art sheets and five catalogs. First clean rebuild reproduced the HTML and ZIP exactly.",
+      "Captured the 60th delivery at 678 m. Crossed into the next district safely.",
+      "Loaded a real 4.1 save in the staged candidate. Matched all Blender archive members to the original reopening checks.",
+      "The first performance pass ran under shared CPU load. The final build is measured separately.",
+      "Rejected initial 4.2 after rechecking the 4.1 video at frame 1065. At 327.75 m a dark flash covered the right wall in both editions. Three additional flash sites appeared in the unedited capture.",
+      "Turning off only the affected wall outline reduced near-black pixels from 22,444 to 2,318. Changed the inverted hull offset denominator to remain positive even for vertices behind the camera. Rebuilding and repeating on the new staged hash.",
+      "The corrected build repeated all daily routes and four simulated hours across 60 wards.",
+      "The 327.75 m frame matched byte for byte on replay. Paired samples retained 61 to 51 sensitive pixels and zero identical-draw variation. The local Nimble Fox CLI accepted all four corrected files.",
+      "The Ironworks landing at tick 320 retained the floor and the runner in the foreground.",
+      "All five equipped shift simulations won. The corrected candidate repeated the 40 layout checks, save upgrade and keyboard and touch tests.",
+      "Four controlled before and after pairs confirm the localized flashes are absent. See proof/v42/flash.json.",
+      "Encoded and decoded 1,800 frames, inspected neighboring frames, measured real-clock software rendering, and checked matching artifact hashes. Human and device sign-off remain open."
+    ],
+    "checks": [
+      "proof/v42/scan-4.1.json",
+      "proof/v42/geometry-original.json",
+      "proof/v42/geometry-release.json",
+      "proof/v42/boroughs.json",
+      "proof/v4/hour.json",
+      "proof/v42/screen.json",
+      "proof/v42/flash.json",
+      "proof/v42/probe.json",
+      "proof/v42/replay327.json",
+      "proof/v42/upgrade.json",
+      "proof/v42/art.json",
+      "proof/v42/original-sheets.json",
+      "proof/v42/boroughs-sheets.json",
+      "proof/v42/assets.json",
+      "proof/v42/matched.json",
+      "proof/v42/performance.json",
+      "proof/v42/passages.json",
+      "proof/v42/rides.json",
+      "proof/v42/trailer.json",
+      "proof/v42/scan-4.2.json",
+      "proof/v42/inspection.json",
+      "proof/v42/release.json"
+    ],
+    "next": "Physical phones, human playtests, private Nimble Fox host, rights and owner sign-off on the exact ZIP.",
+    "rejected": {
+      "game": "8f35d0cbadc3ea2721cacc42fda9d603bf7fda034dda4018736c44d8eeb981ee",
+      "stage": "42aadd5ef82b16a54d58b3c271ccb5037aca1ff9b488e55cfef3ef1ea7065e2d",
+      "reason": "One-frame polygon flash on the wall, roof and side deck. See proof/v42/probe.json."
+    },
+    "details": {
+      "comparison": "4.1 to corrected 4.2 on common input route. The flash grid instead compares the first 4.2 pass to its corrected build.",
+      "observedFrames": [
+        524,
+        1042,
+        1073,
+        1130,
+        1269,
+        1311,
+        1380,
+        1546
+      ],
+      "profiles": {
+        "portrait": {
+          "averageFps": 14.8,
+          "p95msMax": 150.1
+        },
+        "landscape": {
+          "averageFps": 9.06,
+          "p95msMax": 333.2
+        }
+      },
+      "exactBundle": "Four local files. SHA-256 in publication.sha256.",
+      "camera": "Frame 1065 in the prior montage, reproduced by replay around 327.75 m at tick 2248.",
+      "limits": "Static geometry test only finds overlapping axis-aligned rectangular faces on one-node models. Human perception and device performance require on-device play."
+    },
+    "batches": {
+      "Rooftop.nexus": 200,
+      "Expansion.nexus": 80,
+      "Hover.nexus": 30,
+      "City.nexus": 160,
+      "Playable.nexus": 300,
+      "LivingCity.nexus": 700,
+      "Boroughs.nexus": 300
+    },
+    "version": "4.2.0",
+    "candidate": "b5224f605f386c9eae0a2b5cfe2581859a026247ab5035c86ec079602fd95863",
+    "release": {
+      "game": "b5224f605f386c9eae0a2b5cfe2581859a026247ab5035c86ec079602fd95863",
+      "package": "3442bf41c113608a9baf4035df107d146503049fc6c7386c02f6c88c9f31e127",
+      "bytes": 8929491,
+      "extractedBytes": 13977594,
+      "files": {
+        "score.js": "e7401a9fc3a0109b55e86ee68f65d176812397922ef6affd034425cced0bc2c5",
+        "models.js": "0c530e69f07ea20020b43f38758ca37a020a3a72d3eae48b32eedbb0430e70a9",
+        "visibility.js": "102c215c53c9762e429e79c36521df78beec44da722104796d5c2c79cd5b5b0b",
+        "index.html": "ca989be31b704a511e03cfe90b171c8cf9e84148dfffb535d9ea16c799cc39b5"
+      },
+      "verified": "Automated simulation, Chromium and local Nimble Fox CLI",
+      "open": [
+        "Real host and device checks",
+        "Human playtest",
+        "Owner commercial review"
+      ],
+      "blender": "c46256bd91d6ef26de1a0c1b1d2742541e4123999aae9822640e80fb04f25303",
+      "version": "4.2.0",
+      "pins": {
+        "game": "a671e5427b605448f72f4fadd4411ea7d4c13abf",
+        "factory": "2b3e3f85bf61306cba5ce73358c48ad7564c842c"
+      },
+      "screens": {
+        "Skydash-4.2-00-18.jpg": "a46e7ce1d33273e6507bcce3a93e4aa39f6d3243c205863615f4f107d8df24f9",
+        "Skydash-4.2-20-38.jpg": "07d93d0d9fb5e398700848b10b78ec78ec58b6036782de54700a6b3599e7dd60",
+        "Skydash-4.2-40-58.jpg": "055c462943362006356e13cdee3f16cf983457a79355da9c68d6605e00d1df40",
+        "Skydash-4.2-Preview.jpg": "0e3bec8c6e7d61b64e2744281864ad2a57a1c6a30e871a60067a0ecef29c05d2",
+        "Skydash-4.2-Trailer-Grid.jpg": "7ac372dcf58fc8ec740b6bdb799e568c12af7fbc9fcf484ceac7d393a0f5ea14",
+        "Skydash-4.2-Adjacent.jpg": "7b9dd875784fb67b221bbccfbbbea32d641e9d46deb34f87f33b358e54d58842",
+        "Skydash-4.2-City.jpg": "82411d128030256c54594f559250bbbf234e1f932541e062cc60f9e8959ad2f4",
+        "Skydash-4.2-Flash.jpg": "75a2b60a2b6f57e58bbf8a532c3cb42b638cf738f847b727dc0052cf1c6c8aab",
+        "Skydash-4.1-Adjacent.jpg": "938799c27c42f4e5ad131b1a775af704ba3416f8f270d5b6a353d643cc394b02",
+        "Skydash-4.1-Detail.png": "b4c1ecd5ef0f6448cd2a180bab247a70c0f020e0b984df7fbdf01d8f370c1f3e",
+        "Skydash-4.2-Detail.png": "5054ec5240b14958fa62e524b8eeb17184509af1e707851a285ee4b3ca95ca07"
+      },
+      "trailer": "42356f8f04f350e289b59db75fae0b5dbaed8d97e347fe5e6fcfd8e7d7577f1b",
+      "cli": "0.1.3",
+      "depth": {
+        "pixels": [
+          61,
+          51
+        ],
+        "calls": [
+          125.0,
+          124.0
+        ],
+        "triangles": [
+          73525.0,
+          75023.0
+        ]
+      },
+      "automated": true,
+      "public": false
+    },
+    "phases": [
+      {
+        "phase": 1,
+        "name": "Depth and z-fighting",
+        "work": "Shortened overlapping trim and repositioned cladding, plates and spires. Removed a second preview bridge. Repaired the near-camera outline depth calculation. The static face screen went from 453 models flagged to zero. It tests overlapping coplanar rectangles on single-node exports, including concealed faces. Sloped or animated geometry needs separate review.",
+        "source": "proof/v42/geometry-release.json"
+      },
+      {
+        "phase": 2,
+        "name": "Toon cohesion",
+        "work": "Kept six bands and tightened highlights, contour weight and surface grain. All 1,971 mesh nodes have coated materials and inverted hulls.",
+        "source": "proof/materials.json"
+      },
+      {
+        "phase": 3,
+        "name": "Follower readability",
+        "work": "On open rooftops the group fans left and right. The crew returns to single file at narrow edges, grabs and vehicles. Camera coverage tests protect the lead silhouette. The underlying replay and collision history stay unchanged.",
+        "source": "tests/runners42.mjs"
+      },
+      {
+        "phase": 4,
+        "name": "City production",
+        "work": "Seven .nexus batches added 60 roofs, 50 towers, 40 construction models, 40 machines, 30 transit models, 50 small details and 30 shelters. All 300 identities were reachable at 1,200 placement positions. The library now contains 1,770 GLBs in 42 families.",
+        "source": "proof/v42/assets.json"
+      },
+      {
+        "phase": 5,
+        "name": "Lighting and distance",
+        "work": "Stabilized the shadow bounds, blended district sky tones and layered the distant haze. Repeated draw checks across the city and endless routes remained stable.",
+        "source": "src/toon.mjs · src/scene.mjs"
+      },
+      {
+        "phase": 6,
+        "name": "Animation",
+        "work": "Updated torso twist, arm swing, heel lift, jump tuck, landing compression, slide, wall kick and shelter arrival through existing Engine Animation Kit descriptors.",
+        "source": "src/sim.mjs · src/scene.mjs"
+      },
+      {
+        "phase": 7,
+        "name": "Commercial review",
+        "work": "Verified the extracted ZIP, trace hashes, keyboard and touch events, audio and the 60-second cut. The final checklist covers human and device testing, private host approval and commercial rights.",
+        "source": "proof/v42/release.json"
+      }
+    ],
+    "matched": {
+      "pixels": [
+        61,
+        51
+      ],
+      "calls": [
+        125.0,
+        124.0
+      ],
+      "triangles": [
+        73525.0,
+        75023.0
+      ]
+    },
+    "performance": {
+      "before": {
+        "portrait": {
+          "averageFps": 10.66,
+          "p95msMax": 250.0
+        },
+        "landscape": {
+          "averageFps": 10.5,
+          "p95msMax": 333.4
+        }
+      },
+      "after": {
+        "portrait": {
+          "averageFps": 15.86,
+          "p95msMax": 216.7
+        },
+        "landscape": {
+          "averageFps": 7.37,
+          "p95msMax": 449.9
+        }
+      },
+      "zip": {
+        "portrait": {
+          "averageFps": 14.8,
+          "p95msMax": 150.1
+        },
+        "landscape": {
+          "averageFps": 9.06,
+          "p95msMax": 333.2
+        }
+      }
+    },
+    "inspection": {
+      "sha256": "42356f8f04f350e289b59db75fae0b5dbaed8d97e347fe5e6fcfd8e7d7577f1b",
+      "source": "ca989be31b704a511e03cfe90b171c8cf9e84148dfffb535d9ea16c799cc39b5",
+      "screening": "Luma A/B/A reversals over 44 with endpoints within 10. Center crop, 16x16 blocks. Motion, compression and thin strokes can trigger this. Inspect geometry separately.",
+      "automatedFrames": 1800,
+      "visualReview": "Thirty contact frames plus eight flagged triplets from each cut, native crops, the 30 matched Downtown view pairs and four first-pass comparisons. Separate 14-sample replay around 327.75 m.",
+      "frames": [
+        524,
+        1042,
+        1073,
+        1130,
+        1269,
+        1311,
+        1380,
+        1546
+      ],
+      "human": false,
+      "assessment": "The scan of unedited gameplay found 13 large dark reversals before the shader correction and four after it in 1,592 matched triples. The completed capture had 12 flags across 1,685 triples, including ten in Sky Escape. In the eight strongest widely separated regions of the encoded cut, the visible changes follow painted wall chevrons, a helicopter blade and a passing train. The four confirmed large black flashes were absent in the replays. Thin distant rails and tightly grouped airborne followers still merit phone review. A transient signal alone cannot establish z-fighting or rule out other cases."
+    }
+  },
+  "polish43": {
+    "baseline": "b5224f605f386c9eae0a2b5cfe2581859a026247ab5035c86ec079602fd95863",
+    "pin": "a671e5427b605448f72f4fadd4411ea7d4c13abf",
+    "mode": "Private review only",
+    "phases": [
+      {
+        "phase": 1,
+        "name": "Depth stability",
+        "work": "Separated adjacent roof and tower ends by 8 mm, leaving contact planes intact. The axis-aligned scan flagged no overlaps. A separate triangle scan identified 132 redundant faces inside three electric pads. Removed the repeated center stroke from the Expansion.nexus producer and rebuilt 80 assets. All 50 traversal models had one contact surface and a recessed backing.",
+        "scope": "city-view.mjs · geometry43.py",
+        "state": "implemented and checked locally"
+      },
+      {
+        "phase": 2,
+        "name": "Six-band materials",
+        "work": "Used smooth physical highlights over six bands driven by geometric normals. Reduced seam contrast and attached edge shading to each deck. Verified surface maps and inverted hulls on 2,221 mesh nodes.",
+        "scope": "toon.mjs · surfaces.mjs",
+        "state": "implemented and checked locally"
+      },
+      {
+        "phase": 3,
+        "name": "Outlines",
+        "work": "Adjusted the camera-relative bias and softened distant ink between 12 and 27 m. Preserved orthographic menu outlines. Replayed the right-wall sequence on both builds at every tick.",
+        "scope": "finish.mjs · replay43.py",
+        "state": "implemented and checked locally"
+      },
+      {
+        "phase": 4,
+        "name": "City sets",
+        "work": "Added 60 rooftop sets, 50 towers, 40 façades, 30 industrial sets, 30 monuments, 20 stations and 20 street scenes. Reopened all 250 exports and verified their selection across 1,200 block addresses.",
+        "scope": "Outposts.nexus · city-detail.mjs",
+        "state": "implemented and checked locally"
+      },
+      {
+        "phase": 5,
+        "name": "Character motion",
+        "work": "Revised airborne spacing, shoulder motion, landing compression and arrival gestures. Movement recorded by the simulation stayed intact. The 4,800-tick crossing reached the next ward with 60 people sheltered.",
+        "scope": "sim.mjs · batches.mjs · scene.mjs",
+        "state": "implemented and checked locally"
+      },
+      {
+        "phase": 6,
+        "name": "Lighting",
+        "work": "Snapped shadow coordinates independently on the 32 m and 43 m axes. Blended fog and skylight colors and strengthened contact shadows. Verified the shadow alignment in all ten districts.",
+        "scope": "art-direction.mjs · scene.mjs",
+        "state": "implemented and checked locally"
+      },
+      {
+        "phase": 7,
+        "name": "Navigation",
+        "work": "Reduced repeated wall-side arrows and flags. Kept gap warnings, made shelter signs larger and reserved mint for refuge signals at the gate. Kept the existing menus and save slot.",
+        "scope": "city-detail.mjs · scene.mjs",
+        "state": "implemented and checked locally"
+      },
+      {
+        "phase": 8,
+        "name": "Release audit",
+        "work": "Compared matched frames and two 60-second edits. Exercised game modes, persistence, mobile layouts and the extracted four-file package. Physical hardware, human feedback, licensing and live-host acceptance remain open.",
+        "scope": "release43.py · checklist",
+        "state": "implemented and checked locally"
+      }
+    ],
+    "initial": [
+      "proof/v43/geometry-legacy.json",
+      "proof/v43/scan-4.2.json",
+      "proof/v43/initial-depth.json"
+    ],
+    "candidate": "d5e8f13f99337b57cb27db46f909886bbbcb3fbfb9e59d8748cc2f687befc782",
+    "batches": [
+      60,
+      50,
+      40,
+      30,
+      30,
+      20,
+      20
+    ],
+    "automated": {
+      "dailyWins": 366,
+      "hour": "Saved at one simulated hour. Resumed into a new engine. The next 7,200 ticks agree with the uninterrupted run.",
+      "localHost": true,
+      "durationTicks": 864000
+    },
+    "comparison": {
+      "pixels": [
+        51,
+        40
+      ],
+      "calls": [
+        124.0,
+        111.0
+      ],
+      "triangles": [
+        75023.0,
+        74879.5
+      ]
+    },
+    "correction": {
+      "reason": "The rectangular-face scan omitted a slanted center stroke. A second scanner detected 44 repeated triangles on each of the 3 electric pads.",
+      "input": "proof/v43/faces-first.json",
+      "output": "proof/v43/faces.json",
+      "work": "Corrected kit/expansion.py so both lightning arms meet one center stroke. Regenerated 80 GLBs, changed only the 3 affected pads. Rebuilt the mobile batches, offline game and ZIP. Started fresh verification and recapture."
+    },
+    "version": "4.3.0",
+    "release": {
+      "game": "d5e8f13f99337b57cb27db46f909886bbbcb3fbfb9e59d8748cc2f687befc782",
+      "package": "d680374b543ed99566a29e9e9acf15d6875d20b05be8683ecd95ea3ed6c3e7ae",
+      "bytes": 9637347,
+      "extractedBytes": 14932639,
+      "files": {
+        "score.js": "e7401a9fc3a0109b55e86ee68f65d176812397922ef6affd034425cced0bc2c5",
+        "models.js": "ce34eaba6840ebd8bfa2c09964979882ca1094557b1fb1be5b841bd29729f2dc",
+        "visibility.js": "32a283e53a8ad535b918403b47ce77f84fd7fb2e3f074db8b913bcf60a11a2bd",
+        "index.html": "7a5890801b58a38b7e317fc47d7d932b2913fc9f7f8611144bef8671db73fd66"
+      },
+      "verified": "Automated simulation, Chromium and local Nimble Fox CLI",
+      "open": [
+        "Real host and device checks",
+        "Human playtest",
+        "Owner commercial review"
+      ],
+      "blender": "05185ee5a5b6e13e77bf9324a0f0576140ccde2ad92792b2a699aee39c74eef8",
+      "version": "4.3.0",
+      "pins": {
+        "game": "a671e5427b605448f72f4fadd4411ea7d4c13abf",
+        "factory": "2b3e3f85bf61306cba5ce73358c48ad7564c842c"
+      },
+      "screens": {
+        "Skydash-4.3-00-18.jpg": "6d0d3fe0f9b28a734dedf994e9af8da74b753890f15dd87c4e13f0f92c51a899",
+        "Skydash-4.3-20-38.jpg": "857ddb2f23359feb5e3574c6c070ab894b67aa9d0faf2bd33f42dbd3a037e49a",
+        "Skydash-4.3-40-58.jpg": "37f638518cea86a70f95e5d0af682f9b334e3e0249fe5a41530a282a53e7721a",
+        "Skydash-4.3-Preview.jpg": "aa054b1ac45a41ac5ee7788ab39f67f8dc3f4457715ddfc442eaa4b189a7bc85",
+        "Skydash-4.3-Trailer-Grid.jpg": "010224f6b80b71a4fe94ae8d79dec9ce127442f43199ea84f0647939b2ae231e",
+        "Skydash-4.3-Adjacent.jpg": "8da3517bfd6106fac4acefd7bc7494bf517abdeadd989e7a98f4e26de02302f8",
+        "Skydash-4.3-City.jpg": "77cd1af2a3a5091289ce38559131c68ab4c5b9ab531e9c9105340de8adabfd96",
+        "Skydash-4.3-Frames.jpg": "61f8952f096f96fb1f4b3d728297e5a5891636379b9b481e413f4e0f31ce4be8",
+        "Skydash-4.3-Pads.png": "5ba45e1f761e42449a9b67968d993dd9737740307727840395bc3d8b05df9ddc",
+        "Skydash-4.3-Runners.png": "79da06be10d8db0e56ab907569dd79d814f2b7414a9544d93bab9815cc34b53b",
+        "Skydash-4.2-Adjacent.jpg": "7b9dd875784fb67b221bbccfbbbea32d641e9d46deb34f87f33b358e54d58842",
+        "Skydash-4.2-Detail.png": "5054ec5240b14958fa62e524b8eeb17184509af1e707851a285ee4b3ca95ca07",
+        "Skydash-4.3-Detail.png": "e26c38974e81066ad95f46918aae93f0b137079a1e1726ef821b9bfbaf90a537",
+        "Skydash-4.3-Districts.jpg": "8b68e63447642a0130e778e4ea442e357a76dd0b1ebebdfa1bf9d6efbdff2b27"
+      },
+      "trailer": "dd70994f283b50e15cfc6ef27cc52ac4a9eca679f10d5adb979662f99228382e",
+      "cli": "0.1.3",
+      "depth": {
+        "pixels": [
+          51,
+          40
+        ],
+        "calls": [
+          124.0,
+          111.0
+        ],
+        "triangles": [
+          75023.0,
+          74879.5
+        ]
+      },
+      "automated": true,
+      "public": false
+    },
+    "checks": [
+      "proof/v43/assets.json",
+      "proof/v43/art.json",
+      "proof/v43/faces.json",
+      "proof/v43/faces-first.json",
+      "proof/v43/electric.json",
+      "proof/v43/timeline.json",
+      "proof/v43/outposts.json",
+      "proof/v43/wards.json",
+      "proof/v43/replay43.json",
+      "proof/v43/matched.json",
+      "proof/v43/components.json",
+      "proof/v43/performance.json",
+      "proof/v43/quiet.json",
+      "proof/v43/upgrade.json",
+      "proof/v43/trailer.json",
+      "proof/v43/screen.json",
+      "proof/v43/inspection.json",
+      "proof/v43/release.json"
+    ],
+    "remaining": [
+      "Soften the short dark pulse where Sky Escape train cars meet. Try a connecting panel within the gap in rail() in src/metropolis.mjs. Preserve hit areas and timing, then compare frames around 35.23, 35.77 and 37.93 seconds. Inspect the passing rotor at 34.43 seconds in the same replay.",
+      "Before sale, test on physical Android and iPhone hardware. Look for shimmer on the first jump in Endless, the first Living City shelter, the 327 m right wall, train windows and vehicle landings. Log heat, frame pacing and memory during an hour of play.",
+      "Before sale, verify saving, migration, audio unlock, pause and resume in a private Nimble Fox embed on the real origin. Confirm ownership and licenses for the code, fonts, soundtrack, art and trailer. Obtain release approval for the exact ZIP.",
+      "Run uncoached playtests. Check whether players can find their runner in a long line, spot the shelter and explain what survives a failed run. Test touch controls and warning sounds on phone speakers.",
+      "Give each district a more distinctive first roof. Vary wall openings, landmark silhouettes and side-route entrances while retaining a predictable safe landing.",
+      "Review thin edge marks and the darkest hazards against each district palette. Increase separation between overlapping runners and signs only where live footage shows a readability problem."
+    ],
+    "recommendation": "Private evaluation only. Hold sale until the physical-device, human, rights and host checks have been resolved.",
+    "variables": {
+      "comparison": "Stepped desktop Chromium",
+      "phoneFPS": null,
+      "humanPlaytest": false,
+      "submitted": false,
+      "separateMonarchDistribution": "unverified"
+    },
+    "frameTimes": {
+      "before": {
+        "portrait": {
+          "averageFps": 24.41,
+          "p95msMax": 83.4
+        },
+        "landscape": {
+          "averageFps": 9.65,
+          "p95msMax": 1000.0
+        }
+      },
+      "after": {
+        "portrait": {
+          "averageFps": 22.34,
+          "p95msMax": 116.6
+        },
+        "landscape": {
+          "averageFps": 14.15,
+          "p95msMax": 250.0
+        }
+      },
+      "zip": {
+        "portrait": {
+          "averageFps": 23.22,
+          "p95msMax": 83.3
+        },
+        "landscape": {
+          "averageFps": 13.53,
+          "p95msMax": 200.0
+        }
+      }
+    },
+    "frameTimeMethod": "Separate run after completing the video, with other Skydash browser jobs closed. Desktop Chromium SwiftShader with a touch viewport. Unstepped stationary Downtown opening. Two 10 second samples per orientation for standalone, reversed order on pass 2. One sample per viewport for staged files."
+  },
+  "polish44": {
+    "baseline": "d5e8f13f99337b57cb27db46f909886bbbcb3fbfb9e59d8748cc2f687befc782",
+    "pin": "a671e5427b605448f72f4fadd4411ea7d4c13abf",
+    "mode": "Private Nimble Fox packaging",
+    "phases": [
+      {
+        "phase": 1,
+        "name": "Depth stability",
+        "work": "Moved surface calculations into camera space, retuned depth bias and used a 1.58 m near plane for gameplay. All 50 traversal decks retained one contact cap with recessed backing. The repeated-triangle scan covered 753,116 triangles. Sensitivity in the matched Downtown run dropped from 40 pixels to 27.",
+        "scope": "finish.mjs · scene.mjs · faces44.py",
+        "state": "implemented and checked locally"
+      },
+      {
+        "phase": 2,
+        "name": "Visual cohesion",
+        "work": "Kept six light bands, tuned ink contrast and aligned the new painted chevrons to the route. Generated 40 wall layouts. All 2,521 mesh nodes have surface treatment and inverted hulls.",
+        "scope": "WallRuns.nexus · toon.mjs · city-detail.mjs",
+        "state": "implemented and checked locally"
+      },
+      {
+        "phase": 3,
+        "name": "Vehicle continuity",
+        "work": "Replaced the black carriage gaps with colored connectors and clipped glazing at the ends. Tested 2,272 train spacing cases. Changed rotor rendering and kept vehicle landing, boarding and return paths intact.",
+        "scope": "metropolis.mjs · city-view.mjs · precincts44.mjs",
+        "state": "implemented and checked locally"
+      },
+      {
+        "phase": 4,
+        "name": "City art",
+        "work": "Generated 60 patios, 50 towers, 40 utility sets, 40 monuments, 30 gardens, 30 carriages, 25 shelters and 25 keepsakes. Reopened 300 new exports. Tested selection over 1,200 block addresses. The 2,020 earlier exports kept their original bytes.",
+        "scope": "Precincts.nexus · precinct.mjs · precincts44.py",
+        "state": "implemented and checked locally"
+      },
+      {
+        "phase": 5,
+        "name": "Runner motion",
+        "work": "Spaced the crew during jumps, refined stride and scarf movement, and made stumbles, recoveries and fatal impacts easier to distinguish. The 4,800-tick crossing still delivered 60 residents to shelters.",
+        "scope": "sim.mjs · batches.mjs · ragdolls.mjs",
+        "state": "implemented and checked locally"
+      },
+      {
+        "phase": 6,
+        "name": "Atmosphere",
+        "work": "Added distant silhouettes, deeper sky color and rolling fog. Checked shadow alignment on the 32 m and 43 m axes in ten districts and compared opening jumps at the same tick.",
+        "scope": "scene.mjs · art-direction.mjs · wards44.py",
+        "state": "implemented and checked locally"
+      },
+      {
+        "phase": 7,
+        "name": "Commercial validation",
+        "work": "Built and extracted the four-file ZIP, verified local loading, controls, pause, save migration, failure, restart, transport and long simulations. Checked 366 daily courses and reviewed the included licenses. A human must still approve commercial rights.",
+        "scope": "release44.py · rights44.py · host4.py",
+        "state": "implemented and checked locally"
+      },
+      {
+        "phase": 8,
+        "name": "Final review",
+        "work": "Compared all 30 matched views and checked two 1,800-frame trailers for single-frame changes. The new trailer uses recorded game output. Check the remaining work below before offering it for sale.",
+        "scope": "reversal44.py · review44.py · checklist",
+        "state": "implemented and checked locally"
+      }
+    ],
+    "batches": [
+      60,
+      50,
+      40,
+      40,
+      30,
+      30,
+      25,
+      25
+    ],
+    "remaining": [
+      "Before sale — Verify commercial rights for the inherited models, soundtrack, fonts, Engine and factory outputs. Retain the bundled licenses and document the owner’s approval.",
+      "Before sale — Test the exact four-file ZIP privately on the real Nimble Fox origin. Verify first load, pause, backgrounding, audio unlock, persistence, upgrades and recovery after a closed tab.",
+      "Before sale — Run sustained sessions on physical Android and iOS hardware. Log frame-time percentiles, heat, memory, missed taps and camera comfort with a long train and high effects.",
+      "Before sale — Observe uncoached players recruiting and sheltering their first group, recovering from a fall and choosing a new route. Confirm they understand which progress persists.",
+      "High — Inspect the Airport wall transfer at 20.8–21.0 seconds, the helicopter body at 34.87 seconds and distant deck lines on phone displays. Test softer distant chevrons or a short camera-proximity fade if the movement distracts players.",
+      "Medium — Vary the first obstacle arrangement and the skyline silhouettes on the outer car and flight routes. Keep the safe line and saved address connections stable.",
+      "Medium — Check the leader’s visibility on crowded aerial turns and the mix of warnings, footsteps and wind on small speakers.",
+      "Low — Replace the 30 pairs of byte-identical legacy house variants with distinct profiles if more architectural variety is needed."
+    ],
+    "candidate": "0e29db91b4ca3c6f7ce634912210ab07152e050dccc1d51081e3c5b867b6ff55",
+    "package": "a93b5208c60e07a949612e8b8f255b6fc0115d271239456966483ce22e01c2aa",
+    "assets": {
+      "build": "0e29db91b4ca3c6f7ce634912210ab07152e050dccc1d51081e3c5b867b6ff55",
+      "models": 300,
+      "addresses": 1200,
+      "layouts": 40,
+      "activeSites": 4840,
+      "gapsTested": 2272,
+      "rotorRate": 9.4
+    },
+    "diagnostics": {
+      "nodes": 2521,
+      "triangles": 753116
+    },
+    "comparison": {
+      "pixels": [
+        40,
+        27
+      ],
+      "calls": [
+        111.0,
+        98.5
+      ],
+      "triangles": [
+        74879.5,
+        66122.0
+      ]
+    },
+    "web": {
+      "migration": "3 residents, workshop, 24.70 m",
+      "cli": {
+        "ok": true,
+        "report": ".nimblefox/report.json",
+        "errors": [],
+        "warnings": [],
+        "bundle": {
+          "files": 4,
+          "bytes": 16032180
+        },
+        "viewports": [
+          {
+            "name": "390x844",
+            "width": 390,
+            "height": 844,
+            "touch": true,
+            "screenshot": ".nimblefox/screenshot-390x844.png"
+          },
+          {
+            "name": "1280x800",
+            "width": 1280,
+            "height": 800,
+            "touch": false,
+            "screenshot": ".nimblefox/screenshot-1280x800.png"
+          }
+        ],
+        "save": {
+          "checked": false,
+          "reason": "NOTHING_SAVED",
+          "message": "The game wrote nothing to localStorage in its first 10 s at 390×844, so the reload check didn't run; save as the game's state changes, or give it longer with --seconds."
+        }
+      },
+      "views": 2
+    },
+    "progress": [
+      "4.3 baseline restored and verified",
+      "Depth, ink, vehicle and atmosphere changes integrated",
+      "300 new GLBs and 40 wall layouts verified",
+      "28 matching simulation ticks checked",
+      "Matched 30 views and all ten district starts",
+      "Package extracted and local host, persistence and migration checks passed",
+      "Two 60-second trailer scans and release package checks passed",
+      "Review and remaining work documented"
+    ],
+    "version": "4.4.0",
+    "release": {
+      "game": "0e29db91b4ca3c6f7ce634912210ab07152e050dccc1d51081e3c5b867b6ff55",
+      "package": "a93b5208c60e07a949612e8b8f255b6fc0115d271239456966483ce22e01c2aa",
+      "bytes": 10414244,
+      "extractedBytes": 16032180,
+      "files": {
+        "score.js": "e7401a9fc3a0109b55e86ee68f65d176812397922ef6affd034425cced0bc2c5",
+        "models.js": "ef6909b2286cc0bc48a67322f4fe23ea3a20739e33dca4654f0e6b8a57f99a64",
+        "visibility.js": "8b5646ca6b2c026cda49c927dba3d693b32b92cd3350fe6a48c6aad89d95bc22",
+        "index.html": "23e28d697e1f878716a1685601870abd2f9a93e537d21651a217e2d45552f64c"
+      },
+      "verified": "Automated simulation, Chromium and local Nimble Fox CLI",
+      "open": [
+        "Real host and device checks",
+        "Human playtest",
+        "Owner commercial review"
+      ],
+      "blender": "8dc0149da3adba572c309203afcb7d48b8669dfa70ac40fd484adb7083afabad",
+      "version": "4.4.0",
+      "pins": {
+        "game": "a671e5427b605448f72f4fadd4411ea7d4c13abf",
+        "factory": "2b3e3f85bf61306cba5ce73358c48ad7564c842c"
+      },
+      "screens": {
+        "Skydash-4.4-00-18.jpg": "14d1d12836e5ea8d94c5b1fd611a6e44e2160a18f65fb71c35e0241df572d362",
+        "Skydash-4.4-20-38.jpg": "30344f6990d025742bab59e920a924ff4a337ce8ceab4ec801f58bf0c4a5c861",
+        "Skydash-4.4-40-58.jpg": "c431f47941450ed80030d2b75d064a707e41007eb2a39c30f0e304ab92e575ba",
+        "Skydash-4.4-Preview.jpg": "3ae3d406c901e32dcc7b1e7367b7dfe9139d81bed974e2d4a7f67388eeaf5e60",
+        "Skydash-4.4-Trailer-Grid.jpg": "5b378fdf739d082e5248d41c2f2b6e96277a9676deada6e6019e950a3525ded1",
+        "Skydash-4.4-Adjacent.jpg": "9c2b21616e6ffe3b7a2fbdbc723e30a184b94cb4de737c4d1c5168df4694972c",
+        "Skydash-4.4-Motion.jpg": "0a2fde27d416a2460fe74d92d836723bbfc49a42b737e4814c11b9bc1026f0da",
+        "Skydash-4.4-Frames.jpg": "9caa18c4db02669af84e3617102e643894b0e90a2dd347639bedd6c3614e199d",
+        "Skydash-4.4-Precincts.png": "00aa9944ecc18c287ca74298186c3224e38bdd7620f92259d691ed9a54ca9811",
+        "Skydash-4.4-Runners.png": "41e19225389b0f16af72bd318c5eea88a83527990ab39f8f0ee83a227b899fde",
+        "Skydash-4.4-Detail.png": "4462614e31baba901b0aaea6265aafee0aaaa4dff6b59bdd65206046b4fb12c6",
+        "Skydash-4.4-Districts.jpg": "6634655e689b9600329919e9f04f0236fd314779526b89ab296d4b02bc705469"
+      },
+      "trailer": "0ee3a41a1d7eb5d2af4eed8e7a035809804cd2bdfce8458b14caf6c3f5a69598",
+      "cli": "0.1.3",
+      "depth": {
+        "pixels": [
+          40,
+          27
+        ],
+        "calls": [
+          111.0,
+          98.5
+        ],
+        "triangles": [
+          74879.5,
+          66122.0
+        ]
+      },
+      "automated": true,
+      "public": false
+    },
+    "checks": [
+      "proof/v44/brightness.json",
+      "proof/v44/assets.json",
+      "proof/v44/art.json",
+      "proof/v44/faces.json",
+      "proof/v44/precincts-geometry.json",
+      "proof/v44/sites.json",
+      "proof/v44/timeline.json",
+      "proof/v44/rights.json",
+      "proof/v44/wards.json",
+      "proof/v44/replay44.json",
+      "proof/v44/matched.json",
+      "proof/v44/components.json",
+      "proof/v44/quiet.json",
+      "proof/v44/upgrade.json",
+      "proof/v44/trailer.json",
+      "proof/v44/screen.json",
+      "proof/v44/inspection.json",
+      "proof/v44/release.json"
+    ],
+    "inspection": {
+      "method": "Visual inspection of the ten district openings, the matched Downtown grids, the 327 m jump, the two-second trailer sheet, adjacent frame details, four matched dark-patch sequences, the Airport transfer and the new lower-right helicopter flag. Automated input, simulated time and source checks are separate from human testing. Scores are editorial assessments.",
+      "ratings": [
+        [
+          "Depth stability",
+          8,
+          "The Downtown depth probe improved in 14 matched views, tied in six and worsened in ten. All 27 remaining hits were isolated pixels."
+        ],
+        [
+          "Art direction",
+          8,
+          "Red rails, mint shelters and the leader’s scarf stand out against the district colors. Bright lane edges remain busy in motion."
+        ],
+        [
+          "Cars and aircraft",
+          8,
+          "Both rides support takeoff and return. The helicopter fills the lower right of the view as it leaves the runner."
+        ],
+        [
+          "District identity",
+          7,
+          "Lighting and distant silhouettes set the mood. The opening red hurdle and wall layout still repeat across the ten districts."
+        ],
+        [
+          "Follower readability",
+          8,
+          "The 327 m replay separates the blue and purple jackets. A large group can still hide part of a landing during a wall transfer."
+        ],
+        [
+          "Camera and atmosphere",
+          7,
+          "The layered skyline reads clearly on central roofs. The far edge of the side routes can open onto a plain sky."
+        ],
+        [
+          "Gameplay and saving",
+          9,
+          "The timed modes, district crossing, 366 daily courses, four-hour simulation and previous save migration passed locally."
+        ],
+        [
+          "Interface and sound",
+          8,
+          "The menu fits the tested touch layouts and effect onsets passed the offline checks. Listen on actual phone speakers and observe a new player."
+        ]
+      ],
+      "remaining": [
+        "Before sale — Verify commercial rights for the inherited models, soundtrack, fonts, Engine and factory outputs. Retain the bundled licenses and document the owner’s approval.",
+        "Before sale — Test the exact four-file ZIP privately on the real Nimble Fox origin. Verify first load, pause, backgrounding, audio unlock, persistence, upgrades and recovery after a closed tab.",
+        "Before sale — Run sustained sessions on physical Android and iOS hardware. Log frame-time percentiles, heat, memory, missed taps and camera comfort with a long train and high effects.",
+        "Before sale — Observe uncoached players recruiting and sheltering their first group, recovering from a fall and choosing a new route. Confirm they understand which progress persists.",
+        "High — Inspect the Airport wall transfer at 20.8–21.0 seconds, the helicopter body at 34.87 seconds and distant deck lines on phone displays. Test softer distant chevrons or a short camera-proximity fade if the movement distracts players.",
+        "Medium — Vary the first obstacle arrangement and the skyline silhouettes on the outer car and flight routes. Keep the safe line and saved address connections stable.",
+        "Medium — Check the leader’s visibility on crowded aerial turns and the mix of warnings, footsteps and wind on small speakers.",
+        "Low — Replace the 30 pairs of byte-identical legacy house variants with distinct profiles if more architectural variety is needed."
+      ],
+      "assessment": "The original four large dark-patch peaks fell from 168, 308, 524 and 127 to 1, 11, 13 and 5. A new region reached 145 as the aircraft body passed the lower-right corner at 34.87 seconds. In the broader test, 1,443 of 1,685 triplets improved. The median fell by 10.4%, but the 95th percentile rose by 3.6%. The strongest new changes cluster near 20.9 seconds as the Airport walls, yellow paint and hurdle move through view. The eight tile crops mostly follow wall chevrons, the passing aircraft and train surfaces. These examples show motion across the camera. They do not establish persistent z-fighting. Inspect them at normal speed on the intended screens.",
+      "source": "23e28d697e1f878716a1685601870abd2f9a93e537d21651a217e2d45552f64c",
+      "sha256": "0ee3a41a1d7eb5d2af4eed8e7a035809804cd2bdfce8458b14caf6c3f5a69598",
+      "files": {
+        "index.html": "23e28d697e1f878716a1685601870abd2f9a93e537d21651a217e2d45552f64c",
+        "models.js": "ef6909b2286cc0bc48a67322f4fe23ea3a20739e33dca4654f0e6b8a57f99a64",
+        "score.js": "e7401a9fc3a0109b55e86ee68f65d176812397922ef6affd034425cced0bc2c5",
+        "visibility.js": "8b5646ca6b2c026cda49c927dba3d693b32b92cd3350fe6a48c6aad89d95bc22"
+      },
+      "closeups": {
+        "airport.jpg": "b1fb9b610cb9ab39be3fd1744a5e3badfb3e282981c14d2e6abe50333728ccb8",
+        "heli-0416.jpg": "a4fc29c250357b112fad0873cf3f8bdd530ce3f0cf51b91aa24501d50158b0ee",
+        "heli-0418.jpg": "70b458b33a9d8c2f917be68908029d296a798cd7e6f95cb9daf0d584c13e0f61",
+        "heli-0420.jpg": "f522de2989721a824df959dca9da3e8153b7da7dcf5191c3d4ee8dbad22cba9b"
+      }
+    },
+    "recommendation": "Private evaluation only. Hold sale until the physical-device, human, rights and host checks have been resolved.",
+    "variables": {
+      "comparison": "Stepped desktop Chromium",
+      "phoneFPS": null,
+      "humanPlaytest": false,
+      "submitted": false,
+      "separateMonarchDistribution": "unverified"
+    },
+    "challenges": {
+      "endless": [
+        {
+          "total": 40,
+          "cluster": 3
+        },
+        {
+          "total": 18,
+          "cluster": 1
+        }
+      ],
+      "city": [
+        {
+          "total": 37,
+          "cluster": 2
+        },
+        {
+          "total": 19,
+          "cluster": 1
+        }
+      ]
+    },
+    "motion": {
+      "original": 4,
+      "current": 1,
+      "samples": 1685
+    },
+    "art": {
+      "newGLBs": 300,
+      "ids": 2320,
+      "distinctGLBs": 2290,
+      "oldChanges": 0,
+      "wallLayouts": 40,
+      "sheets": 57,
+      "blendFiles": 62
+    },
+    "frameTimes": {
+      "before": {
+        "portrait": {
+          "averageFps": 21.25,
+          "p95msMax": 166.6
+        },
+        "landscape": {
+          "averageFps": 15.77,
+          "p95msMax": 166.6
+        }
+      },
+      "after": {
+        "portrait": {
+          "averageFps": 22.34,
+          "p95msMax": 100.0
+        },
+        "landscape": {
+          "averageFps": 15.34,
+          "p95msMax": 166.7
+        }
+      },
+      "zip": {
+        "portrait": {
+          "averageFps": 26.36,
+          "p95msMax": 83.2
+        },
+        "landscape": {
+          "averageFps": 17.54,
+          "p95msMax": 150.0
+        }
+      }
+    },
+    "frameTimeMethod": "Separate run after completing the video, with other Skydash browser jobs closed. Desktop Chromium SwiftShader with a touch viewport. Unstepped stationary Downtown opening. Two 10 second samples per orientation for standalone, reversed order on pass 2. One sample per viewport for staged files.",
+    "archiveNotes": "This section records the private packaging pass. Its full validation media and store-specific evidence stay in the separate archive."
+  },
+  "privatePackage44": {
+    "status": "Private ZIP verified locally. Human, physical device, rights and live-host review open.",
+    "target": "Nimble Fox HTML5",
+    "sha256": "a93b5208c60e07a949612e8b8f255b6fc0115d271239456966483ce22e01c2aa"
   }
 }

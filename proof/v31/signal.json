@@ -1,5 +1,5 @@
 {
-  "build": "ae77bec21ddf2d2527625990a17188a6199fd1daa2f884e63636501be7ead896",
+  "build": "0e29db91b4ca3c6f7ce634912210ab07152e050dccc1d51081e3c5b867b6ff55",
   "checks": [
     "Title hides XP and best",
     "Signal atlas dimensions",
@@ -33,16 +33,16 @@
     "No browser errors []"
   ],
   "images": {
-    "title": "27c9cc50a5a3518f6880b502e16fd1c6f042487eec2200c4c9398da01fa87ef6",
-    "hover": "9ee562e3a194a3d25edbc109e33efda292fe16e69e86534783210c14be7128c7",
-    "sweep": "592f07c31c92c4351aad8151f788e3a495a1cb044e37456f2e4dbdf1fb0ff3cb",
-    "settings": "6154a59026276f7b542e4b158a1328ba5dcee198751fada72a05d9fc8b04a21c",
-    "play": "ace6077fcb0565796bd2704b593135be5d347d7698d2cd006c1a651d8a4836e3",
-    "impact": "2042c11e85c006e75755ee12a12fba2f7bf6a6b784569948e20da1440f95610d",
-    "loss": "798607a65d577bd02cc062a367cb193411cf213c13e2c6bacb9f59ff71ef78d0",
-    "phone-title": "48b27839e650769230dc31e2e56547877526b03227905b8889b7526c9c8a9179",
-    "phone-settings": "a1ec16c24696c625a2bd586df94cea931dad982566e0348199b4944fd2b26e95",
-    "phone-play": "4b72be5eae5b6edf30c75263ec0c25d23e247e654479782c72414d27b953c4ee"
+    "title": "3a8c446b0fd551f73effb77d5c21b2062ab568acf51827b49dbc3b3004d8bdee",
+    "hover": "7538d1d22bc375691056380527ad31e31f68504eff3f980cf139cac06aec9234",
+    "sweep": "4137676c230c697028b294728f671a651ac34065166016b7a941a20b21bd8444",
+    "settings": "97d8a87c1e01bf80540b57935177c3ab8e83ed59d8f51bf22579feedfba8db31",
+    "play": "808375f17aaa3e803db1840a875a8ca6127f849fa5c8eacbba0495a31fee445e",
+    "impact": "81d12f70c663d2c72e66d8b0f3920bb349e7ae7b20344a9ee83876e9a4f176ae",
+    "loss": "d35b1f90689269a09fec6c7b91325fea6076f8dd838ee4e419900bf592d0fcf0",
+    "phone-title": "9e84605036c3b957dff93f4fda79453c808505595e7d54a28c89aefe3c86a480",
+    "phone-settings": "192dbf87c833ff1cd36ed70f075316051c665e24d4e1c6b685762f11897964a7",
+    "phone-play": "a58198a65b339cb23ae0007891ef0c6c98457ae7cfe18a8a3416928fda6ad0c3"
   },
   "errors": [],
   "method": "Automated Chromium SwiftShader and touch emulation, stepped presentation clock"

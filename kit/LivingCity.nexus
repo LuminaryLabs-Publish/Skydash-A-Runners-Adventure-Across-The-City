@@ -1,0 +1,88 @@
+{
+  "id": "living-city",
+  "kind": "producer",
+  "version": "1",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "produce-0",
+      "use": "life-ward",
+      "version": "1",
+      "bind": {
+        "state": "input.state"
+      }
+    },
+    {
+      "id": "produce-1",
+      "use": "life-vista",
+      "version": "1",
+      "bind": {
+        "state": "produce-0.state"
+      }
+    },
+    {
+      "id": "produce-2",
+      "use": "life-house",
+      "version": "1",
+      "bind": {
+        "state": "produce-1.state"
+      }
+    },
+    {
+      "id": "produce-3",
+      "use": "life-works",
+      "version": "1",
+      "bind": {
+        "state": "produce-2.state"
+      }
+    },
+    {
+      "id": "produce-4",
+      "use": "life-metro",
+      "version": "1",
+      "bind": {
+        "state": "produce-3.state"
+      }
+    },
+    {
+      "id": "produce-5",
+      "use": "life-locals",
+      "version": "1",
+      "bind": {
+        "state": "produce-4.state"
+      }
+    },
+    {
+      "id": "produce-6",
+      "use": "life-crown",
+      "version": "1",
+      "bind": {
+        "state": "produce-5.state"
+      }
+    },
+    {
+      "id": "produce-7",
+      "use": "life-market",
+      "version": "1",
+      "bind": {
+        "state": "produce-6.state"
+      }
+    },
+    {
+      "id": "produce-8",
+      "use": "life-horizon",
+      "version": "1",
+      "bind": {
+        "state": "produce-7.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "produce-8.state"
+  }
+}

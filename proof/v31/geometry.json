@@ -1,10 +1,10 @@
 {
-  "build": "ae77bec21ddf2d2527625990a17188a6199fd1daa2f884e63636501be7ead896",
-  "models": 770,
-  "nodes": 971,
-  "weldedCorners": 921251,
-  "triangleChecks": 3545792,
-  "rejected": 1208640,
+  "build": "0e29db91b4ca3c6f7ce634912210ab07152e050dccc1d51081e3c5b867b6ff55",
+  "models": 2320,
+  "nodes": 2521,
+  "weldedCorners": 1518698,
+  "triangleChecks": 6024928,
+  "rejected": 2107248,
   "frontFacesRemoved": 0,
   "historyWraps": 3,
   "benchmarkHz": [

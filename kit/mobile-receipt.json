@@ -5,21 +5,21 @@
     "mobile.mjs": "c2194b6a969a878cb4c237fa1c19881014430756e557346f1ceb31b46d2a814d",
     "factories/plane-sets.nexus": "dd0972a75f0ba35ccbd047f7114a38020e364897e2b97dafb4b66947d3bbbfed",
     "factories/outline-welds.nexus": "cbd4f92ebdf285d4473025c5013e7f20beda473954791cf5747d30784ff67ede",
-    "factories/view-batches.nexus": "3f29216188306338a954a5064f9d85568f02afc23e2df11257c66cc34b2813ea"
+    "factories/view-batches.nexus": "ac5cbb5b086468fa2ac7e5451592aac2da4e4cbfeb2ec6dabd1594ea6bf8fd6d"
   },
-  "catalog": "17d093a2564dd582309a439cb604b2f9f3fbde3e87e72f5d29d52ffd31410eac",
+  "catalog": "3536ef5a99b9fbd070fca6204c0003e72373ae8d3584bfb58ba7fd2b334c1bc4",
   "counts": {
-    "models": 770,
-    "nodes": 971,
-    "triangles": 443224,
-    "classified": 308050,
-    "hullVertices": 899198,
-    "sharedHullVertices": 261974
+    "models": 2320,
+    "nodes": 2521,
+    "triangles": 753116,
+    "classified": 541898,
+    "hullVertices": 1491230,
+    "sharedHullVertices": 458788
   },
   "batches": {
-    "plane-sets": 971,
-    "outline-welds": 971,
-    "view-batches": 971
+    "plane-sets": 2521,
+    "outline-welds": 2521,
+    "view-batches": 2521
   },
-  "sha256": "8c1f6d25132f402fda693162f13ba262e43152482ae08a893d852b9a0b14c5fb"
+  "sha256": "30bfa430e2f3bf27d7993432ea29244c18e1edf45e9ee321fb4d164ee7b6d683"
 }

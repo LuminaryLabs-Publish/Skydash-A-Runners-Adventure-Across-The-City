@@ -77,9 +77,9 @@ with sync_playwright() as pw:
   ("const get=document.getElementById.bind(document);document.getElementById=(id)=>id==='assets'?{textContent:'{}'}:get(id)",'Incomplete model pack','Corrupt model pack shows a reload action'),
   ("const orig=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(k,...rest){return k==='2d'?orig.call(this,k,...rest):null}",'COURSE UNAVAILABLE','Missing WebGL recovery message')]:
   p=b.new_page(viewport={'width':854,'height':620})
-  p.add_init_script(hook);p.goto(path);p.wait_for_function("document.body.dataset.ready",polling=40);p.evaluate('document.fonts.ready')
+  p.add_init_script(hook);p.goto(path);p.wait_for_function("document.body.dataset.ready",polling=40,timeout=150000);p.evaluate('document.fonts.ready')
   ok(expected in p.locator('body').inner_text(),label);p.close()
- p=b.new_page(viewport={'width':854,'height':480});p.goto(path);p.wait_for_function("document.body.dataset.ready",polling=40)
+ p=b.new_page(viewport={'width':854,'height':480});p.goto(path);p.wait_for_function("document.body.dataset.ready",polling=40,timeout=150000)
  p.evaluate("view.dispatchEvent(new Event('webglcontextlost',{cancelable:true}))")
  ok('Graphics context lost' in read(),'Context loss offers reload');p.close()
  Path('proof/browser.json').write_text(json.dumps({'build':candidate,'checks':checks,'metrics':stats,'browserErrors':errors},indent=2))

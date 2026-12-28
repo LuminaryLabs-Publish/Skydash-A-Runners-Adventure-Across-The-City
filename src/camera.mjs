@@ -15,9 +15,9 @@ export function snapshot(s){
 }
 export function lens(s){
  const a=s.lens??={speed:0,hold:0,target:52,fov:52,people:0,reward:0,
-  follow:0,height:s.y-s.h,roll:0,pace:0,vfollow:0,vheight:0,vroll:0,vpace:0,vfov:0}
+  crowd:0,vcrowd:0,follow:0,height:s.y-s.h,roll:0,pace:0,vfollow:0,vheight:0,vroll:0,vpace:0,vfov:0}
  const prev=a.before??={}
- for(const k of ['follow','height','roll','pace','fov'])prev[k]=a[k]
+ for(const k of ['follow','height','roll','pace','fov','crowd'])prev[k]=a[k]
  const speed=Math.hypot(s.vz,s.vx)
  a.speed=Math.max(0,Math.min(45,a.speed+(speed>7.8?1:speed<6?-2:0)))
  if(s.chain.length>a.people)a.reward=40
@@ -34,6 +34,7 @@ export function lens(s){
  spring(a,'height',s.y-Math.min(3.5,s.h)*.93,7.6)
  spring(a,'roll',s.wall*.027,8)
  spring(a,'pace',a.speed/45,4.6)
+ spring(a,'crowd',smooth((s.chain.length-2)/8),4.85)
  return a
 }
 const mix=(a,b,t)=>a+(b-a)*t
@@ -50,7 +51,8 @@ export function chaseCamera(cam,s,d,reduce){
  const x=read('follow',s.x),y=read('height',s.y-s.h),pace=read('pace',0)
  const lead=12+pace*9,z=s.z,cx=center(s,z)
  const slope=.45*tangent(s,z)+.55*(center(s,z+lead)-cx)/lead
- const back=(11.75+(reduce?0:pace*1.15))*d, rise=6.55*d,look=back*.51
+ const crew=reduce?0:read('crowd',0)
+ const back=(11.75+(reduce?0:pace*1.15)+crew*.38)*d, rise=(6.9+1.45*crew)*d,look=back*.46
  const yaw=Math.PI-Math.atan(slope)
  const c=createThirdPersonCameraDescriptor({pitch:0,yaw},
    {subject:{x:cx+x+slope*look,y,z:-z-look},motionActorId:'runner',distance:(back+look)*Math.hypot(1,slope)},

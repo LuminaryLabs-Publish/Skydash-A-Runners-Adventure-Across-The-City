@@ -26,7 +26,7 @@ for family,total in zip(groups,[30,50,40,30,35,15]):
    if i<20:
     o.update(id=names[i],jacket=colors[i],hair='361d2f 35172c 261b39 252d43 ffb831 743724 f6dfbe'.split()[(i*3)%7],skin='faa865 8e4a2f f6c08c b66339 e59259 663623'.split()[(i*5)%6],style=i%4)
    else:o.update(id=('glove-' if i<25 else 'battery-')+str(n),tint='43f6f4 b3ff58 bd94ff ffd24a ff7648'.split()[n])
-  if family=='city':o.update(id='spire-'+str(i),floors=5+(i*7)%9,width=7+i%4*.66)
+  if family=='city':o.update(id='spire-'+str(i),floors=8 if i==17 else 5+(i*7)%9,width=7+i%4*.66)
   if family=='roofs':o.update(id=['terrace','ramp','landing','bridge'][i//10]+'-'+str(i%10),accent=colors[i%10])
   if family=='course':o.update(id=['hurdle','slide','vault','wall','gate','pad'][i//5]+'-'+str(n))
   if family=='props':o.update(id=signals[i])

@@ -1,3 +1,4 @@
+import {has} from './city-state.mjs'
 import {center,laneX,cubic,smooth,distanceMap,along} from './bezier.mjs'
 
 // The central roof uses course coordinates. Each adjacent roof owns a shared
@@ -45,7 +46,14 @@ export function layout(s,r){
   add('balcony',25,32,4.9,1.85,(h+top2)*.5,1)
   add('sill',9.4,15.6,5.11,1.05,top-1.6,0)
   add('sill',17.7,23.7,5.11,1.05,top2-1.65,1)
-  const kind=transitKind(i,side),[w,d,height]=dimensions[kind]
+  let kind=transitKind(i,side)
+  if(s.town&&i!==0){
+   if(['lift','heli','cargo','train'].includes(kind))kind='bus'
+   if(has(s.town,1)&&i%3===1&&side===1)kind='lift'
+   if(has(s.town,2)&&i%3===2&&side===-1)kind='train'
+   if(has(s.town,3)&&i%3===0&&side===1)kind='heli'
+  }
+  const [w,d,height]=dimensions[kind]
   const ride={key:'ride-'+j,kind,side,j,w,d,b,height,base:r.y,
    lift:kind==='heli'?5.15:kind==='cargo'?4.1:kind==='lift'?3.7:.04,
    period:(kind==='heli'||kind==='lift'?8.8:kind==='cargo'?9.6:5.9)+(i%4)*.39,

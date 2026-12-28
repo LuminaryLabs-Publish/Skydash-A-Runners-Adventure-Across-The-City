@@ -12,16 +12,20 @@ B,C,node,end=[lib[k] for k in ['B','C','node','end']]
 ink='11234b';steel='507dad';paper='f3ffff';gold='ffbb33';signal='31fff1';glass='235885'
 def deck(o):
  w=o['width'];h=o['height'];k=o['kind']
- B(0,0,-.22,w,8,.44,ink);B(0,0,-.052,w-.14,7.94,.104,c)
+ # The only walking face is the inset at z=0. Keep the original bottom
+ # at -.44 and put the navy rim 28 mm below the inset at every viewing angle.
+ B(0,0,-.234,w,8,.412,ink)
+ surface={'climb':'36bcd0','wall':'3997b4','mixed':'549bae','crane':'e0a04a','timed':'56c8c7','rail':'7199b6','fork':'53c7c1','collapse':'df9052'}[k]
+ B(0,0,-.052,w-.14,7.94,.104,surface)
  for s in [-1,1]:
   B(s*(w/2-.068),0,.009,.11,7.9,.027,paper)
-  for j in range(3):B(.27*s,1.7*j-2.2,.024,.68,.19,.043,ink,t=-.55*s)
+  for j in range(3):B(.328*s,1.7*j-2.2,.014,.62,.21,.034,ink,t=-.55*s)
  for j in range(2+v):B((j-(v+1)*.5)*.17,-4.01,-.216,.091,.031,.24,signal)
  if k in ['climb','wall','mixed']:
   B(0,0,-h*.5-.3,w*.88,7.5,h,glass)
   for j in range(3+v):
    B(0,-3.84,-.6-j*(h-.53)/(3+v),w*.85,.21,.114,signal if j%2==0 else c)
-  for s in [-1,1]:B(s*w*.45,0,-h*.5,w*.094,7.66,h,ink)
+  for s in [-1,1]:B(s*w*.45,0,-h*.5-.072,w*.094,7.66,h-.144,ink)
  if k=='fork':
   for j in range(4):B(0,-3+2*j,-.48,w+.08,.13,.27,gold,t=.07*v)
  if k in ['crane','timed']:
@@ -32,7 +36,7 @@ def deck(o):
   for j in range(5):B(.27*(j%2),j-2,.047,w*.59,.09,.032,ink,t=(-1)**j*.54)
  if k=='rail':
   for j in [-1,1]:
-   B(w*.39*j,0,-.77,.19,8,.86,ink)
+   B(w*.39*j,0,-.77,.19,7.92,.86,ink)
    for i in range(6):B(w*.44*j,-3.16+i*1.25,-.8,.099,.85,.43,signal)
 def fleet(o):
  k=o['form'];w=1.74+.07*v;d={'taxi':3.6,'shuttle':5,'freight':5.6,'tram':6,'courier':2.3}[k]+.2*v
@@ -63,7 +67,7 @@ def works(o):
    B(-4.55,0,h-.8,.09,.09,2.4,ink);C(-4.55,0,h-2,.54,.45,c,8)
   elif k=='lift':B(0,0,h*.4,2.2,1.81,.32,paper)
   else:
-   for j in range(3):B(0,0,.21+j*h*.32,2.2,1.3,.18,c)
+   for j in range(3):B(0,0,.21+j*h*.32,2.13,1.3,.18,c)
  B(0,0,.08,2.2,1.69,.18,ink)
 def facade(o):
  k=o['form'];h=2.61+.39*v
@@ -73,14 +77,14 @@ def facade(o):
   for j in range(3):C(0,0,h*(j+.6)/3,2.22 if k!='broadcast' else 1.4,.15,ink if j==0 else paper,8)
   C(0,0,h+.32,.16,.74,signal,6)
  elif k=='turbine':
-  B(0,0,h*.5,.38,.45,h,steel)
+  B(0,0,h*.5+.025,.38,.45,h,steel)
   for j in range(4):
-   a=j*pi*.5+v*.39;B(sin(a)*.85,-.33,h+cos(a)*.85,.4,.21,1.36,c,r=a)
+   a=j*pi*.5+v*.39;B(sin(a)*.85,-.331-j*.018,h+cos(a)*.85,.4,.20,1.36,c,r=a)
   C(0,-.5,h,.58,.43,ink,8,1,pi*.5)
  else:
   for j in range(5):
    if k=='fins':B((j-2)*.51,0,h*.5,.19,1.76,h-.26*(j%3),c,t=.32)
-   elif k=='stair':B(0,(j-2)*.43,(j+1)*h/10,2.45,.44,(j+1)*h/5,c if j%2 else ink)
+   elif k=='stair':B(0,(j-2)*.43,(j+1)*h/10+.032,2.45,.43,(j+1)*h/5,c if j%2 else ink)
    elif k=='sail':B(0,0,h*(j+1)/5,2.8-j*.42,.51,h/5,c if j!=3 else paper,t=.44)
    else:B(0,0,h*(j+1)/5,2.56,1.46,.27,c,a=.38)
 def gear(o):

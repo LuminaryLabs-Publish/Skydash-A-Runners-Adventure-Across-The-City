@@ -51,6 +51,7 @@ export function record(s,p){
 }
 export const mission=s=>s.route?.mission??(s.express?['rides','Ride a train wall',1]:['precision','Land with precision',2])
 export const segment=(s,i)=>s.express?pack.track[i]??pack.track[12+(i-12)%6]:undefined
-export function skyStage(s){return s.endless?Math.min(4,s.section):s.express?Math.min(4,Math.floor(s.active/720)):Math.min(4,Math.floor(s.active/3600))}
-export function scheme(s){return s.endless?s.section%5:(skyStage(s)+(s.route?.sky||0))%5}
+export function skyStage(s){return s.town?s.town.level:s.endless?Math.min(4,s.section):s.express?Math.min(4,Math.floor(s.active/720)):Math.min(4,Math.floor(s.active/3600))}
+export function schemeAt(node,active){return ([0,2,1,3,0,2,1,4,3,0][node%10]+Math.floor(active/10800))%5}
+export function scheme(s){return s.town?schemeAt(s.town.node,s.active):s.endless?s.section%5:(skyStage(s)+(s.route?.sky||0))%5}
 export const weather=i=>pack.city[i]

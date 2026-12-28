@@ -1,0 +1,56 @@
+{
+  "Districts": {
+    "assets": 100,
+    "triangles": 28200,
+    "source": "kit/Districts.nexus",
+    "reopened": 100
+  },
+  "Buildings": {
+    "assets": 150,
+    "triangles": 43968,
+    "source": "kit/Buildings.nexus",
+    "reopened": 150
+  },
+  "Shelters": {
+    "assets": 60,
+    "triangles": 16488,
+    "source": "kit/Shelters.nexus",
+    "reopened": 60
+  },
+  "Infrastructure": {
+    "assets": 80,
+    "triangles": 8064,
+    "source": "kit/Infrastructure.nexus",
+    "reopened": 80
+  },
+  "Transportation": {
+    "assets": 60,
+    "triangles": 9864,
+    "source": "kit/Transportation.nexus",
+    "reopened": 60
+  },
+  "Residents": {
+    "assets": 50,
+    "triangles": 8220,
+    "source": "kit/Residents.nexus",
+    "reopened": 50
+  },
+  "Landmarks": {
+    "assets": 40,
+    "triangles": 4736,
+    "source": "kit/Landmarks.nexus",
+    "reopened": 40
+  },
+  "StreetLife": {
+    "assets": 100,
+    "triangles": 7480,
+    "source": "kit/StreetLife.nexus",
+    "reopened": 100
+  },
+  "Skyline": {
+    "assets": 60,
+    "triangles": 6444,
+    "source": "kit/Skyline.nexus",
+    "reopened": 60
+  }
+}
