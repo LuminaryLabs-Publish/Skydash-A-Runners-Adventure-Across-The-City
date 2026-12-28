@@ -1,9 +1,11 @@
 // Narrow mesh importer for the layout produced by this Blender kit. One draw per pivot.
 import * as T from 'three'
+import {cueFor,routeInk} from './art-direction.mjs'
+const wayColors=Object.fromEntries(Object.entries(routeInk).map(([id,srgb])=>[id,new T.Color(srgb).toArray()]))
 import {engineskin} from './rules.mjs'
 export function templates(finish){
  const data=JSON.parse(document.getElementById('assets').textContent)
- if(Object.keys(data).length!==2320)throw Error('Incomplete model pack')
+ if(Object.keys(data).length!==2670)throw Error('Incomplete model pack')
  const models={},mat=new T.MeshLambertMaterial({vertexColors:true})
  for(const [name,raw] of Object.entries(data)){
   const buf=Uint8Array.from(atob(raw),c=>c.charCodeAt(0)).buffer,dv=new DataView(buf)
@@ -23,7 +25,7 @@ export function templates(finish){
     const base=vs.length/3,verts=attr(p.attributes.POSITION),norm=attr(p.attributes.NORMAL)
     vs.push(...verts);ns.push(...norm)
     for(const i of attr(p.indices))idx.push(i+base)
-    const color=j.materials[p.material].pbrMetallicRoughness.baseColorFactor||[1,1,1]
+    const color=wayColors[cueFor(name,j.materials[p.material].name)]||j.materials[p.material].pbrMetallicRoughness.baseColorFactor||[1,1,1]
     for(let q=0;q<verts.length;q+=3)cs.push(...color.slice(0,3))
    }
    const g=new T.BufferGeometry()

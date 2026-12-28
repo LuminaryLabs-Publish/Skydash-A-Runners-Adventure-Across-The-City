@@ -18,6 +18,6 @@ for(let node=0;node<60;node++)for(let i=0;i<20;i++){
 }
 assert.deepEqual(actual,expected)
 const ng=JSON.parse(readFileSync('proof/candidate.json'))
-assert.equal(ng.glbs,2320)
+assert.equal(ng.glbs,2670)
 writeFileSync('proof/v43/boroughs.json',JSON.stringify({build:ng.game,checked:1200,wards:60,boroughs:10,reachable:actual.size,families:families.map(q=>Object.keys(q.files).length)}))
 console.log('PASS 300 new district models addressable at 1,200 deterministic block positions')

@@ -1,12 +1,15 @@
 {
   "name": "skydash",
-  "version": "4.4.0",
+  "version": "4.7.0",
   "private": true,
   "type": "module",
   "engines": {
     "node": ">=22"
   },
   "scripts": {
+    "towers": "node kit/towers.mjs",
+    "test:47": "npm run test:46 && node tests/deck47.mjs",
+    "test:46": "VERIFY_ONLY=1 node kit/towers.mjs && node tests/towers46.mjs && npm run test:45",
     "build": "node build.mjs",
     "test": "node tests/route.mjs && node tests/rules.mjs && node tests/materials.mjs && node tests/quality.mjs && node tests/hazards.mjs && node tests/express.mjs && node tests/visibility.mjs && node tests/endless.mjs && node tests/parkour.mjs && node tests/playable.mjs",
     "test:browser": "python3 tests/browser.py && python3 tests/menus.py && python3 tests/interface.py && python3 tests/mobile.py && python3 tests/surfaces.py",
@@ -32,7 +35,9 @@
     "walls": "node kit/walls.mjs",
     "precincts": "node kit/precincts.mjs",
     "test:44": "npm run test:43 && node tests/runners44.mjs && node tests/precincts44.mjs",
-    "test:43": "npm run test:42 && node tests/runners43.mjs && node tests/outposts43.mjs"
+    "test:43": "npm run test:42 && node tests/runners43.mjs && node tests/outposts43.mjs",
+    "avenues": "node kit/avenues.mjs",
+    "test:45": "npm run test:44 && node tests/avenues45.mjs && python3 tests/assets45.py && python3 tests/faces45.py && python3 tests/seams45.py"
   },
   "dependencies": {
     "three": "0.180.0"

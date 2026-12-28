@@ -3,10 +3,12 @@ import * as T from 'three'
 // Exactly six lighting bands, wrapped to give the unlit side a blue violet bounce.
 export const bands=`
  float cel(vec3 N,vec3 L){return floor(clamp(dot(N,L)*.56+.438,0.,.999)*6.)*.2;}
- vec3 tone(float f){return mix(vec3(.406,.545,.715),vec3(1.124,1.077,.988),f);}
+ vec3 tone(float f){return mix(vec3(.402,.517,.687),vec3(1.115,1.069,.992),f);}
  vec3 gradePaint(vec3 c){
    float y=dot(c,vec3(.2126,.7152,.0722));
-   vec3 saturated=mix(vec3(y),c,1.066);
+   // Limit saturation in highlights. Grey stone stays neutral while paint remains legible.
+   vec3 saturated=mix(vec3(y),c,mix(1.108,1.026,smoothstep(.31,.83,y)));
+   saturated*=1.-.065*smoothstep(.93,1.82,y);
    return max(vec3(.004,.009,.023),saturated)+vec3(.0,.004,.01)*(1.-smoothstep(.12,.48,y));
  }
 `
@@ -24,7 +26,7 @@ export function inkLight(shader){
   float edge=1.-max(0.,dot(nonPerturbedNormal,normalize(vViewPosition)));
   vec3 bounce=diffuseColor.rgb*(.13+.29*f);
   outgoingLight=mix(outgoingLight,bounce,.28)*tone(f)*1.19;
-  outgoingLight+=vec3(.062,.107,.134)*smoothstep(.76,.953,edge)*(.38+.62*f);
+  outgoingLight+=vec3(.050,.087,.109)*smoothstep(.76,.953,edge)*(.38+.62*f);
   outgoingLight=gradePaint(outgoingLight);
   #include <opaque_fragment>`)
 }

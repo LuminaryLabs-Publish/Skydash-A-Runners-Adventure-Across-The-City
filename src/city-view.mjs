@@ -4,6 +4,7 @@ import * as T from 'three'
 const swept=new T.MeshBasicMaterial({vertexColors:true,transparent:true,opacity:.56,depthWrite:false})
 const trail=new T.MeshBasicMaterial({vertexColors:true,transparent:true,opacity:.19,depthWrite:false})
 export const rotorRate=9.4
+import {avenue} from './avenues.mjs'
 import {platform,chord} from './lanes.mjs'
 import {center} from './bezier.mjs'
 
@@ -16,15 +17,22 @@ export function vehicleId(q){
  const [family,start,count]=fleets[q.kind]
  return family+'-'+(start+(q.kind==='service'?q.j:Math.imul((q.j+107)^((q.j+107)>>>3),0x9e3779b1)>>>0)%count)
 }
-export function surfaceModel(p){
+export function surfaceModel(p,node=null){
  const j=p.j,i=p.index
  switch(p.kind){
  case 'tower':case 'roof':return ['blocks-'+((4*j+2*i+(p.kind==='tower'?1:0))%70),7.8,8]
  case 'road':return ['roadbeds-'+(j%40),8.3,15]
- case 'bridge':return ['links-'+((2*j+i)%20),3,5]
+ case 'bridge':return [node!=null&&p.index===0&&Math.floor(j/2)%4!==3?avenue(node,Math.floor(j/2),p.side).crossing[0]:'links-'+((2*j+i)%20),3,5]
  case 'fixture':return ['fixtures-'+(j%25),p.w,2.11]
  default:return ['landings-'+((5*j+(p.kind==='balcony'?i:p.kind==='sill'?i+2:4))%35),3,5]
  }
+}
+// Recess both ends of each rendered crossing by 12 mm inside the
+// side roofs. The walkable chord and every collision bound stay nominal.
+// Different offsets prevent bridge, roof and road lips sharing one plane.
+export function visualLength(p){
+ const trim={bridge:.024,roof:.008,tower:.008,road:.012}[p.kind]??0
+ return p.d-trim
 }
 export function cityBlock(s,r,g,put){
  const moving=[]
@@ -37,11 +45,8 @@ export function cityBlock(s,r,g,put){
   g.userData.facades.push(o)
  }
  for(const p of r.city.surfaces){
-  const [id,w,d]=surfaceModel(p)
-  // Separate facing end caps of adjoining buildings by 8 mm. Do not
-  // move the top contact plane, the simulation or any moving vehicle.
-  const inset=p.kind==='roof'||p.kind==='tower'?.008:p.kind==='road'?.012:0
-  fixed(put(g,id),p,p.w/w,(p.d-inset)/d,p.kind==='bridge'?.044:0)
+  const [id,w,d]=surfaceModel(p,s.town?.node)
+  fixed(put(g,id),p,p.w/w,visualLength(p)/d,p.kind==='bridge'?.044:0)
   if(p.kind==='roof'&&!p.index)fixed(put(g,'beacons-'+(p.j%20)),p,1,1,.055)
  }
  for(const q of r.city.rides){

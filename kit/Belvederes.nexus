@@ -1,0 +1,826 @@
+{
+  "id": "zone-belvedere",
+  "kind": "producer",
+  "version": "1",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "step-0",
+      "use": "blender-belvedere",
+      "version": "1",
+      "bind": {
+        "state": "input.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "step-0.state"
+  },
+  "recipes": [
+    {
+      "id": "belvedere-0",
+      "variant": 0,
+      "design": "pavilion",
+      "style": 0,
+      "borough": "Downtown",
+      "motif": "sunrise",
+      "tint": "3985ba",
+      "pivot": "base"
+    },
+    {
+      "id": "belvedere-1",
+      "variant": 0,
+      "design": "pavilion",
+      "style": 1,
+      "borough": "Ironworks",
+      "motif": "forge",
+      "tint": "c96a44",
+      "pivot": "base"
+    },
+    {
+      "id": "belvedere-2",
+      "variant": 0,
+      "design": "pavilion",
+      "style": 2,
+      "borough": "Airport",
+      "motif": "wing",
+      "tint": "57aecb",
+      "pivot": "base"
+    },
+    {
+      "id": "belvedere-3",
+      "variant": 0,
+      "design": "pavilion",
+      "style": 3,
+      "borough": "Highrise",
+      "motif": "helix",
+      "tint": "8374ca",
+      "pivot": "base"
+    },
+    {
+      "id": "belvedere-4",
+      "variant": 0,
+      "design": "pavilion",
+      "style": 4,
+      "borough": "Harbour",
+      "motif": "wave",
+      "tint": "238eb5",
+      "pivot": "base"
+    },
+    {
+      "id": "belvedere-5",
+      "variant": 0,
+      "design": "pavilion",
+      "style": 5,
+      "borough": "Railyard",
+      "motif": "trestle",
+      "tint": "c88a51",
+      "pivot": "base"
+    },
+    {
+      "id": "belvedere-6",
+      "variant": 0,
+      "design": "pavilion",
+      "style": 6,
+      "borough": "Gardens",
+      "motif": "bloom",
+      "tint": "369b82",
+      "pivot": "base"
+    },
+    {
+      "id": "belvedere-7",
+      "variant": 0,
+      "design": "pavilion",
+      "style": 7,
+      "borough": "Night Market",
+      "motif": "fan",
+      "tint": "c46596",
+      "pivot": "base"
+    },
+    {
+      "id": "belvedere-8",
+      "variant": 0,
+      "design": "pavilion",
+      "style": 8,
+      "borough": "Mercy Hill",
+      "motif": "star",
+      "tint": "758bbd",
+      "pivot": "base"
+    },
+    {
+      "id": "belvedere-9",
+      "variant": 0,
+      "design": "pavilion",
+      "style": 9,
+      "borough": "Skybridge",
+      "motif": "arc",
+      "tint": "468ca9",
+      "pivot": "base"
+    },
+    {
+      "id": "belvedere-10",
+      "variant": 1,
+      "design": "twin",
+      "style": 0,
+      "borough": "Downtown",
+      "motif": "sunrise",
+      "tint": "3985ba",
+      "pivot": "base"
+    },
+    {
+      "id": "belvedere-11",
+      "variant": 1,
+      "design": "twin",
+      "style": 1,
+      "borough": "Ironworks",
+      "motif": "forge",
+      "tint": "c96a44",
+      "pivot": "base"
+    },
+    {
+      "id": "belvedere-12",
+      "variant": 1,
+      "design": "twin",
+      "style": 2,
+      "borough": "Airport",
+      "motif": "wing",
+      "tint": "57aecb",
+      "pivot": "base"
+    },
+    {
+      "id": "belvedere-13",
+      "variant": 1,
+      "design": "twin",
+      "style": 3,
+      "borough": "Highrise",
+      "motif": "helix",
+      "tint": "8374ca",
+      "pivot": "base"
+    },
+    {
+      "id": "belvedere-14",
+      "variant": 1,
+      "design": "twin",
+      "style": 4,
+      "borough": "Harbour",
+      "motif": "wave",
+      "tint": "238eb5",
+      "pivot": "base"
+    },
+    {
+      "id": "belvedere-15",
+      "variant": 1,
+      "design": "twin",
+      "style": 5,
+      "borough": "Railyard",
+      "motif": "trestle",
+      "tint": "c88a51",
+      "pivot": "base"
+    },
+    {
+      "id": "belvedere-16",
+      "variant": 1,
+      "design": "twin",
+      "style": 6,
+      "borough": "Gardens",
+      "motif": "bloom",
+      "tint": "369b82",
+      "pivot": "base"
+    },
+    {
+      "id": "belvedere-17",
+      "variant": 1,
+      "design": "twin",
+      "style": 7,
+      "borough": "Night Market",
+      "motif": "fan",
+      "tint": "c46596",
+      "pivot": "base"
+    },
+    {
+      "id": "belvedere-18",
+      "variant": 1,
+      "design": "twin",
+      "style": 8,
+      "borough": "Mercy Hill",
+      "motif": "star",
+      "tint": "758bbd",
+      "pivot": "base"
+    },
+    {
+      "id": "belvedere-19",
+      "variant": 1,
+      "design": "twin",
+      "style": 9,
+      "borough": "Skybridge",
+      "motif": "arc",
+      "tint": "468ca9",
+      "pivot": "base"
+    },
+    {
+      "id": "belvedere-20",
+      "variant": 2,
+      "design": "sawtooth",
+      "style": 0,
+      "borough": "Downtown",
+      "motif": "sunrise",
+      "tint": "3985ba",
+      "pivot": "base"
+    },
+    {
+      "id": "belvedere-21",
+      "variant": 2,
+      "design": "sawtooth",
+      "style": 1,
+      "borough": "Ironworks",
+      "motif": "forge",
+      "tint": "c96a44",
+      "pivot": "base"
+    },
+    {
+      "id": "belvedere-22",
+      "variant": 2,
+      "design": "sawtooth",
+      "style": 2,
+      "borough": "Airport",
+      "motif": "wing",
+      "tint": "57aecb",
+      "pivot": "base"
+    },
+    {
+      "id": "belvedere-23",
+      "variant": 2,
+      "design": "sawtooth",
+      "style": 3,
+      "borough": "Highrise",
+      "motif": "helix",
+      "tint": "8374ca",
+      "pivot": "base"
+    },
+    {
+      "id": "belvedere-24",
+      "variant": 2,
+      "design": "sawtooth",
+      "style": 4,
+      "borough": "Harbour",
+      "motif": "wave",
+      "tint": "238eb5",
+      "pivot": "base"
+    },
+    {
+      "id": "belvedere-25",
+      "variant": 2,
+      "design": "sawtooth",
+      "style": 5,
+      "borough": "Railyard",
+      "motif": "trestle",
+      "tint": "c88a51",
+      "pivot": "base"
+    },
+    {
+      "id": "belvedere-26",
+      "variant": 2,
+      "design": "sawtooth",
+      "style": 6,
+      "borough": "Gardens",
+      "motif": "bloom",
+      "tint": "369b82",
+      "pivot": "base"
+    },
+    {
+      "id": "belvedere-27",
+      "variant": 2,
+      "design": "sawtooth",
+      "style": 7,
+      "borough": "Night Market",
+      "motif": "fan",
+      "tint": "c46596",
+      "pivot": "base"
+    },
+    {
+      "id": "belvedere-28",
+      "variant": 2,
+      "design": "sawtooth",
+      "style": 8,
+      "borough": "Mercy Hill",
+      "motif": "star",
+      "tint": "758bbd",
+      "pivot": "base"
+    },
+    {
+      "id": "belvedere-29",
+      "variant": 2,
+      "design": "sawtooth",
+      "style": 9,
+      "borough": "Skybridge",
+      "motif": "arc",
+      "tint": "468ca9",
+      "pivot": "base"
+    },
+    {
+      "id": "belvedere-30",
+      "variant": 3,
+      "design": "kilns",
+      "style": 0,
+      "borough": "Downtown",
+      "motif": "sunrise",
+      "tint": "3985ba",
+      "pivot": "base"
+    },
+    {
+      "id": "belvedere-31",
+      "variant": 3,
+      "design": "kilns",
+      "style": 1,
+      "borough": "Ironworks",
+      "motif": "forge",
+      "tint": "c96a44",
+      "pivot": "base"
+    },
+    {
+      "id": "belvedere-32",
+      "variant": 3,
+      "design": "kilns",
+      "style": 2,
+      "borough": "Airport",
+      "motif": "wing",
+      "tint": "57aecb",
+      "pivot": "base"
+    },
+    {
+      "id": "belvedere-33",
+      "variant": 3,
+      "design": "kilns",
+      "style": 3,
+      "borough": "Highrise",
+      "motif": "helix",
+      "tint": "8374ca",
+      "pivot": "base"
+    },
+    {
+      "id": "belvedere-34",
+      "variant": 3,
+      "design": "kilns",
+      "style": 4,
+      "borough": "Harbour",
+      "motif": "wave",
+      "tint": "238eb5",
+      "pivot": "base"
+    },
+    {
+      "id": "belvedere-35",
+      "variant": 3,
+      "design": "kilns",
+      "style": 5,
+      "borough": "Railyard",
+      "motif": "trestle",
+      "tint": "c88a51",
+      "pivot": "base"
+    },
+    {
+      "id": "belvedere-36",
+      "variant": 3,
+      "design": "kilns",
+      "style": 6,
+      "borough": "Gardens",
+      "motif": "bloom",
+      "tint": "369b82",
+      "pivot": "base"
+    },
+    {
+      "id": "belvedere-37",
+      "variant": 3,
+      "design": "kilns",
+      "style": 7,
+      "borough": "Night Market",
+      "motif": "fan",
+      "tint": "c46596",
+      "pivot": "base"
+    },
+    {
+      "id": "belvedere-38",
+      "variant": 3,
+      "design": "kilns",
+      "style": 8,
+      "borough": "Mercy Hill",
+      "motif": "star",
+      "tint": "758bbd",
+      "pivot": "base"
+    },
+    {
+      "id": "belvedere-39",
+      "variant": 3,
+      "design": "kilns",
+      "style": 9,
+      "borough": "Skybridge",
+      "motif": "arc",
+      "tint": "468ca9",
+      "pivot": "base"
+    },
+    {
+      "id": "belvedere-40",
+      "variant": 4,
+      "design": "observatory",
+      "style": 0,
+      "borough": "Downtown",
+      "motif": "sunrise",
+      "tint": "3985ba",
+      "pivot": "base"
+    },
+    {
+      "id": "belvedere-41",
+      "variant": 4,
+      "design": "observatory",
+      "style": 1,
+      "borough": "Ironworks",
+      "motif": "forge",
+      "tint": "c96a44",
+      "pivot": "base"
+    },
+    {
+      "id": "belvedere-42",
+      "variant": 4,
+      "design": "observatory",
+      "style": 2,
+      "borough": "Airport",
+      "motif": "wing",
+      "tint": "57aecb",
+      "pivot": "base"
+    },
+    {
+      "id": "belvedere-43",
+      "variant": 4,
+      "design": "observatory",
+      "style": 3,
+      "borough": "Highrise",
+      "motif": "helix",
+      "tint": "8374ca",
+      "pivot": "base"
+    },
+    {
+      "id": "belvedere-44",
+      "variant": 4,
+      "design": "observatory",
+      "style": 4,
+      "borough": "Harbour",
+      "motif": "wave",
+      "tint": "238eb5",
+      "pivot": "base"
+    },
+    {
+      "id": "belvedere-45",
+      "variant": 4,
+      "design": "observatory",
+      "style": 5,
+      "borough": "Railyard",
+      "motif": "trestle",
+      "tint": "c88a51",
+      "pivot": "base"
+    },
+    {
+      "id": "belvedere-46",
+      "variant": 4,
+      "design": "observatory",
+      "style": 6,
+      "borough": "Gardens",
+      "motif": "bloom",
+      "tint": "369b82",
+      "pivot": "base"
+    },
+    {
+      "id": "belvedere-47",
+      "variant": 4,
+      "design": "observatory",
+      "style": 7,
+      "borough": "Night Market",
+      "motif": "fan",
+      "tint": "c46596",
+      "pivot": "base"
+    },
+    {
+      "id": "belvedere-48",
+      "variant": 4,
+      "design": "observatory",
+      "style": 8,
+      "borough": "Mercy Hill",
+      "motif": "star",
+      "tint": "758bbd",
+      "pivot": "base"
+    },
+    {
+      "id": "belvedere-49",
+      "variant": 4,
+      "design": "observatory",
+      "style": 9,
+      "borough": "Skybridge",
+      "motif": "arc",
+      "tint": "468ca9",
+      "pivot": "base"
+    },
+    {
+      "id": "belvedere-50",
+      "variant": 5,
+      "design": "pagoda",
+      "style": 0,
+      "borough": "Downtown",
+      "motif": "sunrise",
+      "tint": "3985ba",
+      "pivot": "base"
+    },
+    {
+      "id": "belvedere-51",
+      "variant": 5,
+      "design": "pagoda",
+      "style": 1,
+      "borough": "Ironworks",
+      "motif": "forge",
+      "tint": "c96a44",
+      "pivot": "base"
+    },
+    {
+      "id": "belvedere-52",
+      "variant": 5,
+      "design": "pagoda",
+      "style": 2,
+      "borough": "Airport",
+      "motif": "wing",
+      "tint": "57aecb",
+      "pivot": "base"
+    },
+    {
+      "id": "belvedere-53",
+      "variant": 5,
+      "design": "pagoda",
+      "style": 3,
+      "borough": "Highrise",
+      "motif": "helix",
+      "tint": "8374ca",
+      "pivot": "base"
+    },
+    {
+      "id": "belvedere-54",
+      "variant": 5,
+      "design": "pagoda",
+      "style": 4,
+      "borough": "Harbour",
+      "motif": "wave",
+      "tint": "238eb5",
+      "pivot": "base"
+    },
+    {
+      "id": "belvedere-55",
+      "variant": 5,
+      "design": "pagoda",
+      "style": 5,
+      "borough": "Railyard",
+      "motif": "trestle",
+      "tint": "c88a51",
+      "pivot": "base"
+    },
+    {
+      "id": "belvedere-56",
+      "variant": 5,
+      "design": "pagoda",
+      "style": 6,
+      "borough": "Gardens",
+      "motif": "bloom",
+      "tint": "369b82",
+      "pivot": "base"
+    },
+    {
+      "id": "belvedere-57",
+      "variant": 5,
+      "design": "pagoda",
+      "style": 7,
+      "borough": "Night Market",
+      "motif": "fan",
+      "tint": "c46596",
+      "pivot": "base"
+    },
+    {
+      "id": "belvedere-58",
+      "variant": 5,
+      "design": "pagoda",
+      "style": 8,
+      "borough": "Mercy Hill",
+      "motif": "star",
+      "tint": "758bbd",
+      "pivot": "base"
+    },
+    {
+      "id": "belvedere-59",
+      "variant": 5,
+      "design": "pagoda",
+      "style": 9,
+      "borough": "Skybridge",
+      "motif": "arc",
+      "tint": "468ca9",
+      "pivot": "base"
+    },
+    {
+      "id": "belvedere-60",
+      "variant": 6,
+      "design": "atrium",
+      "style": 0,
+      "borough": "Downtown",
+      "motif": "sunrise",
+      "tint": "3985ba",
+      "pivot": "base"
+    },
+    {
+      "id": "belvedere-61",
+      "variant": 6,
+      "design": "atrium",
+      "style": 1,
+      "borough": "Ironworks",
+      "motif": "forge",
+      "tint": "c96a44",
+      "pivot": "base"
+    },
+    {
+      "id": "belvedere-62",
+      "variant": 6,
+      "design": "atrium",
+      "style": 2,
+      "borough": "Airport",
+      "motif": "wing",
+      "tint": "57aecb",
+      "pivot": "base"
+    },
+    {
+      "id": "belvedere-63",
+      "variant": 6,
+      "design": "atrium",
+      "style": 3,
+      "borough": "Highrise",
+      "motif": "helix",
+      "tint": "8374ca",
+      "pivot": "base"
+    },
+    {
+      "id": "belvedere-64",
+      "variant": 6,
+      "design": "atrium",
+      "style": 4,
+      "borough": "Harbour",
+      "motif": "wave",
+      "tint": "238eb5",
+      "pivot": "base"
+    },
+    {
+      "id": "belvedere-65",
+      "variant": 6,
+      "design": "atrium",
+      "style": 5,
+      "borough": "Railyard",
+      "motif": "trestle",
+      "tint": "c88a51",
+      "pivot": "base"
+    },
+    {
+      "id": "belvedere-66",
+      "variant": 6,
+      "design": "atrium",
+      "style": 6,
+      "borough": "Gardens",
+      "motif": "bloom",
+      "tint": "369b82",
+      "pivot": "base"
+    },
+    {
+      "id": "belvedere-67",
+      "variant": 6,
+      "design": "atrium",
+      "style": 7,
+      "borough": "Night Market",
+      "motif": "fan",
+      "tint": "c46596",
+      "pivot": "base"
+    },
+    {
+      "id": "belvedere-68",
+      "variant": 6,
+      "design": "atrium",
+      "style": 8,
+      "borough": "Mercy Hill",
+      "motif": "star",
+      "tint": "758bbd",
+      "pivot": "base"
+    },
+    {
+      "id": "belvedere-69",
+      "variant": 6,
+      "design": "atrium",
+      "style": 9,
+      "borough": "Skybridge",
+      "motif": "arc",
+      "tint": "468ca9",
+      "pivot": "base"
+    },
+    {
+      "id": "belvedere-70",
+      "variant": 7,
+      "design": "corkscrew",
+      "style": 0,
+      "borough": "Downtown",
+      "motif": "sunrise",
+      "tint": "3985ba",
+      "pivot": "base"
+    },
+    {
+      "id": "belvedere-71",
+      "variant": 7,
+      "design": "corkscrew",
+      "style": 1,
+      "borough": "Ironworks",
+      "motif": "forge",
+      "tint": "c96a44",
+      "pivot": "base"
+    },
+    {
+      "id": "belvedere-72",
+      "variant": 7,
+      "design": "corkscrew",
+      "style": 2,
+      "borough": "Airport",
+      "motif": "wing",
+      "tint": "57aecb",
+      "pivot": "base"
+    },
+    {
+      "id": "belvedere-73",
+      "variant": 7,
+      "design": "corkscrew",
+      "style": 3,
+      "borough": "Highrise",
+      "motif": "helix",
+      "tint": "8374ca",
+      "pivot": "base"
+    },
+    {
+      "id": "belvedere-74",
+      "variant": 7,
+      "design": "corkscrew",
+      "style": 4,
+      "borough": "Harbour",
+      "motif": "wave",
+      "tint": "238eb5",
+      "pivot": "base"
+    },
+    {
+      "id": "belvedere-75",
+      "variant": 7,
+      "design": "corkscrew",
+      "style": 5,
+      "borough": "Railyard",
+      "motif": "trestle",
+      "tint": "c88a51",
+      "pivot": "base"
+    },
+    {
+      "id": "belvedere-76",
+      "variant": 7,
+      "design": "corkscrew",
+      "style": 6,
+      "borough": "Gardens",
+      "motif": "bloom",
+      "tint": "369b82",
+      "pivot": "base"
+    },
+    {
+      "id": "belvedere-77",
+      "variant": 7,
+      "design": "corkscrew",
+      "style": 7,
+      "borough": "Night Market",
+      "motif": "fan",
+      "tint": "c46596",
+      "pivot": "base"
+    },
+    {
+      "id": "belvedere-78",
+      "variant": 7,
+      "design": "corkscrew",
+      "style": 8,
+      "borough": "Mercy Hill",
+      "motif": "star",
+      "tint": "758bbd",
+      "pivot": "base"
+    },
+    {
+      "id": "belvedere-79",
+      "variant": 7,
+      "design": "corkscrew",
+      "style": 9,
+      "borough": "Skybridge",
+      "motif": "arc",
+      "tint": "468ca9",
+      "pivot": "base"
+    }
+  ]
+}

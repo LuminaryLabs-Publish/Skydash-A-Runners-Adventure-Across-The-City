@@ -125,6 +125,16 @@ export function crewCoverage(cam,focus,spine,radius){
  const dy=spine.y-focus.y
  return 1-smooth((Math.hypot(dx,dy)/radius-.41)/.45)
 }
+// Lateral relief only on a wide, flat corridor. Use the authoritative track
+// for takeoff, narrow crossings, interrupted runs and all rig attachments.
+export function passingRoom(line,j,rank,motion){
+ const p=line[j],dx=crewRelief(line,j,rank,motion)
+ if(!dx||p.panic||p.grab||p.ride||p.rope||p.wall||p.stumble||p.vault||p.duck)return dx
+ const u=p.z%34
+ const room=smooth((u-2)/4)*(1-smooth((u-16)/2))*(1-smooth((Math.abs(p.x)-.8)/.78))
+ const pressure=smooth((line.length-2)/5)*(1-smooth(rank/7))*(1-smooth((p.h||0)/.34))
+ return dx*(1+room*pressure*(motion?.laneRelief??.24))
+}
 export function makeBatches(scene,finish,mark){
  const cube=new T.BoxGeometry(),hull=[]
  const v=new T.Vector3(),mat=new T.Matrix4(),vp=new T.Matrix4(),frustum=new T.Frustum(),ball=new T.Sphere(),bounds=new T.Box3()
@@ -148,7 +158,7 @@ export function makeBatches(scene,finish,mark){
   const layer={solid,line,capacity,surface}
   layers.push(layer);return layer
  }
- const uniforms=layer('weave',4096,true),faces=layer('enamel',1792,true),support=layer('enamel',1024),dust=layer('enamel',96)
+ const uniforms=layer('weave',4096,true),faces=layer('enamel',1792,true),support=layer('enamel',2304),dust=layer('enamel',96)
  // Restrict the fade to the small disk over the leader. The depth-only pass
  // shares the instance stream, so visible panels blend once, even on a crowd.
  // Both passes follow opaque geometry. No extra draws for an unobstructed view.
@@ -158,14 +168,14 @@ export function makeBatches(scene,finish,mark){
  const mask=new T.Vector3()
  const skin=veil.surface.clone(),coat=veil.surface.onBeforeCompile
  skin.transparent=true;skin.depthWrite=false;skin.depthFunc=T.EqualDepth;veil.solid.renderOrder=3
- skin.customProgramCacheKey=()=> 'skydash-crew-clearance-43'
+ skin.customProgramCacheKey=()=> 'skydash-crew-clearance-45'
  skin.onBeforeCompile=shader=>{
   coat(shader)
   shader.uniforms.runnerDisk={value:mask}
   shader.vertexShader='attribute float obstruction; varying float coverage;\n'+shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\n coverage=obstruction;')
   shader.fragmentShader='uniform vec3 runnerDisk; varying float coverage;\n'+shader.fragmentShader.replace('#include <opaque_fragment>',`
    float r=length(gl_FragCoord.xy-runnerDisk.xy)/max(1.,runnerDisk.z);
-   diffuseColor.a*=1.-.92*coverage*(1.-smoothstep(.62,1.,r));
+   diffuseColor.a*=1.-.965*coverage*(1.-smoothstep(.67,1.,r));
    #include <opaque_fragment>`)
  }
  veil.override=skin

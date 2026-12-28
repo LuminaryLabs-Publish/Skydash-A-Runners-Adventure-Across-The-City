@@ -1,0 +1,47 @@
+{
+  "id": "skydash-towers",
+  "version": "1",
+  "kind": "producer",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "emit",
+      "use": "tower-profile",
+      "version": "1",
+      "bind": {
+        "state": "input.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "emit.state"
+  },
+  "variants": [
+    {
+      "floors": 2,
+      "crown": 1.1
+    },
+    {
+      "floors": 4,
+      "crown": 1.6
+    },
+    {
+      "floors": 3,
+      "crown": 0.6
+    },
+    {
+      "floors": 5,
+      "crown": 2.1
+    }
+  ],
+  "depths": [
+    9.4,
+    11.8,
+    13.6
+  ]
+}

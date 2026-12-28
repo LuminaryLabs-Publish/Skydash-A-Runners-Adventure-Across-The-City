@@ -22,7 +22,7 @@ export function makeSurfaces(finish,sun,hemi,scene){
    bytes[i]=data[i];bytes[i+1]=normalMap.image.data[i];bytes[i+2]=normalMap.image.data[i+1];bytes[i+3]=mask.image.data[i]
   }
   const t=new T.DataTexture(bytes,width,height)
-  t.wrapS=t.wrapT=T.RepeatWrapping;t.magFilter=T.LinearFilter;t.minFilter=T.LinearMipmapLinearFilter;t.generateMipmaps=true;t.needsUpdate=true
+  t.wrapS=t.wrapT=T.RepeatWrapping;t.magFilter=T.LinearFilter;t.minFilter=T.LinearMipmapLinearFilter;t.generateMipmaps=true;t.anisotropy=2;t.needsUpdate=true
   packed.set(kind,t);return t
  }
  function simplify(base,far){
@@ -101,7 +101,9 @@ export function makeSurfaces(finish,sun,hemi,scene){
         vec3 n=normalize(facing);
         vec3 axis=abs(n.y)>.74?vec3(1.,0.,0.):vec3(0.,1.,0.);
         vec3 tangent=normalize(cross(axis,n));
-        vec2 offset=(s.gb*2.-1.)*relief*(1.-.85*smoothstep(8.,25.,depth));
+        // Attenuate relief for foreshortened surfaces as well as distant ones.
+        float footprint=max(length(dFdx(tex)),length(dFdy(tex)));
+        vec2 offset=(s.gb*2.-1.)*relief*(1.-.92*smoothstep(7.,24.,depth))*(1.-.68*smoothstep(.025,.095,footprint));
         n=normalize(n+offset.x*tangent+offset.y*cross(n,tangent));
         // Preserve the large six-band silhouette. Fine normals affect the highlight,
         // not a whole band on each side of the quantization boundary.
@@ -113,7 +115,7 @@ export function makeSurfaces(finish,sun,hemi,scene){
         float a=max(.055,rm.x*rm.x);float a2=a*a;
         float den=(a2-1.)*h*h+1.;
         lit+=mix(vec3(.04),base,rm.y)*sunlight*light*min(1.6,.39*a2/max(.001,den*den));
-        lit+=vec3(.062,.107,.134)*smoothstep(.76,.953,1.-dot(normalize(facing),normalize(eye)))*(.38+.62*light);
+        lit+=vec3(.050,.087,.109)*smoothstep(.76,.953,1.-dot(normalize(facing),normalize(eye)))*(.38+.62*light);
         lit=gradePaint(lit);
       #endif
       #ifdef STONE
@@ -121,12 +123,13 @@ export function makeSurfaces(finish,sun,hemi,scene){
        // Keep edge shading attached to the curving deck, independent of world X.
        float edge=abs(deckX);
        float shadeEdge=smoothstep(4.82,5.53,edge);
-       float border=smoothstep(5.895,5.985,edge)+.42*smoothstep(5.60,5.68,edge);
+       float pad=clamp(.72*fwidth(deckX),.045,.22);
+       float border=smoothstep(5.94-pad,5.94+pad,edge)+.42*smoothstep(5.64-pad,5.64+pad,edge);
        // Filter thin panel joints over the pixel footprint. Suppress subpixel seams in the distance.
        vec2 coord=vec2(wp.z*.4,wp.x*.356);
        vec2 r=abs(fract(coord+.5)-.5);
        vec2 aa=clamp(.74*fwidth(coord),.003,.17);
-       vec2 seam=1.-smoothstep(vec2(.012)-aa,vec2(.012)+aa,r);
+       vec2 seam=(1.-smoothstep(vec2(.012)-aa,vec2(.012)+aa,r))*min(vec2(1.),vec2(.018)/aa);
        float joints=max(seam.x,seam.y)*(1.-smoothstep(9.,22.,depth));
        lit*=mix(vec3(1.),vec3(.59,.745,.915),clamp(shadeEdge*.48+border*.43+joints*.27,0.,1.));
       #endif
@@ -149,8 +152,12 @@ export function makeSurfaces(finish,sun,hemi,scene){
   if(!o.userData.sourceSurface)o.userData.sourceSurface=base
   const dist=center.setFromMatrixPosition(o.matrixWorld).distanceTo(camera.position)
   const near=tier===1?8:6,far=tier===1?29:24
-  const detail=tier===2||(dist<near||shadow&&dist<32)&&!o.userData.skyline
-  o.material=detail&&(shadow||base.name!=='stone')?base:simplify(base,dist>far)
+  // Dead bands avoid repeatedly swapping material variants at a threshold.
+  const fullLast=o.material===base && o.userData.nearSurface===true
+  const detail=tier===2||(dist<near+(fullLast?1:0)||shadow&&dist<32+(fullLast?2:0))&&!o.userData.skyline
+  o.userData.nearSurface=detail
+  o.userData.farSurface=dist>far-(o.userData.farSurface?1.8:0)
+  o.material=detail&&(shadow||base.name!=='stone')?base:simplify(base,o.userData.farSurface)
  }
  return {refresh,choose,simplify}
 }

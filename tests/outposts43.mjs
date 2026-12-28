@@ -26,7 +26,7 @@ for(const width of [32,43])for(let i=-5000;i<=5000;i++){
  const pixel=(x+dx)*1024/width
  assert(Math.abs(pixel-Math.round(pixel))<1e-9)
 }
-assert.equal(cand.glbs,2320)
+assert.equal(cand.glbs,2670)
 const report={build:cand.game,placements,addresses:1200,models:reached.size,snapChecks:20002,groups:groups.map(q=>Object.keys(q.files).length)}
 writeFileSync('proof/v43/outposts.json',JSON.stringify(report))
 console.log('PASS',report)

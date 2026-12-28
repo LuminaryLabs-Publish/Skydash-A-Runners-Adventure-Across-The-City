@@ -12,7 +12,7 @@ export function finishKit(){
   const at=(x,y)=>((y+n)%n)*n+(x+n)%n
   const make=data=>{
    const t=new T.DataTexture(data,n,n,T.RGBAFormat)
-   t.wrapS=t.wrapT=T.RepeatWrapping;t.generateMipmaps=true;t.magFilter=T.LinearFilter;t.minFilter=T.LinearMipMapLinearFilter;t.needsUpdate=true;return t
+   t.wrapS=t.wrapT=T.RepeatWrapping;t.generateMipmaps=true;t.anisotropy=2;t.magFilter=T.LinearFilter;t.minFilter=T.LinearMipMapLinearFilter;t.needsUpdate=true;return t
   }
   for(let y=0;y<n;y++){
    const brush=random()
@@ -54,7 +54,7 @@ export function finishKit(){
   if(materials.has(key))return materials.get(key)
   const {map,normalMap,mask}=tile(kind)
   const m=new T.MeshStandardMaterial({vertexColors:paint===null,color:paint??0xffffff,roughness:1,metalness:1,map,normalMap,aoMap:mask,roughnessMap:mask,metalnessMap:mask})
-  m.name=kind;m.normalScale.setScalar(kind==='stone'?.63:kind==='weave'?.56:.58)
+  m.name=kind;m.normalScale.setScalar(kind==='stone'?.51:kind==='weave'?.51:kind==='steel'?.45:.55)
   m.onBeforeCompile=inkLight
   materials.set(key,m);return m
  }
@@ -75,12 +75,14 @@ export function finishKit(){
      vec4 clip=projectionMatrix*p;
      vec3 n=normalize(normalMatrix*axis);
      vec2 dir=n.xy/max(.32,length(n.xy));
-     float range=projectionMatrix[2][3]==0. ? 1. : mix(1.,.76,smoothstep(11.,26.,-p.z));
+     float range=projectionMatrix[2][3]==0. ? 1. : mix(1.,.81,smoothstep(9.,25.,-p.z));
      alpha=projectionMatrix[2][3]==0. ? 1. : 1.-smoothstep(12.,27.,-p.z);
      // The raised lane markings are only millimetres tall. Expanding
      // their underside generates dark pinholes at grazing angles.
      float paint=deckInk*step(-.024,position.y)*(1.-smoothstep(5.8,6.6,abs(position.x)));
-     alpha*=1.-.88*paint;
+     // Fade the thinnest strokes before their coverage falls below a pixel.
+     alpha*=1.-.94*paint;
+     if(projectionMatrix[2][3]!=0.)alpha*=mix(1.,.52,smoothstep(6.,19.,-p.z)*(1.-smoothstep(.88,1.32,width)));
      clip.xy+=dir*2.*width*range*contrast*(1.-.8*paint)*(1.+impact*weight)*clip.w/viewport;
      // Push outlines away in camera units. Retain the same separation
      // across perspective clipping ranges, including during the fly-in.
@@ -95,6 +97,10 @@ export function finishKit(){
      gl_Position=clip;
     }`,fragmentShader:'varying float alpha;void main(){gl_FragColor=vec4(.035,.077,.153,alpha);}'
   })
+  if(name==='leader'){
+   // Accent the outside edge, keeping the near side of a dark silhouette legible.
+   m.fragmentShader='varying float alpha;void main(){gl_FragColor=vec4(.811,.993,.238,.94*alpha);}'
+  }
   m.name='Ink '+name;return inks[name]=m
  }
  function geometry(g,period){
@@ -121,9 +127,9 @@ export function finishKit(){
  }
  function prepare(id,mesh,runner){
   const isIcon=id.startsWith('ui-'),slab=/^(line|terrace|ramp|landing|bridge|fracture)-/.test(id)
-  const structural=/^(patio|citadel|utility|obelisk|haven|carriage|spire|facades|ward|vista|horizon|pinnacle|roofscape|refuge|highrise|frontage|roofyard|monument)-/.test(id),metal=/^(sd-(electric|crane|rotor|steam|fan|drone|barrel)|fleet|rigging|gear|glove|battery|ui-(gear|trophy|bolt|hook|clock|lock|medal|screen|sound)|wall|gate|shuttle|slide|hurdle|sweeper|crane|tower|pipe|vent|duct|tank|mast|tram|gantry|motor|fixture|foundry|wayside|carriage)/.test(id)
+  const structural=/^(blocks|links|landings|fixtures|spandrel|belvedere|spirelet|pylon|clockwork|lantern|cornice|patio|citadel|utility|obelisk|haven|carriage|spire|facades|ward|vista|horizon|pinnacle|roofscape|refuge|highrise|frontage|roofyard|monument)-/.test(id),metal=/^(sd-(electric|crane|rotor|steam|fan|drone|barrel)|fleet|rigging|gear|glove|battery|ui-(gear|trophy|bolt|hook|clock|lock|medal|screen|sound)|wall|gate|shuttle|slide|hurdle|sweeper|crane|tower|pipe|vent|duct|tank|mast|tram|gantry|motor|fixture|foundry|wayside|carriage)/.test(id)
   const kind=slab?'stone':runner&&mesh.name!=='Head'?'weave':metal||structural?'steel':/^(pad|vault)-/.test(id)?'tread':'enamel'
-  const style=isIcon?ink('glyph',2.45,.82):runner?ink('runner',1.52,1.08):slab?ink('slab',.81,.07):structural?ink('district',.77,.07):ink('object',1.04,.34)
+  const style=isIcon?ink('glyph',2.45,.82):runner?ink('runner',1.46,1.08):slab?ink('slab',.81,.07):structural?ink('district',.77,.07):ink('object',1.04,.34)
   coat(mesh,kind,style,slab?3.6:structural?6:runner?.37:isIcon?1.44:1.65)
  }
  function set(w,h,value,strong=false){

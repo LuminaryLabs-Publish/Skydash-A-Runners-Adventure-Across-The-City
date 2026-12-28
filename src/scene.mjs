@@ -1,3 +1,5 @@
+import {partitionDeck,trimDeck} from './deck47.mjs'
+import {towerProfile,attachTower,towerSightline} from './towers.mjs'
 import {panelSet} from './precinct.mjs'
 import {snapOffset,wardSky as districtSky,routeMark} from './art-direction.mjs'
 import {smooth} from './bezier.mjs'
@@ -16,9 +18,10 @@ import {createBanks} from './toon.mjs'
 import {makeEffects} from './effects.mjs'
 import {danger} from './hazards.mjs'
 import * as T from 'three'
+import {avenue} from './avenues.mjs'
 import {qualityPlan} from './quality.mjs'
 import {makeSurfaces} from './surfaces.mjs'
-import {makeBatches,crewRelief,refinePose,leaderSilk,crewLane,crewCoverage,crewPhase,landingLoad,welcomeHop} from './batches.mjs'
+import {makeBatches,passingRoom,refinePose,leaderSilk,crewLane,crewCoverage,crewPhase,landingLoad,welcomeHop} from './batches.mjs'
 import {makeBoard} from './district.mjs'
 import {finishKit} from './finish.mjs'
 import {templates} from './mesh.mjs'
@@ -37,6 +40,11 @@ export function makeScene(canvas,pack){
  const interfere=makeInterference(renderer)
  scene.matrixWorldAutoUpdate=false
  const cuts=viewCuts(models,pack)
+ for(const [id,model] of Object.entries(models))if(id.startsWith("terrace-")){
+  const deck=model.children[0]
+  deck.geometry=partitionDeck(deck.geometry,false,true)
+  deck.children[0].geometry=partitionDeck(deck.children[0].geometry,true,true)
+ }
  const board=makeBoard(renderer,models,finish)
  renderer.shadowMap.type=T.PCFShadowMap
  const sun=new T.DirectionalLight(0xffeedc,2.22),hemi=new T.HemisphereLight(0xe4f4ff,0xe5b9b3,1.87)
@@ -164,18 +172,24 @@ export function makeScene(canvas,pack){
   // Drive both shoulders and the neck from the same twist as the torso.
   for(const child of ['ArmL','ArmR','Head'])pivot(a,child,'body')
   if(role!=='hero')spot.userData.actor={rig,pivots:a}
-  const oval=disc(spot,.085,0,.052,.52,.41),foot=(role==='crew'||role==='star')?null:disc(spot,0,0,.092,.94,.94,paint(role==='hero'?0xccff46:0xffca29),ring)
+  const oval=disc(spot,.085,0,.052,role==='hero'?.59:.48,role==='hero'?.48:.38),foot=(role==='crew'||role==='star')?null:disc(spot,0,0,.092,.94,.94,paint(role==='hero'?0xccff46:0xffca29),ring)
   const mark=role==='recruit'?put(spot,'marker',0,0,2.63,.56):null
   let power=null,glow=[],battery=null,scarf=null
   if(role==='hero'){
    const c=skills[kit][4]
    // A two-piece runner scarf stays recognizable even when equipment is cooling.
    const silk=leaderSilk()
+   const rim=finish.ink('leader',current?.presentation?.poses?.leadWidth??1.93,.41)
+   for(const part of [a.Head,a.body]){
+    const hull=part.children.find(c=>c.userData.ink)
+    if(hull)hull.material=rim
+   }
+   if(foot)foot.material=silk
    const collar=new T.Mesh(cube,silk)
-   collar.scale.set(.71,.158,.59);collar.position.set(0,1.318,-.024);a.body.add(collar)
+   collar.scale.set(.75,.177,.61);collar.position.set(0,1.318,-.024);a.body.add(collar)
    scarf=new T.Group();scarf.position.set(-.23,1.318,-.238);a.body.add(scarf)
    const tab=new T.Mesh(cube,silk)
-   tab.scale.set(.235,.082,.81);tab.position.set(-.06,0,-.393);scarf.add(tab)
+   tab.scale.set(.30,.087,.89);tab.position.set(-.06,0,-.393);scarf.add(tab)
    power=put(a.ElbowR,'glove-'+kit,0,-.206,-.122,1.18)
    battery=put(a.body,'battery-'+kit,0,-.46,1.061,.88)
    put(a.body,'gear-'+id,0,-.31,1.12,.91)
@@ -352,7 +366,7 @@ export function makeScene(canvas,pack){
  }
  function streets(i,k,source=current,into=blocks){
   const current=source
-  const g=new T.Group();play.add(g);g.userData.supports=[];g.userData.facades=[]
+  const g=new T.Group();play.add(g);g.userData.supports=[];g.userData.facades=[];g.userData.towers=[]
   const r=courseRoof(current,i),b=r.base,Y=r.y,f=i%10,skin=(k+i)%5
   if(r.path){
    g.matrixAutoUpdate=false
@@ -401,7 +415,12 @@ export function makeScene(canvas,pack){
   
   for(const d of [-1,1]){
    const gate=current.town?panelSet(current.town.node,i,d):null
+   let crown
    if(gate){
+    // Mount outside the playable wall. Let the existing frustum and
+    // instancing passes own its visibility, like the other district trims.
+    const cap=place(avenue(current.town.node,i,d).wall,7.12*d,13.12,Y+4.11,1,-d*Math.PI/2)
+    crown=cap;cap.userData.cutaway=false;cap.children[0].castShadow=false;g.userData.facades.push(cap)
     for(const [x,y,z,w,h,len,c,rot] of gate){
      const run=mesh(g,cube,paint(c),d*x,Y+y,-b-z)
      run.scale.set(w,h,len);run.rotation.x=rot
@@ -410,6 +429,13 @@ export function makeScene(canvas,pack){
    const wall=place('wall-'+skin,6.69*d,12,Y)
    if(r.city){wall.scale.z=.74;wall.position.z=-b-13.1}
    wall.visible=!!r.city||!r.train;wall.scale.x=d;wall.children[0].castShadow=false
+   }
+   if(r.city||!r.train){
+    const profile=towerProfile(current.town?.node??skin,i,d)
+    g.userData.towers.push(attachTower(g,r,d,profile,!!r.city,(x,y,z,w,h,len,c)=>{
+     const part=mesh(g,cube,paint(c),x,y,z)
+     part.scale.set(w,h,len)
+    },crown))
    }
    const cue=routeMark(i,d,r.side,r.station,r.exit)
    if(cue==='pennant')place('flag',6.58*d,28.2,undefined,.72,d===1?Math.PI:0)
@@ -435,14 +461,14 @@ export function makeScene(canvas,pack){
   if(r.exit==='pad')place('pad-'+skin,0,26.81,Y+r.rise)
   if(r.exit==='gap')for(const d of [-1,1])place('arrow',1.61*d,26.36,Y+r.rise+.04,.87)
   if(r.path){
-   const prop=place('facades-'+(i%40),-r.side*18.8,16.5,Y-.2,.75)
-   const rig=place('rigging-'+(r.sling?i%5:i%25),r.side*8.45,15,Y-.21,.72,r.side===1?0:Math.PI)
+   const prop=place('facades-'+(i%40),-r.side*26.8,16.5,Y-.2,.75)
+   const rig=place('rigging-'+(r.sling?i%5:i%25),r.side*23.45,15,Y-.21,.72,r.side===1?0:Math.PI)
    g.userData.facades.push(prop,rig)
   }
   const recruits=r.people.map(p=>[p,borrow(g,p.skin,'recruit')])
   if(!r.city)for(let col=0;col<2;col++)for(const side of [-1,1])for(let q=0;q<3;q++){
    const v=i*18+col*6+(side>0?3:0)+q
-   const x=side*(14.56+col*11.39+v%4*.51),z=q*11.2+3+v%3
+   const x=side*(25.3+col*11.39+v%4*.51),z=q*11.2+3+v%3
    const y=Y+(col===0?-3-(v*13)%6:col===1?(v*11)%15-5:(v*13)%23-2)
    const obj=place('spire-'+((v*17)%50),x,z,y,1.092)
    obj.children[0].castShadow=false;g.userData.facades.push(obj)
@@ -462,7 +488,7 @@ export function makeScene(canvas,pack){
   const life=cityDetail(current,r,g,place,(x,z,y,w,h,d,c)=>{
    const o=mesh(g,cube,paint(c),x,y,-b-z);o.scale.set(w,h,d);return o
   })
-  into.set(i,{g,r,life,transit,risk:{},target,ray,moving,rail,railShadow,bar,gate,shuttleMesh,recruits})
+  into.set(i,{slab,g,r,life,transit,risk:{},target,ray,moving,rail,railShadow,bar,gate,shuttleMesh,recruits})
  }
 
  const fx=mesh(play,new T.RingGeometry(.91,1,64),new T.MeshBasicMaterial({color:0xff692b,transparent:true,side:T.DoubleSide,depthWrite:false}))
@@ -508,6 +534,7 @@ export function makeScene(canvas,pack){
    }
   }
  }
+ const sightline=towerSightline(),leaderCenter=new T.Vector3()
  const focus=new T.Vector3(),head=new T.Vector3(),ankle=new T.Vector3()
  let disk=0
  function coverage(o){
@@ -616,7 +643,7 @@ export function makeScene(canvas,pack){
     // its new rank over several ticks when a teammate drops out.
     const cursor=s.chain[j]?.cursor
     const rank=cursor==null?j:Math.max(j,(s.dist-cursor)/1.52-1)
-    o.spot.position.x+=crewRelief(line,j,rank,s.presentation?.poses)
+    o.spot.position.x+=passingRoom(line,j,rank,s.presentation?.poses)
    })
    for(const o of arrivals)o.spot.visible=false
    if(s.town)s.town.walk.forEach((w,j)=>{
@@ -681,7 +708,8 @@ export function makeScene(canvas,pack){
   play.updateMatrixWorld(true)
   streetsGPU.begin()
   focus.set(0,1.18,0).applyMatrix4(hero.rig.matrixWorld)
-  disk=(.95+.17*smooth(s.h/1.2))*cam.projectionMatrix.elements[5]/Math.max(1,focus.distanceTo(cam.position))
+  disk=((s.presentation?.poses?.clearance??1.09)+.18*smooth(s.h/1.2))*cam.projectionMatrix.elements[5]/Math.max(1,focus.distanceTo(cam.position))
+  leaderCenter.copy(focus)
   focus.project(cam)
   batch.protect(focus,disk,canvas.width,canvas.height)
   let dimmed=0
@@ -693,8 +721,10 @@ export function makeScene(canvas,pack){
   }
   function drawBlock(q){
    if(!q.g.visible)return
+   trimDeck(q.slab.children[0],batch.frustum)
+   sightline(q.g,cam.position,leaderCenter)
    for(const o of q.g.userData.supports)if(o.visible)batch.structure(o)
-   for(const o of q.g.userData.facades)streetsGPU.tower(o,cam,tier,quality)
+   for(const o of q.g.userData.facades)if(!o.userData.cutaway)streetsGPU.tower(o,cam,tier,quality)
    for(const [,o]of q.recruits)drawRunner(o)
   }
   for(const q of blocks.values())drawBlock(q)

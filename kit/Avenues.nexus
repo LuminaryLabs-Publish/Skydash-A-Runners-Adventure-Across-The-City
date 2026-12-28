@@ -1,0 +1,64 @@
+{
+  "id": "avenues",
+  "kind": "producer",
+  "version": "1",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "step-0",
+      "use": "zone-belvedere",
+      "version": "1",
+      "bind": {
+        "state": "input.state"
+      }
+    },
+    {
+      "id": "step-1",
+      "use": "zone-spandrel",
+      "version": "1",
+      "bind": {
+        "state": "step-0.state"
+      }
+    },
+    {
+      "id": "step-2",
+      "use": "zone-cornice",
+      "version": "1",
+      "bind": {
+        "state": "step-1.state"
+      }
+    },
+    {
+      "id": "step-3",
+      "use": "zone-spirelet",
+      "version": "1",
+      "bind": {
+        "state": "step-2.state"
+      }
+    },
+    {
+      "id": "step-4",
+      "use": "zone-clockwork",
+      "version": "1",
+      "bind": {
+        "state": "step-3.state"
+      }
+    },
+    {
+      "id": "step-5",
+      "use": "zone-lantern",
+      "version": "1",
+      "bind": {
+        "state": "step-4.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "step-5.state"
+  }
+}

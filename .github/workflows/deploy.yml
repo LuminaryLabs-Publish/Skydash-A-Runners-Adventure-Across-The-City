@@ -6,6 +6,8 @@ on:
     paths:
       - .github/workflows/deploy.yml
       - index.html
+      - models.js
+      - assemble.mjs
       - src/**
       - kit/factories/**
       - kit/Signal.nexus
@@ -43,6 +45,8 @@ jobs:
           package-manager-cache: false
       - name: Verify the standalone game
         run: |
+          node assemble.mjs
+          cp index.html "$RUNNER_TEMP/skydash.html"
           npm ci --no-audit --no-fund
           npm run build
           npm run signal
@@ -50,7 +54,8 @@ jobs:
           npm run mobile
           git diff --exit-code -- kit/mobile.pack kit/mobile-receipt.json
           npm test
-          git diff --exit-code -- index.html proof/candidate.json
+          cmp index.html "$RUNNER_TEMP/skydash.html"
+          git diff --exit-code -- proof/candidate.json
 
   publish:
     if: github.ref == 'refs/heads/main'
@@ -77,6 +82,7 @@ jobs:
           set -euo pipefail
           test "$(git -C site ls-files)" = "$(printf '.nojekyll\nindex.html')"
           test -f site/.nojekyll && test ! -L site/index.html
+          (cd checked && node assemble.mjs)
           test "$(sha256sum checked/index.html | cut -d' ' -f1)" = "$(jq -r .game checked/proof/candidate.json)"
           cp checked/index.html site/index.html
           git -C site add index.html

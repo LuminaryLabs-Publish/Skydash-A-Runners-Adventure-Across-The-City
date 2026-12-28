@@ -8,7 +8,7 @@ Lead a line of runners across the city. Everyone behind you repeats your turns, 
 
 [Open Skydash on GitHub Pages](https://luminarylabs-publish.github.io/Skydash-A-Runners-Adventure-Across-The-City/) · [3.1 playable city](SKYDASH-31.md) · [3.0 routes, factory batches and tests](SKYDASH-30.md) · [2.3 changes and validation](SIGNAL-23.md) · [2.2 mobile results](MOBILE-22.md) · [Sky Escape and 2.1 test results](SKY-ESCAPE.md) · [Previous mobile tests](MOBILE.md) · [Deployment history](https://github.com/LuminaryLabs-Publish/Skydash-A-Runners-Adventure-Across-The-City/actions/workflows/deploy.yml)
 
-For offline play, download the repository ZIP, extract it and open **index.html** in a current browser with WebGL 2 and gzip DecompressionStream support. The HTML contains the entire game, 2,320 models including 30 interface icons, both fonts, ten original music loops and the sound effects. You can also download just [index.html](index.html) with GitHub’s Download raw file control.
+For offline play, download the repository ZIP, extract it and open **index.html** in a current browser with WebGL 2 and gzip DecompressionStream support. Keep models.js beside index.html. The game contains the entire game, 2,670 models including 30 interface icons, both fonts, ten original music loops and the sound effects. Run `node assemble.mjs` in the repository root to produce the verified single-file Pages edition.
 
 Start with **Settings → Video → Graphics → Auto**. If your device gets warm, select Low and turn off dynamic shadows. High fixes the resolution and keeps the original runner geometry. Use a hardware-accelerated browser.
 
@@ -144,7 +144,7 @@ The build recovers the individual GLB files into `kit/models` from the compresse
 
 The [Express factory](kit/Express.nexus) runs the rooftop, city and daily route producers. To change their data, edit the recipes under `kit/factories`, run `npm run express`, then rebuild. Run `npm run test:calendar` for all 366 daily seeds. See the [release checks](SKY-ESCAPE.md#reproduce-the-checks) for the recording and browser tests.
 
-[Mobile.nexus](kit/Mobile.nexus) generates conservative face sets, outline index sharing and the runtime visibility pack across the 2,320 models. Run `npm run mobile` after changing a model or the mobile recipes. The checked-in pack is verified on every build.
+[Mobile.nexus](kit/Mobile.nexus) generates conservative face sets, outline index sharing and the runtime visibility pack across the 2,670 models. Run `npm run mobile` after changing a model or the mobile recipes. The checked-in pack is verified on every build.
 
 ### Asset production
 
@@ -202,7 +202,7 @@ The expansion adds [30 hazard variants](renders/hazards.jpg) and [50 skyline pro
 
 ### Portable shaded GLBs
 
-Build the game first. The following commands export all 2,320 models from the verified game with their projected UVs, vertex colors and three embedded PBR textures. They also write the 15 standalone surface PNGs. Blender reopens every model and checks that the images and normal-map nodes are present. The final step creates a portable ZIP with the game and the models.
+Build the game first. The following commands export all 2,670 models from the verified game with their projected UVs, vertex colors and three embedded PBR textures. They also write the 15 standalone surface PNGs. Blender reopens every model and checks that the images and normal-map nodes are present. The final step creates a portable ZIP with the game and the models.
 
 ```sh
 node kit/export-surfaces.mjs

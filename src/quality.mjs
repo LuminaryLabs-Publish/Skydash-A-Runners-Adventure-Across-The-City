@@ -19,12 +19,12 @@ export function qualityPlan(mode=0,ceiling=100){
   fast=average<18.6?fast+1:0
   const old=ratio,was=tier
   if(slow>=2){
-   ratio=Math.max(Math.min(limit,.66),ratio-(average>49?.17:.08))
+   ratio=Math.max(Math.min(limit,.66),ratio-(average>49?.105:.055))
    if(auto&&average>34)tier=0
    slow=0
   }else if(fast>=6){
-   ratio=Math.min(mode===1?Math.min(limit,.83):limit,ratio+.065)
-   if(auto&&ratio>=limit-.01)tier=Math.min(2,tier+1)
+   ratio=Math.min(mode===1?Math.min(limit,.83):limit,ratio+.05)
+   if(auto&&ratio>=limit-1e-6)tier=Math.min(2,tier+1)
    fast=0
   }
   return old!==ratio||tier!==was

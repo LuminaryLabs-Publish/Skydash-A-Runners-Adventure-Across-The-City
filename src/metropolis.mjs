@@ -131,8 +131,12 @@ export function makeCity(scene){
    if(!q.g.visible)continue
    if(r.train&&!s.endless)rail(r,s,city,t)
    if(s.express&&r.gate&&r.i>=s.extract){
+    // Shrink the direction beacon as it passes the leader, before it crosses the eye.
+    const u=Math.max(0,Math.min(1,(r.base+26.7-near)/2.4))
+    if(!u)continue
+    const fade=u*u*(3-2*u)
     const y=r.y+r.rise+4.36
-    for(const side of [-1,1])box(1.37*side,y+.23*Math.sin(t*4),r.base+25.3,3.1,.41,.36,0xafff46,0,.38*side)
+    for(const side of [-1,1])box(1.37*side*fade,y+.23*Math.sin(t*4),r.base+25.3,3.1*fade,.41*fade,.36*fade,0xafff46,0,.38*side)
    }
    if(r.tower){
     for(const side of [-1,1]){
@@ -161,13 +165,13 @@ export function makeCity(scene){
   for(const [side,offset,v,c,d]of city.cars){
    const z=mod(offset+side*t*v-near,142)-12
    if(z<-9||z>(tier?36:22))continue
-   const x=side*(8.32+(offset%2)*1.76),y=-2.67
+   const x=side*(23.32+(offset%2)*1.76),y=-2.67
    box(x,y,z+near,1.48,.69,d,c);box(x,y+.53,z+near,1.27,.49,d*.6,dark)
    box(x,y+.05,z+near+side*d*.5,1.24,.19,.05,amber)
   }
-  for(const side of [-1,1])box(side*9.25,-3.08,near+13,4.2,.26,63,0x263254)
+  for(const side of [-1,1])box(side*24.25,-3.08,near+13,4.2,.26,63,0x263254)
   for(const [side,u,c]of city.air){
-   const x=side*(8.47+2.08*Math.sin(t*.94+u)),y=floor+4.51+Math.sin(t*1.56+u),z=near+16+8*Math.sin(u+t*.62)
+   const x=side*(26.47+2.08*Math.sin(t*.94+u)),y=floor+4.51+Math.sin(t*1.56+u),z=near+16+8*Math.sin(u+t*.62)
    box(x,y,z,1.75,1.28,3,c);box(x,y+.08,z-1.27,1.52,1,.78,dark)
    box(x,y+.07,z-1.68,1.24,.35,.12,ice)
    box(x,y+.16,z+2.17,.42,.46,2.55,c);box(x,y+.5,z+3.44,.17,1.31,.62,c)

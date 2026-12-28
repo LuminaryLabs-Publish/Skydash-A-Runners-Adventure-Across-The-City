@@ -149,7 +149,7 @@ export function makeEffects(scene){
    }
    if(s.town&&e.k==='bank'){burst('bank',e,e.t??t,.38);continue}
    const power=e.k==='bank'||e.k==='win'
-   burst(e.fx||e.k,e,e.t??t,power?1.7:e.k==='land'?.6+e.impact:1)
+   burst(e.fx||e.k,e,e.t??t,e.k==='bank'?.7:power?1.7:e.k==='land'?.6+e.impact:1)
    if(e.k==='land'&&bursts.at(-1)?.pulse===1){
     const u=e.z%34
     bursts.at(-1).slope=Math.abs(e.x)<7&&u>18&&u<25?courseRoof(s,Math.floor(e.z/34)).rise/7:0
@@ -158,7 +158,8 @@ export function makeEffects(scene){
    if(e.k==='crash')burst('crash',e,t)
    if(e.k==='rumble')burst('rubble',e,t,1.85)
    if(e.k==='barrel')burst('embers',e,t)
-   if(power)for(let i=-2;i<=2;i++)burst(e.k,{...e,x:e.x+i*1.12,y:e.y+.64},t,1.3)
+   if(e.k==='bank')for(const side of [-1,1])burst('bank',{...e,x:e.x+side*2.18,y:e.y+.32},t,.72)
+   else if(power)for(let i=-2;i<=2;i++)burst(e.k,{...e,x:e.x+i*1.12,y:e.y+.64},t,1.3)
   }
   if(Math.floor(tick/5)!==Math.floor(last/5)&&!s.restart){
    if(s.flow||s.flip||s.wall||s.dash||s.kick||s.rope||s.skid||s.slow)burst(s.wall?'wall':s.rope?'ability3':s.skid?'slick':'rush',s,t,.77)

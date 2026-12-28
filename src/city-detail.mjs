@@ -1,3 +1,4 @@
+import {avenue} from './avenues.mjs'
 import {precinct} from './precinct.mjs'
 import {wayfinding as signs} from './art-direction.mjs'
 import * as T from 'three'
@@ -84,9 +85,11 @@ export function cityDetail(s,r,g,place,box){
  // A stepped middle and outer skyline behind the playable side lanes.
  for(const d of [-1,1]){
   const j=d>0?0:1
+  const kit=avenue(node,i,d)
   const mid=add(0,d*30,6+j*6,Y-14,1,0,(spec[0][1]+j*31)%100)
-  if(j===(i&1))ornament(district.patio||arch.roof,d*30,6+j*6,crown(mid)-.027,.82)
-  else ornament(district.machine||arch.machine,d*30,6+j*6,crown(mid)-.021,.88)
+  if(i%4===1 && j===0)ornament(kit.beacon,d*30,6,crown(mid)-.035,.96)
+  else if(j===(i&1))ornament(i%3===0?kit.pavilion:district.patio||arch.roof,d*30,6+j*6,crown(mid)-.027,.82)
+  else ornament(i%3===1?kit.plant:district.machine||arch.machine,d*30,6+j*6,crown(mid)-.021,.88)
   const high=add(1,d*34,24-j*2,Y-23,.94,0,(spec[1][1]+j*11)%150)
   ornament(j===0?district.garden||site.roof:site.plant,d*34,24-j*2,crown(high)-.045,.78)
   // Anchor the facing away from the train, on the street side of the wall.
@@ -113,7 +116,8 @@ export function cityDetail(s,r,g,place,box){
   const roof=post.children[0].geometry
   if(!roof.boundingBox)roof.computeBoundingBox()
   const top=post.position.y+roof.boundingBox.max.y*post.scale.y
-  add(5,side*26.8,21,top-.14,1.45,0,key)
+  if(i===10)ornament(avenue(node,i).beacon,side*26.8,21,top-.023,1.28)
+  else add(5,side*26.8,21,top-.14,1.45,0,key)
  }
  const express=(i%4===1)
  const fleet=express?ornament(district.car||arch.train,side*24.66,15,Y-3.54,.88,side<0?0:Math.PI):add(6,26.8*side,14,Y-5,.91,side>0?0:Math.PI)
@@ -132,7 +136,7 @@ export function cityDetail(s,r,g,place,box){
  ornament(district.story||site.story,loc(d)-side*2.15,26.75,d.y+.012,.56,-side*Math.PI/2)
  // Vary the opening landmark on the raised tower's outer strip.
  if(i%4===0&&district.marker)ornament(district.marker,loc(c)-side*1.85,12.58,c.y+.004,.445,-side*Math.PI/2)
- else ornament(arch.detail,loc(c)-side*2.67,6.55,c.y+.009,.59)
+ else ornament(i%3===1?avenue(node,i).lamp:arch.detail,loc(c)-side*2.67,6.55,c.y+.009,.59)
  if(i%3===1)ornament(arch.workshop,loc(a)+side*1.35,25.5,a.y+.009,.68)
  else if(i%3===0)add(5,loc(a),25.5,a.y+.028,.79)
  else add(3,loc(a),25.6,a.y+.031,.84)
@@ -145,7 +149,7 @@ export function cityDetail(s,r,g,place,box){
   place(district.home||arch.shelter||'house-'+houseIndex(node,i,job),5.31*side,26.97,Y+.021)
   const base=5.31*side
   door=box(base,district.home?25.42:25.65,Y+1.2,1.81,2.36,.09,0x245074)
-  box(base,district.home?25.36:25.57,Y+2.53,1.92,.13,.09,color)
+  box(base,district.home?25.36:25.57,Y+2.53,1.92,.13,.09,signs.gate)
   label=sign(g,base,Y+3.12,b+25.14,3.42,.66);panels.push(label)
   const name=face=sign(g,0,Y+3.39,b+24.79,6.27,.724);panels.push(name)
   // The outer corners of the bay use its district identity.

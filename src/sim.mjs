@@ -14,7 +14,7 @@ export function makeRun(kit=0,course='shift',day,readInput,options={}){
   twist:.265,stride:.91,anticipation:.185,slideLean:1.16,kickLean:.54,
   crewWidth:.79,airWidth:1.26,crewScale:.88,panic:2.08,wave:2.38,
   wallLean:.91,wallDrive:1.14,landingRebound:.037,crewCadence:.18,cheerLift:.31,
-  flightSpread:.41,flightSweep:.28,footReach:.57,scarfLift:.34
+  flightSpread:.44,flightSweep:.28,clearance:1.09,laneRelief:.24,leadWidth:1.93,footReach:.57,scarfLift:.34
  })
  engine.n.audio.setDescriptor('mix','city',{districtPairs:5,fade:1.4,boost:.68})
  s.presentation={ui:engine.n.ui.getDescriptors('hud').run,poses:engine.n.animation.getDescriptors('poses').rescue,mix:engine.n.audio.getDescriptors('mix').city}
