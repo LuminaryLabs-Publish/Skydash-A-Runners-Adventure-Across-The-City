@@ -817,6 +817,12 @@
       "batch": "GitHub Pages",
       "outcome": "Node 24 rebuild, signal, mobile, npm test, test:44 and factory verification passed. Public game matches the 4.4 standalone.",
       "proof": "proof/candidate.json"
+    },
+    {
+      "phase": "4.4",
+      "batch": "Pages verification",
+      "outcome": "GitHub Actions passed. The regular and versioned Pages links returned identical bytes. The automated touch check on the HTTPS response loaded Living City, saved, reloaded, continued, recruited in Endless, paused and resumed, and launched Sky Escape.",
+      "proof": "proof/mobile/live.json"
     }
   ],
   "priorWork": "The original 200 models and the tested parkour rules carry forward. Model factory IDs are stable across changes to the game title.",
@@ -863,7 +869,11 @@
     "source": "main",
     "branch": "gh-pages",
     "game": "0e29db91b4ca3c6f7ce634912210ab07152e050dccc1d51081e3c5b867b6ff55",
-    "state": "Verified standalone, deploy on main push. See Actions for live status."
+    "state": "Live. The public HTTPS response matches the 4.4 standalone.",
+    "commit": "052de8ffd09cb5f12bbd1781692d089f4c7af47a",
+    "pagesCommit": "937143abf2cf6d654ed57758298782ce91848e5b",
+    "workflowRun": 52236986651,
+    "verification": "proof/mobile/live.json"
   },
   "previousDeployment": {
     "source": "gh-pages",
@@ -1476,7 +1486,7 @@
         "n": 3,
         "verified": "Baseline, 32 synchronous readbacks on sandbox SwiftShader per orientation.",
         "portrait": 15.19,
-        "landscape": 13.0
+        "landscape": 13
       },
       {
         "n": 4,
@@ -2096,7 +2106,7 @@
           "p95RafMs": 83.4,
           "jsHeapMiB": [
             45.1,
-            40.0
+            40
           ]
         }
       ],
@@ -2447,12 +2457,12 @@
           61
         ],
         "calls": [
-          122.0,
-          125.0
+          122,
+          125
         ],
         "triangles": [
-          73436.0,
-          73525.0
+          73436,
+          73525
         ]
       },
       "automated": true,
@@ -2467,7 +2477,7 @@
         },
         "landscape": {
           "averageFps": 9.96,
-          "p95msMax": 950.0
+          "p95msMax": 950
         }
       },
       "after": {
@@ -2683,12 +2693,12 @@
           51
         ],
         "calls": [
-          125.0,
-          124.0
+          125,
+          124
         ],
         "triangles": [
-          73525.0,
-          75023.0
+          73525,
+          75023
         ]
       },
       "automated": true,
@@ -2744,19 +2754,19 @@
         51
       ],
       "calls": [
-        125.0,
-        124.0
+        125,
+        124
       ],
       "triangles": [
-        73525.0,
-        75023.0
+        73525,
+        75023
       ]
     },
     "performance": {
       "before": {
         "portrait": {
           "averageFps": 10.66,
-          "p95msMax": 250.0
+          "p95msMax": 250
         },
         "landscape": {
           "averageFps": 10.5,
@@ -2893,11 +2903,11 @@
         40
       ],
       "calls": [
-        124.0,
-        111.0
+        124,
+        111
       ],
       "triangles": [
-        75023.0,
+        75023,
         74879.5
       ]
     },
@@ -2955,11 +2965,11 @@
           40
         ],
         "calls": [
-          124.0,
-          111.0
+          124,
+          111
         ],
         "triangles": [
-          75023.0,
+          75023,
           74879.5
         ]
       },
@@ -3010,7 +3020,7 @@
         },
         "landscape": {
           "averageFps": 9.65,
-          "p95msMax": 1000.0
+          "p95msMax": 1000
         }
       },
       "after": {
@@ -3020,7 +3030,7 @@
         },
         "landscape": {
           "averageFps": 14.15,
-          "p95msMax": 250.0
+          "p95msMax": 250
         }
       },
       "zip": {
@@ -3030,7 +3040,7 @@
         },
         "landscape": {
           "averageFps": 13.53,
-          "p95msMax": 200.0
+          "p95msMax": 200
         }
       }
     },
@@ -3139,12 +3149,12 @@
         27
       ],
       "calls": [
-        111.0,
+        111,
         98.5
       ],
       "triangles": [
         74879.5,
-        66122.0
+        66122
       ]
     },
     "web": {
@@ -3238,12 +3248,12 @@
           27
         ],
         "calls": [
-          111.0,
+          111,
           98.5
         ],
         "triangles": [
           74879.5,
-          66122.0
+          66122
         ]
       },
       "automated": true,
@@ -3397,7 +3407,7 @@
       "after": {
         "portrait": {
           "averageFps": 22.34,
-          "p95msMax": 100.0
+          "p95msMax": 100
         },
         "landscape": {
           "averageFps": 15.34,
@@ -3411,7 +3421,7 @@
         },
         "landscape": {
           "averageFps": 17.54,
-          "p95msMax": 150.0
+          "p95msMax": 150
         }
       }
     },
