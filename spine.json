@@ -1,15 +1,284 @@
 {
   "intent": "Skydash: A Runner's Adventure Across The City",
   "goal": "Learn one stable city. Every delivery changes the skyline and physical routes across runs. A fall costs the run, never the settlement.",
-  "scope": "Private 4.8 browser release candidate. 60 stable 680 m wards, persistent residents and services. Same run rules and save keys. Shift, Escape, Daily and Endless remain separate.",
+  "scope": "4.8 is live on GitHub Pages. The Nimble Fox package remains private. Plan 5.0 in one 680 m City ward before expanding to the 60-ward city. Preserve persistent residents, services and 4.8 saves. Keep Shift, Escape, Daily and Endless separate.",
+  "deployment48": {
+    "version": "4.8.0",
+    "status": "Live on GitHub Pages",
+    "source": "gh-pages",
+    "url": "https://luminarylabs-publish.github.io/Skydash-A-Runners-Adventure-Across-The-City/",
+    "gameCommit": "f949fb6d2f2932b4b200ac5f6229d185b962b771",
+    "pagesCommit": "8565f3fc87fb7ab5c460451f218bfe591789d3a3",
+    "workflow": ".github/workflows/deploy.yml",
+    "workflowRun": "https://github.com/LuminaryLabs-Publish/Skydash-A-Runners-Adventure-Across-The-City/actions/runs/52408218685",
+    "workflowStatus": "success",
+    "deployedSha256": "16b80320ebd8ee3721605ae8a8229dc188787f66f528873b7161908d803c6f59",
+    "verification": "The Pages response matched the standalone HTML byte for byte. Preserve original line endings when separating models.js. Run assemble.mjs and compare the rebuilt game before publication.",
+    "evidence": "proof/v48/validation.json",
+    "regressionBaseline": "122 shared observations across Escape, Airport and helicopter runs matched recorded gameplay and camera fields in 4.4, 4.7 and 4.8. All 366 daily courses passed. Simulated hour and 4.7 save migration passed. Desktop and touch emulation were automated.",
+    "workload": "Escape median draw calls rose from 301 to 309 and triangles from 106922 to 107267 versus 4.7. These are software renderer counts, not mobile FPS.",
+    "commercial": "The publication field tracks the private Nimble Fox package. Physical phone tests, human playtesting, a private host check and commercial rights review remain open."
+  },
   "production": [
-    "Local tower fade",
-    "Side route clearance",
-    "Open skyline",
-    "Landmark setbacks",
-    "Traffic",
-    "Rendering cost"
+    "Showcase ward",
+    "Branching Bézier graph",
+    "Architecture and clearance",
+    "Vertical routes and interiors",
+    "Transportation",
+    "Factory batches",
+    "District identities",
+    "Persistent city",
+    "Follower traversal",
+    "Camera and art",
+    "Streaming and performance",
+    "Release validation"
   ],
+  "v50": {
+    "title": "Skydash 5.0 — The Procedural Metropolis",
+    "status": "Planned",
+    "baseline": "4.8.0",
+    "goal": "Choose a path through a stable city at speed. Follow three branching Bézier lanes, leave them for buildings or transport, and rejoin without losing momentum or sight of the skyline.",
+    "firstMilestone": "Build one playable 680 m City ward. Prove all ten traversal types together before expanding the factory batches or rolling out other wards.",
+    "nextAction": "Capture the 4.8 starting ward, helicopter transfer and busiest shelter approach with fixed inputs. Map the six shelter anchors, three exits and camera clearance onto the same ward before introducing branches.",
+    "foundation": {
+      "runtime": "Nexus Engine 0.0.7",
+      "pin": "a671e5427b605448f72f4fadd4411ea7d4c13abf",
+      "authoringPin": "2b3e3f85bf61306cba5ce73358c48ad7564c842c",
+      "monarch": "Keep the current native integration. Verify any separate Monarch distribution and its API before changing the runtime pin.",
+      "engine": "Keep makeRun in src/sim.mjs, one scheduler and the 60 Hz simulation. Reuse Data, Spatial, World, Procedural Generation, Persistence, Landmark Guidance, Presentation, Animation, UI and Audio integrations and the existing third-person camera descriptors.",
+      "game": "Own route selection, placement constraints, encounters and follower choices in game modules. Share one surface description across rendering, collision, ledge grabs, moving platforms and follower replay.",
+      "source": [
+        "src/sim.mjs",
+        "src/endless.mjs",
+        "src/bezier.mjs",
+        "src/routes.mjs",
+        "src/lanes.mjs",
+        "src/city-state.mjs",
+        "src/rules.mjs",
+        "src/camera.mjs",
+        "src/scene.mjs",
+        "src/towers.mjs",
+        "src/deck47.mjs",
+        "kit/Towers.nexus"
+      ],
+      "compatibility": "Introduce the showcase in City first. Keep 4.8 available as a fallback. Preserve controls, ability behavior, scoring, rescue identity, timing and saved progress. Protect Shift, Escape, Daily and Endless from unintended changes."
+    },
+    "showcase": {
+      "meters": 680,
+      "metersPerBlock": 34,
+      "blocks": 20,
+      "lanes": 3,
+      "shelterBlockIndices": [
+        0,
+        4,
+        8,
+        12,
+        16,
+        19
+      ],
+      "exitOptions": 3,
+      "distances": "Ranges measure forward ward progress. Actual branch lengths may differ. Track distance along each curve separately. Keep existing shelter stops usable within every segment and preserve final delivery before crossing.",
+      "segments": [
+        {
+          "fromM": 0,
+          "toM": 102,
+          "type": "Open rooftop playground",
+          "objective": "Read all three paths, leave a lane freely and rejoin."
+        },
+        {
+          "fromM": 102,
+          "toM": 170,
+          "type": "Winding avenues",
+          "objective": "Follow sweeping bends with smooth tangents."
+        },
+        {
+          "fromM": 170,
+          "toM": 238,
+          "type": "Skyscraper corridors",
+          "objective": "Wall-run between staggered full-depth towers with an open view ahead."
+        },
+        {
+          "fromM": 238,
+          "toM": 306,
+          "type": "Split building routes",
+          "objective": "Choose distinct paths around a tower and reconnect."
+        },
+        {
+          "fromM": 306,
+          "toM": 374,
+          "type": "Building interiors",
+          "objective": "Cross a short office or atrium with a visible exit and exterior bypass."
+        },
+        {
+          "fromM": 374,
+          "toM": 442,
+          "type": "Vertical ascent",
+          "objective": "Chain ledges, balconies and wall kicks with a recovery landing."
+        },
+        {
+          "fromM": 442,
+          "toM": 510,
+          "type": "Multilayer lanes",
+          "objective": "Transfer between street, rooftop and elevated paths."
+        },
+        {
+          "fromM": 510,
+          "toM": 578,
+          "type": "Dynamic transportation",
+          "objective": "Board moving vehicles and land safely. Keep an option without service unlocks."
+        },
+        {
+          "fromM": 578,
+          "toM": 646,
+          "type": "Skyline crossings",
+          "objective": "Cross a skybridge or crane route above an open skyline."
+        },
+        {
+          "fromM": 646,
+          "toM": 680,
+          "type": "Major intersection",
+          "objective": "Deliver followers, choose one of three neighboring wards and transition cleanly."
+        }
+      ],
+      "gate": [
+        "Play start through shelter delivery and all three exits with starting equipment on separate runs. Test optional shortcuts, a missed ride, fall, restart, save and resume.",
+        "Verify continuous joins, independent follower recovery, camera clearance, stable bridges and visible helicopter landings. Retain open plazas and skyline breaks.",
+        "Compare fixed-input 4.8 footage where geometry matches. For new branches use route-specific replays. Record any differences and resolve blockers before scaling."
+      ]
+    },
+    "phases": [
+      {
+        "id": 1,
+        "name": "Showcase ward",
+        "status": "planned",
+        "work": "Freeze the 4.8 reference and build the single ward with phases 2–5. Include basic follower and camera support immediately.",
+        "gate": "Pass every showcase gate before phase 6."
+      },
+      {
+        "id": 2,
+        "name": "Branching Bézier graph",
+        "status": "planned",
+        "work": "Extend the current forward curves with stable branch IDs, distance maps and shared join anchors. Allow free lateral movement, shortcuts and merges.",
+        "gate": "Test tangent and elevation continuity, approach speed, rejoining, backtracking and consistent distance credit."
+      },
+      {
+        "id": 3,
+        "name": "Architecture and clearance",
+        "status": "planned",
+        "work": "Reserve route and camera volumes before placing full-size buildings. Vary heights and setbacks, preserve open sightlines, deck partitioning and local obstruction fading.",
+        "gate": "Reject intersecting solids, paired continuous façades, helicopter occlusion, full-building pops and bridge flicker."
+      },
+      {
+        "id": 4,
+        "name": "Vertical routes and interiors",
+        "status": "planned",
+        "work": "Connect low, middle and high routes with timed ledges, controlled drops, balconies, offices and lifts.",
+        "gate": "Prove a base-kit path, safe recovery and unambiguous support at overlapping elevations."
+      },
+      {
+        "id": 5,
+        "name": "Transportation",
+        "status": "planned",
+        "work": "Share deterministic motion between meshes and contacts for cars, buses, trains, helicopters, cranes, elevators and construction lifts.",
+        "gate": "Verify boarding, velocity transfer, dismounts and missed connections with services enabled and locked."
+      },
+      {
+        "id": 6,
+        "name": "Factory batches",
+        "status": "planned",
+        "work": "After the showcase passes, generate modular variants from versioned .nexus producers. Reuse materials and instances.",
+        "gate": "Check reproducibility, distinct layouts, pivots, collision, sockets, clearance, reachability and mobile cost. Regenerate failed families."
+      },
+      {
+        "id": 7,
+        "name": "District identities",
+        "status": "planned",
+        "work": "Map proposed themes onto the existing 60 wards without renumbering them. Vary landmarks, silhouettes and encounters.",
+        "gate": "Review district transitions for recognition, visual continuity, clear landings and skyline openness."
+      },
+      {
+        "id": 8,
+        "name": "Persistent city",
+        "status": "planned",
+        "work": "Separate stable seeded geography and shelter upgrades from temporary events. Version generator data and retain old save identities.",
+        "gate": "Test 4.8 migration, revisits, service unlocks, restored routes and interrupted saves without losing residents or duplicating rewards."
+      },
+      {
+        "id": 9,
+        "name": "Follower traversal",
+        "status": "planned",
+        "work": "Record branch IDs, surface IDs and local movement for the train. Support emergency grabs, recoveries and reunion at merges.",
+        "gate": "Replay crowded turns, missed platforms, split paths and shelter deliveries. Prevent building shortcuts and stranded progress."
+      },
+      {
+        "id": 10,
+        "name": "Camera and art",
+        "status": "planned",
+        "work": "Use damped look-ahead along the selected path. Preserve the existing FOV hold, six-band toon lighting, outlines, saturated districts and restrained impact glitches.",
+        "gate": "Inspect tight turns, interiors, climbs, helicopter approaches and bridge crossings frame by frame. Keep navigation visible."
+      },
+      {
+        "id": 11,
+        "name": "Streaming and performance",
+        "status": "planned",
+        "work": "Keep at most three full districts resident. Precompute inexpensive exit summaries, pool instances and retire unreachable assets safely.",
+        "gate": "Measure frame times, memory and visual parity on Android and iPhone. Target sustained 60 FPS and a 16.67 ms frame budget. Check long-run memory stability."
+      },
+      {
+        "id": 12,
+        "name": "Release validation",
+        "status": "planned",
+        "work": "Run the release matrix, repair failures and repeat on the exact candidate. Package separately for Pages and Nimble Fox.",
+        "gate": "Require evidence for each claim, preserve rollback to 4.8 and obtain release authorization before publishing 5.0."
+      }
+    ],
+    "factoryTargets": {
+      "status": "Proposed variant counts, not completed assets",
+      "total": 1300,
+      "byProducer": {
+        "Skyscrapers.nexus": 200,
+        "Buildings.nexus": 150,
+        "Rooftops.nexus": 200,
+        "Interiors.nexus": 100,
+        "Intersections.nexus": 50,
+        "VerticalRoutes.nexus": 100,
+        "Transportation.nexus": 100,
+        "Skybridges.nexus": 75,
+        "Architecture.nexus": 200,
+        "Encounters.nexus": 125
+      }
+    },
+    "themes": [
+      "Financial District",
+      "Airport",
+      "Construction Zone",
+      "Industrial District",
+      "Residential District",
+      "Harbor",
+      "Downtown",
+      "Entertainment District",
+      "Railway District",
+      "Old Town",
+      "Technology District",
+      "Waterfront"
+    ],
+    "validation": {
+      "generation": "Validate 10000 seeded layouts against actual movement constraints and all mandatory connections. Keep a known playable fallback and save every failing seed. Exercise all five abilities and every transport family.",
+      "regression": "Run the existing npm test, npm run test:48, npm run test:calendar, system4, hour4 and trials checks alongside new route tests. Require all 366 daily routes to pass. Verify keyboard and touch, accessibility, pause, reload and cleanup.",
+      "visual": "Capture matched grids every two seconds, plus adjacent frames at turns and occlusion events. Recheck Escape frames 535, 604, 666 and 740 at the original 15 fps sampling rate. Check the helicopter at 1.93–2.00 s.",
+      "evidence": "For each batch record the seed, inputs, commit, build digest, numbered report, captures, hardware, workload, pass/fail, unresolved defects and next action. Keep automated, physical-device and human playtest results separate.",
+      "repair": "Return broken routes to graph generation, overlaps to placement, moving contacts to transport, and camera defects to framing. Fix shared producers, regenerate affected outputs and repeat dependent checks before release.",
+      "deliverables": [
+        "Playable standalone 5.0",
+        "Editable source and .nexus producers",
+        "Updated spine and validation report",
+        "Comparison grids",
+        "60-second gameplay trailer",
+        "Private Nimble Fox candidate",
+        "Pages deployment after authorization"
+      ]
+    }
+  },
   "sources": [
     "kit/city.py",
     "kit/model.py",
@@ -926,6 +1195,12 @@
       "batch": "Rendering cost",
       "outcome": "Shared instancing and frustum rejection. Fewer median triangles on Airport and helicopter, Escape increases by 345 triangles and 8 calls versus 4.7.",
       "next": "See proof/v48/validation.json"
+    },
+    {
+      "phase": "4.8",
+      "batch": "GitHub Pages deployment",
+      "outcome": "Verified f949fb6d2f2932b4b200ac5f6229d185b962b771 via https://github.com/LuminaryLabs-Publish/Skydash-A-Runners-Adventure-Across-The-City/actions/runs/52408218685. Live HTML matched 16b80320ebd8ee3721605ae8a8229dc188787f66f528873b7161908d803c6f59.",
+      "next": "Capture the 4.8 starting ward, helicopter transfer and busiest shelter approach with fixed inputs. Map the six shelter anchors, three exits and camera clearance onto the same ward before introducing branches."
     }
   ],
   "priorWork": "The original 200 models and the tested parkour rules carry forward. Model factory IDs are stable across changes to the game title.",
