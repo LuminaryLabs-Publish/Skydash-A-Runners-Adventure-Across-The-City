@@ -28,12 +28,34 @@ export function layout(s,r){
   }
   const h=r.y+r.rise
   add('roof',0,9,0,8.3,r.y,0)
-  add('road',9,24,0,8.3,r.y-1.63,0)
+  const branch=r.flowBlock?.[side<0?'left':'right']??'street'
+  if(branch==='street')add('road',9,24,0,8.3,r.y-1.63,0)
+  else{
+   // Side routes meet the original roofs at 9 m and 24 m. The same
+   // records drive contact, crew clearance and the instanced render.
+   const stairs=branch==='climb'||branch==='high',n=stairs?4:5
+   for(let k=0;k<n;k++){
+    const lo=9+15*k/n,hi=9+15*(k+1)/n
+    const lift=branch==='climb'?[1.04,2.23,3.46,2.05][k]:branch==='high'?[.92,1.82,1.82,.92][k]:0
+    const y=r.y+(h-r.y)*(k+.5)/n+lift
+    const w=branch==='span'?3.55:stairs?4.7:branch==='hall'?7.2:6.3
+    const p=add('passage',lo,hi,stairs?(k%2?.58:-.58):0,w,y,k)
+    p.branch=branch
+   }
+  }
   add('roof',24,34,0,8.3,h,1)
   // A staggered step makes even uphill street exits reachable at walking speed.
   add('fixture',26.1,28.21,2.68,1.93+.04*(j%5),h+.34,0)
-  add('step',21.4,24,2.95,2.3,(r.y-1.63+h)/2,0)
+  if(branch==='street')add('step',21.4,24,2.95,2.3,(r.y-1.63+h)/2,0)
   for(const [k,a,z,y]of [[0,0,5.25,r.y],[1,24.6,28.8,h]]){
+   if(r.flowBlock){
+    // A level cross street ends just inside the side roof, with no lateral
+    // drift at the central deck edge. Do not project it along the whole lane.
+    const width=Math.max(Math.abs(lane(a)),Math.abs(lane(z)))-4.1-6.92
+    const p=add('bridge',a,z,0,width,y,k)
+    p.x=side*(6.92+width/2);p.slope=0
+    continue
+   }
    const mid=(a+z)*.5,dist=Math.abs(lane(mid))
    add('bridge',a,z,-(dist-2.6)*.5,dist-10.8+.04,y,k)
    const p=surfaces.at(-1)
@@ -46,6 +68,8 @@ export function layout(s,r){
   add('balcony',25,32,4.9,1.85,(h+top2)*.5,1)
   add('sill',9.4,15.6,5.11,1.05,top-1.6,0)
   add('sill',17.7,23.7,5.11,1.05,top2-1.65,1)
+  r.people.push({x:lane(6.15),y:r.y,z:b+6.15,key:i*6+(side<0?5.25:5.5),skin:1+(j+8)%19,high:false})
+  if(branch!=='street')continue
   let kind=transitKind(i,side)
   if(s.town&&i!==0){
    if(['lift','heli','cargo','train'].includes(kind))kind='bus'
@@ -60,14 +84,15 @@ export function layout(s,r){
    phase:i===0?(side===1?.73:.61):((i*71+(side===1?31:15))%97)/97}
   ride.map=distanceMap(t=>flight(s,ride,t))
   rides.push(ride)
-  const z=b+6.15
-  r.people.push({x:lane(6.15),y:r.y,z,key:i*6+(side<0?5.25:5.5),skin:1+(j+8)%19,high:false})
+
  }
  // A lower service lane runs between the main viaduct and the boarding bays.
  const v=i%25,k=Math.floor(v/5),depth=[3.6,5,5.6,6,2.3][k]+.2*(v%5)
  const q={key:'service-'+i,kind:'service',side:-r.side,j:i,w:1.74+.07*(v%5),
   d:depth*.79,b,base:r.y,height:-.67,lift:0,phase:(i*11%23)/23,period:7}
- q.map=distanceMap(t=>flight(s,q,t));rides.push(q)
+ if(!r.flowBlock||r.flowBlock[-r.side<0?'left':'right']==='street'){
+  q.map=distanceMap(t=>flight(s,q,t));rides.push(q)
+ }
  r.city={surfaces,rides}
  return r
 }

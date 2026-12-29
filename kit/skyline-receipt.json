@@ -1,0 +1,10 @@
+{
+  "pin": "2b3e3f85bf61306cba5ce73358c48ad7564c842c",
+  "inputs": {
+    "Skyward.nexus": "eec8fe4661863f27cd4349ea30825cfed7af7f2a9e72a52ba65e31fae2925b4e",
+    "skyline.mjs": "d989c87f0c0971fd51fb3834ac6c37fe155d7e267751edaf6b7fd3885bc60f80"
+  },
+  "blocks": 20,
+  "plates": 268,
+  "sha256": "282534fae67c4c8f4998d77b9b4d5ad4077cfb16a783cdbb5ab7d63f7a5bdb86"
+}

@@ -1,0 +1,130 @@
+{
+  "build": "b9797ec985941f6a6ec8f80e7af816fb56e180715e7d79db4a77777adf9f9efa",
+  "checks": [
+    "Three C1 paths, 20 blocks, all shelters, two physical lateral crossings per side per block",
+    "Wall approach, immediate steering release, kick and voluntary grapple release",
+    "Air steering, carried boost, low-speed vault and ledge cancel",
+    "Moving decks transfer once, a missed boarding can land on a lower route",
+    "60 Hz damping and active-route framing with actual camera descriptors",
+    "Compatible old snapshots and deterministic mid-branch resume",
+    "No stop or center snap on a shelter transfer, buffered landing jump, independent step",
+    "All three ward exits and five equipped kits from a clean start",
+    "End-to-end lateral routes, changing levels, moving platforms, multi-branch recovery and delivery"
+  ],
+  "routes": [
+    {
+      "path": "main",
+      "kit": 0,
+      "choice": -1,
+      "destination": 9,
+      "safe": 60
+    },
+    {
+      "path": "main",
+      "kit": 0,
+      "choice": 0,
+      "destination": 10,
+      "safe": 60
+    },
+    {
+      "path": "main",
+      "kit": 0,
+      "choice": 1,
+      "destination": 1,
+      "safe": 60
+    },
+    {
+      "path": "main",
+      "kit": 1,
+      "choice": 0,
+      "destination": 10,
+      "safe": 60
+    },
+    {
+      "path": "main",
+      "kit": 2,
+      "choice": 0,
+      "destination": 10,
+      "safe": 60
+    },
+    {
+      "path": "main",
+      "kit": 3,
+      "choice": 0,
+      "destination": 10,
+      "safe": 60
+    },
+    {
+      "path": "main",
+      "kit": 4,
+      "choice": 0,
+      "destination": 10,
+      "safe": 60
+    },
+    {
+      "path": "center",
+      "safe": 60,
+      "destination": 10,
+      "ticks": 4631,
+      "climbs": 0,
+      "boardings": 0
+    },
+    {
+      "path": "west",
+      "safe": 22,
+      "destination": 10,
+      "ticks": 4902,
+      "climbs": 5,
+      "boardings": 1
+    },
+    {
+      "path": "east",
+      "safe": 22,
+      "destination": 10,
+      "ticks": 4919,
+      "climbs": 4,
+      "boardings": 2
+    },
+    {
+      "path": "atrium",
+      "safe": 56,
+      "destination": 10,
+      "ticks": 4833,
+      "climbs": 0,
+      "boardings": 0
+    },
+    {
+      "path": "exchange",
+      "safe": 54,
+      "destination": 10,
+      "ticks": 4880,
+      "climbs": 0,
+      "boardings": 0
+    },
+    {
+      "path": "vertical",
+      "safe": 58,
+      "destination": 10,
+      "ticks": 4825,
+      "climbs": 1,
+      "boardings": 0
+    },
+    {
+      "path": "span",
+      "safe": 58,
+      "destination": 10,
+      "ticks": 4855,
+      "climbs": 0,
+      "boardings": 0
+    },
+    {
+      "path": "weave",
+      "safe": 42,
+      "destination": 10,
+      "ticks": 5891,
+      "climbs": 2,
+      "boardings": 0
+    }
+  ],
+  "maxFovTick": 0.29493517943521397
+}

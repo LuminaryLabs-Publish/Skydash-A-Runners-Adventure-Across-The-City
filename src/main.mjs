@@ -1,6 +1,7 @@
 import {journal,readStamps,trackStamps,tally} from './trials.mjs'
 import {vault,hydrateRun} from './city-save.mjs'
-import {fresh} from './rules.mjs'
+import {downtownBlock} from './bezier.mjs'
+import {fresh,courseRoof} from './rules.mjs'
 import {nameOf,boroughs,stops,projects,hubs,jobAt,navigate} from './city-state.mjs'
 import {planner,defaultJobs,cityPause,transit,tasks,clock as elapsed} from './city-screen.mjs'
 import {cityMix} from './music.mjs'
@@ -134,7 +135,7 @@ function show(page,focus=''){
   actions=button('play','5 min shift','go')+button('title','Back')
  }else if(page==='guide'){
   mark='How to play'
-  body='<h2>Lead the <span>line</span></h2><div class="guide"><p><b>Living City</b> saves your residents and repairs. Jump red rails. Slide under purple bars. Follow cyan arrows to green arches. Time orange machinery. Pause at a populated arch to transfer. At the end of each ward, steer left, straight or right. Walk back through the start to return. <b>Records</b> tracks 12 trials. <b>Endless</b> gives you one life. Switch skills at the top right. Run 680 m to reach the next district. Only your best distance carries over. Cross the side bridges to explore three routes. Jump onto car roofs or the H deck beside a helicopter. Avoid the blades. Leap back to a rooftop, then rejoin the green gates.</p><p><b>Move with '+[bind.up,bind.left,bind.down,bind.right].map(keyName).join(' / ')+' or arrows.</b> Run into gold + signs to recruit. Jump across your own line to avoid a crash.</p><p><b>'+keyName(bind.jump)+'</b> jumps red rails and gaps. Jump beside a teal wall to run along it, then jump again to kick off. Sprint to vault blue crates. <b>'+keyName(bind.slide)+'</b> slides under violet bars.</p><p><b>'+keyName(bind.act)+'</b> uses your ability. Glowing hands and shoes mean ready. Use the stick and buttons on touchscreens. Swipe up on the course to jump or down to slide.</p><p>Deliver your line through green gates or take side exits. Cracked panels drop. <b>P</b> pauses.</p></div>'
+  body='<h2>Lead the <span>line</span></h2><div class="guide"><p><b>Living City</b> saves your residents and repairs. In Downtown Central, the street ends your run. Land on roofs, gold fire escapes or vehicles. Jump red rails. Slide under purple bars. Follow cyan arrows to green arches. Time orange machinery. Pause at a populated arch to transfer. At the end of each ward, steer left, straight or right. Walk back through the start to return. <b>Records</b> tracks 12 trials. <b>Endless</b> gives you one life. Switch skills at the top right. Run 680 m to reach the next district. Only your best distance carries over. Cross the side bridges to explore three routes. Jump onto car roofs or the H deck beside a helicopter. Avoid the blades. Leap back to a rooftop, then rejoin the green gates.</p><p><b>Move with '+[bind.up,bind.left,bind.down,bind.right].map(keyName).join(' / ')+' or arrows.</b> Run into gold + signs to recruit. Jump across your own line to avoid a crash.</p><p><b>'+keyName(bind.jump)+'</b> jumps red rails and gaps. Jump beside a teal wall to run along it, then jump again to kick off. Sprint to vault blue crates. <b>'+keyName(bind.slide)+'</b> slides under violet bars.</p><p><b>'+keyName(bind.act)+'</b> uses your ability. Glowing hands and shoes mean ready. Use the stick and buttons on touchscreens. Swipe up on the course to jump or down to slide.</p><p>Deliver your line through green gates or take side exits. Cracked panels drop. <b>P</b> pauses.</p></div>'
   actions=button('city','Living City','go')+button('endless','Endless')+button('play','5 min shift')+button('title','Back')
  }else if(page==='pause'){
   mark='Paused　 /　 '+districts[s.endless?s.section%5:zone(s)]
@@ -384,7 +385,7 @@ function hud(s){
   draw(elapsed(s.active),a+151*u,y+32*u,14*u,'#74e9ff')
   const status=t.walk.length?t.walk.length+' ENTERING SHELTER':goal?['‹ ','↑ ','› '][t.exit]+nameOf(t.exits[t.exit]).toUpperCase():
    h!==-1&&s.z%34>10&&s.z%34<28?projects[jobAt(t,idx)][0].toUpperCase()+'   /   '+(t.memory.homes[t.node*6+h]?.n||0)+' '+cityUI.localLabel:
-   boroughs[t.node%10].toUpperCase()+'   /   '+(680-Math.floor(s.z))+' m'
+   (courseRoof(s,idx).sky?.name??downtownBlock(s,idx)?.title??boroughs[t.node%10]).toUpperCase()+'   /   '+(680-Math.floor(s.z))+' m'
   if(!s.ttl){
    plate(W/2-104*u,y+44*u,208*u,21*u,c)
    draw(status,W/2,y+54*u,(status.length>23?13:15)*u,goal?'#f6ff72':t.walk.length?cityUI.rescue:'#99f1ff')

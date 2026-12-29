@@ -1,0 +1,33 @@
+{
+ "id":"downtown-flightline","version":"1","kind":"producer",
+ "inputs":{"state":"object"},"outputs":{"state":"object"},
+ "steps":[{"id":"streets","use":"flightline-parcours","version":"1","bind":{"state":"input.state"}}],
+ "publish":{"state":"streets.state"},
+ "span":34,"hubs":[0,4,8,12,16,19],"street":-11.5,
+ "profiles":[
+  ["radio",1660534,5707519],["aviary",2636161,16738124],["sawtooth",3032154,16757304],
+  ["lantern",2835032,14057471],["arcade",2181194,3733909]
+ ],
+ "blocks":[
+  ["Departure","hurdle","stair","roof",0],
+  ["Signal Point","hurdle","roof","rise",0],
+  ["Helix","split","stair","roof",10],
+  ["Rooftop Baths","crown","rise","skip",2.2],
+  ["Glasshouse","slide","skip","stair",0],
+  ["Switchyard","split","rise","stair",14],
+  ["Wave Tower","split","skip","rise",9],
+  ["The Strand","cut","stair","skip",0],
+  ["Solar Plaza","vault","roof","rise",0],
+  ["Radio City","split","stair","skip",12],
+  ["Hanging Gardens","crown","rise","stair",2.55],
+  ["Kiln Row","split","roof","skip",11],
+  ["Foundry","slide","rise","stair",0],
+  ["Viaduct","cut","skip","rise",0],
+  ["Beacon","split","stair","skip",13],
+  ["Cloud Pier","crown","rise","stair",2.25],
+  ["Clockworks","split","skip","rise",10],
+  ["Fire Line","split","stair","stair",12],
+  ["The Narrows","cut","rise","skip",0],
+  ["Home","vault","roof","stair",0]
+ ]
+}

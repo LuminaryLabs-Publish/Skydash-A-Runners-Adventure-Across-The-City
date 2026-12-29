@@ -12,6 +12,8 @@ import {impact,newBody,advanceFall,crashPose,fallingCrew} from '../src/ragdolls.
 import {driver} from './endure4.mjs'
 
 const {engine,s,frame}=makeRun(0,'city',undefined,driver())
+// Historical fixed-tick 4.x tape uses the original ward as a resumed 4.x save would.
+delete s.town.layoutVersion
 const motion=engine.n.animation.getDescriptors('poses').rescue
 assert.deepEqual(s.presentation.poses,motion)
 assert.equal(leaderSilk(),leaderSilk())
@@ -27,6 +29,9 @@ let grounded=0,guarded=0,relieved=0,matched=0,peak=0
 const sample=new T.Vector3()
 for(let tick=1;tick<=4800;tick++){
  frame(1/60);s.events.length=0
+ // This historical recording crosses into a second pre-5.0 ward.
+ // New live arrivals use the new layout. Keep both fixture wards on 4.x.
+ if(s.town.layoutVersion!==undefined){delete s.town.layoutVersion;s.regions.clear()}
  const line=followers(s,true)
  const old=[],next=[]
  const before=tick===2248?JSON.stringify(freezeRun(s)):null

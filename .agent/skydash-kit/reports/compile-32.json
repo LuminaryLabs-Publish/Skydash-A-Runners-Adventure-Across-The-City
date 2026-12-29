@@ -1,0 +1,82 @@
+{
+  "source": "a14350652ff52e7708f6d35d18fa64639a62418045f2324f91420942ce738f11",
+  "verified": "a76d5a1ee3f4ed93fad62e779571bc69629672a0abf0ef9360cf5893fab2a13e",
+  "config": "5fb34683afeadd52d7ebb722663c08f3b851592af8553f360c7ccc8bee6713b6",
+  "fixes": {
+    "4": {
+      "left": "roof",
+      "right": "stair"
+    }
+  },
+  "attempts": [
+    {
+      "id": 32,
+      "pass": 0,
+      "from": "a14350652ff52e7708f6d35d18fa64639a62418045f2324f91420942ce738f11",
+      "issues": [
+        [
+          "stair slip",
+          4,
+          -1,
+          46,
+          "air"
+        ],
+        [
+          "stair slip",
+          4,
+          -1,
+          47,
+          "air"
+        ],
+        [
+          "stair slip",
+          4,
+          -1,
+          48,
+          "air"
+        ]
+      ],
+      "fixes": {
+        "4": {
+          "left": "stair",
+          "right": "roof"
+        }
+      }
+    },
+    {
+      "id": 32,
+      "pass": 1,
+      "from": "214a3249ef2d4cd35d73d3914900356fa18cfe37ffe98fa6d0a97d65648947da",
+      "issues": [
+        [
+          "stair slip",
+          4,
+          -1,
+          46,
+          "air"
+        ],
+        [
+          "stair slip",
+          4,
+          -1,
+          47,
+          "air"
+        ],
+        [
+          "stair slip",
+          4,
+          -1,
+          48,
+          "air"
+        ]
+      ],
+      "fixes": {
+        "4": {
+          "left": "roof",
+          "right": "stair"
+        }
+      }
+    }
+  ],
+  "ok": true
+}

@@ -20,6 +20,10 @@ export function writeSample(s){
  const p=list[head]??={}
  p.x=s.x;p.y=s.y;p.z=s.z;p.h=s.h;p.dist=s.dist;p.angle=s.angle;p.step=s.step
  recordRide(s,p)
+ if(s.town?.layoutVersion===5&&(s.town.node===0||s.town.skyline===53)){
+  p.branch=Math.abs(s.x)>(s.town.skyline>=51?2.62:7.02)?Math.sign(s.x):0
+  p.contact=s.contactKey||''
+ }
  p.grab=s.grab;p.upper=s.upper;p.wall=s.wall;p.duck=s.duck;p.kick=s.kick;p.vault=s.vault;p.land=s.land
  p.dash=s.dash;p.pulse=s.pulse;p.vz=s.vz;p.vy=s.vy;p.flip=s.flip;p.flow=s.flow
  p.rope=s.rope?Object.assign(p.rope||{},s.rope):null

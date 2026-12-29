@@ -5,7 +5,7 @@ import {gunzipSync} from 'node:zlib'
 import assert from 'node:assert/strict'
 import * as T from 'three'
 import {templates} from '../src/mesh.mjs'
-import {makeRun} from '../src/sim.mjs'
+import {makeRun} from './legacy50.mjs'
 import {courseRoof} from '../src/rules.mjs'
 import {cityDetail} from '../src/city-detail.mjs'
 import {cityBlock,surfaceModel,visualLength} from '../src/city-view.mjs'
@@ -62,6 +62,7 @@ for(let node=0;node<60;node++){
   for(const p of r.city.surfaces){
    const o=seen[k++];assert.equal(o.name,surfaceModel(p,node)[0])
    if(p.kind==='roof'&&!p.index)k++
+   if(p.kind==='passage'&&(p.index===0||p.index===3))assert.equal(seen[k++].name,'arrow')
    if(p.kind==='bridge'){
     const box=new T.Box3().setFromObject(o),loss=p.d-visualLength(p)
     assert(Math.abs(loss-.024)<1e-8)

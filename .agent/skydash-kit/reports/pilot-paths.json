@@ -1,0 +1,696 @@
+{
+  "build": "4dfda04c5a864683a9f02937fa3799c2380cf1d03ebca7775885902a67f4bbd5",
+  "results": {
+    "node": 0,
+    "checks": {
+      "node": 0,
+      "landings": 630,
+      "stairs": 19,
+      "stairsWalked": 266,
+      "transfers": 16,
+      "failed": [],
+      "forks": [
+        117.80000000000001,
+        117.79999999999998,
+        117.79999999999995,
+        117.79999999999995,
+        83.79999999999995
+      ],
+      "grateRecovery": 40
+    },
+    "runs": [
+      {
+        "node": 0,
+        "name": "west",
+        "route": "0LLLLL",
+        "ability": 0,
+        "exit": -1,
+        "target": 9,
+        "ward": 9,
+        "ok": true,
+        "active": 4848,
+        "safe": 47,
+        "peak": 10,
+        "jumps": 6,
+        "kicks": 0,
+        "transfers": 0,
+        "compared": 0,
+        "surfaces": {
+          "undefined": 1,
+          "hub": 6,
+          "run": 2,
+          "air": 14,
+          "haven": 6,
+          "slim": 18,
+          "balcony": 27,
+          "escape": 18,
+          "stepRoof": 6,
+          "hang": 2
+        },
+        "branches": [
+          [
+            "hurdle",
+            0
+          ],
+          [
+            "roof",
+            -1
+          ],
+          [
+            "stair",
+            -1
+          ],
+          [
+            "stair",
+            -1
+          ],
+          [
+            "stair",
+            -1
+          ],
+          [
+            "stair",
+            -1
+          ],
+          [
+            "stair",
+            -1
+          ],
+          [
+            "stair",
+            -1
+          ],
+          [
+            "stair",
+            -1
+          ],
+          [
+            "rise",
+            -1
+          ],
+          [
+            "skip",
+            -1
+          ],
+          [
+            "roof",
+            -1
+          ],
+          [
+            "rise",
+            -1
+          ],
+          [
+            "roof",
+            -1
+          ],
+          [
+            "stair",
+            -1
+          ],
+          [
+            "roof",
+            -1
+          ],
+          [
+            "roof",
+            -1
+          ],
+          [
+            "roof",
+            -1
+          ],
+          [
+            "stair",
+            -1
+          ],
+          [
+            "roof",
+            -1
+          ]
+        ]
+      },
+      {
+        "node": 0,
+        "name": "east",
+        "route": "0RRRRR",
+        "ability": 1,
+        "exit": 1,
+        "target": 1,
+        "ward": 1,
+        "ok": true,
+        "active": 4848,
+        "safe": 49,
+        "peak": 11,
+        "jumps": 10,
+        "kicks": 0,
+        "transfers": 0,
+        "compared": 0,
+        "surfaces": {
+          "undefined": 1,
+          "hub": 6,
+          "run": 2,
+          "air": 20,
+          "haven": 6,
+          "slim": 16,
+          "stepRoof": 14,
+          "hang": 4,
+          "balcony": 27,
+          "escape": 18
+        },
+        "branches": [
+          [
+            "hurdle",
+            0
+          ],
+          [
+            "skip",
+            1
+          ],
+          [
+            "roof",
+            1
+          ],
+          [
+            "rise",
+            1
+          ],
+          [
+            "skip",
+            1
+          ],
+          [
+            "stair",
+            1
+          ],
+          [
+            "rise",
+            1
+          ],
+          [
+            "rise",
+            1
+          ],
+          [
+            "roof",
+            1
+          ],
+          [
+            "stair",
+            1
+          ],
+          [
+            "stair",
+            1
+          ],
+          [
+            "stair",
+            1
+          ],
+          [
+            "stair",
+            1
+          ],
+          [
+            "rise",
+            1
+          ],
+          [
+            "skip",
+            1
+          ],
+          [
+            "stair",
+            1
+          ],
+          [
+            "stair",
+            1
+          ],
+          [
+            "stair",
+            1
+          ],
+          [
+            "rise",
+            1
+          ],
+          [
+            "stair",
+            1
+          ]
+        ]
+      },
+      {
+        "node": 0,
+        "name": "weave",
+        "route": "0LRLRL",
+        "ability": 2,
+        "exit": 0,
+        "target": 10,
+        "ward": 10,
+        "ok": true,
+        "active": 4905,
+        "safe": 46,
+        "peak": 10,
+        "jumps": 9,
+        "kicks": 0,
+        "transfers": 0,
+        "compared": 0,
+        "surfaces": {
+          "undefined": 1,
+          "hub": 6,
+          "run": 2,
+          "air": 22,
+          "haven": 6,
+          "slim": 17,
+          "balcony": 21,
+          "escape": 14,
+          "stepRoof": 14,
+          "hang": 4
+        },
+        "branches": [
+          [
+            "hurdle",
+            0
+          ],
+          [
+            "roof",
+            -1
+          ],
+          [
+            "stair",
+            -1
+          ],
+          [
+            "stair",
+            -1
+          ],
+          [
+            "stair",
+            -1
+          ],
+          [
+            "stair",
+            1
+          ],
+          [
+            "rise",
+            1
+          ],
+          [
+            "rise",
+            1
+          ],
+          [
+            "roof",
+            1
+          ],
+          [
+            "rise",
+            -1
+          ],
+          [
+            "skip",
+            -1
+          ],
+          [
+            "roof",
+            -1
+          ],
+          [
+            "rise",
+            -1
+          ],
+          [
+            "rise",
+            1
+          ],
+          [
+            "skip",
+            1
+          ],
+          [
+            "stair",
+            1
+          ],
+          [
+            "stair",
+            1
+          ],
+          [
+            "roof",
+            -1
+          ],
+          [
+            "stair",
+            -1
+          ],
+          [
+            "roof",
+            -1
+          ]
+        ]
+      },
+      {
+        "node": 0,
+        "name": "corner",
+        "route": "0LLLLL",
+        "ability": 0,
+        "exit": 0,
+        "target": 10,
+        "ward": 10,
+        "ok": true,
+        "active": 4842,
+        "safe": 45,
+        "peak": 10,
+        "jumps": 8,
+        "kicks": 1,
+        "transfers": 1,
+        "compared": 120,
+        "surfaces": {
+          "undefined": 1,
+          "hub": 6,
+          "run": 2,
+          "air": 16,
+          "haven": 6,
+          "slim": 18,
+          "wall": 1,
+          "balcony": 24,
+          "escape": 16,
+          "stepRoof": 6,
+          "hang": 2
+        },
+        "branches": [
+          [
+            "hurdle",
+            0
+          ],
+          [
+            "roof",
+            -1
+          ],
+          [
+            "stair",
+            -1
+          ],
+          [
+            "stair",
+            -1
+          ],
+          [
+            "stair",
+            -1
+          ],
+          [
+            "stair",
+            -1
+          ],
+          [
+            "stair",
+            -1
+          ],
+          [
+            "stair",
+            -1
+          ],
+          [
+            "stair",
+            -1
+          ],
+          [
+            "rise",
+            -1
+          ],
+          [
+            "skip",
+            -1
+          ],
+          [
+            "roof",
+            -1
+          ],
+          [
+            "rise",
+            -1
+          ],
+          [
+            "roof",
+            -1
+          ],
+          [
+            "stair",
+            -1
+          ],
+          [
+            "roof",
+            -1
+          ],
+          [
+            "roof",
+            -1
+          ],
+          [
+            "roof",
+            -1
+          ],
+          [
+            "stair",
+            -1
+          ],
+          [
+            "roof",
+            -1
+          ]
+        ]
+      }
+    ],
+    "ok": true
+  },
+  "routes": [
+    {
+      "route": "0RRRRR",
+      "ok": true,
+      "safe": 49,
+      "ticks": 4889,
+      "ward": 9
+    },
+    {
+      "route": "0LRRRR",
+      "ok": true,
+      "safe": 50,
+      "ticks": 4876,
+      "ward": 10
+    },
+    {
+      "route": "0RLRRR",
+      "ok": true,
+      "safe": 50,
+      "ticks": 4868,
+      "ward": 1
+    },
+    {
+      "route": "0LLRRR",
+      "ok": true,
+      "safe": 50,
+      "ticks": 4899,
+      "ward": 9
+    },
+    {
+      "route": "0RRLRR",
+      "ok": true,
+      "safe": 47,
+      "ticks": 4884,
+      "ward": 10
+    },
+    {
+      "route": "0LRLRR",
+      "ok": true,
+      "safe": 47,
+      "ticks": 4875,
+      "ward": 1
+    },
+    {
+      "route": "0RLLRR",
+      "ok": true,
+      "safe": 48,
+      "ticks": 4905,
+      "ward": 9
+    },
+    {
+      "route": "0LLLRR",
+      "ok": true,
+      "safe": 48,
+      "ticks": 4874,
+      "ward": 10
+    },
+    {
+      "route": "0RRRLR",
+      "ok": true,
+      "safe": 50,
+      "ticks": 4866,
+      "ward": 1
+    },
+    {
+      "route": "0LRRLR",
+      "ok": true,
+      "safe": 50,
+      "ticks": 4917,
+      "ward": 9
+    },
+    {
+      "route": "0RLRLR",
+      "ok": true,
+      "safe": 51,
+      "ticks": 4906,
+      "ward": 10
+    },
+    {
+      "route": "0LLRLR",
+      "ok": true,
+      "safe": 50,
+      "ticks": 4877,
+      "ward": 1
+    },
+    {
+      "route": "0RRLLR",
+      "ok": true,
+      "safe": 46,
+      "ticks": 4908,
+      "ward": 9
+    },
+    {
+      "route": "0LRLLR",
+      "ok": true,
+      "safe": 47,
+      "ticks": 4894,
+      "ward": 10
+    },
+    {
+      "route": "0RLLLR",
+      "ok": true,
+      "safe": 48,
+      "ticks": 4866,
+      "ward": 1
+    },
+    {
+      "route": "0LLLLR",
+      "ok": true,
+      "safe": 47,
+      "ticks": 4897,
+      "ward": 9
+    },
+    {
+      "route": "0RRRRL",
+      "ok": true,
+      "safe": 49,
+      "ticks": 4878,
+      "ward": 10
+    },
+    {
+      "route": "0LRRRL",
+      "ok": true,
+      "safe": 49,
+      "ticks": 4908,
+      "ward": 1
+    },
+    {
+      "route": "0RLRRL",
+      "ok": true,
+      "safe": 50,
+      "ticks": 4878,
+      "ward": 9
+    },
+    {
+      "route": "0LLRRL",
+      "ok": true,
+      "safe": 50,
+      "ticks": 4888,
+      "ward": 10
+    },
+    {
+      "route": "0RRLRL",
+      "ok": true,
+      "safe": 46,
+      "ticks": 4916,
+      "ward": 1
+    },
+    {
+      "route": "0LRLRL",
+      "ok": true,
+      "safe": 46,
+      "ticks": 4885,
+      "ward": 9
+    },
+    {
+      "route": "0RLLRL",
+      "ok": true,
+      "safe": 47,
+      "ticks": 4896,
+      "ward": 10
+    },
+    {
+      "route": "0LLLRL",
+      "ok": true,
+      "safe": 47,
+      "ticks": 4906,
+      "ward": 1
+    },
+    {
+      "route": "0RRRLL",
+      "ok": true,
+      "safe": 49,
+      "ticks": 4857,
+      "ward": 9
+    },
+    {
+      "route": "0LRRLL",
+      "ok": true,
+      "safe": 49,
+      "ticks": 4888,
+      "ward": 10
+    },
+    {
+      "route": "0RLRLL",
+      "ok": true,
+      "safe": 50,
+      "ticks": 4919,
+      "ward": 1
+    },
+    {
+      "route": "0LLRLL",
+      "ok": true,
+      "safe": 50,
+      "ticks": 4868,
+      "ward": 9
+    },
+    {
+      "route": "0RRLLL",
+      "ok": true,
+      "safe": 46,
+      "ticks": 4877,
+      "ward": 10
+    },
+    {
+      "route": "0LRLLL",
+      "ok": true,
+      "safe": 46,
+      "ticks": 4906,
+      "ward": 1
+    },
+    {
+      "route": "0RLLLL",
+      "ok": true,
+      "safe": 47,
+      "ticks": 4857,
+      "ward": 9
+    },
+    {
+      "route": "0LLLLL",
+      "ok": true,
+      "safe": 47,
+      "ticks": 4867,
+      "ward": 10
+    }
+  ]
+}

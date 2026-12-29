@@ -1,3 +1,7 @@
+import {steer as steer53} from '../.agent/skydash-kit/pathway-solver/steer.mjs'
+import {steerRoute as steer52} from './drive52.mjs'
+import {steerRoute} from './drive51.mjs'
+import {aerial} from '../src/skyline.mjs'
 import assert from 'node:assert/strict'
 import {makeRun} from '../src/sim.mjs'
 import {courseRoof} from '../src/rules.mjs'
@@ -7,6 +11,9 @@ import fs from 'node:fs'
 export function driver(){
  let j=-1,g=-1
  return (s,input)=>{
+  if(aerial(s)&&s.town.skyline===53)return steer53(s,input)
+  if(aerial(s)&&s.town.skyline===52)return steer52(s,input)
+  if(aerial(s))return steerRoute(s,input,'0LLLLLLLLLLLLLLLLLL0')
   const r=courseRoof(s,Math.floor(s.z/34)),a=s.z-r.base,id=s.town.crossings*20+r.i
   input.up=1;input.left=+(s.x>.22);input.right=+(s.x<-.22)
   if(a>=10.2&&a<13.3&&j!==id&&s.h<.01){

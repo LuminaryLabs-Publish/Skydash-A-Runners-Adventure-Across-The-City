@@ -1,0 +1,28 @@
+[
+  {
+    "file": "Skydash-5.3-Central-Wall-Kick.mp4",
+    "width": 1280,
+    "height": 720,
+    "duration": 8,
+    "frames": 240,
+    "levels": {
+      "mean": -21.7,
+      "max": -5.5
+    },
+    "hash": "8fc2e4b03323874a51ebb58dcb5ce0a19e6145c3e95764cec55206171e3f1101",
+    "track": "soundtrack/1.mp3"
+  },
+  {
+    "file": "Skydash-5.3-Airport-Right-Fork.mp4",
+    "width": 1280,
+    "height": 720,
+    "duration": 8,
+    "frames": 240,
+    "levels": {
+      "mean": -21.6,
+      "max": -7.8
+    },
+    "hash": "4f08a7b1ebd3bd7b82421d3e60af09e59c7ad8045da0a81015cb2d89977ec41d",
+    "track": "soundtrack/5.mp3"
+  }
+]

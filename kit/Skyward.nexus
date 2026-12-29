@@ -1,0 +1,28 @@
+{
+ "id":"skydash-skyline","version":"1","kind":"producer",
+ "inputs":{"state":"object"},"outputs":{"state":"object"},
+ "steps":[{"id":"streets","use":"skyline-parcours","version":"1","bind":{"state":"input.state"}}],
+ "publish":{"state":"streets.state"},
+ "span":34,"street":-11.5,"blocks":[
+  ["First light","hurdle","escape","roof",0],
+  ["Water gap","hurdle","roof","rise",0],
+  ["Helix","split","escape","roof",12],
+  ["Air mail","crown","rise","skip",2.2],
+  ["Garden","slide","skip","escape",0],
+  ["Switchback","split","rise","escape",16],
+  ["Billboard","split","skip","rise",9],
+  ["Exchange","cut","escape","skip",0],
+  ["Pavilion","vault","roof","rise",0],
+  ["Needle","split","escape","skip",14],
+  ["Terraces","crown","rise","escape",2.55],
+  ["Foundry","split","roof","skip",11],
+  ["Sky garden","slide","rise","escape",0],
+  ["Rail stop","cut","skip","rise",0],
+  ["Lantern","split","escape","skip",15],
+  ["Skyport","crown","rise","escape",2.25],
+  ["Clock tower","split","skip","rise",10],
+  ["Fire line","split","escape","escape",13],
+  ["Last leap","cut","rise","skip",0],
+  ["Home","vault","roof","escape",0]
+ ]
+}

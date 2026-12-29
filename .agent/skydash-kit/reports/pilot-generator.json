@@ -1,0 +1,24 @@
+{
+  "version": 53,
+  "service": "2b3e3f85bf61306cba5ce73358c48ad7564c842c",
+  "inputs": {
+    "kit/Flightline.nexus": "7f1e73b0a0934a90fb6ae28347cdf7eb2006ab5b4affe9a30e4f025b53b27309",
+    "kit/Downtown.nexus": "d5af3030885375c68a0c1b7449e36ab8c1fe288c34b95c57fe354eb87ba308d0",
+    "kit/WallRuns.nexus": "71ecd0e751598ed616bef501cf0043b126c826aabad0ca5811e174b5af928a18",
+    "kit/Towers.nexus": "c2452b6db703677c7b00a473ec3bbe691c45a116ea047ec18922f418e5ec95eb",
+    "kit/parcours.mjs": "c462197bd087158a55881017ec4b2d83c30564c813f08957631b754a93081afb",
+    "kit/Engine/pinned-source.json": "a057cc9be0ddba4de53f0f74691b605f46edd5f5748c937e63f2e63dbd0d4b31",
+    ".agent/skydash-kit/city-generator/generate.mjs": "24809db52dfcfe8db85d54839cca4f13ff9cd5fd7427ae9f41a4d718bcc14f73",
+    ".agent/skydash-kit/city-generator/options.json": "b2a1a5c0af388905abb45230125cabc76c8f2e9a27a2355fdc26891053dd07c1"
+  },
+  "count": 1,
+  "blocks": 20,
+  "curves": 60,
+  "meters": 680,
+  "plates": 550,
+  "signatures": [
+    "a97c9294ccb356d729ffcb9bb0e6a4dcf27d12e8738493883b743ae9c4b2a47d"
+  ],
+  "repairs": {},
+  "sha256": "a059eae44ed7b5522a4e5b992bac2a5d16cf741b969d101b936ee64ce57979cd"
+}

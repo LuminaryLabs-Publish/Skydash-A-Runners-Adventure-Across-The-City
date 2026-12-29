@@ -14,9 +14,9 @@ export function frontage(ward,i,city,train){
 }
 export function attachTower(group,r,side,profile,city,add,ward){
  const setbacks=city?boulevard.citySetbacks:boulevard.streetSetbacks
- const start=setbacks[(r.i+ward)%setbacks.length]
+ const start=r.flowBlock&&r.i===7?7.72:setbacks[(r.i+ward)%setbacks.length]
  const first=group.userData.supports.length
- const span=city?15.6:19.84,center=12
+ const split=r.flowBlock&&r.i===7,span=split?13:city?15.6:19.84,center=split?14.8:12
  const bounds=new T.Box3()
  for(const [x,h,u,w,height,length,color] of profile.boxes){
   const px=(x-6.72+start)*side,y=r.y+h,z=-r.base-center-u*span,d=length*span

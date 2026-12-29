@@ -10,6 +10,8 @@ import {offset} from '../src/routes.mjs'
 import {driver} from './endure4.mjs'
 
 const {engine,s,frame}=makeRun(0,'city',undefined,driver())
+// Historical fixed-tick 4.x tape uses the original ward as a resumed 4.x save would.
+delete s.town.layoutVersion
 const poses=engine.n.animation.getDescriptors('poses').rescue
 assert.deepEqual(s.presentation.poses,poses)
 assert.ok(poses.wallLean>.81&&poses.wallDrive>1&&poses.compression>.112)
@@ -40,6 +42,9 @@ const ratios=[]
 let airborne=0,arrivals=0,samples=0
 for(let tick=1;tick<=4800;tick++){
  frame(1/60);s.events.length=0
+ // This historical recording crosses into a second pre-5.0 ward.
+ // New live arrivals use the new layout. Keep both fixture wards on 4.x.
+ if(s.town.layoutVersion!==undefined){delete s.town.layoutVersion;s.regions.clear()}
  const line=followers(s,true)
  for(const [j,p] of line.entries()){
   const cursor=s.chain[j].cursor,rank=cursor==null?j:Math.max(j,(s.dist-cursor)/1.52-1)

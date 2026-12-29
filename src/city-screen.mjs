@@ -28,13 +28,13 @@ export function planner(saved,params,skills){
  const visited=m.seen.filter(k=>k%10===j).length
  const residents=Object.entries(m.homes).reduce((sum,[id,h])=>sum+(Math.floor(+id/6)===n?h.n:0),0)
  const online=projects.filter((_,i)=>has(route,i)).map(p=>p[2]).join(' · ')
- const progress=online?residents+' home here · '+online+' · Best '+m.best.toLocaleString()+' m':'Choose a district. Reach dim stations to unlock new starts.'
+ const progress=n===0&&!online?'Three routes · 680 m. Cross at the painted arrows.':online?residents+' home here · '+online+' · Best '+m.best.toLocaleString()+' m':'Choose a district. Reach dim stations to unlock new starts.'
  const status=saved.offline?(saved.conflict?'A newer save exists in another tab. Reload to reconnect.':'Storage unavailable. Progress lasts this session.'):saved.recovered?'Recovered the last working save.':progress
- return '<div class="worldTop"><div><b>SKYDASH &nbsp; / &nbsp; 04</b><h2>Living <span>city</span></h2></div><div class="worldStat"><strong>'+m.total.toLocaleString()+'</strong> RESIDENTS<br><em>'+m.seen.length+' / 60</em> WARDS</div></div>'+
+ return '<div class="worldTop"><div><b>SKYDASH &nbsp; / &nbsp; 5.3</b><h2>Living <span>city</span></h2></div><div class="worldStat"><strong>'+m.total.toLocaleString()+'</strong> RESIDENTS<br><em>'+m.seen.length+' / 60</em> WARDS</div></div>'+
  '<div class="worldGrid"><div class="leftAtlas">'+cartography(m,n)+'<div class="tiny">'+status+'</div></div>'+
  '<div class="rightAtlas"><div class="circuit" style="--zone:'+brand[j]+'"><b>'+boroughs[j]+'</b> <em>'+visited+'/6</em></div>'+
  choose('nextWard','Start · 680 m',stops[group])+choose('project',m.homes[n*6]?'New shelter priority':g?'Service running · switch':'First shelter · '+fix[2],projects[plan][0])+
- '<div class="how">'+projects[plan][1]+'. '+(m.homes[n*6]?'Occupied sites keep their service.':'Lead runners through a green arch.')+'</div>'+
+ '<div class="how">'+projects[plan][1]+'. '+(!m.homes[n*6]?'Gold stairs are safe. Avoid the street.':m.homes[n*6]?'Occupied sites keep their service.':'Lead runners through a green arch.')+'</div>'+
  choose('task','Objective',tasks[goal])+choose('outfit','Power',skills[ability][0])+'</div></div>'+
  '<div class="worldActions"><button data-action="title">Back</button>'+
  (old?'<button data-action="continueCity" class="returnTrip">Continue · '+clock(old.active)+'</button>':'')+

@@ -22,7 +22,10 @@ export function action(s,a,p){
  if(!m||s.tick>=m.until)return
  p.evade=m.kind
  const k=Math.sin(Math.PI*(s.tick-m.start)/(m.until-m.start))
- if(m.kind==='jump'||m.kind==='grab'){
+ if(m.kind==='step'){
+  const lift=Math.max(0,1.26*k-p.h)
+  p.h+=lift;p.y+=lift
+ }else if(m.kind==='jump'||m.kind==='grab'){
   const h=(m.kind==='jump'?2.35:1.48)*k
   if(p.h<h){p.y+=h-p.h;p.h=h}
  }else if(m.kind==='dodge')p.x+=m.sign*2.2*k

@@ -1,0 +1,11 @@
+{
+  "pin": "2b3e3f85bf61306cba5ce73358c48ad7564c842c",
+  "inputs": {
+    "Flightline.nexus": "7f1e73b0a0934a90fb6ae28347cdf7eb2006ab5b4affe9a30e4f025b53b27309",
+    "flightline.mjs": "4cd797a8b5b017a58516fe0b72359ae2869f04055e39212965f7f206d4a47622",
+    "parcours.mjs": "c462197bd087158a55881017ec4b2d83c30564c813f08957631b754a93081afb"
+  },
+  "blocks": 20,
+  "plates": 463,
+  "sha256": "47a0a49537c86018ac500b4cc3e35e29bc038eb85a4aab00d7fa16d09d8c4921"
+}

@@ -9,6 +9,10 @@ export function carry(s,r,jump){
  const p=platform(s,a.ride,s.time-1/60)
  const dx=a.x-p.x,dz=a.z-p.z,dy=a.y-p.y
  if(jump){
+  if(r.flowBlock){
+   s.vx+=dx*60;s.vz+=dz*60;s.liftOff=dy*60;s.ride=null
+   return
+  }
   s.airX=dx*60;s.airZ=dz*60;s.liftOff=dy*60
   s.ride=null
  }else{s.x+=dx;s.z+=dz;s.y+=dy}
@@ -46,17 +50,22 @@ export function outside(s,r,old,on,dx,emit,prize){
   }
   if(s.vy<-4){s.land=9;emit(s,'land',s.x,Math.min(1,-s.vy/14))}
   s.ride=p.ride?p.key:null;s.surface=p.kind
+  if(r.flowBlock)s.contactKey=p.key
   s.y=p.y;s.vy=s.h=s.fall=s.wall=s.airX=s.airZ=s.liftOff=s.grab=0
   s.trick=false;s.flip=0;s.facade=false
   if(s.doubleSpent){s.doubleSpent=false;s.cd=0}
   if(s.ride){s.rideX=s.x-p.x;s.rideZ=s.z-p.z}
  }
- const top=support(s,r,s.x,s.z,Infinity,.025)
+ let top=support(s,r,s.x,s.z,Infinity,.025)
+ if(r.sky&&top?.kind==='perch'&&s.y<top.y-.14)top=support(s,r,s.x,s.z,top.y-.15,.025)
+ if(r.sky&&s.wall&&s.surface==='facade'){s.wall=0;s.facade=false}
  if(s.wall&&!s.facade)s.wall=0
  if(s.grip){
   const p=r.city.surfaces.find(v=>v.key===s.grip)
   if(p&&inside(p,s.x,s.z,.28)){
-   s.y+=(p.y-s.y)/s.grab;s.h=.2;s.vy=0;s.vz*=.65;s.vx=0
+   s.y+=(p.y-s.y)/s.grab;s.h=.2;s.vy=0
+   if(r.flowBlock){s.vz*=.981;s.vx*=.94}
+   else{s.vz*=.65;s.vx=0}
    if(--s.grab===0){s.grip=null;s.stats.climbs++;land(p)}
    return
   }
@@ -69,26 +78,31 @@ export function outside(s,r,old,on,dx,emit,prize){
  if(crossed){land(crossed);return}
  const floor=support(s,r,s.x,s.z,Math.max(prior.y,s.y)+.12,.025)
  if(floor&&s.vy<=0&&s.y<=floor.y+.012){land(floor);return}
- if(top&&!top.ride&&top.y>s.y+.02&&top.kind!=='bridge'){
+ if(top&&!top.ride&&top.y>s.y+.02&&top.kind!=='bridge'&&top.kind!=='perch'){
   const gap=top.y-s.y,side=Math.sign(top.x)
-  if(gap<1.32&&s.vy<=3&&s.vy>-11){
+  if((!r.flowBlock||!s.kick&&(dx*side>=0||s.vz>2.1))&&gap<(r.flowBlock?1.54:1.32)&&s.vy<=3&&s.vy>-11){
    s.grip=top.key;s.grab=12;s.stats.grabs++;s.h=.15;s.vy=0
-   s.x=axis(top,s.z)+Math.sign(s.x-axis(top,s.z))*Math.min(top.w/2-.11,Math.abs(s.x-axis(top,s.z)))
+   if(!r.flowBlock)s.x=axis(top,s.z)+Math.sign(s.x-axis(top,s.z))*Math.min(top.w/2-.11,Math.abs(s.x-axis(top,s.z)))
    emit(s,'grab',s.x,.16,'wall');return
   }
   const edge=axis(top,s.z)-side*(top.w/2+.035)
   if(Math.abs(prior.x-edge)<.6&&top.kind==='tower'){
-   s.x=edge;s.vx=0
-   if(s.vz>1.1&&!s.kick&&dx*side>=0&&s.h>.1){
+   s.x=edge;s.vx=r.flowBlock?side*Math.min(0,s.vx*side):0
+   if(s.vz>1.1&&!s.kick&&(r.flowBlock?dx*side>0:dx*side>=0)&&s.h>.1){
     if(!s.facade){s.stats.wallRuns++;s.hang=0}
     if(++s.hang<82){s.wall=side;s.facade=true;s.vy=Math.max(s.vy,2.65)}
    }
-  }else if(!inside(top,prior.x,prior.z)&&Math.abs(prior.z-top.z)>top.d/2){s.z=prior.z;s.vz=0}
+  }else if(!inside(top,prior.x,prior.z)&&Math.abs(prior.z-top.z)>top.d/2){
+   if(!r.sky||!['escape','catwalk','balcony'].includes(top.kind)){s.z=prior.z;s.vz=0}
+  }else if(r.sky&&top.sky&&!['escape','catwalk','balcony'].includes(top.kind)&&!inside(top,prior.x,prior.z)){
+   s.x=prior.x;s.vx=0
+  }
  }
  if(top?.kind==='tower'&&s.facade&&s.hang>=82){s.facade=false;s.wall=0;s.kick=18;s.vx=-top.side*4}
  if(!top||top.kind!=='tower'||s.kick){s.facade=false;s.wall=0}
  s.h=Math.max(.015,s.y-(floor?.y??r.y-6))
  s.surface='air'
+ if(r.flowBlock)s.contactKey=''
 }
 export function recordRide(s,p){
  p.ride=s.ride;p.rideX=s.rideX;p.rideZ=s.rideZ;p.surface=s.surface
@@ -107,6 +121,7 @@ export function followRide(s,r,p,a,index=0){
  const distance=Math.hypot(x-p.x,z-p.z)
  if((distance>3.9||v.y-p.y>2.95)&&a.onboard===undefined||same&&index>=4){
   // An out-of-reach deck leaves a real person on a reachable approach.
+  if(r.flowBlock){p.missedRide=true;return false}
   p.x=v.x;p.z=r.base+8.3;p.y=r.y;p.h=0;p.missedRide=true
   return false
  }

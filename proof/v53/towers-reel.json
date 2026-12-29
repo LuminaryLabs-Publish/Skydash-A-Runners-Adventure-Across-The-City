@@ -1,0 +1,32 @@
+{
+  "name": "Skydash-5.3-Central-Wall-Kick.mp4",
+  "build": "b9797ec985941f6a6ec8f80e7af816fb56e180715e7d79db4a77777adf9f9efa",
+  "sha256": "8fc2e4b03323874a51ebb58dcb5ce0a19e6145c3e95764cec55206171e3f1101",
+  "source": "ward-0-corner",
+  "score": "dc230b48e19e6a8b47b5b899f969ddee6138251ec466c9cea2078c484e3a6adc",
+  "track": "soundtrack/1.mp3",
+  "offset": 1.65,
+  "logo": "905190b92eca0d778ee4510b9b0b7e273ceb54ac8bfaae859365f81fa51122b8",
+  "events": 13,
+  "maxPoseDelta": 0.0,
+  "uniqueFrames": 75,
+  "edit": [
+    {
+      "source": "arrival",
+      "first": 0,
+      "end": 30
+    },
+    {
+      "source": "towers",
+      "first": 30,
+      "end": 180,
+      "startTick": 440,
+      "endTick": 740
+    },
+    {
+      "source": "bulb",
+      "first": 180,
+      "end": 240
+    }
+  ]
+}

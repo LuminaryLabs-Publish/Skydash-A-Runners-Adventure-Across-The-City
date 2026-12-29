@@ -1,0 +1,323 @@
+{
+  "standalone": "b9797ec985941f6a6ec8f80e7af816fb56e180715e7d79db4a77777adf9f9efa",
+  "stage": {
+    "skydash.js": "99d736205295c777459fbc19ce7cf32f4bad002f90a535de8d53d5ffebf4d397",
+    "visibility.js": "6f7c17588540d6a7a3dc6820c83b2c0bc4e61cfee3473747f9819419cd680100",
+    "index.html": "1d11df24fa32e7f27ca83559e7fafac9196ae0e83b3c4bcd7ac4533f2c7217b1",
+    "score.js": "e7401a9fc3a0109b55e86ee68f65d176812397922ef6affd034425cced0bc2c5",
+    "models.js": "caa0ec2977fe801c659a273beef1e952db5f8b71ecf0f1f67db0e793132f93e8"
+  },
+  "automated": true,
+  "clock": "controlled performance.now and animation frame, real browser events",
+  "views": [
+    {
+      "size": [
+        1152,
+        648
+      ],
+      "touch": false,
+      "steps": [
+        {
+          "id": "title",
+          "page": "title",
+          "position": null,
+          "ward": null,
+          "safe": null,
+          "home": null,
+          "arriving": null,
+          "systems": null,
+          "track": null,
+          "ready": "true"
+        },
+        {
+          "id": "map",
+          "page": "planner",
+          "position": null,
+          "ward": null,
+          "safe": null,
+          "home": null,
+          "arriving": null,
+          "systems": null,
+          "track": null,
+          "ready": "true"
+        },
+        {
+          "id": "street",
+          "page": "play",
+          "position": "0.00,0.00,1.55",
+          "ward": "0",
+          "safe": "0",
+          "home": "0",
+          "arriving": "0",
+          "systems": "0",
+          "track": null,
+          "ready": "true"
+        },
+        {
+          "id": "jump",
+          "page": "play",
+          "position": "0.00,2.52,13.08",
+          "ward": "0",
+          "safe": "0",
+          "home": "0",
+          "arriving": "0",
+          "systems": "0",
+          "track": "Salt Light",
+          "ready": "true"
+        },
+        {
+          "id": "arrival",
+          "page": "play",
+          "position": "0.00,0.00,24.64",
+          "ward": "0",
+          "safe": "0",
+          "home": "0",
+          "arriving": "3",
+          "systems": "0",
+          "track": "Salt Light",
+          "ready": "true"
+        },
+        {
+          "id": "bridge",
+          "page": "play",
+          "position": "0.00,0.00,24.64",
+          "ward": "0",
+          "safe": "3",
+          "home": "3",
+          "arriving": "0",
+          "systems": "1",
+          "track": "Salt Light",
+          "ready": "true"
+        },
+        {
+          "id": "pause",
+          "page": "pause",
+          "position": "0.00,0.00,24.64",
+          "ward": "0",
+          "safe": "3",
+          "home": "3",
+          "arriving": "0",
+          "systems": "1",
+          "track": "off",
+          "ready": "true"
+        },
+        {
+          "id": "suspended",
+          "page": "planner",
+          "position": "0.00,0.00,24.64",
+          "ward": "0",
+          "safe": "3",
+          "home": "3",
+          "arriving": "0",
+          "systems": "1",
+          "track": "off",
+          "ready": "true"
+        },
+        {
+          "id": "continued",
+          "page": "play",
+          "position": "0.00,0.00,24.64",
+          "ward": "0",
+          "safe": "3",
+          "home": "3",
+          "arriving": "0",
+          "systems": "1",
+          "track": null,
+          "ready": "true"
+        },
+        {
+          "id": "loss",
+          "page": "loss",
+          "position": "0.00,0.00,47.68",
+          "ward": "0",
+          "safe": "3",
+          "home": "3",
+          "arriving": "0",
+          "systems": "1",
+          "track": "off",
+          "ready": "true"
+        },
+        {
+          "id": "again",
+          "page": "play",
+          "position": "0.00,0.00,1.55",
+          "ward": "0",
+          "safe": "0",
+          "home": "3",
+          "arriving": "0",
+          "systems": "1",
+          "track": "off",
+          "ready": "true"
+        },
+        {
+          "id": "return",
+          "page": "play",
+          "position": "0.00,0.00,23.77",
+          "ward": "0",
+          "safe": "0",
+          "home": "3",
+          "arriving": "0",
+          "systems": "1",
+          "track": "Salt Light",
+          "ready": "true"
+        },
+        {
+          "id": "airport",
+          "page": "play",
+          "position": "0.00,0.00,1.55",
+          "ward": "2",
+          "safe": "0",
+          "home": "3",
+          "arriving": "0",
+          "systems": "0",
+          "track": "off",
+          "ready": "true"
+        }
+      ],
+      "loadEventCount": 1
+    },
+    {
+      "size": [
+        390,
+        844
+      ],
+      "touch": true,
+      "steps": [
+        {
+          "id": "title",
+          "page": "title",
+          "position": null,
+          "ward": null,
+          "safe": null,
+          "home": null,
+          "arriving": null,
+          "systems": null,
+          "track": null,
+          "ready": "true"
+        },
+        {
+          "id": "map",
+          "page": "planner",
+          "position": null,
+          "ward": null,
+          "safe": null,
+          "home": null,
+          "arriving": null,
+          "systems": null,
+          "track": null,
+          "ready": "true"
+        },
+        {
+          "id": "street",
+          "page": "play",
+          "position": "0.00,0.00,1.55",
+          "ward": "0",
+          "safe": "0",
+          "home": "0",
+          "arriving": "0",
+          "systems": "0",
+          "track": null,
+          "ready": "true"
+        },
+        {
+          "id": "jump",
+          "page": "play",
+          "position": "0.00,2.52,13.08",
+          "ward": "0",
+          "safe": "0",
+          "home": "0",
+          "arriving": "0",
+          "systems": "0",
+          "track": "Salt Light",
+          "ready": "true"
+        },
+        {
+          "id": "arrival",
+          "page": "play",
+          "position": "0.00,0.00,24.64",
+          "ward": "0",
+          "safe": "0",
+          "home": "0",
+          "arriving": "3",
+          "systems": "0",
+          "track": "Salt Light",
+          "ready": "true"
+        },
+        {
+          "id": "bridge",
+          "page": "play",
+          "position": "0.00,0.00,24.64",
+          "ward": "0",
+          "safe": "3",
+          "home": "3",
+          "arriving": "0",
+          "systems": "1",
+          "track": "Salt Light",
+          "ready": "true"
+        },
+        {
+          "id": "pause",
+          "page": "pause",
+          "position": "0.00,0.00,24.64",
+          "ward": "0",
+          "safe": "3",
+          "home": "3",
+          "arriving": "0",
+          "systems": "1",
+          "track": "off",
+          "ready": "true"
+        },
+        {
+          "id": "suspended",
+          "page": "planner",
+          "position": "0.00,0.00,24.64",
+          "ward": "0",
+          "safe": "3",
+          "home": "3",
+          "arriving": "0",
+          "systems": "1",
+          "track": "off",
+          "ready": "true"
+        },
+        {
+          "id": "continued",
+          "page": "play",
+          "position": "0.00,0.00,24.64",
+          "ward": "0",
+          "safe": "3",
+          "home": "3",
+          "arriving": "0",
+          "systems": "1",
+          "track": null,
+          "ready": "true"
+        },
+        {
+          "id": "landscape",
+          "page": "play",
+          "position": "0.00,0.00,24.64",
+          "ward": "0",
+          "safe": "3",
+          "home": "3",
+          "arriving": "0",
+          "systems": "1",
+          "track": "Salt Light",
+          "ready": "true"
+        },
+        {
+          "id": "connection",
+          "page": "play",
+          "position": "0.00,0.00,1.55",
+          "ward": "1",
+          "safe": "3",
+          "home": "3",
+          "arriving": "0",
+          "systems": "0",
+          "track": "off",
+          "ready": "true"
+        }
+      ],
+      "loadEventCount": 1
+    }
+  ],
+  "errors": []
+}

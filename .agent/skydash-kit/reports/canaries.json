@@ -1,0 +1,275 @@
+{
+  "coplanar": "caught",
+  "experiment": "Offset fourteen steps by 26m, then solve and repair in memory",
+  "accepted": true,
+  "repairs": [
+    {
+      "id": 0,
+      "pass": 0,
+      "from": "a79902e4f5ed4c97e83f2c1e67fa798e9ec22bd8f2294d9b42cd3cb501434700",
+      "issues": [
+        [
+          "stair slip",
+          2,
+          -1,
+          5,
+          "air"
+        ],
+        [
+          "stair slip",
+          2,
+          -1,
+          6,
+          "air"
+        ],
+        [
+          "stair slip",
+          2,
+          -1,
+          7,
+          "air"
+        ],
+        [
+          "stair slip",
+          2,
+          -1,
+          8,
+          "air"
+        ],
+        [
+          "stair slip",
+          2,
+          -1,
+          9,
+          "air"
+        ],
+        [
+          "stair slip",
+          2,
+          -1,
+          10,
+          "air"
+        ],
+        [
+          "stair slip",
+          2,
+          -1,
+          11,
+          "air"
+        ],
+        [
+          "stair slip",
+          2,
+          -1,
+          12,
+          "air"
+        ],
+        [
+          "stair slip",
+          2,
+          -1,
+          13,
+          "air"
+        ],
+        [
+          "stair slip",
+          2,
+          -1,
+          14,
+          "air"
+        ],
+        [
+          "stair slip",
+          2,
+          -1,
+          15,
+          "air"
+        ],
+        [
+          "stair slip",
+          2,
+          -1,
+          16,
+          "air"
+        ]
+      ],
+      "fixes": {
+        "2": {
+          "left": "stair",
+          "right": "roof"
+        },
+        "3": {
+          "left": "stair",
+          "right": "roof"
+        },
+        "4": {
+          "left": "stair",
+          "right": "roof"
+        },
+        "5": {
+          "left": "stair",
+          "right": "roof"
+        },
+        "6": {
+          "left": "stair",
+          "right": "roof"
+        },
+        "7": {
+          "left": "stair",
+          "right": "roof"
+        },
+        "8": {
+          "left": "stair",
+          "right": "roof"
+        },
+        "9": {
+          "left": "stair",
+          "right": "roof"
+        },
+        "10": {
+          "left": "stair",
+          "right": "roof"
+        },
+        "11": {
+          "left": "stair",
+          "right": "roof"
+        },
+        "12": {
+          "left": "stair",
+          "right": "roof"
+        },
+        "13": {
+          "left": "stair",
+          "right": "roof"
+        },
+        "14": {
+          "left": "stair",
+          "right": "roof"
+        },
+        "15": {
+          "left": "stair",
+          "right": "roof"
+        },
+        "16": {
+          "left": "stair",
+          "right": "roof"
+        },
+        "17": {
+          "left": "stair",
+          "right": "roof"
+        },
+        "18": {
+          "left": "stair",
+          "right": "roof"
+        },
+        "19": {
+          "left": "stair",
+          "right": "roof"
+        }
+      }
+    },
+    {
+      "id": 0,
+      "pass": 1,
+      "from": "ff4ec85f8f06666fec0d0fcc3ea3703786158b009e90997d8db7a77868127677",
+      "issues": [
+        [
+          "stair slip",
+          7,
+          -1,
+          48,
+          "air"
+        ],
+        [
+          "stair slip",
+          7,
+          -1,
+          49,
+          "air"
+        ],
+        [
+          "stair slip",
+          7,
+          -1,
+          50,
+          "air"
+        ]
+      ],
+      "fixes": {
+        "2": {
+          "left": "stair",
+          "right": "roof"
+        },
+        "3": {
+          "left": "stair",
+          "right": "roof"
+        },
+        "4": {
+          "left": "stair",
+          "right": "roof"
+        },
+        "5": {
+          "left": "stair",
+          "right": "roof"
+        },
+        "6": {
+          "left": "stair",
+          "right": "roof"
+        },
+        "7": {
+          "left": "roof",
+          "right": "stair"
+        },
+        "8": {
+          "left": "stair",
+          "right": "roof"
+        },
+        "9": {
+          "left": "stair",
+          "right": "roof"
+        },
+        "10": {
+          "left": "stair",
+          "right": "roof"
+        },
+        "11": {
+          "left": "stair",
+          "right": "roof"
+        },
+        "12": {
+          "left": "stair",
+          "right": "roof"
+        },
+        "13": {
+          "left": "stair",
+          "right": "roof"
+        },
+        "14": {
+          "left": "stair",
+          "right": "roof"
+        },
+        "15": {
+          "left": "stair",
+          "right": "roof"
+        },
+        "16": {
+          "left": "stair",
+          "right": "roof"
+        },
+        "17": {
+          "left": "stair",
+          "right": "roof"
+        },
+        "18": {
+          "left": "stair",
+          "right": "roof"
+        },
+        "19": {
+          "left": "stair",
+          "right": "roof"
+        }
+      }
+    }
+  ],
+  "corrected": "a8d93dc11e5c3f24536c3ee206b76ecde3cbc23a366a37c4c3915847597a476b"
+}

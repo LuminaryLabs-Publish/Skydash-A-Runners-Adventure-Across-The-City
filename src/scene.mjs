@@ -1,4 +1,7 @@
+import {newLayout} from './ward-map.mjs'
+import {streetsAbove} from './skyline-view.mjs'
 import {partitionDeck,trimDeck} from './deck47.mjs'
+import {dressPassages} from './passages.mjs'
 import {towerProfile,attachTower,frontage} from './towers.mjs'
 import {panelSet} from './precinct.mjs'
 import {snapOffset,wardSky as districtSky,routeMark} from './art-direction.mjs'
@@ -141,12 +144,12 @@ export function makeScene(canvas,pack){
     part.children[0].visible=true
    }
   }
-  o.matrixAutoUpdate=true;o.position.set(x,y,-z);o.scale.setScalar(scale);o.rotation.set(0,angle,0);g.add(o);return o
+  delete o.userData.baseY;delete o.userData.fullY;o.matrixAutoUpdate=true;o.position.set(x,y,-z);o.scale.setScalar(scale);o.rotation.set(0,angle,0);g.add(o);return o
  }
  function mesh(g,geo,mat,x=0,y=0,z=0){
   const instanced=geo===cube&&mat.isMeshStandardMaterial&&g!==play
   const o=instanced?(supports.pop()||new T.Object3D()):new T.Mesh(geo,mat)
-  if(instanced){o.visible=true;o.rotation.set(0,0,0);o.scale.setScalar(1);o.material=mat;g.userData.supports.push(o)}
+  if(instanced){o.userData={};o.matrixAutoUpdate=true;o.visible=true;o.rotation.set(0,0,0);o.scale.setScalar(1);o.material=mat;g.userData.supports.push(o)}
   o.position.set(x,y,z);g.add(o);return o
  }
  function disc(g,x,z,y,w,d,mat=shade,geo=dots){
@@ -240,13 +243,14 @@ export function makeScene(canvas,pack){
    const roll=-wall*((motion?.wallLean??.91)+.057*driveWall)+kick*(motion?.kickLean??.54)+twist*.042+trip*.24
    rig.rotation.set(lean,angle+(p.flip&&!reduce?Math.PI*2*(1-p.flip/29):0),roll,'YXZ')
    const branch=current?.endless?courseRoof(current,Math.floor(p.z/34)):null
-   const below=branch?.city&&Math.abs(p.x)>7.02?support(current,branch,p.x,p.z,(p.y??100)+.13):null
-   const above=below?below.y-ground(p.z):branch&&p.z-branch.base>=10&&p.z-branch.base<=18?ledge(current,branch,p.x,p.z):0
+   const below=branch?.city&&(branch.sky||Math.abs(p.x)>7.02)?support(current,branch,p.x,p.z,(p.y??100)+.13):null
+   const above=below?below.y-ground(p.z):branch?.sky?0:branch&&p.z-branch.base>=10&&p.z-branch.base<=18?ledge(current,branch,p.x,p.z):0
    spot.position.set(p.x+(spot.parent===play?offset(current,p.z):0),ground(p.z)+above+.035,-p.z)
-   const slope=roof(Math.floor(p.z/34));oval.rotation.x=-Math.PI/2+((p.z-slope.base>=18&&p.z-slope.base<=25)?Math.atan2(slope.rise,7):0);if(foot)foot.rotation.x=oval.rotation.x
+   const slope=roof(Math.floor(p.z/34));oval.rotation.x=-Math.PI/2+(!branch?.sky&&(p.z-slope.base>=18&&p.z-slope.base<=25)?Math.atan2(slope.rise,7):0);if(foot)foot.rotation.x=oval.rotation.x
+   if(branch?.sky&&spot.parent!==play)spot.position.x+=offset(current,p.z)-branch.origin-p.z*branch.bend
    const y=p.y===undefined?0:p.y-ground(p.z)-above
    const bob=stride?.065*step*step*swing:slide?.015:.012*Math.sin(3*t+id)*swing
-   rig.position.set((slide?.26*Math.sin(angle):0)+wall*.33,y+bob-.086*weight-.047*trip+.041*rebound+cheer*(motion?.cheerLift??.31)+show*.055*Math.max(0,pulse),slide?.26*Math.cos(angle):0)
+   rig.position.set((slide?.26*Math.sin(angle):0)+wall*(branch?.sky?.flight&&p.surface==='facade'?.12:.33),y+bob-.086*weight-.047*trip+.041*rebound+cheer*(motion?.cheerLift??.31)+show*.055*Math.max(0,pulse),slide?.26*Math.cos(angle):0)
    a.Head.rotation.set(-lean*.68+(soaring?(1-lift)*.16:0)-show*.13,
     mark?.22*Math.sin(t+id):twist*.18-kick*.27,wall*.47-twist*.065)
    for(const d of ['L','R']){
@@ -374,6 +378,16 @@ export function makeScene(canvas,pack){
    g.matrixWorldNeedsUpdate=true
   }
   function place(id,x,z,y=deck(r,b+z),s=1,a=0){return put(g,id,x,b+z,y,s,a)}
+  if(r.sky){
+   const {rail,trim}=streetsAbove(current,r,c=>mesh(g,cube,paint(c)),place)
+   const transit=cityBlock(current,r,g,put)
+   const life=cityDetail(current,r,g,place,(x,z,y,w,h,d,c)=>{
+    const o=mesh(g,cube,paint(c),x,y,-b-z);o.scale.set(w,h,d);return o
+   })
+   const recruits=r.people.map(p=>[p,borrow(g,p.skin,'recruit')])
+   into.set(i,{g,r,rail,life,transit,trim,recruits})
+   return
+  }
   const slab=place('terrace-'+f,0,9,Y)
   slab.scale.x=r.side;slab.children[0].castShadow=false
   // Sunken glass and stepped lintels make the exposed storeys legible in portrait.
@@ -414,11 +428,13 @@ export function makeScene(canvas,pack){
   const center=mesh(g,cube,fill.material,0,Y+r.rise-17.51,-b-27);center.scale.set(1.22,34.26,3.89)
   
   const ward=current.town?.node??0
-  const frontageSide=g.userData.frontage=frontage(ward,i,!!r.city,r.train)
+  const frontageSide=g.userData.frontage=r.flowBlock&&i===7?1:frontage(ward,i,!!r.city,r.train)
   for(const d of [-1,1]){
    const gate=current.town?panelSet(current.town.node,i,d):null
 
-   if(gate){
+   if(r.openSide===d){
+    // Leave the promenade open on the same side as the simulation.
+   }else if(gate){
     // Mount outside the playable wall. Let the existing frustum and
     // instancing passes own its visibility, like the other district trims.
     const cap=place(avenue(current.town.node,i,d).wall,7.12*d,13.12,Y+4.11,1,-d*Math.PI/2)
@@ -433,7 +449,7 @@ export function makeScene(canvas,pack){
    wall.visible=!!r.city||!r.train;wall.scale.x=d;wall.children[0].castShadow=false
    }
    if(frontageSide===d){
-    const profile=towerProfile(current.town?.node??skin,i,d)
+    const profile=towerProfile(current.town?.node??skin,r.flowBlock&&i===7?4:i,d)
     g.userData.towers.push(attachTower(g,r,d,profile,!!r.city,(x,y,z,w,h,len,c)=>{
      const part=mesh(g,cube,paint(c),x,y,z)
      part.scale.set(w,h,len)
@@ -463,8 +479,8 @@ export function makeScene(canvas,pack){
   if(r.exit==='pad')place('pad-'+skin,0,26.81,Y+r.rise)
   if(r.exit==='gap')for(const d of [-1,1])place('arrow',1.61*d,26.36,Y+r.rise+.04,.87)
   if(r.path){
-   const prop=place('facades-'+(i%40),-r.side*26.8,16.5,Y-.2,.75)
-   const rig=place('rigging-'+(r.sling?i%5:i%25),r.side*23.45,15,Y-.21,.72,r.side===1?0:Math.PI)
+   const prop=place('facades-'+(i%40),-r.side*(r.flowBlock?36:26.8),16.5,Y-.2,.75)
+   const rig=place('rigging-'+(r.sling?i%5:i%25),r.side*(r.flowBlock?32:23.45),15,Y-.21,.72,r.side===1?0:Math.PI)
    g.userData.facades.push(prop,rig)
   }
   const recruits=r.people.map(p=>[p,borrow(g,p.skin,'recruit')])
@@ -486,6 +502,16 @@ export function makeScene(canvas,pack){
    }
   }
   const target=disc(g,0,0,0,1,1,signals[0],ring),ray=mesh(g,cube,signals[0])
+  if(r.flowBlock){
+   for(const d of [-1,1]){
+    const arrow=place('arrow',d*4.82,2.63,Y+.095,.8,-d*1.2)
+    arrow.children[0].castShadow=false
+   }
+   dressPassages(current,r,(x,y,z,w,h,l,c)=>{
+    const o=mesh(g,cube,paint(c),x,y,-z)
+    o.scale.set(w,h,l)
+   })
+  }
   const transit=r.city?cityBlock(current,r,g,put):null
   const life=cityDetail(current,r,g,place,(x,z,y,w,h,d,c)=>{
    const o=mesh(g,cube,paint(c),x,y,-b-z);o.scale.set(w,h,d);return o
@@ -512,7 +538,7 @@ export function makeScene(canvas,pack){
    nextWard=goal
    const count=t.crossings+1
    const level=Math.min(4,Math.floor(count/2)+Math.floor(goal/20)+(goal%10>4?1:0))
-   approach={...s,regions:new Map(),seed:t.api.seeds[goal],town:{...t,node:goal,crossings:count,level},z:-71,
+   approach={...s,regions:new Map(),seed:t.api.seeds[goal],town:{...t,node:goal,crossings:count,level,layoutVersion:5,skyline:newLayout(goal)},z:-71,
     intensity:Math.min(1,.13*level+.4*count/(5+count))}
   }
   approach.z=visual.z-680;approach.time=visual.time
@@ -524,12 +550,12 @@ export function makeScene(canvas,pack){
     q.g.matrix.elements[12]+=offset(s,680)
     q.g.matrix.elements[14]-=680
     q.g.matrixWorldNeedsUpdate=true
-    q.ray.visible=q.target.visible=false
+    if(q.ray)q.ray.visible=q.target.visible=false
     if(q.bar)q.bar.visible=zone(approach)>=1
    }
    const q=upcoming.get(i)
    q.transit?.(visual.time,reduce);q.life?.update(time,reduce)
-   q.moving.position.y=q.r.y+liftHeight(approach,q.r)
+   if(q.moving)q.moving.position.y=q.r.y+liftHeight(approach,q.r)
    for(const [p,o] of q.recruits){
     o.spot.visible=p.z<approach.z+21
     if(o.spot.visible)o.pose(p,time,false)
@@ -604,6 +630,14 @@ export function makeScene(canvas,pack){
     q.g.position.y=r.tower?-Math.min(40,Math.max(0,s.wave-r.base-29)**2*.44):0
     if(q.transit)q.transit(visual.time,reduce)
     q.life?.update(time,reduce)
+    if(r.sky){
+     if(rail)rail.visible=!s.cleared.has(i)&&s.z-r.base<16
+     for(const [a,o] of recruits){
+      o.spot.visible=!s.taken.has(a.key)&&a.z<s.z+24&&a.z>s.z-9
+      if(o.spot.visible)o.pose(a,time,false)
+     }
+     continue
+    }
     const d=danger(s,r,q.risk);riskView(q,d,s);risks.push(d)
     moving.position.y=r.y-sink(s,i)+(r.path?liftHeight(s,r):0)
     const age=s.cleared.has(i)?s.time-s.cleared.get(i):0
@@ -629,7 +663,7 @@ export function makeScene(canvas,pack){
     const o=lost.get(key);o.pose(p,time,false);o.rig.rotation.z=.09*Math.sin(time*5)
    }
    hero.pose(visual,time,!!(Math.abs(s.vz)+Math.abs(s.vx)>.27||s.wall))
-   if(s.restart&&!reduce)crashPose(hero,s.restart,s.fail==='Missed the roof',s.endless&&particlesOn)
+   if(s.restart&&!reduce)crashPose(hero,s.restart,(s.fail==='Missed the roof'||s.fail==='Street contact'),s.endless&&particlesOn)
    for(const o of team)o.spot.visible=false
    followers(s,true,line)
    line.forEach((p,j)=>{
@@ -645,7 +679,7 @@ export function makeScene(canvas,pack){
     // its new rank over several ticks when a teammate drops out.
     const cursor=s.chain[j]?.cursor
     const rank=cursor==null?j:Math.max(j,(s.dist-cursor)/1.52-1)
-    o.spot.position.x+=passingRoom(line,j,rank,s.presentation?.poses)
+    if(p.branch===undefined)o.spot.position.x+=passingRoom(line,j,rank,s.presentation?.poses)
    })
    for(const o of arrivals)o.spot.visible=false
    if(s.town)s.town.walk.forEach((w,j)=>{
@@ -723,7 +757,8 @@ export function makeScene(canvas,pack){
   }
   function drawBlock(q){
    if(!q.g.visible)return
-   trimDeck(q.slab.children[0],batch.frustum)
+   if(q.trim)q.trim(s.z,s.y)
+   if(q.slab)trimDeck(q.slab.children[0],batch.frustum)
    const {supports,towers}=q.g.userData
    const tower=towers[0]
    const visible=tower&&batch.frustum.intersectsBox(towerBounds.copy(tower.bounds).applyMatrix4(q.g.matrixWorld))

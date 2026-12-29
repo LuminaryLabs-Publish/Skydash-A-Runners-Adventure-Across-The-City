@@ -158,7 +158,7 @@ export function makeBatches(scene,finish,mark,surfaces){
   const layer={solid,line,capacity,surface}
   layers.push(layer);return layer
  }
- const uniforms=layer('weave',4096,true),faces=layer('enamel',1792,true),support=layer('enamel',1536),skyline=layer('enamel',768),dust=layer('enamel',96)
+ const uniforms=layer('weave',4096,true),faces=layer('enamel',1792,true),support=layer('enamel',3072),skyline=layer('enamel',768),dust=layer('enamel',96)
  // Restrict the fade to the small disk over the leader. The depth-only pass
  // shares the instance stream, so visible panels blend once, even on a crowd.
  // Both passes follow opaque geometry. No extra draws for an unobstructed view.

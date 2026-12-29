@@ -1,0 +1,16 @@
+{
+  "ward": "a97c9294ccb356d729ffcb9bb0e6a4dcf27d12e8738493883b743ae9c4b2a47d",
+  "build": "4dfda04c5a864683a9f02937fa3799c2380cf1d03ebca7775885902a67f4bbd5",
+  "config": "5fb34683afeadd52d7ebb722663c08f3b851592af8553f360c7ccc8bee6713b6",
+  "checks": {
+    ".agent/skydash-kit/reports/pilot-generator.json": "313b9e33a9d6dc0685d033a15c68190734be06db64ad19af707e7ebe18b9bf5a",
+    ".agent/skydash-kit/reports/pilot-paths.json": "468c25b1f6002273483c2a6d260338ed97f87184ad9e5e523f74ebe7d6436021",
+    ".agent/skydash-kit/reports/pilot-geometry.json": "5cd41317c381738083782f281d13883f8bcec9ad84e1abc72174a2414ffa11fd",
+    ".agent/skydash-kit/reports/canaries.json": "8346904df6559bb5f237f96c9b78d8510ecde3c9f12c8e422608f7bbc52bfc82",
+    ".agent/skydash-kit/reports/central-capture.json": "e1d1f628b2c6235293125107da8a4f569a9dcaeb7085a865143c6a200ad0d3b5",
+    ".agent/skydash-kit/reports/central-costs.json": "8661c7adfdd9858b5a120deb9508dbe241185b99e2cad6dc72bd000bf181b531",
+    ".agent/skydash-kit/reports/central.jpg": "b9b4083a1d6a352c38808690c6d688bc76e12534d948f7e825a70133f0c85df2",
+    ".agent/skydash-kit/reports/ward-0-corner.json": "af4f01a28054c9201c40095f48d74ddab095184cddf06dcd20f276f12a286920",
+    ".agent/skydash-kit/reports/ward-0-corner-events.json": "5f74660770327543586464789dbb1319804aac196cebb481bdb219badfec4cc0"
+  }
+}

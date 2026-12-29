@@ -1,3 +1,12 @@
+import {activeWard} from './ward-map.mjs'
+import ward from './downtown.json' with {type:'json'}
+export const downtown=s=>!!activeWard(s)||s?.town?.node===0&&s.town.layoutVersion===5
+export const downtownBlock=(s,i)=>downtown(s)?(activeWard(s)??ward.rows)[i]:undefined
+function sampleWard(s,z,side){
+ const u=Math.min(20,Math.max(0,z/ward.span)),i=Math.min(19,Math.floor(u))
+ const q=(activeWard(s)??ward.rows)[i].curves[side<0?1:side>0?2:0]
+ return cubic(q[0],q[1],q[2],q[3],u-i)
+}
 // Cubic Hermite joins expressed as Bézier control points in course metres.
 // The forward coordinate is linear. Adjacent pieces share position and tangent.
 export function cubic(a,b,c,d,t){
@@ -17,8 +26,8 @@ function curve(seed,z,lane){
  const b=a+(i?(d-knot(seed,i-1,lane))/6:0),c=d-(knot(seed,i+2,lane)-a)/6
  return cubic(a,b,c,d,t)
 }
-export const center=(s,z)=>s?.endless?curve(s.seed,z,0):0
-export function laneX(s,side,z){return side?curve(s.seed,z,side):0}
+export const center=(s,z)=>downtown(s)?sampleWard(s,z,0):s?.endless?curve(s.seed,z,0):0
+export function laneX(s,side,z){return side?(downtown(s)?sampleWard(s,z,side):curve(s.seed,z,side)):0}
 export const laneWorld=(s,side,z)=>center(s,z)+laneX(s,side,z)
 export function tangent(s,z,side=0){
  return (laneWorld(s,side,z+.25)-laneWorld(s,side,z-.25))*2

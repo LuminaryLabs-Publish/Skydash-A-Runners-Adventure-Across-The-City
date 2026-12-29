@@ -1,3 +1,4 @@
+import {newLayout} from './ward-map.mjs'
 import {effectEvent} from './hazards.mjs'
 // Stable city identity. Simulation is local to a single 680 m ward.
 // Identifiers travel across seams, Meshes, Maps and engine instances do not.
@@ -56,6 +57,8 @@ export function connectTown(s,engine,options){
 }
 export function arrive(s){
  const t=s.town,m=t.memory,id=t.node
+ // Old suspended runs keep their original layout until the next ward entry.
+ t.layoutVersion=5;t.skyline=newLayout(id)
  s.seed=t.api.seeds[id];s.section=t.crossings
  t.level=Math.min(4,Math.floor(t.crossings/2)+Math.floor(id/20)+(id%10>4?1:0))
  s.intensity=Math.min(1,.13*t.level+.4*t.crossings/(5+t.crossings))
@@ -97,12 +100,12 @@ export function depart(s,r,poses){
  s.chain.length=0;s.dropped=false;s.stats.deliveries++
  s.notice=projects[job][0]+'  /  '+n+' arriving';s.ttl=55
 }
-export function welcome(s){
+export function welcome(s,finish=false){
  const t=s.town,m=t.memory
  if(t.walk.length){
   let live=0,count=0,opened='',last
   for(const w of t.walk){
-   if(s.tick-w.start<38+w.delay){t.walk[live++]=w;continue}
+   if(!finish&&s.tick-w.start<38+w.delay){t.walk[live++]=w;continue}
    if(m.settlers[w.key]!==undefined)continue
    const h=m.homes[w.home]??={job:w.job,n:0,skins:[]}
    m.settlers[w.key]=w.home;h.n++;if(h.skins.length<4)h.skins.push(w.skin)
@@ -165,8 +168,14 @@ export function routeChoice(s,input,create){
  const t=s.town
  if(!t||s.restart)return
  if(s.z>678.9){
+  // On a through run, admit the remaining group to its original shelter
+  // before retiring the ward. The departure animation must never brake the runner.
+  const flowing=t.layoutVersion===5&&(t.node===0||t.skyline===53)
+  if(flowing&&t.walk.length&&!s.chain.length)welcome(s,true)
   if(t.walk.length||s.chain.length){s.z=678.9;s.vz=0;return}
-  navigate(s,t.exits[t.exit??1],create)
+  const motion=flowing?{x:s.x,vx:s.vx,angle:s.angle,step:s.step,flow:s.flow,
+   y:Math.max(0,s.y),h:Math.max(0,s.y),vy:s.vy,duck:s.duck,doubleSpent:s.doubleSpent}:null
+  if(navigate(s,t.exits[t.exit??1],create)&&motion)Object.assign(s,motion)
  }else if(s.z<=.6&&input.down&&t.trail.length&&!s.chain.length)navigate(s,t.trail.at(-1),create,true)
  else if(s.z>646&&s.z<674.9)t.exit=s.x< -1.8?0:s.x>1.8?2:1
 }

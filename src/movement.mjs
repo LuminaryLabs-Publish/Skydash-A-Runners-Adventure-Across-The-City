@@ -25,14 +25,14 @@ export function climb(s,r,base,previous,dx){
   s.upper=r.i+1;s.grab=0
   return top
  }
- if(s.y>=top-1.45&&s.vy<=4&&s.vy>-12&&dx*r.side>=0&&s.vz>=0){
+ if((!r.flowBlock||!s.kick)&&s.y>=top-1.45&&s.vy<=4&&s.vy>-12&&dx*r.side>=0&&s.vz>=0){
   if(!s.grab){s.grab=13;s.stats.grabs++;effectEvent(s,'grab',s,.19,'wall')}
-  s.vy=0;s.vz=1.7;s.y+=(top-s.y)/s.grab
+  s.vy=0;s.vz=r.flowBlock?s.vz*.979:1.7;s.y+=(top-s.y)/s.grab
   if(--s.grab===0){s.y=top;s.upper=r.i+1;s.flow=60;s.stats.climbs++;prize(s,'climb'+r.i,130,'Ledge save')}
   return s.grab?base:top
  }
  if(s.z>previous&&previous<=r.base+10.3&&s.y<top-.3){
-  s.z=r.base+9.995;s.vz=0
- }else if(s.y<top-.3){s.x=(r.path.edge-.025)*r.side;s.vx=0}
+  s.z=r.base+9.995;s.vz=r.flowBlock?-Math.min(1.4,s.vz*.17):0
+ }else if(s.y<top-.3){if(!r.flowBlock||Math.abs(s.x-r.side*r.path.edge)<.48){s.x=(r.path.edge-.025)*r.side;s.vx=0}}
  return base
 }

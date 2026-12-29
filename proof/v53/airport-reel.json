@@ -1,0 +1,32 @@
+{
+  "name": "Skydash-5.3-Airport-Right-Fork.mp4",
+  "build": "b9797ec985941f6a6ec8f80e7af816fb56e180715e7d79db4a77777adf9f9efa",
+  "sha256": "4f08a7b1ebd3bd7b82421d3e60af09e59c7ad8045da0a81015cb2d89977ec41d",
+  "source": "ward-2-east",
+  "score": "ab6a8d43578b6a70d27711f0729603bf292f0c909011f84fffce76753241be4f",
+  "track": "soundtrack/5.mp3",
+  "offset": 4.3,
+  "logo": "905190b92eca0d778ee4510b9b0b7e273ceb54ac8bfaae859365f81fa51122b8",
+  "events": 13,
+  "maxPoseDelta": 0.0,
+  "uniqueFrames": 75,
+  "edit": [
+    {
+      "source": "arrival",
+      "first": 0,
+      "end": 30
+    },
+    {
+      "source": "airport",
+      "first": 30,
+      "end": 180,
+      "startTick": 116,
+      "endTick": 416
+    },
+    {
+      "source": "bulb",
+      "first": 180,
+      "end": 240
+    }
+  ]
+}

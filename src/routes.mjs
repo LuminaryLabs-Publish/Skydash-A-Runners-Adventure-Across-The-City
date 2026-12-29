@@ -1,5 +1,6 @@
+import {buildSkyline} from './skyline.mjs'
 import {layout} from './lanes.mjs'
-import {center} from './bezier.mjs'
+import {center,downtownBlock} from './bezier.mjs'
 import routes from './terrain.json' with {type:'json'}
 export const designs=routes
 export const offset=center
@@ -10,13 +11,19 @@ export function attach(s,r,roll){
  const start=center(s,r.base)
  r.bend=(center(s,r.base+34)-start)/34
  r.origin=start-r.bend*r.base
+ r.flowBlock=downtownBlock(s,r.i)
+ if(r.flowBlock&&![5,6,7,15,16].includes(r.i)){
+  const {left,right}=r.flowBlock,open=['walk','high','span']
+  r.openSide=open.includes(left)?-1:open.includes(right)?1:0
+ }
+ if(r.flowBlock&&r.i===7)r.splitTower={left:7.4,right:17.65,front:7.98,back:21.62}
  r.path=d
  r.weak=r.weak&&d.kind!=='climb'&&d.kind!=='timed'
  if(d.kind==='rail')r.train=true
  if(d.kind==='collapse')r.weak=true
  if(d.kind==='timed'&&!r.gate)r.exit='moving'
  if(d.kind==='crane')r.sling=true
- return layout(s,r)
+ return buildSkyline(s,layout(s,r))
 }
 export function liftHeight(s,r){
  const t=r.path

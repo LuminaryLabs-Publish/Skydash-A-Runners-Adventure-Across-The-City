@@ -144,21 +144,22 @@ export function cityDetail(s,r,g,place,box){
  add(4,loc(c),9.1,c.y+.028,1.12)
  if(t.memory.open[ward])add(3,loc(d),29,d.y+.03,.9,0,(spec[3][1]+5)%80)
  const panels=[]
+ const shelter=[],posts=[]
  let resident,door,label,key,job,color,total=-1,lintel,baseBand,face
  if(r.station){
   key=homeID(t,i);job=jobAt(t,i);color=projects[job][3]
-  place(district.home||arch.shelter||'house-'+houseIndex(node,i,job),5.31*side,26.97,Y+.021)
+  const house=place(district.home||arch.shelter||'house-'+houseIndex(node,i,job),5.31*side,26.97,Y+.021)
   const base=5.31*side
   door=box(base,district.home?25.42:25.65,Y+1.2,1.81,2.36,.09,0x245074)
-  box(base,district.home?25.36:25.57,Y+2.53,1.92,.13,.09,signs.gate)
+  shelter.push(house,door,box(base,district.home?25.36:25.57,Y+2.53,1.92,.13,.09,signs.gate))
   label=sign(g,base,Y+3.12,b+25.14,3.42,.66);panels.push(label)
   const name=face=sign(g,0,Y+3.39,b+24.79,6.27,.724);panels.push(name)
   // The outer corners of the bay use its district identity.
   name.write(i===19?'WEST   /   NEXT   /   EAST':projects[job][0]+'  +')
   for(const f of [-1,1]){
-   box(f*3.54,25.15,Y+1.76,.26,3.54,.43,0x132c4c)
-   box(f*3.54,24.88,Y+1.67,.13,3.19,.135,signs.beacon)
-   box(f*3.54,25.12,Y+.23,.51,.44,.66,0x245574)
+   posts.push(box(f*3.54,25.15,Y+1.76,.26,3.54,.43,0x132c4c))
+   posts.push(box(f*3.54,24.88,Y+1.67,.13,3.19,.135,signs.beacon))
+   posts.push(box(f*3.54,25.12,Y+.23,.51,.44,.66,0x245574))
   }
   lintel=box(0,25.15,Y+3.39,7.48,.68,.53,signs.gate)
   baseBand=box(0,25.15,Y+3.06,7.52,.125,.55,0x173454)
@@ -174,6 +175,7 @@ export function cityDetail(s,r,g,place,box){
    if(n>=2)add(4,-side*5.61,28.23,Y+.03,.75,Math.PI,(spec[4][1]+3)%100)
   }
  }
+ const portal=shelter.concat(posts)
  return {
   update(time,reduce){
    fleet.position.z=-b-16-(reduce?0:Math.sin(time*(express?.46:.74)+i)*11.6)
@@ -188,6 +190,19 @@ export function cityDetail(s,r,g,place,box){
    const u=Math.min(1,Math.max(0,(s.z-b-13)/7,(s.z-b>12&&n)?1:0))
    const lift=u*u*(3-2*u)
    door.scale.y=2.36*(1-.955*lift);door.position.y=Y+2.39-door.scale.y*.5
+   if(r.sky?.flight){
+    // Portal columns and shelter roofs can block the chase view even
+    // after the canopy is retracted. Keep their ground footprints.
+    for(const o of portal){
+     const size=o.userData.fullY??=o.scale.y
+     const y=o.userData.baseY??=o.position.y
+     const group=posts.includes(o)
+     const u=Math.min(1,Math.max(0,(s.z-b-(group?21.6:22.4))/3.15))
+     const scale=1-.934*u*u*(3-2*u)
+     o.scale.y=(o===door?2.36*(1-.955*lift):size)*scale
+     o.position.y=Y+((o===door?2.39-1.18*(1-.955*lift):y-Y))*scale
+    }
+   }
    if(resident&&!reduce)resident.rotation.y=-side*.34+Math.sin(time*1.2+i)*.12
   },
   dispose(){for(const o of panels)o.dispose()}

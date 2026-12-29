@@ -1,0 +1,140 @@
+{
+  "folder": "Internal Content Bank",
+  "build": "b9797ec985941f6a6ec8f80e7af816fb56e180715e7d79db4a77777adf9f9efa",
+  "manifest": "Internal Content Bank",
+  "metadata": [
+    {
+      "name": "Content Overview.md",
+      "mimeType": "text/markdown",
+      "sizeBytes": 2837,
+      "md5": "6ca756abf7c820b7bea0cd70757ae00c",
+      "sha256": "8c45ea3d8edc168d867105cd5a4ba53775e37bf3292f7819b6e3548f92e4390f",
+      "uploaded": "2026-12-29T17:48:35.352Z",
+      "status": "Verified Drive destination, SHA-256 and MD5",
+      "verified": true
+    },
+    {
+      "name": "Clip Index.md",
+      "mimeType": "text/markdown",
+      "sizeBytes": 1299,
+      "md5": "8d2d58fbc82213814676d40635746f7c",
+      "sha256": "010b7406868f57bf9940b08cadf93ba40b09acd2a28212fc173653cbf8048b2e",
+      "uploaded": "2026-12-29T17:48:39.401Z",
+      "status": "Verified Drive destination, SHA-256 and MD5",
+      "verified": true
+    },
+    {
+      "name": "Content Manifest.json",
+      "mimeType": "application/json",
+      "sizeBytes": 37113,
+      "md5": "7b40a60150d9504d0734bc032584af9b",
+      "sha256": "adaaad84f4a4180e5be63c6c8bed993c8f81eb6e8510de855f8362a22f14ea62",
+      "uploaded": "2026-12-29T17:50:02.612Z",
+      "status": "Verified Drive destination, SHA-256 and MD5",
+      "verified": true
+    }
+  ],
+  "files": [
+    {
+      "name": "Skydash-5.3-01-Pilot-Comparison.jpg",
+      "mimeType": "image/jpeg",
+      "sizeBytes": 182903,
+      "md5": "1817e46ed63537a503585b924204d036",
+      "sha256": "4f245e15d094aae50b2b1d2d5effeaa3d4b04a20480b6c62b55de559281f6319",
+      "uploaded": "2026-12-29T17:46:30.299Z",
+      "status": "Verified Drive destination, SHA-256 and MD5",
+      "verified": true
+    },
+    {
+      "name": "Skydash-5.3-02-Pilot-Turn.jpg",
+      "mimeType": "image/jpeg",
+      "sizeBytes": 431167,
+      "md5": "fc0d59edf014703b91d39bde6d9bc7c3",
+      "sha256": "b9b4083a1d6a352c38808690c6d688bc76e12534d948f7e825a70133f0c85df2",
+      "uploaded": "2026-12-29T17:46:42.583Z",
+      "status": "Verified Drive destination, SHA-256 and MD5",
+      "verified": true
+    },
+    {
+      "name": "Skydash-5.3-03-Downtown-Comparison.jpg",
+      "mimeType": "image/jpeg",
+      "sizeBytes": 626494,
+      "md5": "11f66bc8587941fa7c7e742db44dadb6",
+      "sha256": "0a6007e15a4ddae3485a6a487ad91d700aa5a9ddac84c4546dd59189efab0f60",
+      "uploaded": "2026-12-29T17:46:48.442Z",
+      "status": "Verified Drive destination, SHA-256 and MD5",
+      "verified": true
+    },
+    {
+      "name": "Skydash-5.3-04-Downtown-East.jpg",
+      "mimeType": "image/jpeg",
+      "sizeBytes": 353080,
+      "md5": "5766cbb796059a9685ff5e2ff7c90c1c",
+      "sha256": "51e92347765f00cf2e45f6f7d8772c8fd896e004502005b88e4695f1a8be445f",
+      "uploaded": "2026-12-29T17:46:53.904Z",
+      "status": "Verified Drive destination, SHA-256 and MD5",
+      "verified": true
+    },
+    {
+      "name": "Skydash-5.3-05-Full-Crossing.jpg",
+      "mimeType": "image/jpeg",
+      "sizeBytes": 1448614,
+      "md5": "f66b169f9ece9780257bf8315bcc8059",
+      "sha256": "040a9e9c10b4b4b075d50712e764c2b10a63d0783b8c60bf502e504cea88cc6e",
+      "uploaded": "2026-12-29T17:46:59.968Z",
+      "status": "Verified Drive destination, SHA-256 and MD5",
+      "verified": true
+    },
+    {
+      "name": "Skydash-5.3-06-Airport-Right-Fork.jpg",
+      "mimeType": "image/jpeg",
+      "sizeBytes": 320622,
+      "md5": "4852effd6daa94eefb01372abb2eba11",
+      "sha256": "3c94835982b48b12d887f5a082016dcdbaebe8d0c76a97461d395e1446f3b73f",
+      "uploaded": "2026-12-29T17:47:09.115Z",
+      "status": "Verified Drive destination, SHA-256 and MD5",
+      "verified": true
+    },
+    {
+      "name": "Skydash-5.3-07-Airport.jpg",
+      "mimeType": "image/jpeg",
+      "sizeBytes": 256195,
+      "md5": "d60711e3e892c7be18a065688fa5d82f",
+      "sha256": "20eebe547b01f5eb79228907356ddb51ad4afbc75ec96432873fa38679f461c3",
+      "uploaded": "2026-12-29T17:47:13.633Z",
+      "status": "Verified Drive destination, SHA-256 and MD5",
+      "verified": true
+    },
+    {
+      "name": "Skydash-5.3-08-Reels.jpg",
+      "mimeType": "image/jpeg",
+      "sizeBytes": 115662,
+      "md5": "9825db29f8b80c6e67f5bb6c0d4989ef",
+      "sha256": "2e6e4e2834adde62540f6670037728101b3d0563419ce78ba9b7f174455a54d0",
+      "uploaded": "2026-12-29T17:47:49.016Z",
+      "status": "Verified Drive destination, SHA-256 and MD5",
+      "verified": true
+    },
+    {
+      "name": "Skydash-5.3-Central-Wall-Kick.mp4",
+      "mimeType": "video/mp4",
+      "sizeBytes": 7647763,
+      "md5": "8b0d59bd6cce69679604fbf120441479",
+      "sha256": "8fc2e4b03323874a51ebb58dcb5ce0a19e6145c3e95764cec55206171e3f1101",
+      "uploaded": "2026-12-29T17:47:57.278Z",
+      "status": "Verified Drive destination, SHA-256 and MD5",
+      "verified": true
+    },
+    {
+      "name": "Skydash-5.3-Airport-Right-Fork.mp4",
+      "mimeType": "video/mp4",
+      "sizeBytes": 8160190,
+      "md5": "b2d82e29c2dd030decca0cfa4ee931dc",
+      "sha256": "4f08a7b1ebd3bd7b82421d3e60af09e59c7ad8045da0a81015cb2d89977ec41d",
+      "uploaded": "2026-12-29T17:48:02.947Z",
+      "status": "Verified Drive destination, SHA-256 and MD5",
+      "verified": true
+    }
+  ],
+  "registration": "Pending internal review. No permanent catalog IDs assigned."
+}

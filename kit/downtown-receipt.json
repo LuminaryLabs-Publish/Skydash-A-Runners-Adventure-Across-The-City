@@ -1,0 +1,11 @@
+{
+  "pin": "2b3e3f85bf61306cba5ce73358c48ad7564c842c",
+  "inputs": {
+    "Downtown.nexus": "d5af3030885375c68a0c1b7449e36ab8c1fe288c34b95c57fe354eb87ba308d0",
+    "downtown.mjs": "9d1083a7d214418aff5746c7081844c2d8cdfd9251583844151a723231b93097",
+    "parcours.mjs": "c462197bd087158a55881017ec4b2d83c30564c813f08957631b754a93081afb"
+  },
+  "blocks": 20,
+  "curves": 60,
+  "sha256": "242cb4d47dcc582764bb07b3b6f643ae1e9d759976f030fcf8f657ec962c510b"
+}

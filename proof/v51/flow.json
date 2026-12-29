@@ -1,0 +1,44 @@
+{
+  "game": "b9797ec985941f6a6ec8f80e7af816fb56e180715e7d79db4a77777adf9f9efa",
+  "exits": [
+    9,
+    10,
+    1
+  ],
+  "routes": [
+    {
+      "kit": 0,
+      "exit": 9,
+      "safe": 41,
+      "ticks": 5045
+    },
+    {
+      "kit": 1,
+      "exit": 10,
+      "safe": 32,
+      "ticks": 5212
+    },
+    {
+      "kit": 2,
+      "exit": 1,
+      "safe": 31,
+      "ticks": 5229
+    },
+    {
+      "kit": 3,
+      "exit": 9,
+      "safe": 24,
+      "ticks": 5255
+    },
+    {
+      "kit": 4,
+      "exit": 10,
+      "safe": 36,
+      "ticks": 5056
+    }
+  ],
+  "samples": 3858,
+  "grateRecoveries": 40,
+  "resumeAt": 182.0282066316739,
+  "deliveries": 6
+}
