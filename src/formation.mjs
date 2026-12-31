@@ -1,3 +1,4 @@
+import {Motion,Rescue} from './profiles.mjs'
 import {support,axis,rotor} from './lanes.mjs'
 import {effectEvent} from './hazards.mjs'
 // Resolve each shoulder on the simulation tick. Drawing reads the same
@@ -7,26 +8,26 @@ export function formation(s,r,a,p,index,view){
  if(p.missedRide||p.ride&&a.detour===p.ride){
   let floor=support(s,r,p.x,p.z,p.y-.08)
   if(r.sky&&!floor){
-   let best=3.68
+   let best=Motion.recovery
    // Each late rider can reach toward a side grate. Recompute a reachable
    // point on the same deck for simulation and draw. Never land on the road.
    for(const v of r.city.surfaces){
     if(!['balcony','escape'].includes(v.kind)||Math.abs(v.z-p.z)>v.d/2+.02)continue
     const cx=axis(v,p.z),x=Math.min(cx+v.w/2-.22,Math.max(cx-v.w/2+.22,p.x))
-    if(Math.abs(x-p.x)<best&&p.y>=v.y&&p.y-v.y<=3.15){
+    if(Math.abs(x-p.x)<best&&p.y>=v.y&&p.y-v.y<=Motion.reach){
      best=Math.abs(x-p.x);floor=v
-     if(!view)a.recoveryX=x
+     if(!view&&a.detour!==p.ride)a.recoveryX=x
     }
    }
   }
-  if(floor&&!floor.ride&&p.y-floor.y<=3.15){
+  if(floor&&!floor.ride&&p.y-floor.y<=Motion.reach){
    if(!view&&a.detour!==p.ride){
     a.detour=p.ride;a.detourTick=s.tick;s.stats.catches++
     effectEvent(s,'recover',p,.18,'rush')
    }
    if(a.detour===p.ride){
-    const u=Math.max(0,Math.min(1,(s.tick-a.detourTick)/28))
-    if(r.sky&&a.recoveryX!=null)p.x+=(a.recoveryX-p.x)*u
+    const u=Math.max(0,Math.min(1,(s.tick-a.detourTick)/Rescue.detourTicks))
+    if(r.sky&&a.recoveryX!=null)p.x+=(a.recoveryX-p.x)*u*u*(3-2*u)
     p.ride=null;p.missedRide=false;p.surface=floor.kind
     p.y+=(floor.y-p.y)*u+.42*Math.sin(Math.PI*u);p.h=Math.max(0,p.y-floor.y)
    }
@@ -44,7 +45,7 @@ export function formation(s,r,a,p,index,view){
  }
  if(!view){
   if(a.move?.kind==='step'&&s.tick>=a.move.until)a.move=null
-  if(!p.ride&&!p.missedRide&&p.surface!=='road'&&(!r.sky||!a.detour||s.tick-a.detourTick>=28)){a.detour=null;a.recoveryX=null}
+  if(!p.ride&&!p.missedRide&&p.surface!=='road'&&(!r.sky||!a.detour||s.tick-a.detourTick>=Rescue.detourTicks)){a.detour=null;a.recoveryX=null}
   a.route=r.flowBlock?.id+'-'+branch
   const local=p.z-r.base,sign=index%2?1:-1
   let desired=0
@@ -53,8 +54,8 @@ export function formation(s,r,a,p,index,view){
     const foot=support(s,r,p.x,p.z,p.y+.14,.02)
     if(foot&&!foot.ride&&Math.abs(foot.y-p.y)<.21){
      const mid=axis(foot,p.z),width=Math.max(0,foot.w*.5-.46)
-     const fold=foot.w<4.25||foot.kind==='escape'||foot.kind==='perch'
-     const x=Math.max(mid-width,Math.min(mid+width,p.x+sign*(fold?.22:.68)))
+     const fold=foot.w<Motion.fold||foot.kind==='escape'||foot.kind==='perch'
+     const x=Math.max(mid-width,Math.min(mid+width,p.x+sign*(fold?Motion.single:Motion.spread)))
      const next=support(s,r,x,p.z,p.y+.2)
      if(next?.key===foot.key)desired=Math.max(-.7,Math.min(.7,x-p.x))
     }

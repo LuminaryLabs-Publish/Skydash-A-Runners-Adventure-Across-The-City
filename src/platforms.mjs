@@ -1,3 +1,5 @@
+import {landAction} from './air.mjs'
+import {Motion} from './profiles.mjs'
 import {platformById,platform,support,inside,axis} from './lanes.mjs'
 
 // Translate a planted runner once per fixed tick. On a jump only the launch
@@ -48,11 +50,12 @@ export function outside(s,r,old,on,dx,emit,prize){
    prize(s,p.key,175,p.ride.lift>1?'Sky ride':'Roof ride')
    emit(s,'rail',s.x,.23,'metal')
   }
-  if(s.vy<-4){s.land=9;emit(s,'land',s.x,Math.min(1,-s.vy/14))}
+  if(s.vy<-4){s.contactSpeed=-s.vy;s.land=9;emit(s,'land',s.x,Math.min(1,-s.vy/14))}
   s.ride=p.ride?p.key:null;s.surface=p.kind
   if(r.flowBlock)s.contactKey=p.key
   s.y=p.y;s.vy=s.h=s.fall=s.wall=s.airX=s.airZ=s.liftOff=s.grab=0
-  s.trick=false;s.flip=0;s.facade=false
+  if(s.trick||s.brace)landAction(s,r,emit)
+  s.facade=false
   if(s.doubleSpent){s.doubleSpent=false;s.cd=0}
   if(s.ride){s.rideX=s.x-p.x;s.rideZ=s.z-p.z}
  }
@@ -73,7 +76,7 @@ export function outside(s,r,old,on,dx,emit,prize){
  }
  if(top&&(top.key===s.ride||on&&s.vy===0&&Math.abs(s.y-top.y)<.4)){land(top);return}
  if(s.ride){s.ride=null;s.vy=-.01}
- if(!s.dash){s.vy-=18.6/60;s.y+=s.vy/60}
+ if(!s.dash){s.vy-=Motion.gravity/60;s.y+=s.vy/60}
  const crossed=sweep(s,r,prior)
  if(crossed){land(crossed);return}
  const floor=support(s,r,s.x,s.z,Math.max(prior.y,s.y)+.12,.025)

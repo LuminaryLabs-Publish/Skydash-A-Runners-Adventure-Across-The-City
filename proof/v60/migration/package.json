@@ -1,0 +1,58 @@
+{
+  "name": "skydash",
+  "version": "6.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "profiles": "node kit/runbook.mjs",
+    "downtown": "node kit/downtown.mjs",
+    "test:50": "VERIFY_ONLY=1 node kit/downtown.mjs && node tests/flow50.mjs",
+    "towers": "node kit/towers.mjs",
+    "test:47": "npm run test:46 && node tests/deck47.mjs",
+    "test:48": "npm run test:47",
+    "test:46": "VERIFY_ONLY=1 node kit/towers.mjs && node tests/towers46.mjs && npm run test:45",
+    "build": "node build.mjs",
+    "test": "node tests/route.mjs && node tests/rules.mjs && node tests/materials.mjs && node tests/quality.mjs && node tests/hazards.mjs && node tests/express.mjs && node tests/visibility.mjs && node tests/endless.mjs && node tests/parkour.mjs && node tests/playable.mjs",
+    "test:browser": "python3 tests/browser.py && python3 tests/menus.py && python3 tests/interface.py && python3 tests/mobile.py && python3 tests/surfaces.py",
+    "test:perf": "python3 tests/perf.py",
+    "icons": "cd kit && SHEETS=1 node build.mjs ui",
+    "models": "cd kit && SHEETS=1 node build.mjs",
+    "effects": "node kit/compile.mjs",
+    "courses": "node kit/courses.mjs",
+    "expansion": "cd kit && SHEETS=1 node build.mjs expansion",
+    "express": "node kit/express.mjs",
+    "test:calendar": "node tests/route.mjs daily --calendar",
+    "test:escape": "python3 tests/escape.py",
+    "signal": "node kit/signal.mjs",
+    "mobile": "node kit/mobile.mjs",
+    "test:signal": "python3 tests/signal-ui.py",
+    "test:device": "python3 tests/trace.py",
+    "city": "cd kit && SHEETS=1 node build.mjs city3",
+    "terrain": "node kit/terrain.mjs",
+    "playable": "cd kit && SHEETS=1 node build.mjs playable",
+    "boroughs": "node kit/boroughs.mjs",
+    "test:42": "node tests/runners42.mjs && node tests/boroughs42.mjs",
+    "outposts": "node kit/outposts.mjs",
+    "walls": "node kit/walls.mjs",
+    "precincts": "node kit/precincts.mjs",
+    "test:44": "npm run test:43 && node tests/runners44.mjs && node tests/precincts44.mjs",
+    "test:43": "npm run test:42 && node tests/runners43.mjs && node tests/outposts43.mjs",
+    "avenues": "node kit/avenues.mjs",
+    "test:45": "npm run test:44 && node tests/avenues45.mjs && python3 tests/assets45.py && python3 tests/faces45.py && python3 tests/seams45.py",
+    "skyline": "node kit/skyline.mjs",
+    "test:51": "VERIFY_ONLY=1 node kit/skyline.mjs && node tests/flow51.mjs",
+    "flightline": "node kit/flightline.mjs",
+    "test:52": "VERIFY_ONLY=1 node kit/flightline.mjs && node tests/flow52.mjs",
+    "kit": "node .agent/skydash-kit/run.mjs",
+    "test:53": "node .agent/skydash-kit/run.mjs verify"
+  },
+  "dependencies": {
+    "three": "0.180.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}

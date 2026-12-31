@@ -1,0 +1,56 @@
+{
+  "kind": "producer",
+  "id": "skydash-runbook",
+  "version": "1",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "pass0",
+      "use": "skydash-motion",
+      "version": "1",
+      "bind": {
+        "state": "input.state"
+      }
+    },
+    {
+      "id": "pass1",
+      "use": "skydash-rescue",
+      "version": "1",
+      "bind": {
+        "state": "pass0.state"
+      }
+    },
+    {
+      "id": "pass2",
+      "use": "skydash-lens",
+      "version": "1",
+      "bind": {
+        "state": "pass1.state"
+      }
+    },
+    {
+      "id": "pass3",
+      "use": "skydash-performance",
+      "version": "1",
+      "bind": {
+        "state": "pass2.state"
+      }
+    },
+    {
+      "id": "pass4",
+      "use": "skydash-districtart",
+      "version": "1",
+      "bind": {
+        "state": "pass3.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "pass4.state"
+  }
+}

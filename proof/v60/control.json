@@ -1,0 +1,75 @@
+{
+  "references": {
+    "ward-0-corner.json": "af4f01a28054c9201c40095f48d74ddab095184cddf06dcd20f276f12a286920",
+    "central.jpg": "b9b4083a1d6a352c38808690c6d688bc76e12534d948f7e825a70133f0c85df2",
+    "totals.json": "64e9ff1d0c0e171541ce2a72b5e889df5abfaa2cf7534f282b233caff8a35b6e",
+    "gate.json": "eea4ee216e33d8441c15deb9ef8546693c6df0dfaff8bcc50f2eea4d22bcf4b2"
+  },
+  "counts": {
+    "build": "b9797ec985941f6a6ec8f80e7af816fb56e180715e7d79db4a77777adf9f9efa",
+    "pilot": "4dfda04c5a864683a9f02937fa3799c2380cf1d03ebca7775885902a67f4bbd5",
+    "wards": 60,
+    "meters": 40800,
+    "blocks": 1200,
+    "curves": 3600,
+    "failed": [],
+    "routes": 181,
+    "deliveries": 9094,
+    "ticks": 804771,
+    "checks": {
+      "landings": 35505,
+      "stairs": 990,
+      "stairsWalked": 13860,
+      "transfers": 960,
+      "grateRecovery": 2400
+    },
+    "graphics": {
+      "views": 536100,
+      "rays": 3196046,
+      "transforms": 3143016,
+      "cuts": 224319,
+      "count": 0
+    },
+    "fixes": {
+      "8": {
+        "14": {
+          "left": "stair",
+          "right": "roof"
+        }
+      },
+      "30": {
+        "13": {
+          "left": "roof",
+          "right": "stair"
+        }
+      },
+      "32": {
+        "4": {
+          "left": "roof",
+          "right": "stair"
+        }
+      },
+      "33": {
+        "17": {
+          "left": "stair",
+          "right": "roof"
+        }
+      },
+      "46": {
+        "13": {
+          "left": "roof",
+          "right": "stair"
+        }
+      }
+    },
+    "matchingSignatures": 60
+  },
+  "cases": [
+    "Standing flip and precision on all starting roofs",
+    "Jump the first red hurdle",
+    "Pass a wall corner with crew",
+    "Enter a shelter and return",
+    "Save after a crossing",
+    "Resume a prior layout"
+  ]
+}

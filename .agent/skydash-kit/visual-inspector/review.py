@@ -36,4 +36,4 @@ if __name__=='__main__':
  if name=='central':
   assert any(x['pose']=='wall'for x in frames)
   picks=[0,120,240,360,480,594,600,612,630,720,840,960]
- grid(reports/(name+'.jpg'),'5.3   /   '+name.upper(),[(name,t)for t in picks],3,336)
+ grid(reports/(name+'.jpg'),'6.0   /   '+name.upper(),[(name,t)for t in picks],3,336)

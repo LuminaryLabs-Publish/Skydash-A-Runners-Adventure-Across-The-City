@@ -1,0 +1,41 @@
+{
+  "standalone": "5a8671ec22852d351a062cc332feed4c40656af65b6e38c973d63f75b0df6718",
+  "hosted": {
+    "skydash.js": "cfa5ffaed3461f81d90b125c4aa47c1d9d6a8f5c116b616a8e576368cf050420",
+    "index.html": "b2101e03ce8d934aeb8dcde0bd5da3ba99618160fe7fd3b8bbbed40592a5be29",
+    "score.js": "e7401a9fc3a0109b55e86ee68f65d176812397922ef6affd034425cced0bc2c5",
+    "visibility.js": "6f7c17588540d6a7a3dc6820c83b2c0bc4e61cfee3473747f9819419cd680100",
+    "models.js": "caa0ec2977fe801c659a273beef1e952db5f8b71ecf0f1f67db0e793132f93e8"
+  },
+  "files": {
+    "Skydash-6.0-HTML5.zip": "88ee0b3721811573192f90ddac643b2f5c0a841be89a352e5e6c6785204f8e08",
+    "Skydash-6.0-Preview.mp4": "f70dbad869950f8aae1696bbb4d34f6a993d284dbc742fbd989319283884c2b0",
+    "Skydash-6.0.html": "5a8671ec22852d351a062cc332feed4c40656af65b6e38c973d63f75b0df6718"
+  },
+  "localOnly": true,
+  "preview": {
+    "frames": {
+      "codec_name": "h264",
+      "width": 800,
+      "height": 450,
+      "duration": "8.600000",
+      "nb_frames": "258",
+      "side_data_list": [
+        {}
+      ]
+    },
+    "sampledTicks": [
+      [
+        0,
+        154,
+        2
+      ],
+      [
+        468,
+        706,
+        2
+      ]
+    ],
+    "method": "Silent edit of the live loading canvas and two controlled 30 Hz play excerpts. HUD hidden. No frame interpolation or hardware performance inference."
+  }
+}

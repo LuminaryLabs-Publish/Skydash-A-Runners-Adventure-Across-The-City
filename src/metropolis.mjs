@@ -1,3 +1,5 @@
+import {crown} from './elevations.mjs'
+import {frontageStyle} from './art-direction.mjs'
 import {offset} from './routes.mjs'
 import * as T from 'three'
 import {weather,replay,railFace} from './express.mjs'
@@ -96,14 +98,14 @@ export function makeCity(scene){
   // Fixed street addresses keep recognizable spires in the same bearing.
   if(s.town){
    const t=s.town,open=t.memory.open[t.node%10],set=t.node%10
-   const row=mod(t.node*103+7,79)
+   const row=mod(t.node*103+7,79),style=frontageStyle(t.node)
    // Narrow spires behind the midtown cluster, separated in depth.
    // The same fixed block keys are used after a checkpoint reload.
    for(let j=-9;j<=9;j++){
     const v=mod(j*23+row,67),x=j*8.85-(near-340)*.006
     const roof=10+Math.abs(j)*1.56+mod(v*5+set*3,16)+(v%4===0?9:0)
     const z=near+102+(v%3)*1.34,w=5.4+(v%3)
-    const hue=[0x6268ae,0x37699b,0x355588,0x456f99][(v+set)%4]
+    const hue=v%3===0?style.haze:[0x6268ae,0x37699b,0x355588,0x456f99][(v+set)%4]
     box(x,roof*.5-8,z,w,roof+16,4.4,hue)
     box(x,roof+1.21,z,w*.64,2.49,3.5,hue)
     if(v%2===0)box(x,roof+4.12,z,.54,4.64,.58,hue)
@@ -115,15 +117,13 @@ export function makeCity(scene){
     const top=4.1+profile+mod(v*7+set,16)+(j===set-5?8:0)
     const z=near+85+v%4*2
     const h=top+21,w=4.7+v%5*.36
-    const c=[0x24426a,0x37789a,0x285d91,0x47718c][v%4]
+    const c=v%2?style.base:[0x24426a,0x37789a,0x285d91,0x47718c][v%4]
     box(x,top-h*.5,z,w,h,4.8,c)
-    box(x,top+1.02,z,w*.71,2,3.9,c)
-    box(x,top-1.05,z-2.47,w-.21,.75,.28,open&(1<<(v%5))?amber:ice)
-    if(v%3===0)box(x+.32,top+4.1,z,.48,4.54,.48,dark)
-    if(j===set-5||j===set-1){
-     box(x,top+2.8,z,w*.46,1.52,2.95,c)
-     box(x-.34,top+4.13,z,w*.23,1.22,2.32,c)
-    }
+    const landmark=j===set-5||j===set-1||j===set-7
+    if(landmark)crown(box,x,top,z,w,style)
+    else box(x,top+1.02,z,w*.71,2,3.9,c)
+    box(x,top-1.05,z-2.47,w-.21,.75,.28,open&(1<<(v%5))?style.lit:style.glass)
+    if(!landmark&&v%3===0)box(x+.32,top+4.1,z,.48,4.54,.48,dark)
    }
   }
   for(const q of blocks.values()){
@@ -164,7 +164,7 @@ export function makeCity(scene){
   if(!s.endless){
   for(const [side,offset,v,c,d]of city.cars){
    const z=mod(offset+side*t*v-near,142)-12
-   if(z<-9||z>(tier?36:22))continue
+   if(z<-31||z>(tier?36:22))continue
    const x=side*(8.32+(offset%2)*1.76),y=-2.67
    box(x,y,z+near,1.48,.69,d,c);box(x,y+.53,z+near,1.27,.49,d*.6,dark)
    box(x,y+.05,z+near+side*d*.5,1.24,.19,.05,amber)

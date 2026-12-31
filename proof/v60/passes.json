@@ -1,0 +1,1414 @@
+[
+  {
+    "id": "M00.1",
+    "work": "Freeze release, build inputs, source and authored assets",
+    "changes": {
+      "proof/v60/baseline.json": {
+        "before": null,
+        "after": "b27b203dcd44505f20cf570cb3f8f36d8f14f18c50ce719f9799112181feaaa3"
+      }
+    }
+  },
+  {
+    "id": "M00.2",
+    "work": "Establish the 6.0 continuation without rewriting release decisions",
+    "changes": {
+      ".agent/skydash-kit/spine.json": {
+        "before": "63967e8b03e06a78df559e9fa2481b219fa30d5ecf63de3dd586cd83945307cf",
+        "after": "564f5dd0bfd4c2c53e1a12eebd7477ed2f041ea863db6f26a3ac709244f67258"
+      }
+    }
+  },
+  {
+    "id": "M00.3",
+    "work": "Pin reference inputs and route coverage for the migration comparison",
+    "changes": {
+      "proof/v60/control.json": {
+        "before": null,
+        "after": "0561fdee42271caf5c4c3dba9569757810423ecc12523c606bda4d576b153f0a"
+      }
+    }
+  },
+  {
+    "id": "M00.4",
+    "work": "Translate the playtest into nine reproducible review scenarios",
+    "changes": {
+      "proof/v60/issues.json": {
+        "before": null,
+        "after": "6763411c08e320cfb7071995b563a8204ca741a35be3b344f64fe9a2ae7a7331"
+      }
+    }
+  },
+  {
+    "id": "M00.5",
+    "work": "Document which outcomes are invariant and separate intentional upgrades",
+    "changes": {
+      "proof/v60/compatibility.json": {
+        "before": null,
+        "after": "8a741f9f7e80b852d1f717867449d54c13fdd711bc8597512b72c62e1c49614d"
+      }
+    }
+  },
+  {
+    "id": "M01.1",
+    "work": "Trace runtime dependencies and identify the existing kit boundaries",
+    "changes": {
+      "proof/v60/imports53.json": {
+        "before": null,
+        "after": "95434668574b0d5d197c2177011db320d6e7d04bc587165aa23f762cf6d74eb5"
+      }
+    }
+  },
+  {
+    "id": "M01.2",
+    "work": "Map existing producers to their provider operations",
+    "changes": {
+      "proof/v60/factories53.json": {
+        "before": null,
+        "after": "a1b928ffc3fde742f416d59f7fa4d7e6334ea9a74cbeb0e4a279a86b9aaeeef6"
+      }
+    }
+  },
+  {
+    "id": "M01.3",
+    "work": "Assign tuning ownership and separate live browser services from generated data",
+    "changes": {
+      "proof/v60/ownership.json": {
+        "before": null,
+        "after": "c49ea8f7ceea4db58b9dfb807ab4f662cea0b6ae7c86677afb7533404931ffde"
+      }
+    }
+  },
+  {
+    "id": "M01.4",
+    "work": "Remove redundant shelter addressing from the transit menu",
+    "changes": {
+      "src/city-screen.mjs": {
+        "before": "3c7b4603c31ba71d3ed9692ad7b429d79683eddc78c182ffbd5e824823885e48",
+        "after": "6d03d6491fe08e009afe57bd57b2757b63c7532ffe0d95c2d2860082ba0d9d93"
+      }
+    }
+  },
+  {
+    "id": "M01.5",
+    "work": "Version the game package independently of both pinned engines",
+    "changes": {
+      "package.json": {
+        "before": "7458228eff534f6a1692a7684b8e5a0296b7fd8adda8b7a6f86e12347db29e74",
+        "after": "a16c8801d845bc87d490677476eff03e04befc1398e3887122a7bf215691bf3e"
+      },
+      "package-lock.json": {
+        "before": "d16baaa64a27a62c305850bc473d8d82fdeb5694780ef3a60b366c7663f99304",
+        "after": "9e2c1276e544e5a5c33839a57700daf249c696057d64faf6b5816798f6d628f1"
+      }
+    }
+  },
+  {
+    "id": "M02.1",
+    "work": "Compose five authoring profiles under one native producer",
+    "changes": {
+      "kit/Skydash.nexus": {
+        "before": null,
+        "after": "c857c263b258fbec7021578fffe64fc94113c924584735c9c2d44b84eb63b708"
+      }
+    }
+  },
+  {
+    "id": "M02.2",
+    "work": "Bind native input and output ports and fingerprint all provider sources",
+    "changes": {
+      "kit/runbook.mjs": {
+        "before": null,
+        "after": "3d086eca730e8f5b11bdf86180d9c8ed98537a24d7c0f7037972330270459acc"
+      }
+    }
+  },
+  {
+    "id": "M02.3",
+    "work": "Reject invalid landing, FOV, presentation and save identity inputs at build time",
+    "changes": {
+      "kit/runbook.mjs": {
+        "before": "3d086eca730e8f5b11bdf86180d9c8ed98537a24d7c0f7037972330270459acc",
+        "after": "e76a8d92f1de63a0929adee59141acda215c1e45edbf852c18c16c22e19e5983"
+      }
+    }
+  },
+  {
+    "id": "M02.4",
+    "work": "Compile profiles before bundling and include their digest in each build",
+    "changes": {
+      "build.mjs": {
+        "before": "eaea90c74aa2249a308b706fa0bbf3f01786d3589d831e96117d66497de4d441",
+        "after": "13b37414ae75f17cf9946607f812656b2757302ca2ee025253f102154ef5e0dc"
+      },
+      "package.json": {
+        "before": "a16c8801d845bc87d490677476eff03e04befc1398e3887122a7bf215691bf3e",
+        "after": "e69480366f08e92cbbd7fca63c1f659ab7fa307fe26b706a5c5001ef3bab3222"
+      }
+    }
+  },
+  {
+    "id": "M02.5",
+    "work": "Expose a read-only runtime profile without a second scheduler",
+    "changes": {
+      "src/profiles.mjs": {
+        "before": null,
+        "after": "4219b38e1fc2b3307365f9f39c9e7c3f0de0597e674fae027bd9b776e2bc06fe"
+      }
+    }
+  },
+  {
+    "id": "M03.1",
+    "work": "Migrate both gravity paths, jump, steering, air timing and formation envelopes",
+    "changes": {
+      "kit/Motion.nexus": {
+        "before": null,
+        "after": "96a2bc0ab8593ec3632a5da0d9fa57a67970cefae2cf32a0dc127d8ead9a9b2e"
+      },
+      "src/rules.mjs": {
+        "before": "5ceb424dd966100aac51dd7397505d1ffbc604ee16a288c4d7c222b1392d2358",
+        "after": "b1c1b699cbc5c790c60e78f536688e553f6361950ae4b645fb9589dae36be776"
+      },
+      "src/platforms.mjs": {
+        "before": "e9d6adf18347827ea95e194fb6c0f518a689cbbec735a1367f3099050b774121",
+        "after": "9a6ce1a8368d490517b792513a2f3378eff7d2037534eb9da9885fa74f3a159d"
+      },
+      "src/formation.mjs": {
+        "before": "fee6c3a9183fffca188a985df6b2051c45a7b1704af51ff455625bc14ef48624",
+        "after": "8441c5048b49f21f41a84d31e765b560177cc48c75f08b44d4405e06b7bc4b20"
+      },
+      "src/flow.mjs": {
+        "before": "19c3ec3d83d361f3d06705d05ee212bda9d5ad7201ef0739452de69d06753c94",
+        "after": "0f2c9703a150cf9c8f10702c2b38d1f9d835dce8b332f9dd3a7549a02ccca236"
+      }
+    }
+  },
+  {
+    "id": "M03.2",
+    "work": "Share abilities, service definitions, objectives, admission and rewards",
+    "changes": {
+      "kit/Rescue.nexus": {
+        "before": null,
+        "after": "3ebc1dc1aeaa77b2b216413248a4fe064fed57211536216358d283a978d0addb"
+      },
+      "src/rules.mjs": {
+        "before": "b1c1b699cbc5c790c60e78f536688e553f6361950ae4b645fb9589dae36be776",
+        "after": "f6a5ff7586d8436a88b53f13696b6439fad160c0a37242c66cc058d904b335cb"
+      },
+      "src/city-state.mjs": {
+        "before": "24809d9cc309861b09b9a49f72732ee3e22808c0e5b89800a6ac5826bd55c18a",
+        "after": "199f2bdd818532c5f8ec802ecd3cb023058968da13bfd42c36c4f487ef87ed0c"
+      },
+      "src/city-screen.mjs": {
+        "before": "6d03d6491fe08e009afe57bd57b2757b63c7532ffe0d95c2d2860082ba0d9d93",
+        "after": "371a2e910b084733c7f5b638dc5cb9cb70917c51abf8948ca8b7e0501869d4fe"
+      }
+    }
+  },
+  {
+    "id": "M03.3",
+    "work": "Unify camera projection, field-of-view ramps, wall offset and action durations",
+    "changes": {
+      "kit/Lens.nexus": {
+        "before": null,
+        "after": "7524143f7c5096d250843479998060359eff8c9d2548542f4584b53fb6acbb30"
+      },
+      "src/camera.mjs": {
+        "before": "5883b0b458cb60eafcfbb2ac49eac6e253568f8ca4e03b41a116d441b60b7bab",
+        "after": "83d1bfc2d1146876ca6a29579bb43a21cdc3bd5e90a00f39a190d2bec819c260"
+      },
+      "src/scene.mjs": {
+        "before": "133a7860a78f93e02e9b9b0371508749533998ec3e3a84ff928b5055d5ff8006",
+        "after": "7d37f12fdea8b5a924086f4ccd97d0cc98d6a350c81f96c3871ae5a539bc7ed1"
+      }
+    }
+  },
+  {
+    "id": "M03.4",
+    "work": "Route authored poses, HUD, sound cues and mix into current Nexus kits",
+    "changes": {
+      "src/sim.mjs": {
+        "before": "d32d15e574e66161143a0d31d53dd76831e587a44deb5ecda9007290d1c4d576",
+        "after": "5e0482b458b698e41b3e2880c81be4671c11064f0d048edb860d91f39dbfcb1b"
+      },
+      "src/sound.mjs": {
+        "before": "85cf4c01d231f55caa1ae75e1958a6e0ced0f349fb9f7916b19c283a43500817",
+        "after": "11da14536398d332f266809c846ad7d018219ac782c51b24fa8fb1e32ce621a3"
+      },
+      "kit/Performance.nexus": {
+        "before": null,
+        "after": "505da40e693b2e1b8b7c4fd73dd56ed9124e73a66c7dd589410e5dd356066390"
+      }
+    }
+  },
+  {
+    "id": "M03.5",
+    "work": "Centralize the ten borough skies, navigation paint and street finishes",
+    "changes": {
+      "src/art-direction.mjs": {
+        "before": "8d87c180d63efe2dee6087b5ca44d72658b582acd11ccf29e96b39a7ffdd76db",
+        "after": "f9d18066f0c643e503f6e1ec84fa142a9790c1851b52b5bff8a1f1358897192b"
+      },
+      "src/skyline-view.mjs": {
+        "before": "84363ab2f3968fd5399f80017cfab77a3056bd68d107b3e6869b32fa0687d7ac",
+        "after": "ac85756c2a759efb649f126922fffdd7e469de32c7b03d61272ccaf5e8dddd26"
+      },
+      "kit/DistrictArt.nexus": {
+        "before": null,
+        "after": "f38b2f2cc6589e589045b50793e7446576b34a9c5b4581d67ad947635ef7e13b"
+      }
+    }
+  },
+  {
+    "id": "M04.1",
+    "work": "Define a differential replay across score, physics, events, view and save state",
+    "changes": {
+      "tests/60/equivalence.mjs": {
+        "before": null,
+        "after": "25b5ec1b2865476a1408465cb55b119470b252ca8c86b2e4689d83ff8192e9db"
+      }
+    }
+  },
+  {
+    "id": "M04.2",
+    "work": "Cover every starting ward, the previous trick discrepancy and all five powers",
+    "changes": {
+      "tests/60/equivalence.mjs": {
+        "before": "25b5ec1b2865476a1408465cb55b119470b252ca8c86b2e4689d83ff8192e9db",
+        "after": "f872a719b77bea7b29961b1f0615b0ba8fd9eb3cc1280ae110aecfc1ea6f03e3"
+      }
+    }
+  },
+  {
+    "id": "M04.3",
+    "work": "Add reproducibility and runtime immutability checks",
+    "changes": {
+      "tests/60/profile-contract.mjs": {
+        "before": null,
+        "after": "bd7c1a38efad4cf3f91b7ed33364e1e23a2221be89347982a84d8c5419031ed2"
+      }
+    }
+  },
+  {
+    "id": "M04.4",
+    "work": "Require matched browser captures before judging changed presentation",
+    "changes": {
+      "tests/60/compare.py": {
+        "before": null,
+        "after": "5816308990f0de455c26e3e724f9d695ff4f29c663a806077c9550549985b449"
+      }
+    }
+  },
+  {
+    "id": "M04.5",
+    "work": "Retain the editable migration checkpoint for final A/B testing",
+    "changes": {
+      "proof/v60/migration/manifest.json": {
+        "before": null,
+        "after": "31796c50ed846d19084c8577447f12f44f583ef975b21e512acf565d3afd4e73"
+      }
+    }
+  },
+  {
+    "id": "M05.1",
+    "work": "Give all supported landings one score and feedback owner",
+    "changes": {
+      "src/air.mjs": {
+        "before": null,
+        "after": "54211f5cc872b865933e43e59b8c90aa663dfeeaced26404a81af819d624ac7e"
+      }
+    }
+  },
+  {
+    "id": "M05.2",
+    "work": "Settle rooftop, side platform and standard route tricks before clearing the flip",
+    "changes": {
+      "src/platforms.mjs": {
+        "before": "9a6ce1a8368d490517b792513a2f3378eff7d2037534eb9da9885fa74f3a159d",
+        "after": "0026d1b6f9a0b66ef202d5466cdf40c72fbd350671c45b5063799f6686f8f256"
+      },
+      "src/rules.mjs": {
+        "before": "f6a5ff7586d8436a88b53f13696b6439fad160c0a37242c66cc058d904b335cb",
+        "after": "e82bb793c7884a80c6db691d6ca8c425f0e4cdc65c0d1f7978c3b282685b7594"
+      }
+    }
+  },
+  {
+    "id": "M05.3",
+    "work": "Keep passed rails, gates, recruits and hazards until behind the chase view",
+    "changes": {
+      "src/scene.mjs": {
+        "before": "7d37f12fdea8b5a924086f4ccd97d0cc98d6a350c81f96c3871ae5a539bc7ed1",
+        "after": "051c7fa613c561e775941c3733ea018dac8d3be72c21ea59fbaaa8fc8525c8fb"
+      }
+    }
+  },
+  {
+    "id": "M05.4",
+    "work": "Cancel stale buffered actions when switching to another contact or restarting",
+    "changes": {
+      "src/rules.mjs": {
+        "before": "e82bb793c7884a80c6db691d6ca8c425f0e4cdc65c0d1f7978c3b282685b7594",
+        "after": "a6a1c34fec708a674c1ffe49304815a724013583700b5176aba80a5c21565f1f"
+      }
+    }
+  },
+  {
+    "id": "M05.5",
+    "work": "Capture all four reward combinations, including the 275-point discrepancy",
+    "changes": {
+      "tests/60/rewards.mjs": {
+        "before": null,
+        "after": "10ee5fc955e4378232eeda0eb466aff0da4f18af6e4605178927c7719fa0840e"
+      }
+    }
+  },
+  {
+    "id": "M06.1",
+    "work": "Author braking, retained speed, wall and ledge response in motion units",
+    "changes": {
+      "kit/Motion.nexus": {
+        "before": "96a2bc0ab8593ec3632a5da0d9fa57a67970cefae2cf32a0dc127d8ead9a9b2e",
+        "after": "6fa460f03349702b91ee09ccbbe89d63731424333d0a292256c1d68e8d487144"
+      }
+    }
+  },
+  {
+    "id": "M06.2",
+    "work": "Distinguish committed reversals from coasting after a clean landing",
+    "changes": {
+      "src/flow.mjs": {
+        "before": "0f2c9703a150cf9c8f10702c2b38d1f9d835dce8b332f9dd3a7549a02ccca236",
+        "after": "df0ff57d03f152c5d6fad540ebe3416cb3da4116932c0f7f647b1be595709c55"
+      },
+      "src/rules.mjs": {
+        "before": "a6a1c34fec708a674c1ffe49304815a724013583700b5176aba80a5c21565f1f",
+        "after": "3b73fa8ca5dd48a0b88d5eaa620d5e91ee191f4720d7d2d1bd1fd5e7120ac4a7"
+      }
+    }
+  },
+  {
+    "id": "M06.3",
+    "work": "Let a linked cross-wall kick retain extra speed and preserve ledge release control",
+    "changes": {
+      "src/rules.mjs": {
+        "before": "3b73fa8ca5dd48a0b88d5eaa620d5e91ee191f4720d7d2d1bd1fd5e7120ac4a7",
+        "after": "8a00539bff9f3fddf46ff2daff5981e6c705f7400cdfa959139201dba9b44bfe"
+      },
+      "src/sky-contact.mjs": {
+        "before": "f57a6867b13781536cc95e23105a1f96f86c54c96a01c7ca678f04b5789fbb8e",
+        "after": "342691e110fbf27707a56d1c9debda7870cd32b1aebaf3aebba93858de6ae2d8"
+      }
+    }
+  },
+  {
+    "id": "M06.4",
+    "work": "Buffer simultaneous jump and dash without double spending or automatic takeoff",
+    "changes": {
+      "src/rules.mjs": {
+        "before": "8a00539bff9f3fddf46ff2daff5981e6c705f7400cdfa959139201dba9b44bfe",
+        "after": "74eda8ea29e321e7753f28fab66f3634d88dfdd1bfaf37fb9d65c85d432f04ae"
+      }
+    }
+  },
+  {
+    "id": "M06.5",
+    "work": "Keep steering active across alternate key releases and touch cancellation",
+    "changes": {
+      "src/main.mjs": {
+        "before": "10cfed63c134437875736c1ecaf257b271c11a531abaeaba08d5198d544be9de",
+        "after": "fd3ba70ecf6c3144b20fe6dcb8905d652ecc22bfd043695cd31ca854ae578631"
+      }
+    }
+  },
+  {
+    "id": "M07.1",
+    "work": "Define three spins, directional input, timing grades and chain rewards",
+    "changes": {
+      "kit/Motion.nexus": {
+        "before": "6fa460f03349702b91ee09ccbbe89d63731424333d0a292256c1d68e8d487144",
+        "after": "645730097ffb07331e451c99396d14cf43db5acdcd65356419a7a8c2cfd3f9ad"
+      }
+    }
+  },
+  {
+    "id": "M07.2",
+    "work": "Interpret airborne slide as spin, directional trick or landing brace",
+    "changes": {
+      "src/rules.mjs": {
+        "before": "74eda8ea29e321e7753f28fab66f3634d88dfdd1bfaf37fb9d65c85d432f04ae",
+        "after": "074b83fa2ae0a3518441a3ff86726e1b2fe33f2434c558db7349c3e7561b6fcb"
+      },
+      "src/air.mjs": {
+        "before": "54211f5cc872b865933e43e59b8c90aa663dfeeaced26404a81af819d624ac7e",
+        "after": "d83162845150bfe454d7861e7092a07202539c9e002e5e5016facbcef9018a6e"
+      }
+    }
+  },
+  {
+    "id": "M07.3",
+    "work": "Differentiate well-timed, ordinary and under-rotated landings",
+    "changes": {
+      "src/air.mjs": {
+        "before": "d83162845150bfe454d7861e7092a07202539c9e002e5e5016facbcef9018a6e",
+        "after": "8d80e5ffe536ebb545d67db698f5d517c852cb26d2d323f949ea6c6a8d7646d8"
+      }
+    }
+  },
+  {
+    "id": "M07.4",
+    "work": "Link distinct successful roofs with a bounded combo and reset it on failure",
+    "changes": {
+      "src/rules.mjs": {
+        "before": "074b83fa2ae0a3518441a3ff86726e1b2fe33f2434c558db7349c3e7561b6fcb",
+        "after": "9915f6baaa2a09332f8cd1ddb8df289686f78e73f6f7ca04ef15f46566835da5"
+      },
+      "src/air.mjs": {
+        "before": "8d80e5ffe536ebb545d67db698f5d517c852cb26d2d323f949ea6c6a8d7646d8",
+        "after": "e09d4a99b85538ae95422587af310749876f9b5818aeec064d58632f6b71837d"
+      }
+    }
+  },
+  {
+    "id": "M07.5",
+    "work": "Exercise left, right and neutral combinations plus dash priority",
+    "changes": {
+      "tests/60/style.mjs": {
+        "before": null,
+        "after": "9f92a5d26a5bafad8059a0e9cb2b9e9d50d8db19b7c731a7b76690ffe9ab61dc"
+      }
+    }
+  },
+  {
+    "id": "M08.1",
+    "work": "Expose stride, fabric lag, bank and compression controls on the existing pose descriptor",
+    "changes": {
+      "kit/Performance.nexus": {
+        "before": "505da40e693b2e1b8b7c4fd73dd56ed9124e73a66c7dd589410e5dd356066390",
+        "after": "986b73137eff0d39bfbd993316161189c88e447a56b54345240335b367ccaf2d"
+      }
+    }
+  },
+  {
+    "id": "M08.2",
+    "work": "Carry body bank, impact speed and rotation choice in the existing follower history",
+    "changes": {
+      "src/rules.mjs": {
+        "before": "9915f6baaa2a09332f8cd1ddb8df289686f78e73f6f7ca04ef15f46566835da5",
+        "after": "8b1827dfd0807998b63b0d035b4fd6cc2ce55c7f9fb7b9a126f63ac3a49c2a36"
+      },
+      "src/history.mjs": {
+        "before": "a671593e097172b4ccc426353649ff628e4b070eeeab6a3f31cd2f624824eb52",
+        "after": "3f91dff7ecc59d43869007f24730e705e5443632079114bf215b0f07c0bc2007"
+      },
+      "src/platforms.mjs": {
+        "before": "0026d1b6f9a0b66ef202d5466cdf40c72fbd350671c45b5063799f6686f8f256",
+        "after": "776aaa5aa8a198a9b665d1f4c2fceef47bdd3c61226be6093a080bce8a77fa37"
+      }
+    }
+  },
+  {
+    "id": "M08.3",
+    "work": "Blend eased spins into speed-sensitive knee compression and recovery",
+    "changes": {
+      "src/scene.mjs": {
+        "before": "051c7fa613c561e775941c3733ea018dac8d3be72c21ea59fbaaa8fc8525c8fb",
+        "after": "55e480c09483ec7bf22415b2b00615fe12bba019f19f4cc58eeec84331cd9c25"
+      }
+    }
+  },
+  {
+    "id": "M08.4",
+    "work": "Counterbalance the head and arms, draw knees in and extend on touchdown",
+    "changes": {
+      "src/scene.mjs": {
+        "before": "55e480c09483ec7bf22415b2b00615fe12bba019f19f4cc58eeec84331cd9c25",
+        "after": "dab0f05a7da4f1667910bb28464724e7ee72f2d5cd427b0f1cf5d7501399e0bc"
+      }
+    }
+  },
+  {
+    "id": "M08.5",
+    "work": "Add trailing scarf motion and upper-body follow-through with reduced-motion scaling",
+    "changes": {
+      "src/scene.mjs": {
+        "before": "dab0f05a7da4f1667910bb28464724e7ee72f2d5cd427b0f1cf5d7501399e0bc",
+        "after": "3428f0e4f31575e2203c94efbc6d9a619a4f5619ed2f22ee77d1a19ef53e49b8"
+      }
+    }
+  },
+  {
+    "id": "M09.1",
+    "work": "Extend near visibility and separate the reveal margins from physical collision",
+    "changes": {
+      "kit/Lens.nexus": {
+        "before": "7524143f7c5096d250843479998060359eff8c9d2548542f4584b53fb6acbb30",
+        "after": "de438f10dd1b353bd09dcff79a4b992b9b9a830ac756a2f2316cc6da65068247"
+      }
+    }
+  },
+  {
+    "id": "M09.2",
+    "work": "Intersect each tower chord with the finite eye ray and feather grazing angles",
+    "changes": {
+      "src/sight.mjs": {
+        "before": null,
+        "after": "35ebec92b99f924d38e60268634df792ac4755fe455de0f29d96f8ce1b92a9ae"
+      }
+    }
+  },
+  {
+    "id": "M09.3",
+    "work": "Keep nonblocking shafts, ledges and window bands attached during close passes and seam previews",
+    "changes": {
+      "src/scene.mjs": {
+        "before": "3428f0e4f31575e2203c94efbc6d9a619a4f5619ed2f22ee77d1a19ef53e49b8",
+        "after": "30fc063aec274b5770c8b9a698532eb9d27737e85e1e0cb6f1ee241fecf10a64"
+      },
+      "src/skyline-view.mjs": {
+        "before": "ac85756c2a759efb649f126922fffdd7e469de32c7b03d61272ccaf5e8dddd26",
+        "after": "bcd38cb8c2f26627a4ca89a446b723082df5c22c5de1b237576d4e3709eb1923"
+      }
+    }
+  },
+  {
+    "id": "M09.4",
+    "work": "Blend turn preview with strafe lead and clamp interpolated FOV at dropped frames",
+    "changes": {
+      "src/camera.mjs": {
+        "before": "83d1bfc2d1146876ca6a29579bb43a21cdc3bd5e90a00f39a190d2bec819c260",
+        "after": "c12143924ad57298916e5b437b26addd67fa34855c2223ab0c34fa1b2b4119e7"
+      }
+    }
+  },
+  {
+    "id": "M09.5",
+    "work": "Keep vehicle and overhead fixtures in view until the chase eye passes",
+    "changes": {
+      "src/metropolis.mjs": {
+        "before": "57a606c890ae5fad770893a2807a7c2ad41875b332153ce849dc9fad06cfadea",
+        "after": "425c778d1b85a6b4f47cccfd2959cedcaf23b29492977a2d968dae24112341a1"
+      },
+      "src/scene.mjs": {
+        "before": "30fc063aec274b5770c8b9a698532eb9d27737e85e1e0cb6f1ee241fecf10a64",
+        "after": "177d314017fb816666bd07a6584246dbdb1c38e0008fcf71381a1b6aac8f4baf"
+      }
+    }
+  },
+  {
+    "id": "M10.1",
+    "work": "Bind rescue distance, height, cooldown and line spacing recovery to shared tuning",
+    "changes": {
+      "src/rules.mjs": {
+        "before": "8b1827dfd0807998b63b0d035b4fd6cc2ce55c7f9fb7b9a126f63ac3a49c2a36",
+        "after": "a667e4936246ed0c1f24a606167cfb0425ec5008b42c23a0f152ca97630bcf07"
+      },
+      "kit/Rescue.nexus": {
+        "before": "3ebc1dc1aeaa77b2b216413248a4fe064fed57211536216358d283a978d0addb",
+        "after": "0f1b261d2959fb3d41bd1e6467f5270e0007f63bdddaad2d1b28eb53421d1ba4"
+      }
+    }
+  },
+  {
+    "id": "M10.2",
+    "work": "Hold a missed rider’s chosen landing and ease their lateral recovery on the same tick as support",
+    "changes": {
+      "src/formation.mjs": {
+        "before": "8441c5048b49f21f41a84d31e765b560177cc48c75f08b44d4405e06b7bc4b20",
+        "after": "7303ca7d2a9be51ef466fb5ba18d4677ecefaeef9755a6e7a35ae4b41ac07b29"
+      }
+    }
+  },
+  {
+    "id": "M10.3",
+    "work": "Point toward the nearest recoverable crew member including above or below the runner",
+    "changes": {
+      "src/rescue-cue.mjs": {
+        "before": null,
+        "after": "2135a210de7649bec102a59f1a2eb832730a1a245a80bdc7b3b5b184ea1c59a2"
+      },
+      "src/main.mjs": {
+        "before": "fd3ba70ecf6c3144b20fe6dcb8905d652ecc22bfd043695cd31ca854ae578631",
+        "after": "00d7186a5ee6a335fcc1ab3b0331aaf5e6006fb37ad6f64b5a54ccc72e4350dd"
+      }
+    }
+  },
+  {
+    "id": "M10.4",
+    "work": "Distinguish a missed shuttle from a fatal fall or a recoverable hit",
+    "changes": {
+      "src/rules.mjs": {
+        "before": "a667e4936246ed0c1f24a606167cfb0425ec5008b42c23a0f152ca97630bcf07",
+        "after": "4a7a13c46c07acd3c3ce7bb11ff33aa85f67423d317625a3435fd036004c47fd"
+      }
+    }
+  },
+  {
+    "id": "M10.5",
+    "work": "Give clinic arrivals the comeback effect, update best line and retain mission time",
+    "changes": {
+      "src/city-state.mjs": {
+        "before": "199f2bdd818532c5f8ec802ecd3cb023058968da13bfd42c36c4f487ef87ed0c",
+        "after": "f68f50de0146d9bf6cf02c22a9244aab3065ca6febfb89355e2740cd8cd4f22a"
+      }
+    }
+  },
+  {
+    "id": "M11.1",
+    "work": "Move open-run power selection off the rooftop and district menus while retaining timed unlocks",
+    "changes": {
+      "src/floating.mjs": {
+        "before": "9866254be3cfd45d5997614aabc4178b4ecdf75242f41e2d6185c2ab50f4bbb9",
+        "after": "dfe248d0466858289ea6eb08cac5845e6c5fff31abbe863f802215d8034a5dfc"
+      },
+      "src/main.mjs": {
+        "before": "00d7186a5ee6a335fcc1ab3b0331aaf5e6006fb37ad6f64b5a54ccc72e4350dd",
+        "after": "1b4b12d85506141f6e74cda873ff979d5c8351c699f7f025b63c235caf17b958"
+      },
+      "src/city-screen.mjs": {
+        "before": "371a2e910b084733c7f5b638dc5cb9cb70917c51abf8948ca8b7e0501869d4fe",
+        "after": "777f9f0bba8bca94b19a64cb7c3170dbef3146a416e257db2bef7552107d59b9"
+      }
+    }
+  },
+  {
+    "id": "M11.2",
+    "work": "Process swaps in the fixed scheduler and guard active moves, secondary jump and timed XP",
+    "changes": {
+      "src/powers.mjs": {
+        "before": null,
+        "after": "a6eac47e50f8235cd7e7417e6b3078934cc52755beb0eaecb96f002549ccce26"
+      },
+      "src/rules.mjs": {
+        "before": "4a7a13c46c07acd3c3ce7bb11ff33aa85f67423d317625a3435fd036004c47fd",
+        "after": "e76b64f27eb7fc1da271c6bb416789eb01e4b91a170a133254f36c898050a2a3"
+      }
+    }
+  },
+  {
+    "id": "M11.3",
+    "work": "Expose a thumb-sized power selector and accessible cooldown readout in the live HUD",
+    "changes": {
+      "src/style.css": {
+        "before": "a4999a72e35fd3d45c25302bd6a40534a825c2c2d6c929706c757fe0aa2ced3d",
+        "after": "cfa6c592def61120bfae1fbd4cc8bb06f35f764decf3c99d57f15189feafbcf3"
+      },
+      "src/index.html": {
+        "before": "25baae05290789b578470c8637fd59c7ec42adacb6ddc52ddb21b085817c0d4f",
+        "after": "17a1fb0bbe7677f78a190fe7fa57df7dd6d55e62959c3bd2bc9ff0bfc45e6e77"
+      }
+    }
+  },
+  {
+    "id": "M11.4",
+    "work": "Support touch and keyboard power choices, respecting custom binds and clearing pending input on focus loss",
+    "changes": {
+      "src/main.mjs": {
+        "before": "1b4b12d85506141f6e74cda873ff979d5c8351c699f7f025b63c235caf17b958",
+        "after": "6696fc158b337fc8715f6bb9122c4de04f4a3cbd65200296d16fe892051b2025"
+      }
+    }
+  },
+  {
+    "id": "M11.5",
+    "work": "Suggest a service-specific power after shelter admissions without pausing or forcing a swap",
+    "changes": {
+      "src/city-state.mjs": {
+        "before": "f68f50de0146d9bf6cf02c22a9244aab3065ca6febfb89355e2740cd8cd4f22a",
+        "after": "e72e98aa6445dadd2f4fc7c383b0b1ddeeed8b59fe4dd0dff35cf424f677ada6"
+      },
+      "src/main.mjs": {
+        "before": "6696fc158b337fc8715f6bb9122c4de04f4a3cbd65200296d16fe892051b2025",
+        "after": "7e949ffa2703bd11b658e069541faa278d5decf66f41d2f4457d9060503dacb8"
+      },
+      "kit/Rescue.nexus": {
+        "before": "0f1b261d2959fb3d41bd1e6467f5270e0007f63bdddaad2d1b28eb53421d1ba4",
+        "after": "161d0816d3502dd00d7397a192612f9187919bb58b4e8d316395c1d3af7b3ad0"
+      }
+    }
+  },
+  {
+    "id": "M12.1",
+    "work": "Replace the full city diagram with compact district buttons and keep visited ward starts",
+    "changes": {
+      "src/main.mjs": {
+        "before": "7e949ffa2703bd11b658e069541faa278d5decf66f41d2f4457d9060503dacb8",
+        "after": "eba08d981525463016cdcd65a62fcbab90bebbe71cffd1c7183767312f967c9c"
+      },
+      "src/city-screen.mjs": {
+        "before": "777f9f0bba8bca94b19a64cb7c3170dbef3146a416e257db2bef7552107d59b9",
+        "after": "9e57fefa657d0dc41b074287d7919c8ec52270fa3b02122b3284d4a41fd19c4b"
+      },
+      "src/style.css": {
+        "before": "cfa6c592def61120bfae1fbd4cc8bb06f35f764decf3c99d57f15189feafbcf3",
+        "after": "ea1d3e92c45c28ed9e6bbd57f6fc41eadf52cd75ec018298c1a70f1dafca7b46"
+      }
+    }
+  },
+  {
+    "id": "M12.2",
+    "work": "Store a one-ward turn choice, default to steering and validate it on resume",
+    "changes": {
+      "src/city-state.mjs": {
+        "before": "e72e98aa6445dadd2f4fc7c383b0b1ddeeed8b59fe4dd0dff35cf424f677ada6",
+        "after": "a6adf3973a4167ef3281fd27776624979b986ec8ef0c7963f9b8091698dd15fa"
+      },
+      "src/city-save.mjs": {
+        "before": "70d4afe347b786e741687af3392844595e3d5448e604e3ab5e2e0061d232e6b2",
+        "after": "e318383a41f021f63aaf3fc5ef883244a18f4cc6c435bd8f1737a13f43bce3e4"
+      }
+    }
+  },
+  {
+    "id": "M12.3",
+    "work": "Let runners schedule a turn during a break independently of earned rooftop transfers",
+    "changes": {
+      "src/main.mjs": {
+        "before": "eba08d981525463016cdcd65a62fcbab90bebbe71cffd1c7183767312f967c9c",
+        "after": "d48c68dc0a2f25ba281a5f5dd196da0f94fa84d7cbfa5e4cc29d4cb7154f4558"
+      },
+      "src/city-screen.mjs": {
+        "before": "9e57fefa657d0dc41b074287d7919c8ec52270fa3b02122b3284d4a41fd19c4b",
+        "after": "861c04542a978ef53673b42617b54571182b28579f79933715c2c375d9c3bb80"
+      },
+      "src/style.css": {
+        "before": "ea1d3e92c45c28ed9e6bbd57f6fc41eadf52cd75ec018298c1a70f1dafca7b46",
+        "after": "276fc57b894c20c88301f1508bd0291c1f39d6595423fc7cb85ee65a5837f6f5"
+      }
+    }
+  },
+  {
+    "id": "M12.4",
+    "work": "Use the existing indefinite City pause for an optional water break with resume and save",
+    "changes": {
+      "src/main.mjs": {
+        "before": "d48c68dc0a2f25ba281a5f5dd196da0f94fa84d7cbfa5e4cc29d4cb7154f4558",
+        "after": "c181339afcef907a0c6fa3239b55075ce321f4053b5c779a8b04ab0cb054e2cb"
+      },
+      "src/city-screen.mjs": {
+        "before": "861c04542a978ef53673b42617b54571182b28579f79933715c2c375d9c3bb80",
+        "after": "b6858ac43d106ec0f9540b35b5b4a761f2f4131994f61f629e0c27fb22e72c9d"
+      }
+    }
+  },
+  {
+    "id": "M12.5",
+    "work": "Offer breaks after a delivery without stopping the run and retain trick chains across seams",
+    "changes": {
+      "src/main.mjs": {
+        "before": "c181339afcef907a0c6fa3239b55075ce321f4053b5c779a8b04ab0cb054e2cb",
+        "after": "1ad98afa42c8641ad0c37854b4530fcdbe673b436ea21bed2d6be0833f1fcacb"
+      },
+      "src/city-state.mjs": {
+        "before": "a6adf3973a4167ef3281fd27776624979b986ec8ef0c7963f9b8091698dd15fa",
+        "after": "6a267c1dd0ed35aa337c78947fa8f9693c32f1d164ec766042e70a823e90a27a"
+      }
+    }
+  },
+  {
+    "id": "M13.1",
+    "work": "Author ten district silhouettes and facade, glass, accent and atmosphere palettes in Nexus",
+    "changes": {
+      "src/art-direction.mjs": {
+        "before": "f9d18066f0c643e503f6e1ec84fa142a9790c1851b52b5bff8a1f1358897192b",
+        "after": "febb1c136031b29509efd3b7e7848f2801db329012e5cc9878353f36a9cc4b66"
+      },
+      "kit/DistrictArt.nexus": {
+        "before": "f38b2f2cc6589e589045b50793e7446576b34a9c5b4581d67ad947635ef7e13b",
+        "after": "ad3e3e8fec8d47d542901ffb6eb6a0f234afb945e525d2f2f4abdddc373ab7e4"
+      }
+    }
+  },
+  {
+    "id": "M13.2",
+    "work": "Carry borough materials onto playable roofs while preserving the signed wall-run face",
+    "changes": {
+      "src/skyline-view.mjs": {
+        "before": "bcd38cb8c2f26627a4ca89a446b723082df5c22c5de1b237576d4e3709eb1923",
+        "after": "0dc2370503f8bcd3a14637950e1e2829c5c662a63a4d110f241bd431ae2e93b8"
+      }
+    }
+  },
+  {
+    "id": "M13.3",
+    "work": "Repeat district glass and lit service colors across parallax layers",
+    "changes": {
+      "src/metropolis.mjs": {
+        "before": "425c778d1b85a6b4f47cccfd2959cedcaf23b29492977a2d968dae24112341a1",
+        "after": "4634f5ccee548df7ebcf2284af696a5a3ce9f7cb2ce34d55529fc2fa2f79fac5"
+      }
+    }
+  },
+  {
+    "id": "M13.4",
+    "work": "Blend borough haze through the destination preview and share the interpolated pose with tower trimming",
+    "changes": {
+      "src/scene.mjs": {
+        "before": "177d314017fb816666bd07a6584246dbdb1c38e0008fcf71381a1b6aac8f4baf",
+        "after": "95d8f3c913475ef8a3fb3e80ab8fec06c11ffb296a3b149ac34399cdebc86d07"
+      }
+    }
+  },
+  {
+    "id": "M13.5",
+    "work": "Reject ambiguous crown identities, invalid pigments and unsafe camera ranges during authoring",
+    "changes": {
+      "kit/runbook.mjs": {
+        "before": "e76a8d92f1de63a0929adee59141acda215c1e45edbf852c18c16c22e19e5983",
+        "after": "83c937b307e465eeca99dc66ad1a33cd959741550997de3594042fea341086f2"
+      }
+    }
+  },
+  {
+    "id": "M14.1",
+    "work": "Build recognizable cranes, stepped roofs, gantries, gardens and service silhouettes in existing instance streams",
+    "changes": {
+      "src/elevations.mjs": {
+        "before": null,
+        "after": "765dc6340ff33705f80296e0bd6cdaed0555b035bc935a08ad8ad978786e8368"
+      },
+      "src/metropolis.mjs": {
+        "before": "4634f5ccee548df7ebcf2284af696a5a3ce9f7cb2ce34d55529fc2fa2f79fac5",
+        "after": "85f9636ba2e3b145ce26fc18d86323534a0e4bd2edd1f927c3c911c1ce8c07a0"
+      }
+    }
+  },
+  {
+    "id": "M14.2",
+    "work": "Add asymmetric lit rooms, sills and crossbars on the same clipped chord",
+    "changes": {
+      "src/elevations.mjs": {
+        "before": "765dc6340ff33705f80296e0bd6cdaed0555b035bc935a08ad8ad978786e8368",
+        "after": "57a3f3ae09c7ecb347d67578833ff716930e272108254df76e2fe5bfe7722e35"
+      },
+      "src/skyline-view.mjs": {
+        "before": "0dc2370503f8bcd3a14637950e1e2829c5c662a63a4d110f241bd431ae2e93b8",
+        "after": "33c368d1f41e359f0f7621670a47ed343a366a244dd64ca1f6b2df4cb3d6d572"
+      }
+    }
+  },
+  {
+    "id": "M14.3",
+    "work": "Give suspended and split roofs a layered edge profile below the playable plane",
+    "changes": {
+      "src/elevations.mjs": {
+        "before": "57a3f3ae09c7ecb347d67578833ff716930e272108254df76e2fe5bfe7722e35",
+        "after": "327d2d145191336de2548e25d37aec0e30df344d1ca53a70c1ccbc553968fd9f"
+      }
+    }
+  },
+  {
+    "id": "M14.4",
+    "work": "Mark departure edges with three stripes and clear the central path",
+    "changes": {
+      "src/elevations.mjs": {
+        "before": "327d2d145191336de2548e25d37aec0e30df344d1ca53a70c1ccbc553968fd9f",
+        "after": "421cbf62840536533fc2a94ae10543b106dd11f14b90c5863c767e46b5e9893a"
+      }
+    }
+  },
+  {
+    "id": "M14.5",
+    "work": "Frame rescue platforms with below-deck crossmembers and gold fasteners without changing collision",
+    "changes": {
+      "src/elevations.mjs": {
+        "before": "421cbf62840536533fc2a94ae10543b106dd11f14b90c5863c767e46b5e9893a",
+        "after": "6c5fcb6538d02c5c79a4cbda8c8bf79f16dec42d210dc6ee9077726ac8334c10"
+      }
+    }
+  },
+  {
+    "id": "M15.1",
+    "work": "Replace the flat street with dark channels and heated strips below the gold recovery route",
+    "changes": {
+      "kit/DistrictArt.nexus": {
+        "before": "ad3e3e8fec8d47d542901ffb6eb6a0f234afb945e525d2f2f4abdddc373ab7e4",
+        "after": "2753b8a54853ea93340cc75c4cfbd6ad8d805bb5b54ba04e2181640574162da3"
+      },
+      "src/skyline-view.mjs": {
+        "before": "33c368d1f41e359f0f7621670a47ed343a366a244dd64ca1f6b2df4cb3d6d572",
+        "after": "1358da1cffd58f5c3268e47b5d0fa50e2001a0522fb50339da2f6f57418dfdfa"
+      }
+    }
+  },
+  {
+    "id": "M15.2",
+    "work": "Add view-dependent sky reflections, rim light and window reveals to the instanced toon material",
+    "changes": {
+      "src/architectural-light.mjs": {
+        "before": null,
+        "after": "7513f95cea378183b5a7c603ee73b74f4fb1b70ccf35346deb56dd498a67387c"
+      },
+      "src/batches.mjs": {
+        "before": "90a18a2fda2f833175d855ea43dc9159ceb45a68c4007f0e475538b3f39f42e9",
+        "after": "0438e5d779d68a4e5eaa708a23b060d1fa57667673fedc5624108dd4f0bc284d"
+      }
+    }
+  },
+  {
+    "id": "M15.3",
+    "work": "Shade industrial floor seams and reflect hot street light up the lower stories",
+    "changes": {
+      "src/architectural-light.mjs": {
+        "before": "7513f95cea378183b5a7c603ee73b74f4fb1b70ccf35346deb56dd498a67387c",
+        "after": "35f5b20b82a6515751628ac32d0e450351dff297e56b07d8d6c2ba2653cda02c"
+      }
+    }
+  },
+  {
+    "id": "M15.4",
+    "work": "Emit ballistic street sparks in one tiered draw and disable them for reduced motion or particles off",
+    "changes": {
+      "src/embers.mjs": {
+        "before": null,
+        "after": "c95847e371b2b789d1044d04faf3993e7617b4aa916761203e3693c2087fd50e"
+      },
+      "src/scene.mjs": {
+        "before": "95d8f3c913475ef8a3fb3e80ab8fec06c11ffb296a3b149ac34399cdebc86d07",
+        "after": "205146a252b72ebf775fce8512baa49f5754ccfc5e56ac8dea0e9085d703fe88"
+      }
+    }
+  },
+  {
+    "id": "M15.5",
+    "work": "Separate distant silhouettes with warmer airborne haze and soften existing shadow edges",
+    "changes": {
+      "src/scene.mjs": {
+        "before": "205146a252b72ebf775fce8512baa49f5754ccfc5e56ac8dea0e9085d703fe88",
+        "after": "aa2243731ccedf3bb8cf8829b7e5cef722bc830c874ac30ba692d75d8446ea46"
+      }
+    }
+  },
+  {
+    "id": "M16.1",
+    "work": "Animate Blaze’s articulated rig through repeated rooftop jumps over three parallax city layers",
+    "changes": {
+      "src/departure.mjs": {
+        "before": null,
+        "after": "646ff6818b24c3e19827305f94b2e3594254ad26e8dff498e369e3196a0ff028"
+      }
+    }
+  },
+  {
+    "id": "M16.2",
+    "work": "Place the reduced-motion aware loader before the packed assets and release it on readiness",
+    "changes": {
+      "src/index.html": {
+        "before": "17a1fb0bbe7677f78a190fe7fa57df7dd6d55e62959c3bd2bc9ff0bfc45e6e77",
+        "after": "5db71fac9682e573eff04f559f5d9f5e8dacc45ad332fd32e45896a454138201"
+      },
+      "build.mjs": {
+        "before": "13b37414ae75f17cf9946607f812656b2757302ca2ee025253f102154ef5e0dc",
+        "after": "0b631fcad67b0e3fd5c8039a4aca6a2fcbfafd5ac3b370cbec9da85a7c0a7c4e"
+      },
+      "src/style.css": {
+        "before": "276fc57b894c20c88301f1508bd0291c1f39d6595423fc7cb85ee65a5837f6f5",
+        "after": "d9c99612a3ad46cd6f67f014f6b34663545f73a76e9bee5050e23632fad48ae3"
+      },
+      "src/main.mjs": {
+        "before": "1ad98afa42c8641ad0c37854b4530fcdbe673b436ea21bed2d6be0833f1fcacb",
+        "after": "6777b2d9fcaa5d3c8b36113731327d4ae35f33c7f334a9b5c68d0c4d7b684a46"
+      }
+    }
+  },
+  {
+    "id": "M16.3",
+    "work": "Show the named spin, landing grade and chain briefly without displacing the rescue count",
+    "changes": {
+      "src/main.mjs": {
+        "before": "6777b2d9fcaa5d3c8b36113731327d4ae35f33c7f334a9b5c68d0c4d7b684a46",
+        "after": "0543a26abafdef6a229c628b1882329e40bf5c51130d8b76877ef6d9bf126d17"
+      }
+    }
+  },
+  {
+    "id": "M16.4",
+    "work": "Route short landing and power-switch sound effects through the existing volume and spatial controls",
+    "changes": {
+      "src/air.mjs": {
+        "before": "e09d4a99b85538ae95422587af310749876f9b5818aeec064d58632f6b71837d",
+        "after": "83b023a63a76287d5ddfe77a50f36afcc587f16272e60d005633c0c0825deae8"
+      },
+      "kit/Performance.nexus": {
+        "before": "986b73137eff0d39bfbd993316161189c88e447a56b54345240335b367ccaf2d",
+        "after": "0f5f1eb1f823733fdaf9f2963db1e7007b5ccf59eb9e83beac9c980712ac393f"
+      },
+      "src/powers.mjs": {
+        "before": "a6eac47e50f8235cd7e7417e6b3078934cc52755beb0eaecb96f002549ccce26",
+        "after": "04942fcb740b3de8202fd95205c7502dd2f3b6cb764e204b2240b62ac3c4697f"
+      }
+    }
+  },
+  {
+    "id": "M16.5",
+    "work": "Explain trick timing, alternate spins, unlocks, shortcuts, breaks and fatal street contact in the guide",
+    "changes": {
+      "src/main.mjs": {
+        "before": "0543a26abafdef6a229c628b1882329e40bf5c51130d8b76877ef6d9bf126d17",
+        "after": "15a7390d0408c8b100cb0645d807d3ff413b4ed05a586fdd701fe88ba40145b0"
+      }
+    }
+  },
+  {
+    "id": "M17.1",
+    "work": "Prevent startup deadlocks in background tabs and dismiss the power tray independently of pause",
+    "changes": {
+      "src/main.mjs": {
+        "before": "15a7390d0408c8b100cb0645d807d3ff413b4ed05a586fdd701fe88ba40145b0",
+        "after": "05a37f88805de44a08863e0b66bc73e4aaabda524b241edc4bbedbe0ff9b4f78"
+      }
+    }
+  },
+  {
+    "id": "M17.2",
+    "work": "Bank one optional water refill on delivery and enforce spend-once cooldown rules",
+    "changes": {
+      "src/main.mjs": {
+        "before": "05a37f88805de44a08863e0b66bc73e4aaabda524b241edc4bbedbe0ff9b4f78",
+        "after": "4c73cd2eae6c650f5d8e1875d9ee3c6d88de0a4687e640a809df7f1b1f05afab"
+      },
+      "src/city-screen.mjs": {
+        "before": "b6858ac43d106ec0f9540b35b5b4a761f2f4131994f61f629e0c27fb22e72c9d",
+        "after": "a64f20d16cb8437dcd7031ef6c0bef28348c3107bb02303bc3173be6a5a1d55a"
+      },
+      "src/city-state.mjs": {
+        "before": "6a267c1dd0ed35aa337c78947fa8f9693c32f1d164ec766042e70a823e90a27a",
+        "after": "cfbde335bead535ae8a1bd8f473bbd95b91c86f4724ba9971d7b32a828b0013a"
+      }
+    }
+  },
+  {
+    "id": "M17.3",
+    "work": "Clarify touch power labels, tips and the context-aware break button",
+    "changes": {
+      "src/main.mjs": {
+        "before": "4c73cd2eae6c650f5d8e1875d9ee3c6d88de0a4687e640a809df7f1b1f05afab",
+        "after": "6a8a3b9b8331902536d92382a6faa69149222f20fc9758406e717cfc7b22ffea"
+      }
+    }
+  },
+  {
+    "id": "M17.4",
+    "work": "Add replayable coverage for branch selection, refill abuse, interrupted saves, occlusion and controls",
+    "changes": {
+      "tests/60/continuity.mjs": {
+        "before": null,
+        "after": "b3cae571a2c0cb9980adaf522b0dab6d8d5d8f05cde163997664ab17f7fed1bf"
+      }
+    }
+  },
+  {
+    "id": "M17.5",
+    "work": "Exercise actual menu, jump, power, pause and resume targets with browser mouse and touch events",
+    "changes": {
+      "tests/60/interaction.py": {
+        "before": null,
+        "after": "ebd9fd68de9923cf6f079f72725c1d79503e6f9fe936e82c796e6ccca0bdbbc6"
+      }
+    }
+  },
+  {
+    "id": "M18.1",
+    "work": "Defer checkpoint decoding until the planner reads a snapshot and retain backup conflict protection",
+    "changes": {
+      "src/city-save.mjs": {
+        "before": "e318383a41f021f63aaf3fc5ef883244a18f4cc6c435bd8f1737a13f43bce3e4",
+        "after": "b2f0135b1d2593a63f0ee244ffb99542d28c9f13d6d9ea80f598ad2a58168494"
+      }
+    }
+  },
+  {
+    "id": "M18.2",
+    "work": "Reuse the live skill tray during cooldown and avoid rebuilding focused buttons every second",
+    "changes": {
+      "src/main.mjs": {
+        "before": "6a8a3b9b8331902536d92382a6faa69149222f20fc9758406e717cfc7b22ffea",
+        "after": "0d0a94132ac361d329b46cb105572f71d1ed7fc3248a9e52ace0e2f56d148128"
+      }
+    }
+  },
+  {
+    "id": "M18.3",
+    "work": "Reuse up to five runner rigs across in-run equipment swaps",
+    "changes": {
+      "src/scene.mjs": {
+        "before": "aa2243731ccedf3bb8cf8829b7e5cef722bc830c874ac30ba692d75d8446ea46",
+        "after": "b7569283935f2f98366b392dd94791942022554133ca36e0076f812770a0d1ca"
+      }
+    }
+  },
+  {
+    "id": "M18.4",
+    "work": "Reserve space for destination previews and detect batch overflow while keeping the 3072-solid ward budget",
+    "changes": {
+      "src/batches.mjs": {
+        "before": "0438e5d779d68a4e5eaa708a23b060d1fa57667673fedc5624108dd4f0bc284d",
+        "after": "f528f8ab73d79341a71187cda8722b24d47cf5b4f92eca05145ff0dc617a0187"
+      },
+      ".agent/skydash-kit/visual-inspector/geometry.mjs": {
+        "before": "220bad76e87acedbc2fd7e8a0af96b7a157c27ec694708f95ad2c8be54d583ef",
+        "after": "685dafdbaf67db355023f370bf72928a4158930f68ece90dcbaa4fe853b867bc"
+      }
+    }
+  },
+  {
+    "id": "M18.5",
+    "work": "Isolate new build evidence and fingerprint the Nexus authoring inputs for final validation",
+    "changes": {
+      ".agent/skydash-kit/spine.json": {
+        "before": "564f5dd0bfd4c2c53e1a12eebd7477ed2f041ea863db6f26a3ac709244f67258",
+        "after": "4b5af81242b5103fd54ab33eefb719729fac27374545972772531d90fa3f5b92"
+      },
+      ".agent/skydash-kit/common.mjs": {
+        "before": "a6c225301694f8010a815c390648270648bdd1e13d7baaf3db656d4f4737a91f",
+        "after": "cd5023f47b703776d28cbf29827e6531f6303c9291eebc249d4b65c3dec9a93f"
+      },
+      ".agent/skydash-kit/run.mjs": {
+        "before": "b8bae8788c97cd689bbeb79d5d961b8e33e94608203a838e1db395e30130fc5f",
+        "after": "fa79f58a6950054192974817093843010f212070ad374bcc1256ac71732222bf"
+      },
+      ".agent/skydash-kit/gate.mjs": {
+        "before": "4bcf9d055d0e41ac7611d00a9df95eeed053dccb4e0da5bf479a5af205eb2c23",
+        "after": "d51798ff7f0d0458a7df7e787ce072350cb63998734018932bab208f7306ee16"
+      },
+      ".agent/skydash-kit/visual-inspector/review.py": {
+        "before": "c3cd0c025603225fcc7061b1c831767ff6f696a4f7202f75c025ca059f5db8cf",
+        "after": "83bd864ad797fee423b4fc829a0e8c805d04910dfee7303d7441f12a2c4b6638"
+      },
+      "tests/60/check.sh": {
+        "before": null,
+        "after": "3716a706663787c1536ada9808f6b96a66447f6033b94c1f3a0dee5b999219b3"
+      },
+      "tests/migration53.mjs": {
+        "before": "ba24e71660c5fddb4bbb844b5cc6c129c1d6f4ff225914526db84a54dd62dcab",
+        "after": "bfb4fb23c5f7f284abebe9afff82d36635235ca993ce42107ecaddf125e7fc52"
+      }
+    }
+  },
+  {
+    "id": "M19.1",
+    "work": "Compare migration to the frozen release across 140 input runs and twelve matching 3D frames",
+    "changes": {
+      "proof/v60/equivalence.json": {
+        "before": null,
+        "after": "82d87326076253b5f94680528aa7cf9e8714647a5fabaf2c9bf477c995421215"
+      },
+      "proof/v60/pixels.json": {
+        "before": null,
+        "after": "33d76dfb9f3a93913d23c5ec71672c3697dc31dcd02be2c495e468873c17c575"
+      },
+      "proof/v60/parity.json": {
+        "before": null,
+        "after": "ba3af5198a497999de6011ebd20f2c4ca7e457db9764a1a2a7e445b4b4de90ed"
+      }
+    }
+  },
+  {
+    "id": "M19.2",
+    "work": "Correct first-touch handling and cap complete trim groups, then recheck the pilot, input sizes and loader",
+    "changes": {
+      "src/floating.mjs": {
+        "before": "dfe248d0466858289ea6eb08cac5845e6c5fff31abbe863f802215d8034a5dfc",
+        "after": "5816f07ed0e91e69e4418837d4f2214b2b5e67e49c514d8190fd99e7450b30dc"
+      },
+      "src/skyline-view.mjs": {
+        "before": "1358da1cffd58f5c3268e47b5d0fa50e2001a0522fb50339da2f6f57418dfdfa",
+        "after": "50c4a444f6d04e2e159538876719c86c54eba1a8905fa71d00a5d1f17652870e"
+      },
+      "src/architectural-light.mjs": {
+        "before": "35f5b20b82a6515751628ac32d0e450351dff297e56b07d8d6c2ba2653cda02c",
+        "after": "2b26fdd12a57cb3a1dfb36f9f983a440f2097bdedac7406a9d9fe8eeb2215f9c"
+      },
+      "src/elevations.mjs": {
+        "before": "6c5fcb6538d02c5c79a4cbda8c8bf79f16dec42d210dc6ee9077726ac8334c10",
+        "after": "3253c5abe8f38d83261aef5de5b411f43657bb1049b2d72272115bd82137f4e7"
+      },
+      "tests/60/loader.py": {
+        "before": null,
+        "after": "755b7328088d78e1039416ea5d9c7d5136f5faa5503a73fd1b584f46940f90cc"
+      },
+      "tests/60/interaction.py": {
+        "before": "ebd9fd68de9923cf6f079f72725c1d79503e6f9fe936e82c796e6ccca0bdbbc6",
+        "after": "49a6cbeb98310f158170154f8fb9dbcf1a288f9f7a65399dd04c35e9f6d2763b"
+      },
+      "proof/v60/pilot-delta.json": {
+        "before": null,
+        "after": "dee1d5b03fa5d3eb82c1b57212a8f7cba9a5c8381897959c4e2d1f6c29f8927f"
+      },
+      "proof/v60/local-input.json": {
+        "before": null,
+        "after": "d4c0da6f63c139b405fafe6ea6d74facf72f6488c1d64f70084e2437a0936e57"
+      },
+      "proof/v60/loading.json": {
+        "before": null,
+        "after": "50e31c03e59deef3cfac59af0a1f869c6ca28ec00f86028c525a814537a1463f"
+      },
+      "proof/v60/initial-budget.log": {
+        "before": null,
+        "after": "a8952e310bc4b66ba9908384290e6931dea7dbdda49bf05c94b369b362a25e8d"
+      },
+      "proof/v60/initial-touch.log": {
+        "before": null,
+        "after": "e026c84ea1e9b13ad66c26ceb794a91f1dd0556390d2efbc9820a53e5e66cc40"
+      }
+    }
+  },
+  {
+    "id": "M19.3",
+    "work": "Regenerate and re-solve all 60 wards, check camera and geometry limits, and import active 5.3 jumps",
+    "changes": {
+      ".agent/skydash-kit/spine.json": {
+        "before": "4b5af81242b5103fd54ab33eefb719729fac27374545972772531d90fa3f5b92",
+        "after": "ff881d0d0d5fff6649503db31cc705437ebe204ac9041461c552fb7e81419657"
+      },
+      ".agent/skydash-kit/reports/gate.json": {
+        "before": "eea4ee216e33d8441c15deb9ef8546693c6df0dfaff8bcc50f2eea4d22bcf4b2",
+        "after": "6aebe90f9ccaf6cb008363e4cec86d5daa3a101fa9bc62375f904c5743585c37"
+      },
+      ".agent/skydash-kit/reports/totals.json": {
+        "before": "64e9ff1d0c0e171541ce2a72b5e889df5abfaa2cf7534f282b233caff8a35b6e",
+        "after": "f4fa7bd87fd77d8a0893096071d67eff7925bbca08c86c41fb7a1204dfbd4243"
+      },
+      "proof/v60/atlas.json": {
+        "before": null,
+        "after": "dc66039b5e9077afcdd8292b6a20d1cf3683b93149b39c0eff103cac36941508"
+      },
+      "tests/60/import53.mjs": {
+        "before": null,
+        "after": "2e1f7cfa2a6883859f40917968454e061c811fe95cf9732209813c5620acb822"
+      },
+      "proof/v60/import53.json": {
+        "before": null,
+        "after": "3e1edf5e14c710fba8c23709b08daca0da73305fd67f190b052d24680dcb39de"
+      },
+      "tests/60/parity.py": {
+        "before": null,
+        "after": "52fab5b87dcc1cb80a68e845661fc56b1e48347b310e919f10b341a2d74f9687"
+      },
+      "proof/v60/original/files.json": {
+        "before": null,
+        "after": "62425014e0ecf495dd0254ef3da455b2b78323a1740ff3390bfc4db6906a1925"
+      },
+      "proof/v60/migration-runbook.json": {
+        "before": null,
+        "after": "b8ec73e182f451c2f665cde2c713b953e2608c254cc05c5a5dcd57e46db38f82"
+      }
+    }
+  },
+  {
+    "id": "M19.4",
+    "work": "Verify the five-file hosted export and offline build, replay the real iframe and inspect the rendered preview",
+    "changes": {
+      "proof/v60/web.json": {
+        "before": null,
+        "after": "1b6160e2f5bd00fc94ac788d4cd08a08e686b8aa34ade80e31f8c88af3aa31fa"
+      },
+      "proof/v60/delivery.json": {
+        "before": null,
+        "after": "4aa408bdc8857b859bd7c28cab762a370c18072f38b5a6437bbfdf941b8d3e7a"
+      },
+      ".agent/skydash-kit/reports/final-costs.json": {
+        "before": null,
+        "after": "45143f36326cda07c5e344c29045511a2ee00f7b3fd54bf4598f51deb1ed7300"
+      },
+      "proof/v60/comparison.jpg": {
+        "before": null,
+        "after": "4a531166a93243f7f047f49a33feb623ee124b54ad21b7ecbf55844981a622c1"
+      },
+      "proof/v60/preview.jpg": {
+        "before": null,
+        "after": "8eeaf0ffff60ad47f320d38b7d5aadc0840ca7da9575c3d69099fdabb6d7f163"
+      },
+      "tests/60/host.py": {
+        "before": null,
+        "after": "f546abf26e292ca00ad7fd49800ccf3318aeb279aff1d443bbcbbc6c68560ee8"
+      },
+      "tests/60/package.py": {
+        "before": null,
+        "after": "b5dab0990c3493d81a680b26eb4f3dbbf537fb6e10cb4e82f7dd861fdac68791"
+      },
+      "tests/60/footage.sh": {
+        "before": null,
+        "after": "75c679e1271763c22f3e21ba03c6c34d3ae3d6e802aaa2845eaf757b8366a5b8"
+      },
+      "tests/60/web.sh": {
+        "before": null,
+        "after": "a10fb38fc1fb9c01e118077331d05d011ef62cc4f2c51b1e590423b21383682d"
+      }
+    }
+  },
+  {
+    "id": "M19.5",
+    "work": "Verify clean extraction, production parity and all regression suites, then seal the source and evidence",
+    "changes": {
+      "BUILD.md": {
+        "before": "d11084c57698f9256655c85ec25f1cdcd532ab0e866fe728891bb0ced5f77006",
+        "after": "c3fba67c96914c75e7c02bdec95d5da6d445dacbcfa6bd0779ea04ef7d7c9007"
+      },
+      "tests/60/raf.py": {
+        "before": null,
+        "after": "fb30f30a488be70627e7b02980591acdee2f22e5158a0d09de249bc79a44461e"
+      },
+      "tests/60/paired.py": {
+        "before": null,
+        "after": "06b93856f0ae2bd5bb599614c863a41ceb649bc4e1b280152c10312c190ea31a"
+      },
+      "tests/60/source.py": {
+        "before": null,
+        "after": "e67647c289bda1c711a4e3aa959ef85ac40823aa87f1b3e38071a532a8b2e40e"
+      },
+      "tests/60/verify.py": {
+        "before": null,
+        "after": "c104c78c39b5dc6418716438bc0266e3566875060147270477d0ca44e0b3c0b0"
+      },
+      "proof/v60/paired.json": {
+        "before": null,
+        "after": "d4629b5ffa12004ff6fe700724e0684cbf3b2c2b34c44101640fafd96dab9589"
+      },
+      "proof/v60/reverse.json": {
+        "before": null,
+        "after": "922635bbedd172b7fdf5427914708f31aa0fc84bc45d534f1c23bc66688928ca"
+      },
+      "proof/v60/experiments/vertex-only.json": {
+        "before": null,
+        "after": "a9b620e3e4c41560577f8a60cc6322fdfabedbe41aa78c88748a2525b700f980"
+      },
+      "proof/v60/experiments/vertex-only.diff": {
+        "before": null,
+        "after": "97a32ca9612b4ac709560a693574de9659afa2a4ac8bc475a4222c9da47e2a42"
+      },
+      "proof/v60/experiments/no-embers.json": {
+        "before": null,
+        "after": "8012c5437815c9099394069a20b052ba42be34dd532738a55b786f33f703e18b"
+      },
+      "proof/v60/experiments/no-embers.diff": {
+        "before": null,
+        "after": "0dde3bc0d2f4267c5c31a046d91aeaaa7e30a0a35cae497ed9a899af3c814f6c"
+      },
+      "proof/v60/raf.json": {
+        "before": null,
+        "after": "0ed4130cbfc22f92e25b67e8cf8de49240914fee36566348d315ba6fa709366d"
+      },
+      "proof/v60/validation.json": {
+        "before": null,
+        "after": "a9cdc2961961a76f73fa7077fcb82ed28c74088659186f757f918233436ca348"
+      },
+      "proof/v60/readme.md": {
+        "before": null,
+        "after": "5005c1c7c5721c788c87bf6aae3d43baf02167609c9efaf70eda9c88a05d1bb3"
+      },
+      "proof/v60/checks.log": {
+        "before": null,
+        "after": "bc0cd6eba9da4c1181dc9e75423ed01050f10e4e8dac4acd17f4cef34f9a7766"
+      },
+      "proof/v60/migration.json": {
+        "before": null,
+        "after": "45805a7427879ed85e064729ffb51bc8fec4eb09ac63d1828e96d1574f5c9dda"
+      },
+      ".agent/skydash-kit/spine.json": {
+        "before": "ff881d0d0d5fff6649503db31cc705437ebe204ac9041461c552fb7e81419657",
+        "after": "492b50b015b30b910bac6d9b74a326cdbcee7adb6671038f0b237468d1e11540"
+      }
+    }
+  }
+]

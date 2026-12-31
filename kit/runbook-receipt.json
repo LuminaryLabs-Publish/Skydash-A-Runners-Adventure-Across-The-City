@@ -1,0 +1,23 @@
+{
+  "inputs": {
+    "kit/Motion.nexus": "645730097ffb07331e451c99396d14cf43db5acdcd65356419a7a8c2cfd3f9ad",
+    "kit/Rescue.nexus": "161d0816d3502dd00d7397a192612f9187919bb58b4e8d316395c1d3af7b3ad0",
+    "kit/Lens.nexus": "de438f10dd1b353bd09dcff79a4b992b9b9a830ac756a2f2316cc6da65068247",
+    "kit/Performance.nexus": "0f5f1eb1f823733fdaf9f2963db1e7007b5ccf59eb9e83beac9c980712ac393f",
+    "kit/DistrictArt.nexus": "2753b8a54853ea93340cc75c4cfbd6ad8d805bb5b54ba04e2181640574162da3",
+    "kit/Skydash.nexus": "c857c263b258fbec7021578fffe64fc94113c924584735c9c2d44b84eb63b708"
+  },
+  "compiler": "83c937b307e465eeca99dc66ad1a33cd959741550997de3594042fea341086f2",
+  "receipt": {
+    "schema": "nexusengine.production/1",
+    "id": "skydash-runbook",
+    "version": "1",
+    "lock": "14548429b599ab45",
+    "inputs": {
+      "state": {}
+    },
+    "output": "9239c318a0789648",
+    "digest": "32e6041aa5b35b11"
+  },
+  "output": "6acde6bd553780a64f63fce9bb6d3f32cc8ac5ed6c1895874e9682187ac9fa34"
+}

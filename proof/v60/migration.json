@@ -1,0 +1,9 @@
+{
+  "build": "5a8671ec22852d351a062cc332feed4c40656af65b6e38c973d63f75b0df6718",
+  "legacySource": "98a9b3ae590eb75cdffae0cca4f02a97cd1c83889707312b5775917707457bdf",
+  "fixtures": "fcec60e370f8d28a3a9012ebea6a2ec95152aec8e1a24f1dea6945c57ebeae95",
+  "wards": 60,
+  "samples": 780,
+  "match": true,
+  "automaticCrossing": 10
+}

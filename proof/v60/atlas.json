@@ -1,0 +1,78 @@
+{
+  "build": "5a8671ec22852d351a062cc332feed4c40656af65b6e38c973d63f75b0df6718",
+  "layoutSHA256": "797528a63cce21eeeec1220b2651f87bb86291abfadd994d79a1abb814799142",
+  "budget": 3072,
+  "peak": 3055,
+  "originalBytes": true,
+  "geometryFindings": 0,
+  "sameResults": [
+    "wards",
+    "meters",
+    "blocks",
+    "curves",
+    "routes",
+    "deliveries",
+    "ticks",
+    "checks",
+    "fixes"
+  ],
+  "summary": {
+    "build": "5a8671ec22852d351a062cc332feed4c40656af65b6e38c973d63f75b0df6718",
+    "pilot": "37d0f2612c6c425b07c7e4f428c22bfda633fe9c0a2693aa03b396f91dc1740e",
+    "wards": 60,
+    "meters": 40800,
+    "blocks": 1200,
+    "curves": 3600,
+    "failed": [],
+    "routes": 181,
+    "deliveries": 9094,
+    "ticks": 804771,
+    "checks": {
+      "landings": 35505,
+      "stairs": 990,
+      "stairsWalked": 13860,
+      "transfers": 960,
+      "grateRecovery": 2400
+    },
+    "graphics": {
+      "views": 536100,
+      "rays": 3196046,
+      "transforms": 3251774,
+      "cuts": 237961,
+      "count": 0
+    },
+    "fixes": {
+      "8": {
+        "14": {
+          "left": "stair",
+          "right": "roof"
+        }
+      },
+      "30": {
+        "13": {
+          "left": "roof",
+          "right": "stair"
+        }
+      },
+      "32": {
+        "4": {
+          "left": "roof",
+          "right": "stair"
+        }
+      },
+      "33": {
+        "17": {
+          "left": "stair",
+          "right": "roof"
+        }
+      },
+      "46": {
+        "13": {
+          "left": "roof",
+          "right": "stair"
+        }
+      }
+    },
+    "matchingSignatures": 60
+  }
+}

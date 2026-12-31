@@ -1,22 +1,28 @@
+import {bays} from './elevations.mjs'
+import {frontageStyle} from './art-direction.mjs'
+import {cutDepth} from './sight.mjs'
+import {DistrictArt} from './profiles.mjs'
 import {detail52} from './flightline-view.mjs'
 import {chord} from './lanes.mjs'
 import {center} from './bezier.mjs'
 import {street} from './skyline.mjs'
-const ink=0x142944,mint=0x48f6cc,gold=0xffb331,cream=0xe4f4e8
+const [ink,mint,gold,cream]=DistrictArt.paint
 export function streetsAbove(s,r,box,place){
- const b=r.base,i=r.i,flight=r.sky.flight
+ const b=r.base,i=r.i,flight=r.sky.flight,style=frontageStyle(s.town?.node??0)
  const local=(x,u)=>x+center(s,b+u)-r.origin-(b+u)*r.bend
  const arrow=(x,u,y,yaw=0,size=.63)=>place('arrow',local(x,u),u,y+.068,size,yaw)
  const barrier=r.main!=='none'
  const rail=barrier?place(r.main+'-'+i%5,local(0,14),14,r.y):null
  if(rail)rail.scale.x=.74
- const mass=[],glazing=[]
+ const mass=[],glazing=[],slices=[],details={shaft:1,span:1,landing:1,escape:1}
  // Individual chord transforms follow the same longitudinal segments as
  // the simulation. Offset paint layers vertically rather than stacking faces.
  for(const p of r.city.surfaces){
   if(!p.sky)continue
   const a=chord(s,p),x=a.x-r.origin-p.z*r.bend,y=p.y,z=p.z,w=p.w,d=p.d
   const type=p.kind,screen=type==='shaft',metal=['escape','balcony','catwalk','perch','repair'].includes(type)
+  const mask={x:a.x,slope:a.slope,z,d,w}
+  if(screen||type==='perch')slices.push(mask)
   const build=(dx,dy,dz,W,H,D,c)=>{
    const m=box(c)
    m.matrixAutoUpdate=false
@@ -24,16 +30,16 @@ export function streetsAbove(s,r,box,place){
    if(screen&&flight&&dz<-.45*d&&D<.1&&H===1.26){
     // Keep the exposed cross section glazed. A window follows the cut
     // within its own floor slab and can never leave its solid.
-    glazing.push([m,z-d/2+.026,z+d/2-.123])
-   }else if(screen||type==='perch')mass.push([m,c===ink?.041:c===wall?-.034:.008,type==='perch'?p.y:null])
+    glazing.push([m,z-d/2+.026,z+d/2-.123,mask])
+   }else if(screen||type==='perch')mass.push([m,c===ink?.041:c===wall?-.034:.008,type==='perch'?p.y:null,mask])
   }
-  const wall=flight?r.sky.profile[1]:[0x214f78,0x175772,0x395079,0x304469][(i+(p.side||0)+4)%4]
+  const wall=flight?(screen?r.sky.profile[1]:style.base):[0x214f78,0x175772,0x395079,0x304469][(i+(p.side||0)+4)%4]
   const ribbon=flight?r.sky.profile[2]:[0x35ecdf,0xff7050,0x59bff8,0xffbf48,0x9e80fb][i%5]
   const edge=metal?gold:screen?0xff922f:mint
   const flat=type==='hub'||type==='haven'
   const level=metal?0x374768:screen?0x21587b:flat?[0xa2c1ce,0xb6c9db,0x9ac3ca,0xa7c1d5][i%4]:0xbde2df
   build(0,-.124,0,w,.248,d-.022,level)
-  if(flight)detail52(build,p,r.sky.profile,i,wall)
+  if(flight){detail52(build,p,r.sky.profile,i,wall);bays(build,p,style,i,details)}
   if(p.tag==='step'){
    // The gold coping on each tread follows its actual change in height.
    for(const f of [-1,1])build(f*(w/2-.088),-.137,0,.153,.204,d-.014,ink)
@@ -88,7 +94,7 @@ export function streetsAbove(s,r,box,place){
    for(let j=0;j<(screen?Math.floor(h/2.28):2);j++){
     const level=-1.28-j*2.28
     build(0,level-.84,0,w-.052,.18,d-.062,ink)
-    for(const v of [-1,0,1])build(v*w*.294,level,-d/2+.026,w*.246,1.26,.088,(i+j+v)%6===2?0xffba58:0x4994ac)
+    for(const v of [-1,0,1])build(v*w*.294,level,-d/2+.026,w*.246,1.26,.088,(i+j+v)%6===2?style.lit:style.glass)
    }
   }else{
    for(const f of [-1,1])build(f*(w*.5-.14),-.31,0,.18,.15,d-.075,ink)
@@ -123,31 +129,38 @@ export function streetsAbove(s,r,box,place){
    for(let k=-4;k<=4;k++)build(k*.51,.031,d/2-.32,.31,.05,.24,r.sky.center==='split'?0xff6d4f:gold)
   }
  }
- const road=box(0xa72839)
+ const road=box(DistrictArt.street)
  road.position.set(0,street-.08,-b-17);road.scale.set(62,.16,33.998)
+ for(const k of [0]){
+  for(const sign of [-1,1]){
+   const grate=box(DistrictArt.grate)
+   grate.position.set(k*9.2+sign*.64,street+.026,-b-17);grate.scale.set(.86,.044,33.94)
+  }
+ }
  for(let v=-2;v<=2;v++){
-  const stripe=box(0xff8a32)
-  stripe.position.set(v*9.2,street+.032,-b-17);stripe.scale.set(.21,.062,33.85)
+  const stripe=box(DistrictArt.stripe)
+  stripe.position.set(v*9.2,street+.032,-b-17);stripe.scale.set(.36,.062,33.85)
  }
  if(!flight||r.sky.entry)for(const d of [-1,1])arrow(d*3.93,4.15,r.y,-d*.82,.8)
  if(!r.station&&!flight)arrow(0,26.2,r.y+r.rise)
  if((!flight||r.sky.entry)&&(barrier||r.sky.center==='crown'))arrow(0,6,r.y)
  // Trim only the pieces between the camera and the runner. The far
  // half of the wall and every simulation plane stay in their original place.
- const trim=(position,runnerY=Infinity)=>{
-  for(const [m,lo,hi] of glazing){
+ const trim=(position,runnerY=Infinity,eye,runnerX)=>{
+  for(const p of slices)p.cut=cutDepth(p,position,eye,runnerX)
+  for(const [m,lo,hi,p] of glazing){
    const e=m.matrixWorld.elements
-   const shift=Math.max(0,position-.545-lo)
+   const shift=Math.max(0,p.cut-.545-lo)
    m.visible=lo+shift<hi
    e[12]-=e[8]*shift/e[10]
    e[14]-=shift
   }
-  for(const [o,recess,shelf] of mass){
+  for(const [o,recess,shelf,p] of mass){
    const e=o.matrixWorld.elements
    const depth=e[10],edge=-e[14]+depth/2
    // Retract the ledge face locally when the wall runner passes underneath.
    const clearance=shelf!==null&&s.town?.skyline===53?Math.max(0,Math.min(.68,(shelf-runnerY-.16)*.92)):0
-   const near=Math.max(0,edge-(position-.53-recess+clearance))
+   const near=Math.max(0,edge-(p.cut-.53-recess+clearance))
    if(near>=depth){o.visible=true;continue}
    o.visible=near>.015
    if(!o.visible)continue

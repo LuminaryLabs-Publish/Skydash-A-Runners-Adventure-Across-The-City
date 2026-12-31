@@ -1,5 +1,5 @@
 {
-  "build": "4dfda04c5a864683a9f02937fa3799c2380cf1d03ebca7775885902a67f4bbd5",
+  "build": "33e14518cf01d87c45216c4160adfa89ed01822f90ca97e146b8ed3d0b31f6b2",
   "name": "central",
   "inputs": "af4f01a28054c9201c40095f48d74ddab095184cddf06dcd20f276f12a286920",
   "frames": 12,
@@ -7,20 +7,20 @@
   "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
   "costs": {
     "tris": {
-      "median": 89861.0,
-      "max": 120311
+      "median": 88686.5,
+      "max": 120781
     },
     "calls": {
-      "median": 321.0,
-      "max": 416
+      "median": 319.0,
+      "max": 417
     },
     "geoms": {
-      "median": 1486.0,
-      "max": 2095
+      "median": 1493.0,
+      "max": 2100
     },
     "tex": {
-      "median": 13.0,
-      "max": 13
+      "median": 15.0,
+      "max": 15
     }
   }
 }

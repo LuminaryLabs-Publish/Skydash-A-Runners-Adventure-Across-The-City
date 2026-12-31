@@ -78,7 +78,7 @@ async function verify(){
   graphics:Object.fromEntries(['views','rays','transforms','cuts','count'].map(k=>[k,sum(list,x=>x.geometry[k])])),
   fixes:receipt.repairs,matchingSignatures:receipt.signatures.length}
  write(reports+'/totals.json',total)
- const prior=json(kit+'/spine.json').v53.phases[4]
+ const prior=json(kit+'/spine.json').v60.phases[4]
  const state=failures.length?'issues':prior.state==='complete'&&prior.build===build?'complete':'simulation verified'
  mark(5,state,{build,summary:'totals.json',failures})
  console.log(JSON.stringify(total));assert.deepEqual(failures,[])

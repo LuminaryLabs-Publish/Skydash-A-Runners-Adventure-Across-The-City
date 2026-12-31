@@ -1,6 +1,6 @@
 # Skydash: A Runner's Adventure Across The City
 
-![Skydash 4.4 title](proof/v44/title.png)
+![Living City in Skydash 6.0](proof/v60/iframe/web-jump.jpg)
 
 Lead a line of runners across the city. Everyone behind you repeats your turns, jumps and wall kicks. Take a corner too sharply and you can run into your own train. Reach a green gate to get your followers to safety, then decide whether to take the short route or go back for more people.
 
@@ -8,11 +8,19 @@ Lead a line of runners across the city. Everyone behind you repeats your turns, 
 
 [Open Skydash on GitHub Pages](https://luminarylabs-publish.github.io/Skydash-A-Runners-Adventure-Across-The-City/) · [3.1 playable city](SKYDASH-31.md) · [3.0 routes, factory batches and tests](SKYDASH-30.md) · [2.3 changes and validation](SIGNAL-23.md) · [2.2 mobile results](MOBILE-22.md) · [Sky Escape and 2.1 test results](SKY-ESCAPE.md) · [Previous mobile tests](MOBILE.md) · [Deployment history](https://github.com/LuminaryLabs-Publish/Skydash-A-Runners-Adventure-Across-The-City/actions/workflows/deploy.yml)
 
-For offline play, download the repository ZIP, extract it and open **index.html** in a current browser with WebGL 2 and gzip DecompressionStream support. Keep models.js beside index.html. The game contains the entire game, 2,670 models including 30 interface icons, both fonts, ten original music loops and the sound effects. Run `node assemble.mjs` in the repository root to produce the verified single-file Pages edition.
+For offline play, download the repository ZIP, extract it and open **index.html** in a current browser with WebGL 2 and gzip DecompressionStream support. Keep models.js beside index.html. The game includes 2,670 models including 30 interface icons, both fonts, ten original music loops and the sound effects. Run `node assemble.mjs` in the repository root to produce the verified single-file Pages edition.
 
 Start with **Settings → Video → Graphics → Auto**. If your device gets warm, select Low and turn off dynamic shadows. High fixes the resolution and keeps the original runner geometry. Use a hardware-accelerated browser.
 
 For consistent local saves, serve the folder with `python3 -m http.server 8000 --bind 127.0.0.1` and visit http://127.0.0.1:8000/. Each browser and origin has its own records. If local storage is blocked the game keeps the current session in memory.
+
+### Living City in 6.0
+
+Open **Living City**, choose a start and select **Start run**. Steer with WASD or the stick. Press Space or tap Jump to take off. Press C or tap Slide in the air to trick, then press again just before landing. Change powers during play with Q or the power button. Use E or Skill to activate the equipped power.
+
+At a water break, choose an exit or leave it on Steer. Save and exit to continue the same trip later. Keep the same browser profile and site for older saves. An existing 5.3 trip keeps its route through the next ward boundary.
+
+The [6.0 reference](BUILD.md) covers inputs and saves. The [renderer report](proof/perf/results.txt) compares three routes on Medium and High against 5.3 and the initial 6.0 candidate. These are software WebGL measurements. The [build guide](BUILD-6.0-Performance.md) describes how to repeat them. For a Git checkout, use the setup below before running the archive checks.
 
 ### Living City in 4.4
 
@@ -123,11 +131,16 @@ See [mobile performance and testing](MOBILE.md) for the previous mobile baseline
 Use Node 24 and npm from the repository root. No build is needed to play the checked-in game.
 
 ```sh
+node assemble.mjs
 npm ci
 npm run build
+python3 tests/perf/verify.py
 npm test
+python3 tests/perf/history.py
 npm run test:44
 ```
+
+Use a disposable checkout for tests that refresh reports. Run the steps in order. Assembly joins the checked-in index and model bundle, and the test suite generates the media fixtures used for historical checks. The standalone source archive already contains the assembled HTML.
 
 The build recovers the individual GLB files into `kit/models` from the compressed archive in the shipped index when starting from a clean checkout. Keep that index for the first build, or generate the models with Blender. The builder verifies the pinned engine, model fingerprints, file hashes and family receipts before embedding the assets. The same layout is used for the desktop and touch versions.
 
@@ -257,7 +270,9 @@ The landscape route and recording tests drive keyboard events against a controll
 
 ## Publishing
 
-[The workflow](.github/workflows/deploy.yml) rebuilds the standalone game using the lockfile, runs the simulation, quality and material tests, and compares the result with the checked-in HTML and build receipt. The publish job updates only `index.html` on the dedicated `gh-pages` branch, requests a native Pages build and compares the live response to the checked-in game. For a fork, initialize `gh-pages` with `index.html` and an empty `.nojekyll` file. In Settings → Pages, select **Deploy from a branch → gh-pages → / (root)**. To deploy manually, choose **Actions → Deploy Skydash → Run workflow** on main.
+Every push to `main` runs [Deploy Skydash](.github/workflows/deploy.yml). It assembles the standalone game, checks its SHA-256 against `proof/candidate.json`, updates the dedicated `gh-pages` branch when needed, requests a Pages build and compares the live HTML with the assembled file. Run regression tests locally before pushing. The only workflow trigger is a push to `main`.
+
+For a fork, initialize `gh-pages` with just `index.html` and an empty `.nojekyll` file. In Settings → Pages, select **Deploy from a branch → gh-pages → / (root)** and set the verification URL in the workflow to the fork's Pages site.
 
 ## Components and notices
 

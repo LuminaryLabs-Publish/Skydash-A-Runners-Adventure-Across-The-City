@@ -1,19 +1,14 @@
+import {Rescue} from './profiles.mjs'
 import {newLayout} from './ward-map.mjs'
 import {effectEvent} from './hazards.mjs'
 // Stable city identity. Simulation is local to a single 680 m ward.
 // Identifiers travel across seams, Meshes, Maps and engine instances do not.
-export const boroughs=['Downtown','Ironworks','Airport','Highrise','Harbour','Railyard','Gardens','Night Market','Mercy Hill','Skybridge']
-export const stops=['Central','East','Riverside','Crown','West','South']
+export const boroughs=Rescue.boroughs
+export const stops=Rescue.stops
 export const places=Array.from({length:60},(_,i)=>({id:'ward-'+i,x:i%10*680,y:Math.floor(i/10)*680,kind:'shelter'}))
 export const nameOf=id=>boroughs[id%10]+' · '+stops[Math.floor(id/10)]
-export const projects=[
- ['Workshop','Rebuild broken crossings','BRIDGE',0xff9c4b],
- ['Power house','Raise street elevators','POWER',0x58ede7],
- ['Station','Open rail shortcuts','RAIL',0x98e261],
- ['Flight deck','Restore helicopter service','AIR',0xf680be],
- ['Clinic','Recover stranded runners','CARE',0xb3a5ff]
-]
-export const hubs=[0,4,8,12,16,19]
+export const projects=Rescue.projects
+export const hubs=Rescue.hubs
 export const newCity=(seed=1234)=>({v:4,seed:seed>>>0,started:0,best:0,seen:[],homes:{},settlers:{},open:Array(10).fill(0),milestones:0,longest:0,total:0})
 export function validCity(p){
  if(!p||p.v!==4||!Number.isInteger(p.seed)||p.seed<0||p.seed>4294967295||!Array.isArray(p.seen)||!Array.isArray(p.open)||p.open.length!==10||p.open.some(x=>!Number.isInteger(x)||x<0||x>31))return false
@@ -63,7 +58,7 @@ export function arrive(s){
  t.level=Math.min(4,Math.floor(t.crossings/2)+Math.floor(id/20)+(id%10>4?1:0))
  s.intensity=Math.min(1,.13*t.level+.4*t.crossings/(5+t.crossings))
  t.population=Object.entries(m.homes).reduce((n,[k,h])=>n+(Math.floor(+k/6)===id?h.n:0),0);t.exit=1;t.peak=0;t.entered=s.active;t.aid=0;t.seq++;t.revision++
- t.walk=[];t.exits=exits(t)
+ t.walk=[];t.exits=exits(t);t.preferred=null;t.offer=null;t.breakUntil=0
  if(!m.seen.includes(id)){
   t.api.landmarks.reach({operationId:'reach-'+id,landmarkId:'ward-'+id})
   m.seen.push(id);t.marks++
@@ -90,7 +85,7 @@ export function depart(s,r,poses){
  const t=s.town,home=homeID(t,r.i),job=jobAt(t,r.i),side=r.side
  const n=s.chain.length
  if(!n||!r.station)return
- const award=n*(100+(n-1)*10)
+ const award=n*(Rescue.residentPoints+(n-1)*Rescue.groupBonus)
  for(let i=0;i<n;i++){
   const a=s.chain[i],p=poses.find(p=>p.key===a.key)||a
   const key=identity(t,a.key)
@@ -105,7 +100,7 @@ export function welcome(s,finish=false){
  if(t.walk.length){
   let live=0,count=0,opened='',last
   for(const w of t.walk){
-   if(!finish&&s.tick-w.start<38+w.delay){t.walk[live++]=w;continue}
+   if(!finish&&s.tick-w.start<Rescue.admissionTicks+w.delay){t.walk[live++]=w;continue}
    if(m.settlers[w.key]!==undefined)continue
    const h=m.homes[w.home]??={job:w.job,n:0,skins:[]}
    m.settlers[w.key]=w.home;h.n++;if(h.skins.length<4)h.skins.push(w.skin)
@@ -123,7 +118,11 @@ export function welcome(s,finish=false){
   }
   t.walk.length=live
   if(count){
-   if(opened||!live)t.save=true
+   if(opened||!live){t.save=true;t.breakUntil=s.tick+390;t.water=true}
+   if(opened||!live){
+    const kit=Rescue.recommends[last.job]
+    t.offer=kit===s.kit?null:{kit,until:s.tick+Rescue.offerTicks}
+   }
    if(opened){t.announcement=opened;t.until=s.tick+120}
    // Only announce the completed group. Each admission still commits individually.
    if(t.until>s.tick||!live){
@@ -134,7 +133,7 @@ export function welcome(s,finish=false){
   }
  }
  if(!t.goalMet&&[s.safe>=12,t.projectCount>=2,t.marks>=2,s.meters>=3400][t.goal]){
-  t.goalMet=true;m.milestones++;t.save=true;s.notice='Mission complete  /  '+['12 safe','2 repairs','2 new wards','3,400 m'][t.goal];s.ttl=130
+  t.goalMet=true;m.milestones++;t.save=true;t.finishedAt=s.tick;s.notice='Mission complete  /  '+['12 safe','2 repairs','2 new wards','3,400 m'][t.goal];s.ttl=130
  }
 }
 export function cityTick(s){
@@ -145,7 +144,9 @@ export function cityTick(s){
  if(!s.restart&&has(t,4)&&s.stranded.size&&s.tick>=t.aid&&s.chain.length<36){
   const [key,p]=s.stranded.entries().next().value
   s.stranded.delete(key);s.chain.push({key,skin:p.skin,cool:s.tick+75,rejoin:{x:s.x,y:s.y,z:s.z,tick:s.tick}})
-  t.aid=s.tick+1200;s.stats.returns++;s.notice='Clinic  /  Runner recovered';s.ttl=72
+  s.best=Math.max(s.best,s.chain.length)
+  effectEvent(s,'recover',s,.24,'rush')
+  t.aid=s.tick+Rescue.recoveryTicks;s.stats.returns++;s.notice='Clinic  /  Runner recovered';s.ttl=72
  }
  welcome(s)
 }
@@ -155,13 +156,29 @@ export function navigate(s,next,create,back=false){
  if(back)t.trail.pop()
  else{t.trail.push(t.node);if(t.trail.length>64)t.trail.shift()}
  // Retain the damped lens across a local coordinate reset. It never enters a save.
- const keep={town:t,lens:s.lens,time:s.time,active:s.active,tick:s.tick,wallTime:s.wallTime,sub:s.sub,fraction:s.fraction,rate:s.rate,safe:s.safe,score:s.score,stats:s.stats,xp:s.xp,kit:s.kit,cd:s.cd,look:s.look,best:s.best,combo:s.combo,peak:s.peak,events:s.events,presentation:s.presentation,meters:s.meters}
+ const keep={link:s.link,linkUntil:s.linkUntil,technique:s.technique,town:t,lens:s.lens,time:s.time,active:s.active,tick:s.tick,wallTime:s.wallTime,sub:s.sub,fraction:s.fraction,rate:s.rate,safe:s.safe,score:s.score,stats:s.stats,xp:s.xp,kit:s.kit,cd:s.cd,look:s.look,best:s.best,combo:s.combo,peak:s.peak,events:s.events,presentation:s.presentation,meters:s.meters}
  t.length+=s.z>677?680:t.peak
  t.node=next;t.crossings++
  const vz=Math.max(0,s.vz)
  for(const key of Object.keys(s))if(!(key in keep))delete s[key]
  Object.assign(s,create(),keep);s.vz=vz;s.meters=t.length
  arrive(s)
+ return true
+}
+export function drink(s){
+ const t=s.town
+ if(s.mode!=='pause'||!t?.water||t.walk.length||s.restart||s.ended||s.doubleSpent||s.rope||s.charge||s.dash||s.slow||s.pulse||!s.cd)return false
+ s.cd=0;t.water=false;t.save=true
+ s.stats.breaks=(s.stats.breaks||0)+1
+ s.notice='Ready to go';s.ttl=48
+ return true
+}
+export function selectExit(s,index){
+ const t=s.town
+ if(!t||s.mode!=='pause'||!Number.isInteger(index)||index<0||index>3)return false
+ t.preferred=index===3?null:index
+ t.exit=t.preferred??(s.x< -1.8?0:s.x>1.8?2:1)
+ t.save=true
  return true
 }
 export function routeChoice(s,input,create){
@@ -177,5 +194,5 @@ export function routeChoice(s,input,create){
    y:Math.max(0,s.y),h:Math.max(0,s.y),vy:s.vy,duck:s.duck,doubleSpent:s.doubleSpent}:null
   if(navigate(s,t.exits[t.exit??1],create)&&motion)Object.assign(s,motion)
  }else if(s.z<=.6&&input.down&&t.trail.length&&!s.chain.length)navigate(s,t.trail.at(-1),create,true)
- else if(s.z>646&&s.z<674.9)t.exit=s.x< -1.8?0:s.x>1.8?2:1
+ else if(s.z>646&&s.z<674.9)t.exit=t.preferred??(s.x< -1.8?0:s.x>1.8?2:1)
 }

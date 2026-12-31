@@ -1,3 +1,4 @@
+import {Motion} from './profiles.mjs'
 // All values are course metres and 60 Hz ticks. Contact impulses change only
 // the normal component. Nothing here chooses a lane or writes a route target.
 const approach=(v,w,k)=>v<w?Math.min(w,v+k):Math.max(w,v-k)
@@ -8,18 +9,21 @@ export function steer(s,intent,on,speed){
   const coast=target*v>=0&&Math.abs(v)>Math.abs(target)
   let rate=airRate
   if(slide)rate=.11
+  else if(ground&&input*v<0&&Math.abs(v)>6)rate=Math.max(groundRate,Motion.brakeRate)
+  else if(ground&&coast&&input&&s.flow)rate=Motion.carryRate
+  else if(!ground&&v*input<0&&s.kick&&s.flow)rate=Motion.airBrake
   else if(ground)rate=coast&&input ? .19 : groundRate
   else if(!input||coast)rate=.085
   return approach(v,target,rate)
  }
- s.vz=drift(s.vz,intent.z,speed*intent.z,.78,.46)
+ s.vz=drift(s.vz,intent.z,speed*intent.z,Motion.forwardRate,Motion.airRate)
  // Preserve a kick's initial impulse but let the player countersteer.
- s.vx=drift(s.vx,intent.x,intent.x*8.76,.97,s.kick?.29:.52)
+ s.vx=drift(s.vx,intent.x,intent.x*Motion.side,Motion.strafeRate,s.kick?Motion.kickSteer:Motion.airSteer)
  if(s.kick&&!intent.x&&!ground)s.vx*=.984
 }
 export function release(s,dx,dz){
  if(s.wall&&(dx*s.wall<0||dz<0)){
-  s.vx=-s.wall*Math.max(2.45,Math.abs(s.vx));s.wall=0;s.facade=false
+  s.vx=-s.wall*Math.max(Motion.releaseSide,Math.abs(s.vx));s.wall=0;s.facade=false
   s.kick=8;s.flow=22
  }
  if(s.grab&&(dz<0||!dz&&dx*Math.sign(s.x)<0)){

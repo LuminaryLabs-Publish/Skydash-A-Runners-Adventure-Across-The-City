@@ -1,11 +1,12 @@
+import {DistrictArt} from './profiles.mjs'
 // Shadow coordinates are measured along the light camera basis.
 // Match each axis to its own texel spacing even for an asymmetric frustum.
 export function snapOffset(t,span,pixels){
  const spacing=span/pixels
  return Math.round(t/spacing)*spacing-t
 }
-export const wardSky=[0x49c7ff,0xffaa67,0x66d6fc,0x92aff9,0x40d9c5,0xffb077,0x75ddab,0xdf74a7,0xa18bf6,0x71c9fd]
-export const wayfinding={shelter:'#7effdf',resident:'#ceff64',gate:0x26ce80,beacon:0x83ffc6,ink:'#0a1f38'}
+export const wardSky=DistrictArt.wardSky
+export const wayfinding=DistrictArt.wayfinding
 export function routeMark(i,d,side,station,exit){
  if(station)return 'gate'
  if(exit==='gap')return 'gap'
@@ -15,10 +16,7 @@ export function routeMark(i,d,side,station,exit){
 
 // Translate only the paint channel of a known gameplay object. Keep characters,
 // secondary metal, white symbols and district architecture intact.
-export const routeInk=Object.freeze({
- player:0xd6ff43,route:0x20cee3,shelter:0x3de093,vault:0x2086be,
- jump:0xff4235,slide:0xa05aff,moving:0xff8226,rescue:0xffc533
-})
+export const routeInk=DistrictArt.routeInk
 export function cueFor(id,slot){
  const family=id.split('-')[0]
  if(family==='arrow')return 'route'
@@ -33,3 +31,5 @@ export function cueFor(id,slot){
  if(family==='links'&&slot==='ffbd2b')return 'route'
  return null
 }
+
+export const frontageStyle=id=>DistrictArt.frontages[id%10]

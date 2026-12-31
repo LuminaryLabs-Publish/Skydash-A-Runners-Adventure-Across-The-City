@@ -58,4 +58,4 @@ for(;!a.s.town.crossings&&n<7000;n++){
 assert.equal(a.s.town.node,10)
 assert.equal(a.s.town.skyline,53);assert(validCity(a.s.town.memory))
 const result={build:hash('index.html'),legacySource:'98a9b3ae590eb75cdffae0cca4f02a97cd1c83889707312b5775917707457bdf',fixtures:hash(file),wards:saved.length,samples,match:true,automaticCrossing:a.s.town.node}
-write('proof/v53/migration.json',result);console.log(result)
+write('proof/v60/migration.json',result);console.log(result)

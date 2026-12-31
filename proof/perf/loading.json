@@ -1,0 +1,15 @@
+{
+  "build": "f69cff3b17f29fd059d7cade33e110ab335c7624d6ce151433751cff3e7365a9",
+  "runs": [
+    {
+      "reduced": false,
+      "frames": 60,
+      "unique": 60
+    },
+    {
+      "reduced": true,
+      "frames": 3,
+      "unique": 1
+    }
+  ]
+}

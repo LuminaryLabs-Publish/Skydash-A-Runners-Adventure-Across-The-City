@@ -1,0 +1,9 @@
+PASS local 1120 680
+Traceback (most recent call last):
+  File "./tests/60/interaction.py", line 33, in <module>
+    click('city');shot('start');click('launchCity');tick(2250);tick(0)
+                                ^^^^^^^^^^^^^^^^^^^
+  File "./tests/60/interaction.py", line 21, in click
+    assert el.is_visible(),(a,p.locator('body').inner_text()[:400],errors)
+           ^^^^^^^^^^^^^^^
+AssertionError: ('launchCity', "SKYDASH\nA RUNNER'S ADVENTURE ACROSS THE CITY\nLIVING CITY\n»\nENDLESS\nHOW TO PLAY\nRECORDS\nSETTINGS\n5 MIN SHIFT\n60S ESCAPE\u3000 /\u3000 DAILY", [])

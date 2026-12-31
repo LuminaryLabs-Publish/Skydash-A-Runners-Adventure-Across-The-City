@@ -1,3 +1,4 @@
+import {compile} from './kit/runbook.mjs'
 import {assertInputs} from './.agent/skydash-kit/common.mjs'
 import {gzipSync,gunzipSync} from 'node:zlib'
 import fs from 'node:fs'
@@ -7,6 +8,7 @@ process.chdir(import.meta.dirname)
 const read=f=>fs.readFileSync(f,'utf8')
 const hash=f=>createHash('sha256').update(fs.readFileSync(f)).digest('hex')
 const b64=f=>fs.readFileSync(f).toString('base64')
+const runbook=await compile()
 const express=JSON.parse(read('kit/express-receipt.json'))
 for(const [file,value] of Object.entries(express.inputs))if(hash('kit/'+file)!==value)throw Error('Run node kit/express.mjs after editing '+file)
 if(hash('src/express.json')!==express.sha256)throw Error('Stale express pack')
@@ -104,10 +106,11 @@ const notices=['src/engine-LICENSE','src/three-LICENSE','fonts/body-OFL.txt','fo
 const score=JSON.parse(read('soundtrack/score.json'))
 if(score.length!==10||score.some((t,i)=>t.file!=='soundtrack/'+i+'.mp3'||t.district!==Math.floor(i/2)||fs.statSync(t.file).size<1024))throw Error('Invalid soundtrack')
 const music=score.map((t,i)=>'<script type="application/octet-stream" id="track-'+i+'">'+b64(t.file)+'</script>').join('\n')
-let html=read('src/index.html').replace('<!--score-->',()=>music).replace('/*css*/',()=>read('src/style.css')).replace('BODY_DATA',b64('fonts/body.ttf')).replace('DISPLAY_DATA',b64('fonts/display.ttf'))
+const startup=read('src/departure.mjs').replace('/*blaze*/',()=>JSON.stringify(JSON.parse(read('src/runner-parts.json')).blaze))
+let html=read('src/index.html').replace('/*departure*/',()=>startup).replace('<!--score-->',()=>music).replace('/*css*/',()=>read('src/style.css')).replace('BODY_DATA',b64('fonts/body.ttf')).replace('DISPLAY_DATA',b64('fonts/display.ttf'))
  .replace('/*mobile*/',()=>b64('kit/mobile.pack')).replace('/*game*/',()=>out.outputFiles[0].text.replaceAll('</script','<\\/script'))
  .replace('/*assets*/',()=>gzipSync(JSON.stringify(assets),{level:9}).toString('base64')).replace('/*notices*/',()=>notices)
 fs.writeFileSync('index.html',html)
 const h=hash('index.html')
-fs.writeFileSync('proof/candidate.json',JSON.stringify({game:h,skyline:hash('kit/skyline-receipt.json'),downtown:hash('kit/downtown-receipt.json'),music:score.map(t=>hash(t.file)),signal:hash('kit/signal-receipt.json'),mobile:hash('kit/mobile-receipt.json'),express:hash('kit/express-receipt.json'),nexus:fx.pin,effects:hash('kit/effect-receipt.json'),courses:hash('src/encounters.json'),expansion:hash('kit/expansion-receipt.json'),runnerParts:hash('src/runner-parts.json'),engine:hash('src/engine-runtime.mjs'),factories:hash('kit/receipt.json'),iconFactory:hash('kit/icons-receipt.json'),playable:hash('kit/playable-receipt.json'),city:hash('kit/city-receipt.json'),terrain:hash('kit/terrain-receipt.json'),icons:30,living:hash('kit/life-receipt.json'),outposts:hash('kit/outposts-receipt.json'),boroughs:hash('kit/boroughs-receipt.json'),precincts:hash("kit/precincts-receipt.json"),towers:hash("kit/towers-receipt.json"),panels:hash("kit/wall-receipt.json"),avenues:hash('kit/avenues-receipt.json'),wards:atlas53.sha256,flightline:hash('kit/flightline-receipt.json'),glbs:Object.keys(assets).length},null,2))
+fs.writeFileSync('proof/candidate.json',JSON.stringify({game:h,runbook:runbook.stamp.output,skyline:hash('kit/skyline-receipt.json'),downtown:hash('kit/downtown-receipt.json'),music:score.map(t=>hash(t.file)),signal:hash('kit/signal-receipt.json'),mobile:hash('kit/mobile-receipt.json'),express:hash('kit/express-receipt.json'),nexus:fx.pin,effects:hash('kit/effect-receipt.json'),courses:hash('src/encounters.json'),expansion:hash('kit/expansion-receipt.json'),runnerParts:hash('src/runner-parts.json'),engine:hash('src/engine-runtime.mjs'),factories:hash('kit/receipt.json'),iconFactory:hash('kit/icons-receipt.json'),playable:hash('kit/playable-receipt.json'),city:hash('kit/city-receipt.json'),terrain:hash('kit/terrain-receipt.json'),icons:30,living:hash('kit/life-receipt.json'),outposts:hash('kit/outposts-receipt.json'),boroughs:hash('kit/boroughs-receipt.json'),precincts:hash("kit/precincts-receipt.json"),towers:hash("kit/towers-receipt.json"),panels:hash("kit/wall-receipt.json"),avenues:hash('kit/avenues-receipt.json'),wards:atlas53.sha256,flightline:hash('kit/flightline-receipt.json'),glbs:Object.keys(assets).length},null,2))
 console.log('Built',h,Buffer.byteLength(html),'bytes')

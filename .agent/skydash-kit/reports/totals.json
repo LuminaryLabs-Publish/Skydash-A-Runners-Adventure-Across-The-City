@@ -1,6 +1,6 @@
 {
-  "build": "b9797ec985941f6a6ec8f80e7af816fb56e180715e7d79db4a77777adf9f9efa",
-  "pilot": "4dfda04c5a864683a9f02937fa3799c2380cf1d03ebca7775885902a67f4bbd5",
+  "build": "f69cff3b17f29fd059d7cade33e110ab335c7624d6ce151433751cff3e7365a9",
+  "pilot": "33e14518cf01d87c45216c4160adfa89ed01822f90ca97e146b8ed3d0b31f6b2",
   "wards": 60,
   "meters": 40800,
   "blocks": 1200,
@@ -19,8 +19,8 @@
   "graphics": {
     "views": 536100,
     "rays": 3196046,
-    "transforms": 3143016,
-    "cuts": 224319,
+    "transforms": 3251774,
+    "cuts": 237961,
     "count": 0
   },
   "fixes": {

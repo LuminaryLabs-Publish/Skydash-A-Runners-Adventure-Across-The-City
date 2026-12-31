@@ -1,0 +1,164 @@
+{
+  "kind": "producer",
+  "id": "skydash-rescue",
+  "version": "1",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "bind",
+      "use": "skydash-bind-rescue",
+      "version": "1",
+      "bind": {
+        "state": "input.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "bind.state"
+  },
+  "profile": {
+    "skills": [
+      [
+        "Air dash",
+        0,
+        3.5,
+        "Burst through glass or dodge sideways in midair.",
+        "#43f6f4"
+      ],
+      [
+        "Double jump",
+        500,
+        2.1,
+        "Tap Jump again in air. Recharge on landing.",
+        "#b3ff58"
+      ],
+      [
+        "Slow motion",
+        1500,
+        8,
+        "Slow the city for 3 seconds. The shift clock keeps ticking.",
+        "#bd94ff"
+      ],
+      [
+        "Grapple",
+        3000,
+        5.5,
+        "Swing ahead from an automatic overhead hook.",
+        "#ffd24a"
+      ],
+      [
+        "Shockwave",
+        5000,
+        5,
+        "Smash barriers and detonate barrels from cover.",
+        "#ff7648"
+      ]
+    ],
+    "projects": [
+      [
+        "Workshop",
+        "Rebuild broken crossings",
+        "BRIDGE",
+        16751691
+      ],
+      [
+        "Power house",
+        "Raise street elevators",
+        "POWER",
+        5828071
+      ],
+      [
+        "Station",
+        "Open rail shortcuts",
+        "RAIL",
+        10019425
+      ],
+      [
+        "Flight deck",
+        "Restore helicopter service",
+        "AIR",
+        16154814
+      ],
+      [
+        "Clinic",
+        "Recover stranded runners",
+        "CARE",
+        11773439
+      ]
+    ],
+    "boroughs": [
+      "Downtown",
+      "Ironworks",
+      "Airport",
+      "Highrise",
+      "Harbour",
+      "Railyard",
+      "Gardens",
+      "Night Market",
+      "Mercy Hill",
+      "Skybridge"
+    ],
+    "stops": [
+      "Central",
+      "East",
+      "Riverside",
+      "Crown",
+      "West",
+      "South"
+    ],
+    "hubs": [
+      0,
+      4,
+      8,
+      12,
+      16,
+      19
+    ],
+    "tasks": [
+      "Rescue 12 people",
+      "Restore 2 services",
+      "Discover 2 wards",
+      "Travel 3,400 m"
+    ],
+    "defaultJobs": [
+      0,
+      1,
+      3,
+      4,
+      2,
+      2,
+      1,
+      0,
+      4,
+      3
+    ],
+    "dashTicks": 12,
+    "doubleImpulse": 10.8,
+    "slowTicks": 180,
+    "pulseTicks": 33,
+    "residentPoints": 100,
+    "groupBonus": 10,
+    "admissionTicks": 38,
+    "recoveryTicks": 1200,
+    "catchRadius": 1.48,
+    "catchHeight": 2.1,
+    "catchDelay": 42,
+    "joinShield": 48,
+    "catchup": 0.055,
+    "detourTicks": 28,
+    "guideRange": 35,
+    "recommends": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "offerTicks": 540
+  }
+}

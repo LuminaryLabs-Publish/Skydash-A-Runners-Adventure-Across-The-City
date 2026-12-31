@@ -1,8 +1,9 @@
+import {rescueCue} from './rescue-cue.mjs'
 import {journal,readStamps,trackStamps,tally} from './trials.mjs'
 import {vault,hydrateRun} from './city-save.mjs'
 import {downtownBlock} from './bezier.mjs'
 import {fresh,courseRoof} from './rules.mjs'
-import {nameOf,boroughs,stops,projects,hubs,jobAt,navigate} from './city-state.mjs'
+import {nameOf,boroughs,stops,projects,hubs,jobAt,navigate,selectExit,drink} from './city-state.mjs'
 import {planner,defaultJobs,cityPause,transit,tasks,clock as elapsed} from './city-screen.mjs'
 import {cityMix} from './music.mjs'
 import {makeSignalUI} from './signal-ui.mjs'
@@ -61,7 +62,6 @@ function selectCity(a){
   const list=[...new Set([d,...world.memory.seen.filter(i=>i%10===d)])].filter(i=>i<5||world.memory.seen.includes(i))
   params.node=list[(list.indexOf(params.node)+1)%list.length]??params.node
  }else if(a==='project')params.plan=(params.plan+1)%5
- else if(a==='outfit')params.ability=(params.ability+1)%5
  else if(a==='task')params.goal=(params.goal+1)%4
  else return false
  params.overwrite=false;show('planner',a);return true
@@ -78,12 +78,18 @@ function apply(){
 }
 const fmt=t=>[Math.floor(Math.ceil(t/60)/60),Math.ceil(t/60)%60].map(a=>String(a).padStart(2,'0')).join(':')
 function button(action,label,cls=''){return '<button class="'+cls+'" data-action="'+action+'">'+label+'</button>'}
+const held=new Map()
 let swipe=null
-function clear(){swipe=null;if(run)Object.assign(run.input,neutral());pointer=null;$('pad').firstChild.style.transform=''}
+function clear(){held.clear();if(run){delete run.input.swap;delete run.input.unlockedXP}swipe=null;if(run)Object.assign(run.input,neutral());pointer=null;$('pad').firstChild.style.transform=''}
 function stat(v,t){return '<div><strong>'+v.toLocaleString('en-US')+'</strong>'+t+'</div>'}
 function show(page,focus=''){
  const same=page===menu,prev=same?layer.querySelector('section')?.scrollTop||0:0
  if(!same&&menu!=='boot')signal.leave(save.reduced)
+ if(page==='play'){
+  $('pause').setAttribute('aria-label',run.s.town?'Water break':'Pause')
+  $('pause').title=run.s.town?'Water break · B':'Pause · P'
+ }
+ if(!same){$('loadout').hidden=true;rack=''}
  menu=page
  if(page!=='play')mixer?.stop()
  const s=run?.s,ready=skills[s?.kit??save.kit],bind=keymap(save)
@@ -96,20 +102,20 @@ function show(page,focus=''){
  if(layer.hidden){listen='';deck?.sync(page);return}
  clear()
  if(page==='title'){
-  layer.innerHTML=home(save,stash,endlessKit)
+  layer.innerHTML=home(save,stash)
   deck.sync(page)
   if(focus)layer.querySelector('[data-action="'+focus+'"]')?.focus({preventScroll:true})
   return
  }else if(page==='planner'){
-  body=planner(world,params,skills)
+  body=planner(world,params)
  }else if(s?.town&&page==='pause'){
-  mark='Living city　/　Paused'
+  mark='Water break　/　'+s.meters.toLocaleString()+' m'
   body=cityPause(s,world)
-  actions=button('resume','Resume','go')+button('shelve','Save & exit')+button('settings','Settings')+button('play','Restart')
+  actions=button('resume','Keep running','go')+button('shelve','Save & exit')+button('settings','Settings')+button('play','Restart')
  }else if(s?.town&&page==='loss'){
   mark='Living city　/　'+nameOf(s.town.node)
   body='<h2>Run <span>over</span></h2><p>'+s.fail+'　 /　 '+elapsed(s.active)+'</p><div class="stats">'+stat(s.meters,'METERS')+stat(s.safe,'SAVED THIS RUN')+stat(world.memory.total,'RESIDENTS')+'</div><p>'+(s.town.goalMet?'Mission complete · ':'')+tasks[s.town.goal]+'</p><p>Your residents and restored routes stay in the city.</p>'
-  actions=button('play','Run again','go')+button('city','City map')+button('title','Title')
+  actions=button('play','Run again','go')+button('city','Start district')+button('title','Title')
  }else if(page==='dispatch'){
   const day=dateKey(),job=daily(day),look=looks[save.look]
   const best=k=>{
@@ -135,7 +141,7 @@ function show(page,focus=''){
   actions=button('play','5 min shift','go')+button('title','Back')
  }else if(page==='guide'){
   mark='How to play'
-  body='<h2>Lead the <span>line</span></h2><div class="guide"><p><b>Living City</b> saves your residents and repairs. In Downtown Central, the street ends your run. Land on roofs, gold fire escapes or vehicles. Jump red rails. Slide under purple bars. Follow cyan arrows to green arches. Time orange machinery. Pause at a populated arch to transfer. At the end of each ward, steer left, straight or right. Walk back through the start to return. <b>Records</b> tracks 12 trials. <b>Endless</b> gives you one life. Switch skills at the top right. Run 680 m to reach the next district. Only your best distance carries over. Cross the side bridges to explore three routes. Jump onto car roofs or the H deck beside a helicopter. Avoid the blades. Leap back to a rooftop, then rejoin the green gates.</p><p><b>Move with '+[bind.up,bind.left,bind.down,bind.right].map(keyName).join(' / ')+' or arrows.</b> Run into gold + signs to recruit. Jump across your own line to avoid a crash.</p><p><b>'+keyName(bind.jump)+'</b> jumps red rails and gaps. Jump beside a teal wall to run along it, then jump again to kick off. Sprint to vault blue crates. <b>'+keyName(bind.slide)+'</b> slides under violet bars.</p><p><b>'+keyName(bind.act)+'</b> uses your ability. Glowing hands and shoes mean ready. Use the stick and buttons on touchscreens. Swipe up on the course to jump or down to slide.</p><p>Deliver your line through green gates or take side exits. Cracked panels drop. <b>P</b> pauses.</p></div>'
+  body='<h2>Lead the <span>line</span></h2><div class="guide"><p><b>Living City</b> saves your residents and repairs. The street ends your run. Land on roofs, gold fire escapes or vehicles. Jump red rails. Slide under purple bars. Follow cyan arrows to green arches. Time orange machinery. Pause at a populated arch to transfer. At the end of each ward, steer left, straight or right. Walk back through the start to return. <b>Records</b> tracks 12 trials. <b>Endless</b> gives you one life. Open Powers during the run. Run 680 m to reach the next district. Only your best distance carries over. Cross the side bridges to explore three routes. Jump onto car roofs or the H deck beside a helicopter. Avoid the blades. Leap back to a rooftop, then rejoin the green gates.</p><p><b>Move with '+[bind.up,bind.left,bind.down,bind.right].map(keyName).join(' / ')+' or arrows.</b> Run into gold + signs to recruit. Jump across your own line to avoid a crash.</p><p><b>'+keyName(bind.jump)+'</b> jumps red rails and gaps. Jump beside a teal wall to run along it, then jump again to kick off. Sprint to vault blue crates. <b>'+keyName(bind.slide)+'</b> slides under violet bars. In the air, press it to spin, steer for a different trick and press it again just before landing. Chain clean landings on successive blocks.</p><p><b>'+keyName(bind.act)+'</b> uses your ability. Tap the power at top left or press Q for powers, or use 1–5. Timed modes require XP. In City, B or pause takes a water break and lets you choose your next ward. Deliver a crew to bank one refill for a power on cooldown. Glowing hands and shoes mean ready. Remapped controls take priority over shortcuts. Use the stick and buttons on touchscreens. Swipe up on the course to jump or down to slide.</p><p>Deliver your line through green gates or take side exits. Cracked panels drop. <b>P</b> pauses.</p></div>'
   actions=button('city','Living City','go')+button('endless','Endless')+button('play','5 min shift')+button('title','Back')
  }else if(page==='pause'){
   mark='Paused　 /　 '+districts[s.endless?s.section%5:zone(s)]
@@ -188,10 +194,48 @@ function begin(course='shift',day){
  if(!save.reduced&&save.arrival){show('arrival');intro=performance.now();badge.querySelector('b').textContent='Ready';app.render(run.s,0,[],0)}
  else enter()
 }
+let rack=''
+function loadout(s){
+ const tray=$('loadout'),trigger=$('powers'),kit=skills[s.kit]
+ const cd=s.doubleSpent?'LAND':s.cd?Math.ceil(s.cd/60)+' s':'READY'
+ const offer=s.town?.offer,show=offer&&offer.until>s.tick&&offer.kit!==s.kit
+ const id=s.kit+'|'+cd+'|'+Number(s.endless)+'|'+save.xp+'|'+(show?offer.kit:'')+'|'+tray.hidden+'|'+(view.clientWidth<=580)
+ if(rack===id)return
+ rack=id;skillButton.dataset.kit=s.kit
+ trigger.style.setProperty('--power',kit[4])
+ trigger.setAttribute('aria-label',kit[0]+' '+cd+' • Switch powers');trigger.title=kit[3]+' (Q)'
+ trigger.setAttribute('aria-expanded',String(!tray.hidden))
+ trigger.innerHTML=(view.clientWidth<=580?['Dash','Jump','Slow','Hook','Pulse'][s.kit]:kit[0]+'  ▾')+'<small>'+(show?'NEW':cd)+'</small>'
+ if(tray.hidden)return
+ const list=[s.kit,s.endless,save.xp,show?offer.kit:''].join('/')
+ if(tray.dataset.list===list)return
+ tray.dataset.list=list
+ tray.innerHTML=skills.map(([name,xp,seconds,tip,color],i)=>{
+  const lock=!s.endless&&xp>save.xp
+  return '<button data-action="equip'+i+'" style="--power:'+color+'" aria-pressed="'+(s.kit===i)+'" '+(lock?'disabled':'')+' title="'+tip+'">'+(i+1)+'  '+name+'<small>'+(lock?xp+' XP':show&&offer.kit===i?'SHELTER PICK':i===1?'LAND TO RECHARGE':seconds+' SEC')+'</small></button>'
+ }).join('')
+}
 function act(a){
+ if(menu==='play'&&(a==='powers'||/^equip[0-4]$/.test(a))){
+  if(a==='powers')$('loadout').hidden=!$('loadout').hidden
+  else{
+   run.input.swap=+a.at(-1);run.input.unlockedXP=save.xp
+   $('loadout').hidden=true
+   $('powers').focus({preventScroll:true})
+  }
+  rack='';loadout(run.s);return
+ }
  if(!app||fatalState)return
  if(menu==='arrival'){if(a==='skip'){enter();app.render(run.s,0)}return}
  if(selectCity(a))return
+ if(a==='drink'&&menu==='pause'&&run?.s.town){
+  if(drink(run.s)){archive(run.s);cue('recover');show('pause','resume')}
+  return
+ }
+ if(/^turn[0-3]$/.test(a)&&menu==='pause'&&run?.s.town){
+  if(selectExit(run.s,+a.at(-1))){archive(run.s);show('pause',a)}
+  return
+ }
  if(a==='shelve'&&menu==='pause'&&run?.s.town){
   params.node=run.s.town.node;archive(run.s);run=null;show('planner');return
  }
@@ -207,7 +251,6 @@ function act(a){
  }
  if(a==='accept'&&menu==='confirm'){a=confirm;confirm=''}
  if(a==='cancel'&&menu==='confirm'){confirm='';a='resume'}
- if(a==='cycle'&&menu==='title'){endlessKit=(endlessKit+1)%skills.length;show('title','cycle');return}
  if(a==='endless'){begin('endless');return}
  if(a==='play'){
   if(run?.s.town){params.node=run.s.town.first;params.ability=run.s.kit;params.goal=run.s.town.goal;params.plan=run.s.town.plan;launchCity();return}
@@ -291,7 +334,8 @@ addEventListener('keydown',e=>{
   if(['Enter','Space'].includes(e.code)){e.preventDefault();enter();return}
  }
  if(e.code==='Escape'||e.code==='KeyP'){
-  if(menu==='play')act('pause')
+  if(menu==='play'&&e.code==='Escape'&&!$('loadout').hidden)act('powers')
+  else if(menu==='play')act('pause')
   else if(menu==='pause')act('resume')
   else if(menu==='confirm')show('pause')
   else if(['settings','pausedSettings','guide','locker','records','dispatch','planner'].includes(menu))act('back')
@@ -301,9 +345,14 @@ addEventListener('keydown',e=>{
  const k=which(e.code)
  if(menu==='arrival'&&k&&['up','down','left','right'].includes(k)){run.input[k]=1;e.preventDefault();return}
  if(menu!=='play')return
- if(k){e.preventDefault();run.input[k]=1}
+ if(e.code==='Enter'&&document.activeElement?.closest('.runTools'))return
+ if(!k&&e.code==='KeyB'&&run.s.town){e.preventDefault();act('pause');return}
+ if(!k&&(e.code==='KeyQ'||/^Digit[1-5]$/.test(e.code))){
+  e.preventDefault();act(e.code==='KeyQ'?'powers':'equip'+(Number(e.code.at(-1))-1));return
+ }
+ if(k){e.preventDefault();if(['up','left','down','right'].includes(k))held.set(e.code,k);run.input[k]=1}
 })
-addEventListener('keyup',e=>{const k=which(e.code);if(run&&k&&!['jump','slide','act'].includes(k))run.input[k]=0})
+addEventListener('keyup',e=>{const k=which(e.code);held.delete(e.code);if(run&&k&&!['jump','slide','act'].includes(k)&&![...held.values()].includes(k))run.input[k]=0})
 let insetTop=0
 const pad=$('pad')
 let padBounds=null
@@ -330,7 +379,7 @@ pad.onpointermove=drag
 function release(e){
  if(e.pointerId!==pointer)return
  pointer=null;padBounds=null;pad.firstChild.style.transform=''
- if(run)Object.assign(run.input,{left:0,right:0,up:0,down:0})
+ if(run)for(const k of ['left','right','up','down'])run.input[k]=+([...held.values()].includes(k))
 }
 pad.onpointerup=pad.onpointercancel=pad.onlostpointercapture=release
 document.querySelectorAll('[data-control]').forEach(b=>b.onpointerdown=e=>{e.preventDefault();if(menu==='play')run.input[b.dataset.control]=true})
@@ -357,12 +406,18 @@ addEventListener('blur',suspend);addEventListener('pagehide',suspend);addEventLi
 let lastPlate=''
 const skillButton=$('touch').querySelector('[data-control=act]')
 function hud(s){
+ if(menu==='play'){
+  loadout(s)
+ }
  const pixels=Math.min(devicePixelRatio,2),w=Math.round(view.clientWidth*pixels),h=Math.round(view.clientHeight*pixels)
  const clock=s.endless?s.meters:Math.ceil((s.limit-s.active)/60)
  const readout=s.endless?s.meters+' m':fmt(s.limit-s.active)
  const express=s.express?(s.lift?'lift':s.wave<136&&s.z-s.wave<9?'falling':Math.floor(s.z/34)):''
  const glow=s.slow||s.charge||s.focus&&!save.reduced?s.focus?'focus':'skill':''
- const key=(s.town?[s.town.node,s.town.exit,s.town.memory.total,Math.floor(s.active/60)].join(':'):'')+w+' '+h+' '+pixels+' '+insetTop+' '+save.hud+' '+save.contrast+' '+zone(s)+' '+s.kit+' '+!!s.cd+' '+s.safe+' '+s.target+' '+clock+' '+s.course+' '+s.mode+' '+s.chain.length+' '+s.xp+' '+glow+' '+express+' '+!!s.restart+' '+(s.ttl?s.notice:'')
+ const technique=s.technique&&s.tick-s.technique.at<56?s.technique:null
+ const help=s.stranded.size?rescueCue(s):''
+ const rest=s.town?.breakUntil>s.tick&&s.town.walk.length===0
+ const key=(technique?.at??-1)+'|'+String(rest?Math.floor(s.tick/120):0)+(s.town?.offer?.until>s.tick?'offer':'')+help+(s.town?[s.town.node,s.town.exit,s.town.memory.total,Math.floor(s.active/60)].join(':'):'')+w+' '+h+' '+pixels+' '+insetTop+' '+save.hud+' '+save.contrast+' '+zone(s)+' '+s.kit+' '+!!s.cd+' '+s.safe+' '+s.target+' '+clock+' '+s.course+' '+s.mode+' '+s.chain.length+' '+s.xp+' '+glow+' '+express+' '+!!s.restart+' '+(s.ttl?s.notice:'')
  // Keep the native-resolution transparent canvas untouched on identical frames.
  if(key===lastPlate){if(s.mode==='pause')lease();return}
  lastPlate=key
@@ -383,12 +438,13 @@ function hud(s){
  if(s.town&&menu==='play'){
   const t=s.town,idx=Math.floor(s.z/34),h=hubs.indexOf(idx),goal=s.z>637
   draw(elapsed(s.active),a+151*u,y+32*u,14*u,'#74e9ff')
-  const status=t.walk.length?t.walk.length+' ENTERING SHELTER':goal?['‹ ','↑ ','› '][t.exit]+nameOf(t.exits[t.exit]).toUpperCase():
+  const status=help|| (t.walk.length?t.walk.length+' ENTERING SHELTER':goal?['‹ ','↑ ','› '][t.exit]+nameOf(t.exits[t.exit]).toUpperCase():
    h!==-1&&s.z%34>10&&s.z%34<28?projects[jobAt(t,idx)][0].toUpperCase()+'   /   '+(t.memory.homes[t.node*6+h]?.n||0)+' '+cityUI.localLabel:
-   (courseRoof(s,idx).sky?.name??downtownBlock(s,idx)?.title??boroughs[t.node%10]).toUpperCase()+'   /   '+(680-Math.floor(s.z))+' m'
+   (courseRoof(s,idx).sky?.name??downtownBlock(s,idx)?.title??boroughs[t.node%10]).toUpperCase()+'   /   '+(680-Math.floor(s.z))+' m')
   if(!s.ttl){
+   const suggestion=t.offer?.until>s.tick&&!goal&&!help&&!t.walk.length?'TRY  '+skills[t.offer.kit][0].toUpperCase()+'  /  '+(t.offer.kit+1):''
    plate(W/2-104*u,y+44*u,208*u,21*u,c)
-   draw(status,W/2,y+54*u,(status.length>23?13:15)*u,goal?'#f6ff72':t.walk.length?cityUI.rescue:'#99f1ff')
+   draw((rest&&!help&&!goal&&s.tick%240>=120?'WATER BREAK  /  Ⅱ':suggestion)||status,W/2,y+54*u,(status.length>23?13:15)*u,goal?'#f6ff72':t.walk.length?cityUI.rescue:'#99f1ff')
   }
   ink.dataset.ward=t.node;ink.dataset.residents=t.memory.total;ink.dataset.arriving=t.walk.length;ink.dataset.services=t.memory.open[t.node%10]
  }else if(s.presentation?.ui.showXp&&menu==='play')draw((s.endless?s.xp:save.xp+s.xp)+' XP',a+151*u,y+32*u,14*u,'#5cffff')
@@ -406,6 +462,18 @@ function hud(s){
   plate(W/2-81*u,top,162*u,22*u,c)
   draw(status,W/2,top+11*u,15*u,s.lift?'#caff41':'#ffffff')
  }
+ if(technique&&!s.restart&&menu==='play'){
+  const text=[technique.spin,technique.grade,technique.link>1?'×'+technique.link:''].filter(Boolean).join('   /   ').toUpperCase()
+  const base=Math.min(H*.34,y+117)
+  if(base>y+92){
+   const size=Math.min(19,W/Math.max(10,text.length)*1.35)
+   ctx.font=size+'px Relay'
+   const width=Math.min(W-24,ctx.measureText(text).width+32)
+   plate((W-width)/2,base-14,width,28,'#0d2145f2')
+   draw(text,W/2,base,size,technique.grade==='Perfect'?'#caff43':'#8aeaff')
+  }
+ }
+ ink.dataset.grade=technique?.grade??''
  ink.dataset.course=s.course
  if(s.slow||s.charge||s.focus&&!save.reduced){
   const fade=ctx.createRadialGradient(W/2,H/2,H*.26,W/2,H/2,Math.max(H,W)*.58)
@@ -480,6 +548,8 @@ async function boot(){
    return new Response(new Blob([archive]).stream().pipeThrough(new DecompressionStream('gzip'))).text()
   }
   const [glbs,pack]=await Promise.all([unpack(assets),unpack($('mobilePack')),document.fonts.ready])
+  $('boarding').textContent='Opening the city'
+  await new Promise(resolve=>setTimeout(resolve,0))
   assets.textContent=glbs
   app=makeScene(view,JSON.parse(pack));apply();deck=makeFloating(app.models,app.finish,save)
   for(const canvas of [view,$('floating')])canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();suspend();fatal('Graphics context lost')})

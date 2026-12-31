@@ -1,17 +1,6 @@
+import {Performance} from './profiles.mjs'
 // One-shot action effects. Same functions for browser and offline recording.
-const designs={
- foot:[128,54,.083,.032],tapWall:[281,87,.105,.043],grab:[180,503,.16,.067],
- evade:[942,525,.113,.019],fatal:[392,49,.58,.11],gear:[272,48,.22,.042],
- rumble:[83,32,.78,.153],rail:[358,117,.52,.083],twist:[283,828,.37,.064],boost:[175,746,.29,.085],
- electric:[880,58,.27,.095],fan:[126,255,.41,.04],steam:[581,161,.44,.063],crane:[93,39,.34,.13],
- glass:[1750,460,.19,.05],drone:[1190,231,.2,.048],slick:[510,89,.29,.041],rotor:[82,327,.23,.08],
- debris:[113,57,.28,.1],barrel:[115,29,.49,.14],trip:[190,105,.1,.04],lost:[460,173,.22,.058],
- recover:[612,1624,.18,.066],reward:[821,1332,.14,.04],
- select:[442,591,.052,.043],drop:[218,52,.23,.16],
- jump:[211,486,.128,.042],spring:[154,789,.236,.061],kick:[181,438,.137,.061],land:[109,39,.135,.141],slide:[157,61,.386,.055],
- join:[779,1290,.099,.042],wall:[284,637,.218,.043],clear:[373,452,.069,.025],near:[411,1169,.186,.049],vault:[88,44,.089,.083],
- bank:[360,1360,.401,.083],crash:[190,38,.463,.191],break:[211,81,.287,.11],warning:[912,441,.33,.052],
- win:[371,1694,.79,.086],loss:[245,55,.702,.071],ability0:[160,903,.268,.113],ability1:[340,1217,.223,.069],ability2:[791,112,.911,.067],ability3:[190,716,.366,.081],ability4:[144,36,.77,.227]}
+const designs=Performance.cues
 const buffers=new WeakMap()
 export function sfx(ctx,e,t=ctx.currentTime,volume=1,stereo=true){
  const preset=designs[e.k]

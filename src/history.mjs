@@ -25,6 +25,6 @@ export function writeSample(s){
   p.contact=s.contactKey||''
  }
  p.grab=s.grab;p.upper=s.upper;p.wall=s.wall;p.duck=s.duck;p.kick=s.kick;p.vault=s.vault;p.land=s.land
- p.dash=s.dash;p.pulse=s.pulse;p.vz=s.vz;p.vy=s.vy;p.flip=s.flip;p.flow=s.flow
+ p.style=s.style||0;p.vx=s.vx;p.recoverStep=s.recoverStep||0;p.contactSpeed=s.contactSpeed||0;p.dash=s.dash;p.pulse=s.pulse;p.vz=s.vz;p.vy=s.vy;p.flip=s.flip;p.flow=s.flow
  p.rope=s.rope?Object.assign(p.rope||{},s.rope):null
 }

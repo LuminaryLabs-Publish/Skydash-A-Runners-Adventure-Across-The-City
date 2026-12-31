@@ -1,0 +1,17 @@
+{
+  "runtime": "a671e5427b605448f72f4fadd4411ea7d4c13abf",
+  "provider": "2b3e3f85bf61306cba5ce73358c48ad7564c842c",
+  "preMigration": [
+    "same input, seed, tick and mode",
+    "same exits, score, state and saves",
+    "same camera projection"
+  ],
+  "after": [
+    "60 Hz clock",
+    "old ward and citizen identifiers",
+    "preserve settled progress on crashes",
+    "Shift, Daily, Escape, Endless",
+    "touch and keyboard alternatives",
+    "reduced motion, remapping, contrast, scale and audio controls"
+  ]
+}

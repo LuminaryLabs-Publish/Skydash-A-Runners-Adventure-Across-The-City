@@ -1,0 +1,142 @@
+{
+  "kind": "producer",
+  "id": "skydash-districtart",
+  "version": "1",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "bind",
+      "use": "skydash-bind-districtart",
+      "version": "1",
+      "bind": {
+        "state": "input.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "bind.state"
+  },
+  "profile": {
+    "wardSky": [
+      4835327,
+      16755303,
+      6739708,
+      9613305,
+      4250053,
+      16756855,
+      7724459,
+      14644391,
+      10587126,
+      7457277
+    ],
+    "wayfinding": {
+      "shelter": "#7effdf",
+      "resident": "#ceff64",
+      "gate": 2543232,
+      "beacon": 8650694,
+      "ink": "#0a1f38"
+    },
+    "routeInk": {
+      "player": 14090051,
+      "route": 2150115,
+      "shelter": 4055187,
+      "vault": 2131646,
+      "jump": 16728629,
+      "slide": 10509055,
+      "moving": 16744998,
+      "rescue": 16762163
+    },
+    "paint": [
+      1321284,
+      4781772,
+      16757553,
+      15004904
+    ],
+    "street": 6562357,
+    "stripe": 16733988,
+    "frontages": [
+      {
+        "crown": "setback",
+        "base": 1456486,
+        "glass": 5486803,
+        "lit": 16761703,
+        "haze": 8310245
+      },
+      {
+        "crown": "stacks",
+        "base": 4469068,
+        "glass": 9669283,
+        "lit": 16750160,
+        "haze": 15973249
+      },
+      {
+        "crown": "radar",
+        "base": 2375784,
+        "glass": 7780319,
+        "lit": 15857645,
+        "haze": 10675965
+      },
+      {
+        "crown": "blade",
+        "base": 3027044,
+        "glass": 7898824,
+        "lit": 12183551,
+        "haze": 12171001
+      },
+      {
+        "crown": "crane",
+        "base": 1395547,
+        "glass": 5811628,
+        "lit": 16759387,
+        "haze": 8840665
+      },
+      {
+        "crown": "saw",
+        "base": 3618379,
+        "glass": 9209510,
+        "lit": 16755795,
+        "haze": 15967878
+      },
+      {
+        "crown": "garden",
+        "base": 1328213,
+        "glass": 5420443,
+        "lit": 11398009,
+        "haze": 11331259
+      },
+      {
+        "crown": "pagoda",
+        "base": 5056857,
+        "glass": 10254778,
+        "lit": 16744621,
+        "haze": 14524107
+      },
+      {
+        "crown": "clinic",
+        "base": 2966394,
+        "glass": 8500688,
+        "lit": 14745589,
+        "haze": 12830975
+      },
+      {
+        "crown": "span",
+        "base": 2242675,
+        "glass": 6000338,
+        "lit": 7664878,
+        "haze": 8957944
+      }
+    ],
+    "hot": 16761672,
+    "grate": 2562092,
+    "embers": [
+      16733985,
+      16756530,
+      16772784
+    ]
+  }
+}

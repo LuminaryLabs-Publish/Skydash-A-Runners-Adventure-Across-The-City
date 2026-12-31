@@ -44,6 +44,7 @@ export function audit(node,fault=false){
  }
  out.profiles=[...avatars]
  out.maxFourBlocks=Math.max(...out.boxes.map((_,i)=>out.boxes.slice(i,i+4).reduce((a,v)=>a+v,0)))
+ // Keep the tighter art limit despite allocating 4096 for extras and the next ward.
  if(out.maxFourBlocks>=3072)flag(out,-1,'render capacity',out.maxFourBlocks)
  const p=new Vector3(),views=[[16/9,1,false],[390/844,1.64,false],[844/390,.9,false],[1,1,true]].map(([a,k,reduce])=>[new PerspectiveCamera(52,a,.14,850),k,reduce])
  function sample(s,t,i){

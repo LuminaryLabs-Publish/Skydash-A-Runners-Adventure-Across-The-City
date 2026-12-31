@@ -1,0 +1,217 @@
+{
+  "build": "5a8671ec22852d351a062cc332feed4c40656af65b6e38c973d63f75b0df6718",
+  "status": "Sandbox candidate, locally verified",
+  "published": false,
+  "milestones": 20,
+  "passes": 100,
+  "tests": [
+    "PASS node tests/60/profile-contract.mjs",
+    "PASS node tests/60/rewards.mjs",
+    "PASS node tests/60/style.mjs",
+    "PASS node tests/60/continuity.mjs",
+    "PASS node tests/migration53.mjs",
+    "PASS npm run test:52",
+    "PASS node tests/art52.mjs",
+    "PASS node tests/paths52.mjs",
+    "PASS node tests/camera52.mjs",
+    "PASS npm test",
+    "PASS npm run test:50",
+    "PASS npm run test:51",
+    "PASS node tests/edge51.mjs",
+    "PASS node tests/contacts51.mjs",
+    "PASS npm run test:48",
+    "PASS npm run test:calendar",
+    "PASS node tests/system4.mjs",
+    "PASS node tests/hour4.mjs",
+    "PASS node tests/trials.mjs"
+  ],
+  "assets": {
+    "verifiedModels": 2670,
+    "verifiedMeshes": 2871
+  },
+  "hours": {
+    "assertion": "Saved at one simulated hour. Resumed into a new engine. The next 7,200 ticks agree with the uninterrupted run.",
+    "first": {
+      "ward": 59,
+      "wards": 60,
+      "seconds": 3600,
+      "meters": 40555,
+      "people": 2786,
+      "x": -2.398382296950561,
+      "z": 435.0759357888194
+    },
+    "sizes": {
+      "skydash.city.v4": 403284,
+      "skydash.city.v4.old": 397570
+    },
+    "final": {
+      "node": 10,
+      "meters": 41944,
+      "seconds": 3720,
+      "safe": 2814
+    }
+  },
+  "cleanBuild": {
+    "node": "24.24.0",
+    "npm": "ci --offline",
+    "restoredModels": true,
+    "equalHtml": true,
+    "equalRunbookReceipt": true,
+    "gate": "37d0f2612c6c425b07c7e4f428c22bfda633fe9c0a2693aa03b396f91dc1740e"
+  },
+  "pilot": {
+    "build": "37d0f2612c6c425b07c7e4f428c22bfda633fe9c0a2693aa03b396f91dc1740e",
+    "name": "central",
+    "inputs": "af4f01a28054c9201c40095f48d74ddab095184cddf06dcd20f276f12a286920",
+    "frames": 12,
+    "maxPositionError": 0.0,
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "costs": {
+      "tris": {
+        "median": 88686.5,
+        "max": 120781
+      },
+      "calls": {
+        "median": 319.0,
+        "max": 417
+      },
+      "geoms": {
+        "median": 1493.0,
+        "max": 2100
+      },
+      "tex": {
+        "median": 14.0,
+        "max": 14
+      }
+    }
+  },
+  "play": {
+    "build": "5a8671ec22852d351a062cc332feed4c40656af65b6e38c973d63f75b0df6718",
+    "name": "final",
+    "inputs": "af4f01a28054c9201c40095f48d74ddab095184cddf06dcd20f276f12a286920",
+    "frames": 203,
+    "maxPositionError": 0.0,
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "costs": {
+      "tris": {
+        "median": 89671,
+        "max": 123198
+      },
+      "calls": {
+        "median": 313,
+        "max": 417
+      },
+      "geoms": {
+        "median": 1477,
+        "max": 2025
+      },
+      "tex": {
+        "median": 16,
+        "max": 16
+      }
+    }
+  },
+  "controls": [
+    {
+      "size": [
+        390,
+        844
+      ],
+      "touch": true,
+      "swap": 4,
+      "exit": 2,
+      "errors": []
+    },
+    {
+      "size": [
+        844,
+        390
+      ],
+      "touch": true,
+      "swap": 4,
+      "exit": 2,
+      "errors": []
+    },
+    {
+      "size": [
+        1120,
+        680
+      ],
+      "touch": false,
+      "swap": 4,
+      "exit": 2,
+      "errors": []
+    }
+  ],
+  "timing": {
+    "raf": [
+      {
+        "medianMs": 106.65,
+        "p95Ms": 500.4
+      },
+      {
+        "medianMs": 240.0,
+        "p95Ms": 1008.6
+      }
+    ],
+    "paired": [
+      {
+        "medianMs": 230.6,
+        "meanMs": 242.51,
+        "p95Ms": 349.8,
+        "medianCalls": 84.5,
+        "medianTriangles": 67324.0
+      },
+      {
+        "medianMs": 277.25,
+        "meanMs": 298.05,
+        "p95Ms": 453.6,
+        "medianCalls": 86.0,
+        "medianTriangles": 68704.0
+      }
+    ],
+    "order": [
+      "original 5.3",
+      "Skydash 6.0"
+    ],
+    "limits": "Software WebGL in shared sandbox. Readback cost and unstepped start samples are separate diagnostics. No measured physical-device frame rate.",
+    "reverse": [
+      {
+        "medianMs": 234.85,
+        "meanMs": 248.38,
+        "p95Ms": 360.8,
+        "medianCalls": 84.5,
+        "medianTriangles": 67324.0
+      },
+      {
+        "medianMs": 290.4,
+        "meanMs": 294.65,
+        "p95Ms": 398.9,
+        "medianCalls": 86.0,
+        "medianTriangles": 68704.0
+      }
+    ],
+    "comparison": "Both tables show original first. reverse.json starts the same two builds in the opposite order. Input and dimensions match on all 48 measured frames per build in each pair.",
+    "medianIncreasePct": [
+      20.2,
+      23.7
+    ],
+    "experiments": "The alternative vertex-only test remained slower than the original. The delivered build keeps the high detail shader.",
+    "sparks": {
+      "enabledMedianMs": 269.5,
+      "maskedMedianMs": 273.25,
+      "result": "Masking one particle draw did not recover the difference. Both pages used the same 6.0 file."
+    }
+  },
+  "earlierFindings": [
+    "First-touch menu consumed the initial tap. Corrected and retested on portrait and landscape touch.",
+    "Eleven wards exceeded the original 3072-solid budget. The final peak was 3055.",
+    "An initial asset test lacked its sibling check folder. The nine original import receipts are now included. The repeated asset suite and subsequent full suite passed."
+  ],
+  "limits": [
+    "No physical phone or console tests",
+    "No human playtest acceptance",
+    "No public or GitHub deployment",
+    "Paired software draw medians were 20.2% to 23.7% slower. Hardware impact unknown."
+  ]
+}

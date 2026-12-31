@@ -19,6 +19,7 @@ export function hydrateRun(snapshot){
  !Number.isFinite(snapshot.z)||snapshot.z<0||snapshot.z>680||!Array.isArray(snapshot.history)||snapshot.history.length>850||!Array.isArray(snapshot.chain)||snapshot.chain.length>36||!Number.isInteger(snapshot.kit)||snapshot.kit<0||snapshot.kit>4)return null
  const t=snapshot.town
  const index=(n,max)=>Number.isInteger(n)&&n>=0&&n<max
+ if(t.preferred!=null&&!index(t.preferred,3))return null
  if(!index(t.first,60)||!index(t.goal,4)||!index(t.plan,5)||!index(t.exit,3)||!Array.isArray(t.trail)||t.trail.length>64||!t.trail.every(n=>index(n,60))||
   !Array.isArray(t.exits)||t.exits.length!==3||!t.exits.every(n=>index(n,60))||!Array.isArray(t.walk)||t.walk.length>36||
   !t.walk.every(w=>w&&index(w.home,360)&&index(w.job,5)&&index(w.skin,20)&&index(w.key,30720)&&Number.isFinite(w.to))||
@@ -51,8 +52,13 @@ export function vault(storage,seed=1234){
   if(!t)return false
   const d={revision:data.revision+1,memory:t.memory,run:keep?freezeRun(s):null}
   const raw=JSON.stringify(d)
-  const clean=JSON.parse(raw)
-  data.run=clean.run;data.memory=t.memory;data.revision=d.revision;t.save=false
+  // The common play path only needs the snapshot when the planner opens.
+  // Keep an immutable serialized snapshot without parsing every checkpoint.
+  let pending=keep&&d.run?raw:null,ready=null
+  Object.defineProperty(data,'run',{configurable:true,enumerable:true,
+   get(){if(pending){ready=JSON.parse(pending).run;pending=null}return ready},
+   set(v){ready=v;pending=null}})
+  data.memory=t.memory;data.revision=d.revision;t.save=false
   try{
    if(!storage)throw Error('Session')
    if(storage.getItem(slot)!==known){data.conflict=true;throw Error('Different tab')}

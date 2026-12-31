@@ -1,0 +1,276 @@
+{
+ "original": "5a8671ec22852d351a062cc332feed4c40656af65b6e38c973d63f75b0df6718",
+ "build": "f69cff3b17f29fd059d7cade33e110ab335c7624d6ce151433751cff3e7365a9",
+ "summary": {
+  "frames": 8,
+  "changed": 0,
+  "peak": 0,
+  "pixels": 1843200
+ },
+ "frames": [
+  {
+   "tick": 0,
+   "buffer": [
+    640,
+    360
+   ],
+   "tier": "2",
+   "shadows": true,
+   "before": "37c5849c244d7002ec109b98d6f412c85218caf357d349f687da2715303f65fa",
+   "after": "37c5849c244d7002ec109b98d6f412c85218caf357d349f687da2715303f65fa",
+   "changed": 0,
+   "peak": 0,
+   "pixels": 230400,
+   "state": {
+    "tick": 0,
+    "mode": "play",
+    "ward": 0,
+    "safe": 0,
+    "home": 0,
+    "line": 0,
+    "loc": "0.00,0.00,1.55",
+    "base": "center",
+    "pose": "stride",
+    "ride": "",
+    "district": 1,
+    "terrain": "line-wharf-split",
+    "calls": 345,
+    "tris": 117816,
+    "geoms": 431,
+    "tex": 16,
+    "graphics": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+   }
+  },
+  {
+   "tick": 28,
+   "buffer": [
+    640,
+    360
+   ],
+   "tier": "2",
+   "shadows": true,
+   "before": "f5090ebdfc73ae1d78d8b47dd03eefbd5dc535d2b158938cf480a9320c35d64c",
+   "after": "f5090ebdfc73ae1d78d8b47dd03eefbd5dc535d2b158938cf480a9320c35d64c",
+   "changed": 0,
+   "peak": 0,
+   "pixels": 230400,
+   "state": {
+    "tick": 28,
+    "mode": "play",
+    "ward": 0,
+    "safe": 0,
+    "home": 0,
+    "line": 1,
+    "loc": "0.00,0.00,4.86",
+    "base": "hub",
+    "pose": "stride",
+    "ride": "",
+    "district": 1,
+    "terrain": "line-wharf-split",
+    "calls": 335,
+    "tris": 116622,
+    "geoms": 438,
+    "tex": 16,
+    "graphics": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+   }
+  },
+  {
+   "tick": 90,
+   "buffer": [
+    640,
+    360
+   ],
+   "tier": "2",
+   "shadows": true,
+   "before": "e6b8519cdef743027f519d0e8dc0adb2d183b4cfcf2a9e68b1d9a5ecaa09f08a",
+   "after": "e6b8519cdef743027f519d0e8dc0adb2d183b4cfcf2a9e68b1d9a5ecaa09f08a",
+   "changed": 0,
+   "peak": 0,
+   "pixels": 230400,
+   "state": {
+    "tick": 90,
+    "mode": "play",
+    "ward": 0,
+    "safe": 0,
+    "home": 0,
+    "line": 2,
+    "loc": "0.00,2.71,13.80",
+    "base": "air",
+    "pose": "jump",
+    "ride": "",
+    "district": 1,
+    "terrain": "line-wharf-split",
+    "calls": 286,
+    "tris": 105064,
+    "geoms": 446,
+    "tex": 16,
+    "graphics": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+   }
+  },
+  {
+   "tick": 360,
+   "buffer": [
+    640,
+    360
+   ],
+   "tier": "2",
+   "shadows": true,
+   "before": "a91d3eca9c1b55f4949253c47e18fe88d8c323b54d03277845fdc56a6813485d",
+   "after": "a91d3eca9c1b55f4949253c47e18fe88d8c323b54d03277845fdc56a6813485d",
+   "changed": 0,
+   "peak": 0,
+   "pixels": 230400,
+   "state": {
+    "tick": 360,
+    "mode": "play",
+    "ward": 0,
+    "safe": 3,
+    "home": 3,
+    "line": 1,
+    "loc": "-7.05,2.75,50.71",
+    "base": "air",
+    "pose": "jump",
+    "ride": "",
+    "district": 1,
+    "terrain": "line-night-train",
+    "calls": 257,
+    "tris": 93444,
+    "geoms": 573,
+    "tex": 14,
+    "graphics": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+   }
+  },
+  {
+   "tick": 520,
+   "buffer": [
+    640,
+    360
+   ],
+   "tier": "2",
+   "shadows": true,
+   "before": "459f41bc5708438b6b78f865cf6155a0edd48b3cee577e3621bd9043d5d1f328",
+   "after": "459f41bc5708438b6b78f865cf6155a0edd48b3cee577e3621bd9043d5d1f328",
+   "changed": 0,
+   "peak": 0,
+   "pixels": 230400,
+   "state": {
+    "tick": 520,
+    "mode": "play",
+    "ward": 0,
+    "safe": 3,
+    "home": 3,
+    "line": 2,
+    "loc": "-6.04,1.70,73.87",
+    "base": "slim",
+    "pose": "stride",
+    "ride": "",
+    "district": 1,
+    "terrain": "line-sky-rail",
+    "calls": 326,
+    "tris": 116870,
+    "geoms": 707,
+    "tex": 16,
+    "graphics": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+   }
+  },
+  {
+   "tick": 594,
+   "buffer": [
+    640,
+    360
+   ],
+   "tier": "2",
+   "shadows": true,
+   "before": "0073487f5d9383dbfd7e3f8015694f7534cef78d39046c1733e7435bdc43c9ee",
+   "after": "0073487f5d9383dbfd7e3f8015694f7534cef78d39046c1733e7435bdc43c9ee",
+   "changed": 0,
+   "peak": 0,
+   "pixels": 230400,
+   "state": {
+    "tick": 594,
+    "mode": "play",
+    "ward": 0,
+    "safe": 3,
+    "home": 3,
+    "line": 2,
+    "loc": "-3.87,5.30,85.68",
+    "base": "facade",
+    "pose": "wall",
+    "ride": "",
+    "district": 1,
+    "terrain": "line-sky-rail",
+    "calls": 300,
+    "tris": 106752,
+    "geoms": 719,
+    "tex": 16,
+    "graphics": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+   }
+  },
+  {
+   "tick": 630,
+   "buffer": [
+    640,
+    360
+   ],
+   "tier": "2",
+   "shadows": true,
+   "before": "82051061186649370fe844a9250ebfa17056d8aa9b392b76cbd3a5515f0a442d",
+   "after": "82051061186649370fe844a9250ebfa17056d8aa9b392b76cbd3a5515f0a442d",
+   "changed": 0,
+   "peak": 0,
+   "pixels": 230400,
+   "state": {
+    "tick": 630,
+    "mode": "play",
+    "ward": 0,
+    "safe": 3,
+    "home": 3,
+    "line": 2,
+    "loc": "-5.90,7.35,92.50",
+    "base": "air",
+    "pose": "jump",
+    "ride": "",
+    "district": 1,
+    "terrain": "line-sky-rail",
+    "calls": 324,
+    "tris": 111318,
+    "geoms": 727,
+    "tex": 16,
+    "graphics": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+   }
+  },
+  {
+   "tick": 840,
+   "buffer": [
+    640,
+    360
+   ],
+   "tier": "2",
+   "shadows": true,
+   "before": "4de3d2590d12592e092851f74985e996f0c601a9e53d0e6eda01612b5c0e989a",
+   "after": "4de3d2590d12592e092851f74985e996f0c601a9e53d0e6eda01612b5c0e989a",
+   "changed": 0,
+   "peak": 0,
+   "pixels": 230400,
+   "state": {
+    "tick": 840,
+    "mode": "play",
+    "ward": 0,
+    "safe": 3,
+    "home": 3,
+    "line": 5,
+    "loc": "-5.83,3.40,123.87",
+    "base": "escape",
+    "pose": "stride",
+    "ride": "",
+    "district": 1,
+    "terrain": "line-quarry",
+    "calls": 365,
+    "tris": 126410,
+    "geoms": 775,
+    "tex": 16,
+    "graphics": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+   }
+  }
+ ]
+}

@@ -1,0 +1,49 @@
+SKYDASH 6.0   /   PERFORMANCE PASS   /   30 DEC 2026
+Sandbox candidate. GitHub and the live game remain unchanged.
+
+FINDING
+The new 6.0 building shader added per-pixel material work to a draw containing 1,662 small boxes. In the same 6.0 jump scene the old vertex-lit branch took 97.60 ms, the compact material took 128.05 ms and the complete glass, trim and danger treatment took 131.25 ms. Most of the added cost was already in the base surface. Removing sparks or only the extra glass treatment did little. These are medians of 16 timed draws per variant with a completion fence before and after each draw.
+
+The optimized build uses shared indexed geometry with packed transforms and colors. The same full 6.0 draw now took 55.60 ms. The renderer also reuses this path for the crew and outlines when the original shadow path is not needed. All original triangles and material calculations stay in place. This trades about 3.3 MiB of CPU geometry and up to 0.61 MiB of CPU transform buffers for less work submitting small instances. GPU copies and driver memory are additional.
+
+MOVING REPLAYS
+Milliseconds per frame. Smaller is faster.
+                            5.3    6.0 base    6.0 perf
+Jump median            188.10     234.40     152.30
+Wall median            164.25     185.60     114.30
+Rooftops median        191.85     209.45     109.10
+Combined median        184.10     206.45     119.00
+Combined mean          203.86     221.25     131.69
+95th percentile        308.00     306.00     206.60
+99th percentile        419.90     376.30     279.50
+
+The original 6.0 jump reproduced the reported slowdown at +24.6% frame time. The combined median changed by -35.4% against 5.3 and -42.4% against the original 6.0. The separate reversed-start comparison measured 187.60 ms for this build and 253.70 ms for 5.3.
+
+This run used ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver). Each build ran 48 frames in each of three identical keyboard traces. All six orders rotated. The existing Medium preset chose the same buffer on all pages in each segment. The jump used 512 × 288 and both later segments used 422 × 237. The recorded route positions matched across all three builds. Both 6.0 builds kept identical triangle counts, draw calls, camera FOV, pose and gameplay state in every timed frame. Times include a synchronous WebGL read to finish GPU work. They cannot predict phone or desktop FPS.
+
+HIGH IN MOTION
+The same inputs ran on High at fixed 640 × 360, with all six testing orders and 24 measured frames per section in each build. Buffers and positions matched. The games kept the same effect and shadow settings as the Medium test.
+
+                            5.3    6.0 base    6.0 perf
+Jump median            284.75     312.70     253.45
+Wall median            287.25     321.65     255.50
+Rooftops median        282.85     316.45     255.20
+Combined median        284.60     315.35     254.40
+Combined mean          292.09     324.69     263.21
+95th percentile        357.80     390.70     319.60
+
+The combined High median changed by -10.6% against 5.3 and -19.3% against the original 6.0.
+
+HIGH AND REAL TIME
+Stationary results were mixed across runs. The stationary first roof was checked separately with no adaptive scaling at 640 × 360. The first standalone sessions, 5.3 followed by the optimized build, measured median submission intervals of 292.45 ms and 342.95 ms. The optimized session was slower in that run. Two additional checks separate the workloads.
+
+• Alternating matched draws with a readback on every frame measured 428.10 ms for 5.3 and 435.80 ms for this build. This diagnostic overlapped regression checks and the start of browser QA.
+• The live repeat alternated two warmed games through their own pause menus, with one drawing at a time. Each provided 96 actual frames. The browser can submit frames in bursts, so use total completion time for this comparison. Submission medians for 5.3 and this build were 70.50 and 46.25 ms. Finishing all queued work once per block averaged 426.81 versus 395.61 ms per frame (-7.3%).
+
+VISUAL AND PLAY CHECKS
+All 96 paired captures matched pixel for pixel across 22,780,867 pixels of the WebGL view. These include Low, Medium, High, portrait Auto and dynamic shadows. An extra face-rejection experiment changed thin edges and was discarded. The full source includes handoff evidence, the previous 100 passes, test commands, individual samples, pixel hashes and the implementation diff. The reference 6.0 build can be reconstructed independently.
+
+19 suites passed. The Central pilot covered 32 branches, the complete city covered 181 routes across 60 wards, and both the standalone controls and staged HTML5 package were checked. The original 5.2 and 5.3 suspended-run tests passed. Physical hardware performance and human playtests remain open.
+
+Build SHA-256
+f69cff3b17f29fd059d7cade33e110ab335c7624d6ce151433751cff3e7365a9

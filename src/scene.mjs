@@ -1,3 +1,6 @@
+import {vents} from './embers.mjs'
+import {frontageStyle} from './art-direction.mjs'
+import {Lens,Motion,Rescue} from './profiles.mjs'
 import {newLayout} from './ward-map.mjs'
 import {streetsAbove} from './skyline-view.mjs'
 import {partitionDeck,trimDeck} from './deck47.mjs'
@@ -38,7 +41,7 @@ const themes=[
  [0x463b86,0xffa7bd,0x32305d,0x181634]
 ]
 export function makeScene(canvas,pack){
- const finish=finishKit(),models=templates(finish),scene=new T.Scene(),cam=new T.PerspectiveCamera(52,1,1.58,124)
+ const finish=finishKit(),models=templates(finish),scene=new T.Scene(),cam=new T.PerspectiveCamera(Lens.rest,1,Lens.near,Lens.far)
  const renderer=new T.WebGLRenderer({canvas,antialias:false,alpha:false,powerPreference:'high-performance'})
  const interfere=makeInterference(renderer)
  scene.matrixWorldAutoUpdate=false
@@ -54,10 +57,10 @@ export function makeScene(canvas,pack){
  scene.add(sun,sun.target,hemi)
  sun.castShadow=true;sun.shadow.mapSize.set(1024,1024)
  Object.assign(sun.shadow.camera,{left:-16,right:16,top:24,bottom:-19,near:.1,far:80})
- sun.shadow.normalBias=.026;sun.shadow.bias=-.000105
+ sun.shadow.radius=1.45;sun.shadow.normalBias=.026;sun.shadow.bias=-.000105
  scene.fog=new T.FogExp2(0xa4dbf5,.024)
  const tempSky=new T.Color(),accentSky=new T.Color()
- const skylineColor=(v,id,base,night)=>v.set(base).lerp(accentSky.set(districtSky[id%10]),night?.18:.52)
+ const skylineColor=(v,id,base,night)=>v.set(base).lerp(accentSky.set(districtSky[id%10]),night?.18:.52).lerp(accentSky.set(frontageStyle(id).haze),night?.05:.16)
  const lightX=new T.Vector3(17,0,16).normalize()
  const lightY=new T.Vector3().crossVectors(new T.Vector3(-16,26,17).normalize(),lightX)
  const sky=scene.background=new T.Color(themes[0][0])
@@ -108,7 +111,7 @@ export function makeScene(canvas,pack){
  const remember=id=>{if(!atlas.has(id)){atlas.set(id,true);canvas.dataset.drawn=Array.from(atlas.keys()).join(',')}}
  const surfaces=makeSurfaces(finish,sun,hemi,scene)
  const batch=makeBatches(scene,finish,remember,surfaces)
- const city=makeCity(scene)
+ const city=makeCity(scene),sparks=vents(scene)
  const streetsGPU=streetBatches(scene,renderer,models,finish,surfaces,batch.frustum,remember,cuts)
  canvas.dataset.multidraw=String(streetsGPU.multi)
  function pace(now,dt,force){
@@ -218,7 +221,10 @@ export function makeScene(canvas,pack){
    const brace=soaring&&vy<0?1-smooth(p.h/1.14):0
    const plant=slide||jump||wall?0:(p.land||0)
    const rebound=plant&&plant<5?Math.sin(plant*Math.PI/5)*swing:0
-   const weight=swing*(landingLoad(plant)+.39*brace+.63*spring)
+   const heavy=smooth(((p.contactSpeed||0)-6)/10)
+   const recover=smooth((p.recoverStep||0)/Motion.latePenalty)
+   const bank=swing*Math.tanh((p.vx||0)/8)*(motion?.turnLean??.15)
+   const weight=swing*(landingLoad(plant)*(1+heavy*(motion?.impactBend??.17))+.39*brace+.63*spring+recover*(motion?.crouch??.23))
    const cheer=reduce?0:p.cheer||0
    const pulse=reduce?0:Math.sin(t*15+id*2.4)
    const driveWall=wall?step*swing:0
@@ -230,18 +236,23 @@ export function makeScene(canvas,pack){
    const show=danger?swing:0
    const size=role==='crew'?(motion?.crewScale??.92):1
    const narrow=motion?.torsoWidth??.823,depth=motion?.bodyDepth??.884
-   rig.scale.set(narrow*(1+.047*weight),1-weight*(motion?.compression??.145)+rebound*(motion?.landingRebound??.037),depth).multiplyScalar(size)
+   rig.scale.set(narrow*(1+.047*weight),1-weight*(motion?.compression??.145)+rebound*((motion?.landingRebound??.037)+heavy*(motion?.rebound??.064)),depth).multiplyScalar(size)
    a.Head.scale.set(.95,.953,.95)
+   a.Head.rotation.z=-bank*.54
    const twist=stride?step*swing*(1-weight*.6):0
-   a.body.rotation.set(.128*weight-.087*cheer,-twist*(motion?.twist??.265)+kick*.21-driveWall*.19,twist*.043+show*.117*pulse)
+   a.body.rotation.set(.128*weight+recover*(motion?.snap??.18)-.087*cheer,-twist*(motion?.twist??.265)+kick*.21-driveWall*.19,twist*.043+show*.117*pulse)
    if(scarf){
     scarf.rotation.x=(run?.16:-.77)+swing*(.14*Math.sin(v*2)+.23*lift+.17*tuck-.24*weight)
-    scarf.rotation.y=.36+twist*.28+wall*.22+kick*.19
+    scarf.rotation.y=.36+twist*.28+wall*.22+kick*.19-bank*1.8
+    scarf.rotation.x+=swing*(motion?.scarfDrag??.16)*Math.tanh((p.vz||0)/9)*Math.sin(v-1.2)
    }
    const lean=p.stun?.55:slide?-(motion?.slideLean??1.16):p.dash?.7:p.grab?.06:
     trip?(motion?.stagger??.79)*trip:jump?.115+lift*.155+spring*(motion?.anticipation??.16):run?.211+weight*.19:.018
    const roll=-wall*((motion?.wallLean??.91)+.057*driveWall)+kick*(motion?.kickLean??.54)+twist*.042+trip*.24
-   rig.rotation.set(lean,angle+(p.flip&&!reduce?Math.PI*2*(1-p.flip/29):0),roll,'YXZ')
+   const action=Motion.tricks[p.style]||Motion.tricks[0]
+   const air=p.flip&&!reduce?smooth(1-p.flip/Motion.spin):0
+   const tilt=Math.sin(Math.PI*air)
+   rig.rotation.set(lean+recover*.19+tilt*.24,angle+Math.PI*2*air*action.rotation,roll+bank+tilt*action.tilt,'YXZ')
    const branch=current?.endless?courseRoof(current,Math.floor(p.z/34)):null
    const below=branch?.city&&(branch.sky||Math.abs(p.x)>7.02)?support(current,branch,p.x,p.z,(p.y??100)+.13):null
    const above=below?below.y-ground(p.z):branch?.sky?0:branch&&p.z-branch.base>=10&&p.z-branch.base<=18?ledge(current,branch,p.x,p.z):0
@@ -280,6 +291,16 @@ export function makeScene(canvas,pack){
      l.rotation.x-=.21+.12*f*driveWall
      kn.rotation.x+=.29*heel
      l.rotation.z=f*(inside?.23:.12)
+    }
+    if(tilt>0&&soaring){
+     ar.rotation.z*=1-tilt*.56
+     ar.rotation.x-=tilt*(.68+f*(motion?.reachSwing??.37))
+     kn.rotation.x+=tilt*.24
+    }
+    if(stride){
+     l.rotation.x-=bank*f*.36
+     kn.rotation.x+=heel*(motion?.heelLift??.18)*swing
+     ar.rotation.x+=bank*f
     }
     if(trip||show){
      ar.rotation.z=f*((motion?.panic??2.08)+.46*swing*Math.sin(14*t+f+id))
@@ -342,7 +363,7 @@ export function makeScene(canvas,pack){
    q.hazard=put(q.g,d.id)
   }
   const o=q.hazard,k=d.kind,slope=d.z-q.r.base>18?Math.atan2(q.r.rise,7):0
-  o.visible=d.age<0&&d.z>s.z-(['crane','fan','debris','drone','glass','rotor'].includes(k)?1.22:7)&&d.z<s.z+40
+  o.visible=d.age<0&&d.z>s.z-32&&d.z<s.z+40
   q.target.visible=q.ray.visible=false
   if(!o.visible)return
   o.position.set(d.x,d.y+.042,-d.z)
@@ -352,7 +373,7 @@ export function makeScene(canvas,pack){
    if(!q.beam){
     q.beam=mesh(q.g,cube,paint(0xd48a24),0,0,-d.z);q.beam.scale.set(14,.33,.28)
    }
-   q.beam.visible=d.z>s.z+2.8;q.beam.position.y=d.y+5.47
+   q.beam.visible=d.z>s.z-30;q.beam.position.y=d.y+5.47
    o.rotation.z=-Math.sin(d.angle)*.11
   }
   if(k==='drone')o.rotation.y=Math.sin(d.angle)*.4
@@ -576,10 +597,11 @@ export function makeScene(canvas,pack){
   ankle.set(0,.27,0).applyMatrix4(m).project(cam)
   return Math.max(covered,crewCoverage(cam,focus,ankle,radius))
  }
+ const heroes=new Map()
  const line=[],risks=[],start=new T.Vector3(),anchor=new T.Vector3()
  let restartValue=0
  function render(s,t,events=[],entry=1){
-  if(!s){dropPreview();falling(null,0,true,0);if(canvas.dataset.crt==='on')canvas.dataset.crt='off';board.draw();return}
+  if(!s){sparks({},0,false);dropPreview();falling(null,0,true,0);if(canvas.dataset.crt==='on')canvas.dataset.crt='off';board.draw();return}
   board.reset()
   syncInk(s,t,events,entry)
   if(current!==s||revision!==(s.town?.revision??-1)){
@@ -608,32 +630,39 @@ export function makeScene(canvas,pack){
     hemi.groundColor.set(color[2]).lerp(tempSky.set(dest[2]),portion)
    }else{sun.color.set(color[1]);hemi.groundColor.set(color[2])}
    scene.fog.color.copy(sky)
+   scene.fog.color.lerp(tempSky.set(light===4?0x9484ab:0xf2f3ff),light===4?.066:.104)
   }
   const mobile=cam.aspect<.95
-  const time=reduce?0:t
+  const time=reduce?0:t,visual=animated(s)
   {
    if(!hero||hero.kit!==s.kit||hero.id!==s.look){
     if(hero)play.remove(hero.spot)
-    hero=character(play,s.look,'hero',s.kit)
+    const id=s.look*5+s.kit
+    hero=heroes.get(id)
+    if(hero)play.add(hero.spot)
+    else{
+     hero=character(play,s.look,'hero',s.kit)
+     if(heroes.size>=5)heroes.delete(heroes.keys().next().value)
+     heroes.set(id,hero)
+    }
    }
    const index=Math.max(0,Math.floor(s.z/34))
    if(t<.21)restartValue=0
    for(let i=Math.max(0,index-1);i<=(s.town?Math.min(19,index+2):index+2);i++)if(!blocks.has(i))streets(i,stage)
-   const visual=animated(s)
    preview(s,visual,time)
    canvas.dataset.approach=String(nextWard)
    risks.length=0
    for(const [i,q] of blocks)if(i<index-1||i>index+2){recycle(q);blocks.delete(i)}
    for(const [i,q] of blocks){
-    q.g.visible=q.r.base+34>s.z-13&&q.r.base<s.z+(s.town?(tier===0?60:76):tier===0?45:56)
+    q.g.visible=q.r.base+34>s.z-32&&q.r.base<s.z+(s.town?(tier===0?60:76):tier===0?45:56)
     const {r,moving,rail,railShadow,bar,gate,shuttleMesh,recruits}=q
     q.g.position.y=r.tower?-Math.min(40,Math.max(0,s.wave-r.base-29)**2*.44):0
     if(q.transit)q.transit(visual.time,reduce)
     q.life?.update(time,reduce)
     if(r.sky){
-     if(rail)rail.visible=!s.cleared.has(i)&&s.z-r.base<16
+     if(rail)rail.visible=!s.cleared.has(i)
      for(const [a,o] of recruits){
-      o.spot.visible=!s.taken.has(a.key)&&a.z<s.z+24&&a.z>s.z-9
+      o.spot.visible=!s.taken.has(a.key)&&a.z<s.z+24&&a.z>s.z-32
       if(o.spot.visible)o.pose(a,time,false)
      }
      continue
@@ -641,17 +670,17 @@ export function makeScene(canvas,pack){
     const d=danger(s,r,q.risk);riskView(q,d,s);risks.push(d)
     moving.position.y=r.y-sink(s,i)+(r.path?liftHeight(s,r):0)
     const age=s.cleared.has(i)?s.time-s.cleared.get(i):0
-    rail.visible=age<.7&&s.z-r.base<16
+    rail.visible=age<.7
     railShadow.visible=rail.visible&&!quality&&age===0;rail.position.x=r.side*age*21;rail.rotation.z=age*5
     if(bar){
      bar.visible=stage>=1&&age<.64
      bar.position.x=sweeper(s,r)+age*17*r.side
      bar.rotation.z=-age*8
     }
-    if(gate)gate.visible=s.z-r.base<26.2
+    if(gate)gate.visible=true
     if(shuttleMesh)shuttleMesh.position.x=shuttle(s,r)
     for(const [a,o] of recruits){
-     o.spot.visible=!s.taken.has(a.key)&&a.z<s.z+21&&a.z>s.z-11&&!(a.x*r.side>3.35&&a.z-r.base>=10&&sink(s,i)>.62)
+     o.spot.visible=!s.taken.has(a.key)&&a.z<s.z+21&&a.z>s.z-32&&!(a.x*r.side>3.35&&a.z-r.base>=10&&sink(s,i)>.62)
      if(o.spot.visible)o.pose(a,time,false)
     }
    }
@@ -701,7 +730,7 @@ export function makeScene(canvas,pack){
    canvas.dataset.contacts=[m.landings,m.deaths].join(',')
    fx.visible=s.pulse>0
    if(fx.visible){
-    fx.material.opacity=s.pulse/33;fx.scale.setScalar(13*(1-s.pulse/34))
+    fx.material.opacity=s.pulse/Rescue.pulseTicks;fx.scale.setScalar(13*(1-s.pulse/(Rescue.pulseTicks+1)))
     fx.position.set(s.x+offset(s,s.z),s.y+.451,-s.z)
    }
    hook.visible=tether.visible=!!s.rope
@@ -738,7 +767,8 @@ export function makeScene(canvas,pack){
    }
    sun.position.set(-16,26,17).add(origin)
   }
-  scene.fog.density=(s.town?(light===4?.0165:.01315):(light===4?.022:.0188))*Math.min(1,cam.aspect+.31)
+  scene.fog.density=(s.town?(light===4?.0154:.01238):(light===4?.022:.0188))*Math.min(1,cam.aspect+.31)
+  sparks(visual,tier,particlesOn&&!reduce)
   batch.begin(cam,canvas.height,tier)
   canvas.dataset.city=city.draw(s,tier,reduce,particlesOn,blocks,light,batch.frustum)
   play.updateMatrixWorld(true)
@@ -757,7 +787,7 @@ export function makeScene(canvas,pack){
   }
   function drawBlock(q){
    if(!q.g.visible)return
-   if(q.trim)q.trim(s.z,s.y)
+   if(q.trim&&blocks.get(q.r.i)===q)q.trim(visual.z,visual.y,cam.position,visual.x+offset(s,visual.z))
    if(q.slab)trimDeck(q.slab.children[0],batch.frustum)
    const {supports,towers}=q.g.userData
    const tower=towers[0]
@@ -780,7 +810,7 @@ export function makeScene(canvas,pack){
   canvas.dataset.fade=String(dimmed)
   for(const o of lost.values())drawRunner(o)
   streetsGPU.end()
-  canvas.dataset.pieces=batch.end()
+  canvas.dataset.pieces=batch.end(quality)
   canvas.dataset.pose=s.duck?'slide':s.wall?'wall':s.h>0?'jump':'stride'
   surfaces.refresh()
   play.traverseVisible(o=>{

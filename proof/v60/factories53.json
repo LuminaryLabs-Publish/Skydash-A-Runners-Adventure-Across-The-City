@@ -1,0 +1,678 @@
+{
+  "kit/Architecture.nexus": {
+    "id": "sky-architecture",
+    "calls": [
+      "facades"
+    ]
+  },
+  "kit/Avenues.nexus": {
+    "id": "avenues",
+    "calls": [
+      "zone-belvedere",
+      "zone-spandrel",
+      "zone-cornice",
+      "zone-spirelet",
+      "zone-clockwork",
+      "zone-lantern"
+    ]
+  },
+  "kit/Aviation.nexus": {
+    "id": "play-aviation",
+    "calls": [
+      "aircraft",
+      "elevators"
+    ]
+  },
+  "kit/Belvederes.nexus": {
+    "id": "zone-belvedere",
+    "calls": [
+      "blender-belvedere"
+    ]
+  },
+  "kit/Boroughs.nexus": {
+    "id": "boroughs",
+    "calls": [
+      "ward-roofscape",
+      "ward-pinnacle",
+      "ward-gantry",
+      "ward-motor",
+      "ward-tram",
+      "ward-fixture",
+      "ward-refuge"
+    ]
+  },
+  "kit/Building.nexus": {
+    "id": "play-building",
+    "calls": [
+      "blocks",
+      "landings"
+    ]
+  },
+  "kit/Buildings.nexus": {
+    "id": "life-vista",
+    "calls": [
+      "blender-vista"
+    ]
+  },
+  "kit/Carriages.nexus": {
+    "id": "zone-carriage",
+    "calls": [
+      "blender-carriage"
+    ]
+  },
+  "kit/Characters.nexus": {
+    "id": "sky-characters",
+    "calls": [
+      "gear"
+    ]
+  },
+  "kit/Citadels.nexus": {
+    "id": "zone-citadel",
+    "calls": [
+      "blender-citadel"
+    ]
+  },
+  "kit/City.nexus": {
+    "id": "city-works",
+    "calls": [
+      "sky-terrain",
+      "sky-vehicles",
+      "sky-architecture",
+      "sky-characters"
+    ]
+  },
+  "kit/Construction.nexus": {
+    "id": "ward-gantry",
+    "calls": [
+      "blender-gantry"
+    ]
+  },
+  "kit/Crossings.nexus": {
+    "id": "zone-cornice",
+    "calls": [
+      "blender-cornice"
+    ]
+  },
+  "kit/Details.nexus": {
+    "id": "ward-fixture",
+    "calls": [
+      "blender-fixture"
+    ]
+  },
+  "kit/Districts.nexus": {
+    "id": "life-ward",
+    "calls": [
+      "blender-ward"
+    ]
+  },
+  "kit/Downtown.nexus": {
+    "id": "skydash-downtown",
+    "calls": [
+      "skydash-ward"
+    ]
+  },
+  "kit/Encounters.nexus": {
+    "id": "skydash-courses",
+    "calls": [
+      "courses"
+    ]
+  },
+  "kit/Expansion.nexus": {
+    "id": "skydash-expansion",
+    "calls": [
+      "hazards",
+      "landmarks"
+    ]
+  },
+  "kit/Express.nexus": {
+    "id": "skydash-express",
+    "calls": [
+      "sky-escape",
+      "city-life",
+      "daily-lines"
+    ]
+  },
+  "kit/Flightline.nexus": {
+    "id": "downtown-flightline",
+    "calls": [
+      "flightline-parcours"
+    ]
+  },
+  "kit/Foundries.nexus": {
+    "id": "site-foundry",
+    "calls": [
+      "blender-foundry"
+    ]
+  },
+  "kit/Frontages.nexus": {
+    "id": "site-frontage",
+    "calls": [
+      "blender-frontage"
+    ]
+  },
+  "kit/Gardens.nexus": {
+    "id": "zone-garden",
+    "calls": [
+      "blender-garden"
+    ]
+  },
+  "kit/Havens.nexus": {
+    "id": "zone-haven",
+    "calls": [
+      "blender-haven"
+    ]
+  },
+  "kit/Highrises.nexus": {
+    "id": "site-highrise",
+    "calls": [
+      "blender-highrise"
+    ]
+  },
+  "kit/Hover.nexus": {
+    "id": "skydash-interface",
+    "calls": [
+      "navigation",
+      "powers",
+      "preferences"
+    ]
+  },
+  "kit/Infrastructure.nexus": {
+    "id": "life-works",
+    "calls": [
+      "blender-works"
+    ]
+  },
+  "kit/Keepsakes.nexus": {
+    "id": "zone-keepsake",
+    "calls": [
+      "blender-keepsake"
+    ]
+  },
+  "kit/Landmarks.nexus": {
+    "id": "life-crown",
+    "calls": [
+      "blender-crown"
+    ]
+  },
+  "kit/Lanes.nexus": {
+    "id": "play-lanes",
+    "calls": [
+      "links",
+      "roadbeds"
+    ]
+  },
+  "kit/LivingCity.nexus": {
+    "id": "living-city",
+    "calls": [
+      "life-ward",
+      "life-vista",
+      "life-house",
+      "life-works",
+      "life-metro",
+      "life-locals",
+      "life-crown",
+      "life-market",
+      "life-horizon"
+    ]
+  },
+  "kit/Machinery.nexus": {
+    "id": "ward-motor",
+    "calls": [
+      "blender-motor"
+    ]
+  },
+  "kit/Markers.nexus": {
+    "id": "zone-obelisk",
+    "calls": [
+      "blender-obelisk"
+    ]
+  },
+  "kit/Mobile.nexus": {
+    "id": "skydash-mobile",
+    "calls": [
+      "plane-sets",
+      "outline-welds",
+      "view-batches"
+    ]
+  },
+  "kit/Monuments.nexus": {
+    "id": "site-monument",
+    "calls": [
+      "blender-monument"
+    ]
+  },
+  "kit/Outposts.nexus": {
+    "id": "outposts",
+    "calls": [
+      "site-roofyard",
+      "site-highrise",
+      "site-frontage",
+      "site-foundry",
+      "site-monument",
+      "site-wayside",
+      "site-vignette"
+    ]
+  },
+  "kit/Particles.nexus": {
+    "id": "particle-parent",
+    "calls": [
+      "particle-leaf",
+      "particle-compose"
+    ]
+  },
+  "kit/Patios.nexus": {
+    "id": "zone-patio",
+    "calls": [
+      "blender-patio"
+    ]
+  },
+  "kit/Playable.nexus": {
+    "id": "playable-city",
+    "calls": [
+      "play-traffic",
+      "play-aviation",
+      "play-building",
+      "play-lanes",
+      "play-traversal"
+    ]
+  },
+  "kit/Precincts.nexus": {
+    "id": "precincts",
+    "calls": [
+      "zone-patio",
+      "zone-citadel",
+      "zone-utility",
+      "zone-obelisk",
+      "zone-garden",
+      "zone-carriage",
+      "zone-haven",
+      "zone-keepsake"
+    ]
+  },
+  "kit/Refuges.nexus": {
+    "id": "ward-refuge",
+    "calls": [
+      "blender-refuge"
+    ]
+  },
+  "kit/Residents.nexus": {
+    "id": "life-locals",
+    "calls": [
+      "blender-locals"
+    ]
+  },
+  "kit/Rooftop.nexus": {
+    "id": "skyline-relay-v2",
+    "calls": [
+      "crew",
+      "city",
+      "roofs",
+      "course",
+      "props",
+      "motion"
+    ]
+  },
+  "kit/Rooftops.nexus": {
+    "id": "ward-roofscape",
+    "calls": [
+      "blender-roofscape"
+    ]
+  },
+  "kit/Roofyards.nexus": {
+    "id": "site-roofyard",
+    "calls": [
+      "blender-roofyard"
+    ]
+  },
+  "kit/Shelters.nexus": {
+    "id": "life-house",
+    "calls": [
+      "blender-house"
+    ]
+  },
+  "kit/Signal.nexus": {
+    "id": "skydash-signal",
+    "calls": [
+      "signal-style",
+      "crt-noise",
+      "endless-blocks"
+    ]
+  },
+  "kit/Skyline.nexus": {
+    "id": "life-horizon",
+    "calls": [
+      "blender-horizon"
+    ]
+  },
+  "kit/Skyward.nexus": {
+    "id": "skydash-skyline",
+    "calls": [
+      "skyline-parcours"
+    ]
+  },
+  "kit/Spandrels.nexus": {
+    "id": "zone-spandrel",
+    "calls": [
+      "blender-spandrel"
+    ]
+  },
+  "kit/Spires.nexus": {
+    "id": "ward-pinnacle",
+    "calls": [
+      "blender-pinnacle"
+    ]
+  },
+  "kit/Stations.nexus": {
+    "id": "site-wayside",
+    "calls": [
+      "blender-wayside"
+    ]
+  },
+  "kit/StreetLife.nexus": {
+    "id": "life-market",
+    "calls": [
+      "blender-market"
+    ]
+  },
+  "kit/Streetlights.nexus": {
+    "id": "zone-lantern",
+    "calls": [
+      "blender-lantern"
+    ]
+  },
+  "kit/Terrain.nexus": {
+    "id": "sky-terrain",
+    "calls": [
+      "traversal"
+    ]
+  },
+  "kit/Towers.nexus": {
+    "id": "skydash-towers",
+    "calls": [
+      "tower-profile"
+    ]
+  },
+  "kit/Traffic.nexus": {
+    "id": "play-traffic",
+    "calls": [
+      "motors",
+      "railcars"
+    ]
+  },
+  "kit/Transit.nexus": {
+    "id": "ward-tram",
+    "calls": [
+      "blender-tram"
+    ]
+  },
+  "kit/Transportation.nexus": {
+    "id": "life-metro",
+    "calls": [
+      "blender-metro"
+    ]
+  },
+  "kit/Traversal.nexus": {
+    "id": "play-traversal",
+    "calls": [
+      "fixtures",
+      "beacons"
+    ]
+  },
+  "kit/Utilities.nexus": {
+    "id": "zone-utility",
+    "calls": [
+      "blender-utility"
+    ]
+  },
+  "kit/Vehicles.nexus": {
+    "id": "sky-vehicles",
+    "calls": [
+      "fleet",
+      "rigging"
+    ]
+  },
+  "kit/Vignettes.nexus": {
+    "id": "site-vignette",
+    "calls": [
+      "blender-vignette"
+    ]
+  },
+  "kit/WallRuns.nexus": {
+    "id": "skydash-viaducts",
+    "calls": [
+      "wall-profile"
+    ]
+  },
+  "kit/Watchtowers.nexus": {
+    "id": "zone-spirelet",
+    "calls": [
+      "blender-spirelet"
+    ]
+  },
+  "kit/Workshops.nexus": {
+    "id": "zone-clockwork",
+    "calls": [
+      "blender-clockwork"
+    ]
+  },
+  "kit/factories/aircraft.nexus": {
+    "id": "aircraft",
+    "calls": [
+      "blender-aircraft"
+    ]
+  },
+  "kit/factories/beacons.nexus": {
+    "id": "beacons",
+    "calls": [
+      "blender-beacons"
+    ]
+  },
+  "kit/factories/blocks.nexus": {
+    "id": "blocks",
+    "calls": [
+      "blender-blocks"
+    ]
+  },
+  "kit/factories/city-life.nexus": {
+    "id": "city-life",
+    "calls": [
+      "expand-city-life"
+    ]
+  },
+  "kit/factories/city.nexus": {
+    "id": "city",
+    "calls": [
+      "blender-city"
+    ]
+  },
+  "kit/factories/course.nexus": {
+    "id": "course",
+    "calls": [
+      "blender-course"
+    ]
+  },
+  "kit/factories/crew.nexus": {
+    "id": "crew",
+    "calls": [
+      "blender-crew"
+    ]
+  },
+  "kit/factories/crt-noise.nexus": {
+    "id": "crt-noise",
+    "calls": [
+      "expand-crt-noise"
+    ]
+  },
+  "kit/factories/daily-lines.nexus": {
+    "id": "daily-lines",
+    "calls": [
+      "expand-daily-lines"
+    ]
+  },
+  "kit/factories/effects.nexus": {
+    "id": "sky-effects",
+    "calls": []
+  },
+  "kit/factories/elevators.nexus": {
+    "id": "elevators",
+    "calls": [
+      "blender-elevators"
+    ]
+  },
+  "kit/factories/endless-blocks.nexus": {
+    "id": "endless-blocks",
+    "calls": [
+      "expand-endless-blocks"
+    ]
+  },
+  "kit/factories/facades.nexus": {
+    "id": "facades",
+    "calls": [
+      "blender-facades"
+    ]
+  },
+  "kit/factories/fixtures.nexus": {
+    "id": "fixtures",
+    "calls": [
+      "blender-fixtures"
+    ]
+  },
+  "kit/factories/fleet.nexus": {
+    "id": "fleet",
+    "calls": [
+      "blender-fleet"
+    ]
+  },
+  "kit/factories/gear.nexus": {
+    "id": "gear",
+    "calls": [
+      "blender-gear"
+    ]
+  },
+  "kit/factories/hazards.nexus": {
+    "id": "hazards",
+    "calls": [
+      "blender-hazards"
+    ]
+  },
+  "kit/factories/landings.nexus": {
+    "id": "landings",
+    "calls": [
+      "blender-landings"
+    ]
+  },
+  "kit/factories/landmarks.nexus": {
+    "id": "landmarks",
+    "calls": [
+      "blender-landmarks"
+    ]
+  },
+  "kit/factories/links.nexus": {
+    "id": "links",
+    "calls": [
+      "blender-links"
+    ]
+  },
+  "kit/factories/motion.nexus": {
+    "id": "motion",
+    "calls": [
+      "blender-motion"
+    ]
+  },
+  "kit/factories/motors.nexus": {
+    "id": "motors",
+    "calls": [
+      "blender-motors"
+    ]
+  },
+  "kit/factories/navigation.nexus": {
+    "id": "navigation",
+    "calls": [
+      "blender-navigation"
+    ]
+  },
+  "kit/factories/outline-welds.nexus": {
+    "id": "outline-welds",
+    "calls": [
+      "bake-outline-welds"
+    ]
+  },
+  "kit/factories/particle-leaf.nexus": {
+    "id": "particle-leaf",
+    "calls": [
+      "particle-definition"
+    ]
+  },
+  "kit/factories/plane-sets.nexus": {
+    "id": "plane-sets",
+    "calls": [
+      "bake-plane-sets"
+    ]
+  },
+  "kit/factories/powers.nexus": {
+    "id": "powers",
+    "calls": [
+      "blender-powers"
+    ]
+  },
+  "kit/factories/preferences.nexus": {
+    "id": "preferences",
+    "calls": [
+      "blender-preferences"
+    ]
+  },
+  "kit/factories/props.nexus": {
+    "id": "props",
+    "calls": [
+      "blender-props"
+    ]
+  },
+  "kit/factories/railcars.nexus": {
+    "id": "railcars",
+    "calls": [
+      "blender-railcars"
+    ]
+  },
+  "kit/factories/rigging.nexus": {
+    "id": "rigging",
+    "calls": [
+      "blender-rigging"
+    ]
+  },
+  "kit/factories/roadbeds.nexus": {
+    "id": "roadbeds",
+    "calls": [
+      "blender-roadbeds"
+    ]
+  },
+  "kit/factories/roofs.nexus": {
+    "id": "roofs",
+    "calls": [
+      "blender-roofs"
+    ]
+  },
+  "kit/factories/signal-style.nexus": {
+    "id": "signal-style",
+    "calls": [
+      "expand-signal-style"
+    ]
+  },
+  "kit/factories/sky-escape.nexus": {
+    "id": "sky-escape",
+    "calls": [
+      "expand-sky-escape"
+    ]
+  },
+  "kit/factories/traversal.nexus": {
+    "id": "traversal",
+    "calls": [
+      "blender-traversal"
+    ]
+  },
+  "kit/factories/view-batches.nexus": {
+    "id": "view-batches",
+    "calls": [
+      "bake-view-batches"
+    ]
+  }
+}

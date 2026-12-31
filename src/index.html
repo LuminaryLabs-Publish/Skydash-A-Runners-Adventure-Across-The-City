@@ -19,10 +19,12 @@
 <canvas id="view" aria-label="Skydash 3D rooftop course"></canvas>
 <canvas id="ink" aria-live="off"></canvas>
 <div id="hud" hidden>
+<div class="runTools"><button data-action="powers" id="powers" aria-expanded="false" aria-controls="loadout">Powers</button><div id="loadout" hidden></div></div>
 <button id="pause" aria-label="Pause" data-action="pause"></button>
 <div id="touch"><div id="pad"><i></i></div><button data-control="act">Skill</button><button data-control="slide">Slide</button><button data-control="jump">Jump</button></div>
 </div>
-<div id="overlay" class="layer boot"><section><h1>SKY<span>DASH</span></h1><p role="status">Preparing the rooftops…</p><i class="loading"></i></section></div>
+<div id="overlay" class="layer boot"><canvas id="departure" aria-hidden="true"></canvas><section><h1>SKY<span>DASH</span></h1><p id="boarding" role="status">Preparing rooftops</p></section></div>
+<script>/*departure*/</script>
 <div id="arrive" hidden><div class="district">Breakwater</div><b>Ready</b><button data-action="skip">Skip entrance　›</button></div>
 <canvas id="floating" aria-hidden="true"></canvas>
 <aside id="tooltip" role="tooltip" hidden><strong></strong><span></span></aside>

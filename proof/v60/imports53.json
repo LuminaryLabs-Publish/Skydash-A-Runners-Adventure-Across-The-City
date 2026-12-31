@@ -1,0 +1,259 @@
+{
+  "art-direction.mjs": [],
+  "avenues.mjs": [],
+  "batches.mjs": [
+    "three",
+    "./runner-parts.json",
+    "./bezier.mjs"
+  ],
+  "bezier.mjs": [
+    "./ward-map.mjs",
+    "./downtown.json"
+  ],
+  "camera.mjs": [
+    "./skyline.mjs",
+    "./lanes.mjs",
+    "./engine-runtime.mjs",
+    "./bezier.mjs"
+  ],
+  "city-detail.mjs": [
+    "./avenues.mjs",
+    "./precinct.mjs",
+    "./art-direction.mjs",
+    "three",
+    "./city-state.mjs"
+  ],
+  "city-save.mjs": [
+    "./city-state.mjs"
+  ],
+  "city-screen.mjs": [
+    "./city-state.mjs"
+  ],
+  "city-state.mjs": [
+    "./ward-map.mjs",
+    "./hazards.mjs"
+  ],
+  "city-view.mjs": [
+    "three",
+    "./avenues.mjs",
+    "./lanes.mjs",
+    "./bezier.mjs"
+  ],
+  "deck47.mjs": [
+    "three"
+  ],
+  "district.mjs": [
+    "three"
+  ],
+  "effects.mjs": [
+    "./rules.mjs",
+    "./routes.mjs",
+    "./history.mjs",
+    "three",
+    "./effect-atlas.json"
+  ],
+  "endless.mjs": [
+    "./city-state.mjs",
+    "./routes.mjs",
+    "./signal.json"
+  ],
+  "express.mjs": [
+    "./express.json"
+  ],
+  "finish.mjs": [
+    "./toon.mjs",
+    "three"
+  ],
+  "flightline-view.mjs": [],
+  "floating.mjs": [
+    "three",
+    "./district.mjs",
+    "./rules.mjs"
+  ],
+  "flow.mjs": [],
+  "followers.mjs": [
+    "./hazards.mjs"
+  ],
+  "formation.mjs": [
+    "./lanes.mjs",
+    "./hazards.mjs"
+  ],
+  "hazards.mjs": [
+    "./encounters.json"
+  ],
+  "history.mjs": [
+    "./platforms.mjs"
+  ],
+  "interference.mjs": [
+    "three",
+    "./signal.json"
+  ],
+  "lanes.mjs": [
+    "./city-state.mjs",
+    "./bezier.mjs"
+  ],
+  "main.mjs": [
+    "./trials.mjs",
+    "./city-save.mjs",
+    "./bezier.mjs",
+    "./rules.mjs",
+    "./city-state.mjs",
+    "./city-screen.mjs",
+    "./music.mjs",
+    "./signal-ui.mjs",
+    "./profile.mjs",
+    "./express.mjs",
+    "./floating.mjs",
+    "./sim.mjs",
+    "./rules.mjs",
+    "./sound.mjs",
+    "./scene.mjs",
+    "./options.mjs"
+  ],
+  "mesh.mjs": [
+    "three",
+    "./art-direction.mjs",
+    "./rules.mjs"
+  ],
+  "metropolis.mjs": [
+    "./routes.mjs",
+    "three",
+    "./express.mjs"
+  ],
+  "movement.mjs": [
+    "./engine-runtime.mjs",
+    "./routes.mjs",
+    "./hazards.mjs"
+  ],
+  "music.mjs": [
+    "./express.mjs",
+    "../soundtrack/score.json"
+  ],
+  "options.mjs": [
+    "./quality.mjs",
+    "./rules.mjs"
+  ],
+  "passages.mjs": [
+    "./lanes.mjs"
+  ],
+  "platforms.mjs": [
+    "./lanes.mjs"
+  ],
+  "precinct.mjs": [
+    "./city-state.mjs",
+    "./panels.json"
+  ],
+  "profile.mjs": [
+    "./shift-inputs.json"
+  ],
+  "quality.mjs": [],
+  "ragdolls.mjs": [
+    "./bezier.mjs",
+    "./engine-runtime.mjs"
+  ],
+  "routes.mjs": [
+    "./skyline.mjs",
+    "./lanes.mjs",
+    "./bezier.mjs",
+    "./terrain.json"
+  ],
+  "rules.mjs": [
+    "./sky-contact.mjs",
+    "./skyline.mjs",
+    "./city-state.mjs",
+    "./lanes.mjs",
+    "./platforms.mjs",
+    "./flow.mjs",
+    "./bezier.mjs",
+    "./movement.mjs",
+    "./camera.mjs",
+    "./routes.mjs",
+    "./formation.mjs",
+    "./followers.mjs",
+    "./endless.mjs",
+    "./history.mjs",
+    "./express.mjs",
+    "./hazards.mjs"
+  ],
+  "scene.mjs": [
+    "./ward-map.mjs",
+    "./skyline-view.mjs",
+    "./deck47.mjs",
+    "./passages.mjs",
+    "./towers.mjs",
+    "./precinct.mjs",
+    "./art-direction.mjs",
+    "./bezier.mjs",
+    "./city-detail.mjs",
+    "./city-view.mjs",
+    "./lanes.mjs",
+    "./ragdolls.mjs",
+    "./camera.mjs",
+    "./routes.mjs",
+    "./interference.mjs",
+    "./visibility.mjs",
+    "./metropolis.mjs",
+    "./express.mjs",
+    "./street-batches.mjs",
+    "./toon.mjs",
+    "./effects.mjs",
+    "./hazards.mjs",
+    "three",
+    "./avenues.mjs",
+    "./quality.mjs",
+    "./surfaces.mjs",
+    "./batches.mjs",
+    "./district.mjs",
+    "./finish.mjs",
+    "./mesh.mjs",
+    "./rules.mjs"
+  ],
+  "signal-ui.mjs": [
+    "./signal.json"
+  ],
+  "sim.mjs": [
+    "./city-state.mjs",
+    "./engine-runtime.mjs",
+    "./rules.mjs"
+  ],
+  "sky-contact.mjs": [
+    "./lanes.mjs"
+  ],
+  "skyline-view.mjs": [
+    "./flightline-view.mjs",
+    "./lanes.mjs",
+    "./bezier.mjs",
+    "./skyline.mjs"
+  ],
+  "skyline.mjs": [
+    "./ward-map.mjs",
+    "./flightline.json",
+    "./city-state.mjs",
+    "./skyline.json",
+    "./lanes.mjs",
+    "./bezier.mjs"
+  ],
+  "sound.mjs": [],
+  "street-batches.mjs": [
+    "three"
+  ],
+  "surfaces.mjs": [
+    "./toon.mjs",
+    "three"
+  ],
+  "toon.mjs": [
+    "./routes.mjs",
+    "three"
+  ],
+  "towers.mjs": [
+    "three",
+    "./towers.json"
+  ],
+  "trials.mjs": [],
+  "visibility.mjs": [
+    "three"
+  ],
+  "ward-map.mjs": [
+    "./wards.json"
+  ]
+}

@@ -1,0 +1,85 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> skydash@6.0.0 test:48
+> npm run test:47
+
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> skydash@6.0.0 test:47
+> npm run test:46 && node tests/deck47.mjs
+
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> skydash@6.0.0 test:46
+> VERIFY_ONLY=1 node kit/towers.mjs && node tests/towers46.mjs && npm run test:45
+
+Tower profiles 120 41f168ded26494ea576d363dc99cfa3beca07c46c8c827e3608f8b4b781ce5c9
+{
+  placements: 4800,
+  placed: 390,
+  addresses: 1200,
+  profiles: 120,
+  highest: 18.939999999999998,
+  lowest: 10.18,
+  max: 62
+}
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> skydash@6.0.0 test:45
+> npm run test:44 && node tests/avenues45.mjs && python3 tests/assets45.py && python3 tests/faces45.py && python3 tests/seams45.py
+
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> skydash@6.0.0 test:44
+> npm run test:43 && node tests/runners44.mjs && node tests/precincts44.mjs
+
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> skydash@6.0.0 test:43
+> npm run test:42 && node tests/runners43.mjs && node tests/outposts43.mjs
+
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> skydash@6.0.0 test:42
+> node tests/runners42.mjs && node tests/boroughs42.mjs
+
+PASS native runner descriptors, immutable trail, constrained shoulders, projected clearance and shared depth on 4 camera configurations
+PASS 300 new district models addressable at 1,200 deterministic block positions
+PASS 4,800 native ticks, unchanged crossing result, timed stride, compression, wall descriptors, staggered celebration {
+  samples: 24834,
+  airborne: 3874,
+  arrivals: 60,
+  minimumAirCenterRatioAt2248: '1.713'
+}
+PASS {
+  build: '5a8671ec22852d351a062cc332feed4c40656af65b6e38c973d63f75b0df6718',
+  placements: 6300,
+  addresses: 1200,
+  models: 250,
+  snapChecks: 20002,
+  groups: [
+    60, 50, 40, 30,
+    30, 20, 20
+  ]
+}
+PASS unchanged 4800-tick result, saved state, two-shoulder spacing, recovery, fatal flare and fixed-step falls {
+  grounded: 20140,
+  guarded: 7,
+  relieved: 2178,
+  matched: 112,
+  peak: '1.814'
+}
+PASS {
+  build: '5a8671ec22852d351a062cc332feed4c40656af65b6e38c973d63f75b0df6718',
+  models: 300,
+  addresses: 1200,
+  layouts: 40,
+  activeSites: 4840,
+  gapsTested: 2272,
+  rotorRate: 9.4
+}
+PASS 1200 addresses, 4800 bridge transforms, 350 new assets, zero missing
+PASS 2670 verified models, 2871 meshes, unmeasured byte changes
+Counter({'triangles': 803272, 'nodes': 2871}) Counter()
+{'build': '5a8671ec22852d351a062cc332feed4c40656af65b6e38c973d63f75b0df6718', 'pairs': 700, 'flushControl': {'nearPlanePairs': 700, 'minimumSeparation': 0.0}, 'recessed': {'nearPlanePairs': 0, 'minimumSeparation': 0.012}}
+Deck area and bounds preserved

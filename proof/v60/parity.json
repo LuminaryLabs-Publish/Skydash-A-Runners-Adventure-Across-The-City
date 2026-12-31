@@ -1,0 +1,45 @@
+{
+  "old": {
+    "build": "b9797ec985941f6a6ec8f80e7af816fb56e180715e7d79db4a77777adf9f9efa",
+    "frames": {
+      "00600.jpg": "ed3492d073cf5435a7d4f443773ac11f44b48b2dd14862e48fa7144b15641a0f",
+      "00360.jpg": "b01f97bbb103272e26d7bb9a84fffa5efb1dfef27d89f61f481daad2858d7d89",
+      "00594.jpg": "66286af4a45c6dcff47fc6f6d18ecbecfebcd5afcca85322e8a0f570208f7722",
+      "00612.jpg": "40ee7eea0d071ccbf014c2cc991a382a9d41eecaac27a0381b328a3559cbf089",
+      "00000.jpg": "d2b8e0b522ed9b54b61379500a017d9c15d76e4c3182defb712b36534531caa1",
+      "00480.jpg": "fb143544b6b88f68d9126719ef1e1184b482e04233aea751880278f08f4529e1",
+      "00630.jpg": "2df89a96ae9c5438864277db7091c7d66ec53d38cfddb7d893584bac55c2ed2b",
+      "00240.jpg": "7f32eba5424dfd66bc01d24c22b6c7786965be3fa08cb07abb09cb0af791ba59",
+      "00120.jpg": "d4336fe2beff197200b09fb50c42351bfbb087a125957170750e64c68f598c2f",
+      "00720.jpg": "b18130f6c0461bc33fcf715ff649b20c9600bee487c6a27c4cb7f5d890f72d6d",
+      "00840.jpg": "7c7d5750184a3a257ac3555dfaa8c71500d076b3c6d3c7e2cb5689c942add697",
+      "00960.jpg": "0090ab63f9176371beba5a1d3621f00424c1c04c35b93a8a6fa2f785939d8b7e"
+    }
+  },
+  "migration": {
+    "build": "41f4990db0481e8aac9f1fbfc67be2036d160812ad2028122f7567a9da6696ef",
+    "frames": {
+      "00600.jpg": "ed3492d073cf5435a7d4f443773ac11f44b48b2dd14862e48fa7144b15641a0f",
+      "00360.jpg": "b01f97bbb103272e26d7bb9a84fffa5efb1dfef27d89f61f481daad2858d7d89",
+      "00594.jpg": "66286af4a45c6dcff47fc6f6d18ecbecfebcd5afcca85322e8a0f570208f7722",
+      "00612.jpg": "40ee7eea0d071ccbf014c2cc991a382a9d41eecaac27a0381b328a3559cbf089",
+      "00000.jpg": "d2b8e0b522ed9b54b61379500a017d9c15d76e4c3182defb712b36534531caa1",
+      "00480.jpg": "fb143544b6b88f68d9126719ef1e1184b482e04233aea751880278f08f4529e1",
+      "00630.jpg": "2df89a96ae9c5438864277db7091c7d66ec53d38cfddb7d893584bac55c2ed2b",
+      "00240.jpg": "7f32eba5424dfd66bc01d24c22b6c7786965be3fa08cb07abb09cb0af791ba59",
+      "00120.jpg": "d4336fe2beff197200b09fb50c42351bfbb087a125957170750e64c68f598c2f",
+      "00720.jpg": "b18130f6c0461bc33fcf715ff649b20c9600bee487c6a27c4cb7f5d890f72d6d",
+      "00840.jpg": "7c7d5750184a3a257ac3555dfaa8c71500d076b3c6d3c7e2cb5689c942add697",
+      "00960.jpg": "0090ab63f9176371beba5a1d3621f00424c1c04c35b93a8a6fa2f785939d8b7e"
+    }
+  },
+  "simulation": {
+    "runs": 140,
+    "ticks": 46109,
+    "states": 3912,
+    "cameras": 3912,
+    "saves": 120,
+    "events": 1229
+  },
+  "scope": "Unchanged 5.3 and the migration-only snapshot. No 6.0 gameplay or appearance changes are included here."
+}

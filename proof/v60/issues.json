@@ -1,0 +1,56 @@
+[
+  {
+    "id": 1,
+    "symptom": "Premature disappearance",
+    "case": "First hurdle at 16m and glass tower during wall turn",
+    "milestone": "05/09"
+  },
+  {
+    "id": 2,
+    "symptom": "Static loading",
+    "case": "Startup to rooftop without waiting on model decode",
+    "milestone": "16"
+  },
+  {
+    "id": 3,
+    "symptom": "Tricks and timing",
+    "case": "Same flip and brace on City, Endless and Shift",
+    "milestone": "05/07"
+  },
+  {
+    "id": 4,
+    "symptom": "Pre-run powers",
+    "case": "Acquire, decline and swap without leaving the run",
+    "milestone": "11"
+  },
+  {
+    "id": 5,
+    "symptom": "Map interruption",
+    "case": "Quick start, run through or take water, suspend and resume",
+    "milestone": "12"
+  },
+  {
+    "id": 6,
+    "symptom": "Weak depth cue",
+    "case": "Read lower gold stairs above fatal street",
+    "milestone": "15"
+  },
+  {
+    "id": 7,
+    "symptom": "Generic buildings",
+    "case": "Distinct district elevations, silhouettes and materials",
+    "milestone": "13/14"
+  },
+  {
+    "id": 8,
+    "symptom": "Hitches and input",
+    "case": "Release touch and cross a ward while saving",
+    "milestone": "06/17/18"
+  },
+  {
+    "id": 9,
+    "symptom": "Visual continuity",
+    "case": "Check adjacent frames around turns, clipping and route reveals",
+    "milestone": "09/17"
+  }
+]

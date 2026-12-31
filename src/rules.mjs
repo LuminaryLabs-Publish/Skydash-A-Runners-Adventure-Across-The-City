@@ -1,3 +1,7 @@
+import {equip} from './powers.mjs'
+import {landAction,clearAir,aerialInput} from './air.mjs'
+import {Rescue} from './profiles.mjs'
+import {Motion} from './profiles.mjs'
 import {faceContact} from './sky-contact.mjs'
 import {street} from './skyline.mjs'
 import {depart,cityTick,routeChoice} from './city-state.mjs'
@@ -16,12 +20,7 @@ import {segment,routeState,skyStage,railFace,loadProfile,record,tape} from './ex
 import {danger,contact,playerHazard,prize,effectEvent,destroy,blasts,closeBlast} from './hazards.mjs'
 // Skydash • metres, +z forward. Simulation time and the run clock are separate.
 export const FPS=60,LIMIT=18000,LEASE=7200,WALL=25200,TARGET=60,SPAN=34
-export const skills=[
- ['Air dash',0,3.5,'Burst through glass or dodge sideways in midair.','#43f6f4'],
- ['Double jump',500,2.1,'Tap Jump again in air. Recharge on landing.','#b3ff58'],
- ['Slow motion',1500,8,'Slow the city for 3 seconds. The shift clock keeps ticking.','#bd94ff'],
- ['Grapple',3000,5.5,'Swing ahead from an automatic overhead hook.','#ffd24a'],
- ['Shockwave',5000,5,'Smash barriers and detonate barrels from cover.','#ff7648']]
+export const skills=Rescue.skills
 export const districts=['Breakwater','Jade Heights','Ochre Works','Violet Exchange','Night Market']
 export const engineskin=['blaze','comet','sunny','mint','kiwi','dune','indigo','pop','orbit','fern','chili','salsa','jet','poppy','flash','swift','coral','moss','sam','opal']
 export const freshSave=()=>({bestMeters:0,look:0,echo:true,records:{},xp:0,best:0,kit:0,sound:true,shadows:false,reduced:false,runs:0,wins:0,evacuated:0,record:0,volume:75,music:52,ambience:48,spatial:true,menuFx:true,distance:100,contrast:false,scale:100,detail:0,hud:100,swap:false,buttons:0,particles:true,arrival:true,bindings:{}})
@@ -108,7 +107,7 @@ function freeze(s){
 }
 function crash(s,c){
  s.crashes++;s.fail=c;s.restart=59;s.combo=0
- s.flow=s.flip=s.brace=s.focus=s.crossTime=s.peel=0;s.trick=false;s.clean=false;s.dropped=true;s.stun=s.skid=s.wind=0
+ clearAir(s);s.technique=null;s.link=s.recoverStep=s.pendingDash=s.queuedJump=s.flow=s.focus=s.crossTime=s.peel=0;s.clean=false;s.dropped=true;s.stun=s.skid=s.wind=0
  const poses=followers(s,false)
  for(const [j,a] of s.chain.entries())strand(s,a,poses[j]??s,'train')
  s.chain.length=0;s.history.length=0;s.historyHead=undefined;s.rope=null;s.dash=s.duck=s.vault=s.wall=s.hang=s.vx=s.vz=s.vy=s.kick=0
@@ -139,7 +138,7 @@ function remember(s,d){
 export function followers(s,animate=true,tail=[]){
  let j=0,count=0
  for(let k=0;k<s.chain.length;k++){
-  const a=s.chain[k],t=Math.min(a.cursor??Infinity,s.dist-(k+1)*1.52)
+  const a=s.chain[k],t=Math.min(a.cursor??Infinity,s.dist-(k+1)*Motion.spacing)
   let sample=historyAt(s,j)
   while(sample&&sample.dist>t)sample=historyAt(s,++j)
   if(!sample)break
@@ -177,7 +176,7 @@ function safeSpot(s,p){
 }
 function strand(s,a,p,fx){
  const point=safeSpot(s,p)
- s.stranded.set(a.key,{...point,key:a.key,skin:a.skin,after:s.tick+42})
+ s.stranded.set(a.key,{...point,key:a.key,skin:a.skin,cause:fx,after:s.tick+Rescue.catchDelay})
  s.stats.lost++;s.dropped=true;s.clean=false
  effectEvent(s,'lost',p,.28,fx)
 }
@@ -194,9 +193,9 @@ export function trainStep(s,travel){
  let limit=s.dist
  for(let i=0;i<s.chain.length;i++){
   const a=s.chain[i]
-  const target=Math.min(limit-1.32,s.dist-(i+1)*1.52)
+  const target=Math.min(limit-1.32,s.dist-(i+1)*Motion.spacing)
   if(a.stumble>0)a.stumble--
-  a.cursor=Math.min(target,(a.cursor??target)+(a.stumble?0:travel+.055))
+  a.cursor=Math.min(target,(a.cursor??target)+(a.stumble?0:travel+Rescue.catchup))
   limit=a.cursor
  }
  const w=workspace(s),lost=w.lost,poses=followers(s,false,w.poses)
@@ -261,13 +260,15 @@ export function trainStep(s,travel){
   n=0
   for(const p of poses)if(!lost.has(p.key))poses[n++]=p
   poses.length=n
-  s.notice='−'+lost.size+(s.falls.at(-1)?.at===s.tick?'  •  Lost over the edge':'  •  Turn back to rescue');s.ttl=67
+  const fell=s.falls.at(-1)?.at===s.tick
+  const missed=!fell&&[...lost].some(id=>s.stranded.get(id)?.cause==='shuttle')
+  s.notice='−'+lost.size+(fell?'  •  Lost over the edge':missed?'  •  Missed ride · turn back':'  •  Turn back to rescue');s.ttl=67
  }
  for(const [key,p] of s.stranded){
-  if(Math.abs(s.z-p.z)>35)continue
+  if(Math.abs(s.z-p.z)>Rescue.guideRange)continue
   if(!supported(s,courseRoof(s,Math.floor(p.z/SPAN)),p.x,p.z))Object.assign(p,safeSpot(s,p))
-  if(p.after<=s.tick&&s.chain.length<36&&Math.hypot(p.x-s.x,p.z-s.z)<1.48&&Math.abs(s.y-p.y)<2.1){
-   s.stranded.delete(key);s.chain.push({key,skin:p.skin,cool:s.tick+48,rejoin:{x:p.x,y:p.y,z:p.z,tick:s.tick}})
+  if(p.after<=s.tick&&s.chain.length<36&&Math.hypot(p.x-s.x,p.z-s.z)<Rescue.catchRadius&&Math.abs(s.y-p.y)<Rescue.catchHeight){
+   s.stranded.delete(key);s.chain.push({key,skin:p.skin,cool:s.tick+Rescue.joinShield,rejoin:{x:p.x,y:p.y,z:p.z,tick:s.tick}})
    s.best=Math.max(s.best,s.chain.length);s.stats.returns++
    prize(s,'return'+key,75,'Comeback');effectEvent(s,'recover',p,.26)
   }
@@ -281,17 +282,17 @@ function use(s,input){
  if((k===0||k===1)&&s.h<.08&&!s.wall)return
  if(k===0){
   const dx=input.right-input.left
-  s.dash=12;s.wall=0;s.facade=false;s.vx=dx?dx*13:downtown(s)?s.vx:0;s.vz=downtown(s)?Math.max(s.vz,dx?12:21):dx?12:21;s.vy=Math.max(0,s.vy*.34);s.kick=14
+  s.dash=Rescue.dashTicks;s.wall=0;s.facade=false;s.vx=dx?dx*13:downtown(s)?s.vx:0;s.vz=downtown(s)?Math.max(s.vz,dx?12:21):dx?12:21;s.vy=Math.max(0,s.vy*.34);s.kick=14
  }else if(k===1){
   if(s.doubleSpent||s.vault||s.wall)return
-  s.doubleSpent=true;s.vy=10.8;s.wall=0;s.kick=14;s.duck=0
- }else if(k===2)s.slow=180
+  s.doubleSpent=true;s.vy=Rescue.doubleImpulse;s.wall=0;s.kick=14;s.duck=0
+ }else if(k===2)s.slow=Rescue.slowTicks
  else if(k===3){
   s.wall=s.duck=s.kick=s.dash=0
   s.ride=null;s.airX=s.airZ=s.liftOff=0
   s.rope={x:s.x,z:s.z+6,y:s.y+7.8,age:0,start:s.y}
  }else{
-  s.pulse=33
+  s.pulse=Rescue.pulseTicks
   const i=Math.floor(s.z/SPAN)
   for(const r of [courseRoof(s,i),courseRoof(s,i+1)]){
    const q=danger(s,r)
@@ -305,6 +306,10 @@ function use(s,input){
 }
 function step(s,input){
  s.tick++;blasts(s)
+ if(input.swap!=null){
+  equip(s,input.swap,input.unlockedXP)
+  delete input.swap;delete input.unlockedXP
+ }
  if(s.town)cityTick(s)
  while(s.falls.length&&s.tick-s.falls[0].at>=86)s.falls.shift()
  if(s.restart){if(!--s.restart){
@@ -320,26 +325,27 @@ function step(s,input){
   if(Math.floor(old/SPAN)<Math.floor(s.wave/SPAN)&&s.wave>0){if(s.wave>=SPAN)s.stats.escapes++;effectEvent(s,'rumble',{x:0,y:ground(s.wave),z:s.wave},.35,'rubble')}
  }
  if(s.since++>215)s.combo=0
- for(const k of ['peel','flow','brace','flip','crossTime','kick','land','duck','vault','dash','pulse','charge','coyote'])if(s[k]>0)s[k]--
+ for(const k of ['recoverStep','peel','flow','brace','flip','crossTime','kick','land','duck','vault','dash','pulse','charge','coyote'])if(s[k]>0)s[k]--
  const dx=input.right-input.left,dz=input.up-input.down,intent=heading(dx,dz)
  const reactive=downtown(s)
  if(reactive&&!input.jump)release(s,dx,dz)
+ if(s.wall||s.rope||s.grab)s.queuedJump=0
  const prev=s.z,oldx=s.x,wasAir=s.h>.001,wasWall=s.wall
  const r0=courseRoof(s,Math.floor(s.z/SPAN)),on=(!wasAir&&!s.fall&&!s.rope&&!s.wall)
- const speed=s.stun>0?1.8:8.65+zone(s)*.43+(s.endless?s.intensity*1.25:0)+Math.min(.9,s.combo*.064)+(s.flow?1.62:0)
+ const speed=s.stun>0?1.8:Motion.speed+zone(s)*.43+(s.endless?s.intensity*1.25:0)+Math.min(.9,s.combo*.064)+(s.flow?Motion.boostSpeed:0)
  if(s.stun)s.stun--
  if(!s.dash&&!s.rope){
   if(reactive)steer(s,intent,on,speed)
   else{
   s.vz=toward(s.vz,speed*intent.z,(s.skid&&on?.108:on?.78:.42))
-  if(!s.kick)s.vx=toward(s.vx,intent.x*8.76,s.skid&&on?.115:on?.97:.64)
+  if(!s.kick)s.vx=toward(s.vx,intent.x*Motion.side,s.skid&&on?.115:on?.97:.64)
   }
   if(s.wind){s.vx+=Math.sign(s.wind)*1.02;s.wind-=Math.sign(s.wind)}
  }
  if(reactive){
   // Queue a late press only on the way down and only if it cannot spend
   // Double Jump. Turning or a new contact never creates a jump by itself.
-  if(input.jump&&!on&&s.h<.94&&s.vy<0&&!s.wall&&!s.grab&&!s.rope&&(s.kit!==1||s.doubleSpent))s.queuedJump=7
+  if(input.jump&&!on&&s.h<Motion.lateJumpHeight&&s.vy<0&&!s.wall&&!s.grab&&!s.rope&&(s.kit!==1||s.doubleSpent))s.queuedJump=Motion.buffer
   else if(s.queuedJump>0){
    if(on){input.jump=true;s.queuedJump=0}
    else s.queuedJump--
@@ -348,23 +354,27 @@ function step(s,input){
  if(s.ride)carry(s,r0,input.jump)
  if(s.skid)s.skid--
  if(reactive&&input.jump&&s.grab){
-  s.grab=0;s.grip=null;s.vy=8.15;s.h=.2;s.kick=9;s.vx+=dx*1.6;s.stats.jumps++;emit(s,'jump')
+  s.grab=0;s.grip=null;s.vy=Motion.ledgeLaunch;s.h=.2;s.kick=9;s.vx+=dx*1.6;s.stats.jumps++;emit(s,'jump')
  }else if(input.jump&&!s.rope&&!s.grab){
   if(s.wall){
    s.facade=false
    const cross=dx===-s.wall
    s.lastWall=s.wall;s.crossTime=cross?60:0
-   s.vx=-s.wall*(cross?15.8:9.35)+(s.endless?dx*.9:0);s.vz=Math.max(s.vz,8.5);s.vy=cross?6.3:8.6;s.wall=0;s.kick=reactive?(cross?20:12):cross?39:24;s.stats.kicks++;emit(s,'kick');award(s,'kick'+r0.i,12);prize(s,'chainWall'+r0.i,100,'Wall chain')
+   s.vx=-s.wall*(cross?15.8:9.35)+(s.endless?dx*.9:0);s.vz=Math.max(s.vz,8.5)+(s.flow&&cross?Motion.wallBoost:0);s.vy=cross?6.3:8.6;s.wall=0;s.kick=reactive?(cross?20:12):cross?39:24;s.stats.kicks++;emit(s,'kick');award(s,'kick'+r0.i,12);prize(s,'chainWall'+r0.i,100,'Wall chain')
   }else if((on||r0.sky&&s.coyote>0||s.fall>0&&s.fall<=5)&&!s.vault){
-   s.coyote=0;s.vy=10.45;s.h=.001;s.duck=0;s.stats.jumps++;emit(s,'jump')
+   s.queuedJump=s.coyote=0;s.vy=Motion.jump;s.h=.001;s.duck=0;s.stats.jumps++;emit(s,'jump')
   }else if(s.kit===1&&wasAir&&!s.vault)use(s,input)
  }
  if(input.slide&&!on&&!s.wall&&!s.rope&&!s.vault&&!s.fall){
-  if(s.vy<0&&s.h<1.9)s.brace=13
-  else if(s.h>.68&&!s.trick){s.flip=29;s.trick=true;emit(s,'twist',s.x,.18,'rush')}
+  aerialInput(s,dx,emit)
  }
  if(input.slide&&on&&!s.duck&&!input.jump){s.duck=44;if(s.endless&&s.vz>7)s.vz+=1.2;s.stats.slides++;emit(s,'slide')}
- if(input.act&&!s.grab&&!(s.kit===1&&input.jump))use(s,input)
+ // Only buffer an aerial dash on the actual launch tick, never fire it from idle.
+ if(input.act&&s.kit===0&&s.h<.08&&s.vy>0&&!s.cd)s.pendingDash=Motion.commandGrace
+ else if(s.pendingDash>0){
+  if(s.h>=.08&&!s.grab&&!s.rope){use(s,input);s.pendingDash=0}
+  else s.pendingDash--
+ }else if(input.act&&!s.grab&&!(s.kit===1&&input.jump))use(s,input)
  if(s.rope){
   const a=s.rope,t=++a.age/72
   // Hook follows a 12 m swing. The first third reels the cable in, then releases.
@@ -406,8 +416,8 @@ function step(s,input){
   const touch=faceContact(s,r,s.prior,dx,emit,award)
   if(!s.rope&&!touch){
    outside(s,r,{x:oldx,z:prev,y:s.y},on,dx,emit,prize)
-   if(on&&s.h>0&&s.vy<0&&!s.grab&&!s.wall)s.coyote=6
-   if(s.h===0){s.coyote=0;if(wasAir&&s.brace){s.flow=76;s.brace=0;s.stats.precision++}}
+   if(on&&s.h>0&&s.vy<0&&!s.grab&&!s.wall)s.coyote=Motion.coyote
+   if(s.h===0)s.coyote=0
   }
   if(s.y<=street){s.y=street;return crash(s,'Street contact')}
   if(rotor(s,r,s))return crash(s,'Rotor strike')
@@ -460,14 +470,12 @@ function step(s,input){
    }
   }else if(s.grab){s.vy=0}
   else if(s.vy!==0||wasAir||wasWall||s.dash){
-   if(!s.dash){s.vy-=18.6/60;s.y+=s.vy/60}
+   if(!s.dash){s.vy-=Motion.gravity/60;s.y+=s.vy/60}
    if(s.y<=floor&&s.vy<=0){
     if(wasAir&&supported(s,r,s.x,s.z)){
-     if(s.trick){s.stats.tricks++;prize(s,'flip'+r.i,125,'Air spin')}
-     if(s.brace){s.stats.precision++;s.flow=76;prize(s,'precision'+r.i,150,'Precision');emit(s,'boost',s.x,.32,'rush')}
-    }
-    s.trick=false;s.flip=s.brace=0
-    const descending=Math.abs(s.vy);s.y=floor;s.vy=0;s.land=11;if(wasAir)emit(s,'land',s.x,Math.min(1,descending/12))}
+     landAction(s,r,emit)
+    }else clearAir(s)
+    const descending=Math.abs(s.vy);s.contactSpeed=descending;s.y=floor;s.vy=0;s.land=11;if(wasAir)emit(s,'land',s.x,Math.min(1,descending/12))}
   }else s.y=floor
  }
  s.h=Math.max(0,s.y-floor)

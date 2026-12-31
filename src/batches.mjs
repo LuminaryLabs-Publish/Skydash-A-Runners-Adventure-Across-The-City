@@ -1,3 +1,5 @@
+import {boxStreams} from './box-stream.mjs'
+import {architecture} from './architectural-light.mjs'
 import * as T from 'three'
 import profiles from './runner-parts.json' with {type:'json'}
 import {smooth} from './bezier.mjs'
@@ -158,7 +160,7 @@ export function makeBatches(scene,finish,mark,surfaces){
   const layer={solid,line,capacity,surface}
   layers.push(layer);return layer
  }
- const uniforms=layer('weave',4096,true),faces=layer('enamel',1792,true),support=layer('enamel',3072),skyline=layer('enamel',768),dust=layer('enamel',96)
+ const uniforms=layer('weave',4096,true),faces=layer('enamel',1792,true),support=layer('enamel',4096),skyline=layer('enamel',768),dust=layer('enamel',96)
  // Restrict the fade to the small disk over the leader. The depth-only pass
  // shares the instance stream, so visible panels blend once, even on a crowd.
  // Both passes follow opaque geometry. No extra draws for an unobstructed view.
@@ -187,6 +189,9 @@ export function makeBatches(scene,finish,mark,surfaces){
  // Only the detached skyline uses this shader. No fade on gameplay geometry.
  const clearance=new T.Vector4()
  const base=surfaces.simplify(skyline.surface,false)
+ support.override=architecture(base)
+ const stream=boxStreams(scene,cube,4096)
+ const flushBoxes=[stream(support,support.override),stream(uniforms,surfaces.simplify(uniforms.surface,false)),stream(faces,surfaces.simplify(faces.surface,false))]
  const shield=skyline.override=base.clone()
  shield.uniforms={...base.uniforms,clearance:{value:clearance}}
  shield.fragmentShader='uniform vec4 clearance;\n'+base.fragmentShader.replace('void main(){',`
@@ -209,7 +214,9 @@ export function makeBatches(scene,finish,mark,surfaces){
   for(const {solid} of layers)solid.count=0
  }
  function insert(layer,world,tint){
-  const {solid}=layer,i=solid.count++
+  const {solid}=layer
+  if(solid.count>=layer.capacity)throw Error('Instance budget exceeded: '+layer.capacity)
+  const i=solid.count++
   solid.setMatrixAt(i,world);solid.setColorAt(i,tint)
  }
  function actor(rig,pivots,cover=0){
@@ -243,7 +250,7 @@ export function makeBatches(scene,finish,mark,surfaces){
   tmp.rotation.set(a*9,a*5,0);tmp.scale.set(.087,.223*(1-a),.076)
   tmp.updateMatrix();insert(dust,tmp.matrix,p.color)
  }
- function end(){
+ function end(shadows){
   front.count=veil.solid.count;front.visible=front.count>0
   if(front.visible){fade.clearUpdateRanges();fade.addUpdateRange(0,front.count);fade.needsUpdate=true}
   for(const {solid,line} of layers){
@@ -255,6 +262,7 @@ export function makeBatches(scene,finish,mark,surfaces){
     a.clearUpdateRanges();a.addUpdateRange(0,n*a.itemSize);a.needsUpdate=true
    }
   }
+  for(const flush of flushBoxes)flush(shadows)
   return instances
  }
  return {begin,protect,actor,structure,particle,end,frustum,layers}

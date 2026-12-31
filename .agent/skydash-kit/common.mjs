@@ -13,7 +13,7 @@ export function write(p,v){
 export const spine=()=>json(kit+'/spine.json')
 export function mark(phase,state,details){
  const current=spine()
- const p=current.v53.phases[phase-1]
+ const p=current.v60.phases[phase-1]
  assert.equal(phase,p.phase)
  Object.assign(p,{state,...details})
  write(kit+'/spine.json',current)

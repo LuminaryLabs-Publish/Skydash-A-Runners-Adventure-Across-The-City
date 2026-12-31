@@ -1,7 +1,7 @@
 {
   "intent": "Skydash: A Runner's Adventure Across The City",
   "goal": "Learn one stable city. Every delivery changes the skyline and physical routes across runs. A fall costs the run, never the settlement.",
-  "scope": "Skydash 5.3 · build and prove Central before extending all 60 Living City wards. Keep the original game loop, save slots, visual language and legacy suspended layouts.",
+  "scope": "Skydash 6.0 | sandbox candidate",
   "production": [
     "Showcase ward",
     "Branching Bézier graph",
@@ -310,7 +310,19 @@
     ".agent/skydash-kit/run.mjs",
     ".agent/skydash-kit/visual-inspector/capture.py",
     ".agent/skydash-kit/visual-inspector/geometry.mjs",
-    ".agent/skydash-kit/visual-inspector/review.py"
+    ".agent/skydash-kit/visual-inspector/review.py",
+    "src/box-stream.mjs",
+    "BUILD-6.0-Performance.md",
+    "tests/perf/bench.py",
+    "tests/perf/compare.py",
+    "tests/perf/high-static.py",
+    "tests/perf/history.py",
+    "tests/perf/isolate.py",
+    "tests/perf/live-pairs.py",
+    "tests/perf/profile.py",
+    "tests/perf/realtime.py",
+    "tests/perf/stream.mjs",
+    "tests/perf/verify.py"
   ],
   "evidence": [
     {
@@ -1374,6 +1386,15 @@
         "proof/v53/media.json",
         "proof/v53/bank.json"
       ]
+    },
+    {
+      "phase": "6.0",
+      "batch": "Renderer performance",
+      "outcome": "Medium motion median 35.4% lower than 5.3. All 96 lossless image pairs matched.",
+      "next": "Measure native device performance before considering a release.",
+      "report": "proof/perf/results.txt",
+      "build": "f69cff3b17f29fd059d7cade33e110ab335c7624d6ce151433751cff3e7365a9",
+      "date": "2026-12-30"
     }
   ],
   "priorWork": "The original 200 models and the tested parkour rules carry forward. Model factory IDs are stable across changes to the game title.",
@@ -5671,5 +5692,224 @@
     "target": "Nimble Fox HTML5",
     "sha256": "0ca5e9002f257a4eb7b6c2798dafcf8abeb9566bfc05cc359297a94661d4db10",
     "published": false
+  },
+  "v60": {
+    "phase": "performance pass verified in sandbox",
+    "origin": "Skydash 5.3 · build and prove Central before extending all 60 Living City wards. Keep the original game loop, save slots, visual language and legacy suspended layouts.",
+    "goal": "One continuous rescue run, with an earned water break and a route improved by the previous rescue.",
+    "baseline": "b9797ec985941f6a6ec8f80e7af816fb56e180715e7d79db4a77777adf9f9efa",
+    "targets": [
+      "Reproduce existing game before intentional changes",
+      "Downtown Central blocks 0–19",
+      "All 60 wards, legacy modes and saves"
+    ],
+    "evidence": [
+      "proof/v60/passes.json",
+      "proof/v60/",
+      "tests/60/",
+      "proof/perf/",
+      "tests/perf/",
+      "BUILD-6.0-Performance.md"
+    ],
+    "limits": [
+      "Repeat on native mobile and desktop hardware with sustained movement and High at rest.",
+      "Physical device playtests and hardware frame times remain unverified.",
+      "Do not publish without release approval."
+    ],
+    "published": false,
+    "phases": [
+      {
+        "phase": 1,
+        "name": "Runtime",
+        "state": "verified",
+        "report": "foundation.json",
+        "runtime": "a671e5427b605448f72f4fadd4411ea7d4c13abf",
+        "service": "2b3e3f85bf61306cba5ce73358c48ad7564c842c"
+      },
+      {
+        "phase": 2,
+        "name": "Central generator",
+        "state": "verified",
+        "report": "pilot-generator.json",
+        "ward": "a97c9294ccb356d729ffcb9bb0e6a4dcf27d12e8738493883b743ae9c4b2a47d"
+      },
+      {
+        "phase": 3,
+        "name": "Playthroughs",
+        "state": "verified",
+        "report": "pilot-paths.json",
+        "routes": 32,
+        "checks": {
+          "node": 0,
+          "landings": 630,
+          "stairs": 19,
+          "stairsWalked": 266,
+          "transfers": 16,
+          "failed": [],
+          "forks": [
+            117.80000000000001,
+            117.79999999999998,
+            117.79999999999995,
+            117.79999999999995,
+            83.79999999999995
+          ],
+          "grateRecovery": 40
+        },
+        "mechanism": "canaries.json"
+      },
+      {
+        "phase": 4,
+        "name": "Rendered Central",
+        "state": "verified",
+        "report": "central-costs.json",
+        "screenshot": "central.jpg",
+        "evidence": "gate.json",
+        "build": "33e14518cf01d87c45216c4160adfa89ed01822f90ca97e146b8ed3d0b31f6b2"
+      },
+      {
+        "phase": 5,
+        "name": "Full atlas",
+        "state": "simulation verified",
+        "verifiedPilot": "33e14518cf01d87c45216c4160adfa89ed01822f90ca97e146b8ed3d0b31f6b2",
+        "batches": 6,
+        "solved": 60,
+        "build": "f69cff3b17f29fd059d7cade33e110ab335c7624d6ce151433751cff3e7365a9",
+        "wards": 60,
+        "summary": "totals.json",
+        "failures": []
+      }
+    ],
+    "checks": "proof/perf/validation.json",
+    "build": "f69cff3b17f29fd059d7cade33e110ab335c7624d6ce151433751cff3e7365a9",
+    "ledger": "proof/v60/passes.json",
+    "priorBuild": "5a8671ec22852d351a062cc332feed4c40656af65b6e38c973d63f75b0df6718",
+    "priorEvidence": "proof/v60/"
+  },
+  "performance60": {
+    "goal": "Render the full 6.0 city faster than 5.3 while preserving authored assets, pixels, input, routes and timing.",
+    "scope": "City 0–59, all blocks. Renderer only. No changes to Nexus recipes, collision, movement, camera, quality controls, source meshes or save layouts.",
+    "status": "Sandbox verified",
+    "source60": "5a8671ec22852d351a062cc332feed4c40656af65b6e38c973d63f75b0df6718",
+    "source53": "b9797ec985941f6a6ec8f80e7af816fb56e180715e7d79db4a77777adf9f9efa",
+    "candidate": "f69cff3b17f29fd059d7cade33e110ab335c7624d6ce151433751cff3e7365a9",
+    "evidence": "proof/perf/",
+    "open": [
+      "Repeat on native mobile and desktop hardware with sustained movement and High at rest.",
+      "Physical device playtests and hardware frame times remain unverified.",
+      "Do not publish without release approval."
+    ],
+    "published": false,
+    "metrics": {
+      "combinedMedianMs": [
+        184.1,
+        206.45,
+        119.0
+      ],
+      "combinedMeanMs": [
+        203.86,
+        221.25,
+        131.69
+      ],
+      "combinedP95Ms": [
+        308,
+        306,
+        206.6
+      ],
+      "medianTimeReductionVs53Pct": 35.4,
+      "medianTimeReductionVsOriginal60Pct": 42.4,
+      "order": [
+        "5.3",
+        "6.0",
+        "6.0 performance"
+      ],
+      "highMotion": {
+        "medianMs": [
+          284.6,
+          315.35,
+          254.4
+        ],
+        "meanMs": [
+          292.09,
+          324.69,
+          263.21
+        ],
+        "p95Ms": [
+          357.8,
+          390.7,
+          319.6
+        ],
+        "medianTimeReductionVs53Pct": 10.6
+      },
+      "highStationary": {
+        "stationaryLiveRepeat": [
+          {
+            "count": 96,
+            "medianMs": 46.25,
+            "meanMs": 258.13,
+            "p95Ms": 892.2,
+            "p99Ms": 1235.3,
+            "endToEndPerFrameMs": 395.61
+          },
+          {
+            "count": 96,
+            "medianMs": 70.5,
+            "meanMs": 285.65,
+            "p95Ms": 948.0,
+            "p99Ms": 1686.5,
+            "endToEndPerFrameMs": 426.81
+          }
+        ],
+        "order": [
+          "6.0 performance",
+          "5.3"
+        ],
+        "limits": "See results.txt for the initial cold runs and the matched single-frame trial."
+      }
+    },
+    "visual": {
+      "cases": {
+        "high": {
+          "frames": 36,
+          "changed": 0,
+          "peak": 0,
+          "pixels": 12960000
+        },
+        "medium": {
+          "frames": 36,
+          "changed": 0,
+          "peak": 0,
+          "pixels": 3918114
+        },
+        "portrait": {
+          "frames": 8,
+          "changed": 0,
+          "peak": 0,
+          "pixels": 2421261
+        },
+        "low": {
+          "frames": 8,
+          "changed": 0,
+          "peak": 0,
+          "pixels": 1638292
+        },
+        "shadow": {
+          "frames": 8,
+          "changed": 0,
+          "peak": 0,
+          "pixels": 1843200
+        }
+      },
+      "frames": 96,
+      "pixels": 22780867,
+      "changed": 0
+    },
+    "checks": "proof/perf/validation.json",
+    "runtime": [
+      "src/batches.mjs",
+      "src/box-stream.mjs",
+      "src/scene.mjs"
+    ],
+    "finding": "The per-pixel building surface on 1,662 boxes dominated the original jump regression. Preserve all shading and face order with shared indexed geometry.",
+    "limits": "Chromium SwiftShader only. Stationary results varied by sampling method. See results.txt."
   }
 }

@@ -1,0 +1,39 @@
+{
+  "kind": "producer",
+  "id": "skydash-lens",
+  "version": "1",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "bind",
+      "use": "skydash-bind-lens",
+      "version": "1",
+      "bind": {
+        "state": "input.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "bind.state"
+  },
+  "profile": {
+    "rest": 52,
+    "jog": 58,
+    "run": 65,
+    "burst": 70,
+    "hold": 60,
+    "reduced": 54,
+    "expand": 6.2,
+    "contract": 4.8,
+    "follow": 10.8,
+    "shoulder": 2.35,
+    "bank": 0.027,
+    "near": 1.58,
+    "far": 124
+  }
+}

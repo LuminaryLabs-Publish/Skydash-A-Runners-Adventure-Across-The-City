@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Skydash: A Runner's Adventure Across The City</title><meta name="theme-color" content="#0a1731"><meta name="description" content="Lead your crew over endless rooftops or rescue 60 people in a five-minute shift.">
+<script>for(const [family,data] of [["Relay","DISPLAY_DATA"],["DM","BODY_DATA"]]){const f=new FontFace(family,Uint8Array.from(atob(data),x=>x.charCodeAt(0))); document.fonts.add(f);f.load()}</script>
+<style>/*css*/</style></head>
+<body>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute;pointer-events:none">
+ <defs><filter id="split" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
+  <feColorMatrix in="SourceGraphic" type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="red"/>
+  <feOffset in="red" dx="-7" dy="4" result="r"/>
+  <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0" result="g"/>
+  <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0" result="blue"/>
+  <feOffset in="blue" dx="8" dy="-3" result="b"/>
+  <feBlend in="r" in2="g" mode="screen" result="rg"/>
+  <feBlend in="rg" in2="b" mode="screen"/>
+ </filter></defs>
+</svg>
+<canvas id="view" aria-label="Skydash 3D rooftop course"></canvas>
+<canvas id="ink" aria-live="off"></canvas>
+<div id="hud" hidden>
+<button id="pause" aria-label="Pause" data-action="pause"></button>
+<div id="touch"><div id="pad"><i></i></div><button data-control="act">Skill</button><button data-control="slide">Slide</button><button data-control="jump">Jump</button></div>
+</div>
+<div id="overlay" class="layer boot"><section><h1>SKY<span>DASH</span></h1><p role="status">Preparing the rooftops…</p><i class="loading"></i></section></div>
+<div id="arrive" hidden><div class="district">Breakwater</div><b>Ready</b><button data-action="skip">Skip entrance　›</button></div>
+<canvas id="floating" aria-hidden="true"></canvas>
+<aside id="tooltip" role="tooltip" hidden><strong></strong><span></span></aside>
+<div id="cut" aria-hidden="true"></div>
+<noscript>Enable JavaScript and WebGL 2 to run Skydash.</noscript>
+<script type="application/octet-stream" id="assets">/*assets*/</script>
+<script type="application/octet-stream" id="mobilePack">/*mobile*/</script>
+<!--score-->
+<script>/*game*/</script>
+<!--
+/*notices*/
+-->
+</body></html>

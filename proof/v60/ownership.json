@@ -1,0 +1,45 @@
+{
+  "Motion": [
+    "flow",
+    "rules",
+    "movement",
+    "platforms",
+    "formation"
+  ],
+  "Rescue": [
+    "city-state",
+    "city-screen",
+    "rules",
+    "main"
+  ],
+  "Lens": [
+    "camera",
+    "skyline-view",
+    "scene"
+  ],
+  "Performance": [
+    "sim",
+    "scene",
+    "sound",
+    "effects",
+    "art-direction"
+  ],
+  "DistrictArt": [
+    "skyline-view",
+    "flightline-view",
+    "scene",
+    "art-direction"
+  ],
+  "application": [
+    "browser events",
+    "storage I/O",
+    "requestAnimationFrame",
+    "draw calls"
+  ],
+  "generated": [
+    "wards.json",
+    "runbook.json",
+    "effect-atlas.json",
+    "panels.json"
+  ]
+}

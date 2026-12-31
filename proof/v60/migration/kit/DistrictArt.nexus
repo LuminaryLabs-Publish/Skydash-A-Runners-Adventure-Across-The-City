@@ -1,0 +1,63 @@
+{
+  "kind": "producer",
+  "id": "skydash-districtart",
+  "version": "1",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "bind",
+      "use": "skydash-bind-districtart",
+      "version": "1",
+      "bind": {
+        "state": "input.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "bind.state"
+  },
+  "profile": {
+    "wardSky": [
+      4835327,
+      16755303,
+      6739708,
+      9613305,
+      4250053,
+      16756855,
+      7724459,
+      14644391,
+      10587126,
+      7457277
+    ],
+    "wayfinding": {
+      "shelter": "#7effdf",
+      "resident": "#ceff64",
+      "gate": 2543232,
+      "beacon": 8650694,
+      "ink": "#0a1f38"
+    },
+    "routeInk": {
+      "player": 14090051,
+      "route": 2150115,
+      "shelter": 4055187,
+      "vault": 2131646,
+      "jump": 16728629,
+      "slide": 10509055,
+      "moving": 16744998,
+      "rescue": 16762163
+    },
+    "paint": [
+      1321284,
+      4781772,
+      16757553,
+      15004904
+    ],
+    "street": 10954809,
+    "stripe": 16747058
+  }
+}

@@ -1,0 +1,965 @@
+{
+  "build": "f69cff3b17f29fd059d7cade33e110ab335c7624d6ce151433751cff3e7365a9",
+  "original": "5a8671ec22852d351a062cc332feed4c40656af65b6e38c973d63f75b0df6718",
+  "baseline": "b9797ec985941f6a6ec8f80e7af816fb56e180715e7d79db4a77777adf9f9efa",
+  "scope": "WebGL renderer only. Original 6.0 proofs are historical. No changed gameplay, material expressions, detail thresholds, resolution, cameras or published files.",
+  "published": false,
+  "metrics": {
+    "combinedMedianMs": [
+      184.1,
+      206.45,
+      119.0
+    ],
+    "combinedMeanMs": [
+      203.86,
+      221.25,
+      131.69
+    ],
+    "combinedP95Ms": [
+      308,
+      306,
+      206.6
+    ],
+    "medianTimeReductionVs53Pct": 35.4,
+    "medianTimeReductionVsOriginal60Pct": 42.4,
+    "order": [
+      "5.3",
+      "6.0",
+      "6.0 performance"
+    ],
+    "highMotion": {
+      "medianMs": [
+        284.6,
+        315.35,
+        254.4
+      ],
+      "meanMs": [
+        292.09,
+        324.69,
+        263.21
+      ],
+      "p95Ms": [
+        357.8,
+        390.7,
+        319.6
+      ],
+      "medianTimeReductionVs53Pct": 10.6
+    },
+    "highStationary": {
+      "stationaryLiveRepeat": [
+        {
+          "count": 96,
+          "medianMs": 46.25,
+          "meanMs": 258.13,
+          "p95Ms": 892.2,
+          "p99Ms": 1235.3,
+          "endToEndPerFrameMs": 395.61
+        },
+        {
+          "count": 96,
+          "medianMs": 70.5,
+          "meanMs": 285.65,
+          "p95Ms": 948.0,
+          "p99Ms": 1686.5,
+          "endToEndPerFrameMs": 426.81
+        }
+      ],
+      "order": [
+        "6.0 performance",
+        "5.3"
+      ],
+      "limits": "See results.txt for the initial cold runs and the matched single-frame trial."
+    }
+  },
+  "screens": {
+    "cases": {
+      "high": {
+        "frames": 36,
+        "changed": 0,
+        "peak": 0,
+        "pixels": 12960000
+      },
+      "medium": {
+        "frames": 36,
+        "changed": 0,
+        "peak": 0,
+        "pixels": 3918114
+      },
+      "portrait": {
+        "frames": 8,
+        "changed": 0,
+        "peak": 0,
+        "pixels": 2421261
+      },
+      "low": {
+        "frames": 8,
+        "changed": 0,
+        "peak": 0,
+        "pixels": 1638292
+      },
+      "shadow": {
+        "frames": 8,
+        "changed": 0,
+        "peak": 0,
+        "pixels": 1843200
+      }
+    },
+    "frames": 96,
+    "pixels": 22780867,
+    "changed": 0
+  },
+  "changedSource": [
+    "src/batches.mjs",
+    "src/box-stream.mjs",
+    "src/scene.mjs"
+  ],
+  "retainedProducers": [
+    "kit/Architecture.nexus",
+    "kit/Avenues.nexus",
+    "kit/Aviation.nexus",
+    "kit/Belvederes.nexus",
+    "kit/Boroughs.nexus",
+    "kit/Building.nexus",
+    "kit/Buildings.nexus",
+    "kit/Carriages.nexus",
+    "kit/Characters.nexus",
+    "kit/Citadels.nexus",
+    "kit/City.nexus",
+    "kit/Construction.nexus",
+    "kit/Crossings.nexus",
+    "kit/Details.nexus",
+    "kit/Districts.nexus",
+    "kit/Downtown.nexus",
+    "kit/Encounters.nexus",
+    "kit/Expansion.nexus",
+    "kit/Express.nexus",
+    "kit/Flightline.nexus",
+    "kit/Foundries.nexus",
+    "kit/Frontages.nexus",
+    "kit/Gardens.nexus",
+    "kit/Havens.nexus",
+    "kit/Highrises.nexus",
+    "kit/Hover.nexus",
+    "kit/Infrastructure.nexus",
+    "kit/Keepsakes.nexus",
+    "kit/Landmarks.nexus",
+    "kit/Lanes.nexus",
+    "kit/LivingCity.nexus",
+    "kit/Machinery.nexus",
+    "kit/Markers.nexus",
+    "kit/Mobile.nexus",
+    "kit/Monuments.nexus",
+    "kit/Outposts.nexus",
+    "kit/Particles.nexus",
+    "kit/Patios.nexus",
+    "kit/Playable.nexus",
+    "kit/Precincts.nexus",
+    "kit/Refuges.nexus",
+    "kit/Residents.nexus",
+    "kit/Rooftop.nexus",
+    "kit/Rooftops.nexus",
+    "kit/Roofyards.nexus",
+    "kit/Shelters.nexus",
+    "kit/Signal.nexus",
+    "kit/Skyline.nexus",
+    "kit/Skyward.nexus",
+    "kit/Spandrels.nexus",
+    "kit/Spires.nexus",
+    "kit/Stations.nexus",
+    "kit/StreetLife.nexus",
+    "kit/Streetlights.nexus",
+    "kit/Terrain.nexus",
+    "kit/Towers.nexus",
+    "kit/Traffic.nexus",
+    "kit/Transit.nexus",
+    "kit/Transportation.nexus",
+    "kit/Traversal.nexus",
+    "kit/Utilities.nexus",
+    "kit/Vehicles.nexus",
+    "kit/Vignettes.nexus",
+    "kit/WallRuns.nexus",
+    "kit/Watchtowers.nexus",
+    "kit/Workshops.nexus",
+    "kit/factories/aircraft.nexus",
+    "kit/factories/beacons.nexus",
+    "kit/factories/blocks.nexus",
+    "kit/factories/city-life.nexus",
+    "kit/factories/city.nexus",
+    "kit/factories/course.nexus",
+    "kit/factories/crew.nexus",
+    "kit/factories/crt-noise.nexus",
+    "kit/factories/daily-lines.nexus",
+    "kit/factories/effects.nexus",
+    "kit/factories/elevators.nexus",
+    "kit/factories/endless-blocks.nexus",
+    "kit/factories/facades.nexus",
+    "kit/factories/fixtures.nexus",
+    "kit/factories/fleet.nexus",
+    "kit/factories/gear.nexus",
+    "kit/factories/hazards.nexus",
+    "kit/factories/landings.nexus",
+    "kit/factories/landmarks.nexus",
+    "kit/factories/links.nexus",
+    "kit/factories/motion.nexus",
+    "kit/factories/motors.nexus",
+    "kit/factories/navigation.nexus",
+    "kit/factories/outline-welds.nexus",
+    "kit/factories/particle-leaf.nexus",
+    "kit/factories/plane-sets.nexus",
+    "kit/factories/powers.nexus",
+    "kit/factories/preferences.nexus",
+    "kit/factories/props.nexus",
+    "kit/factories/railcars.nexus",
+    "kit/factories/rigging.nexus",
+    "kit/factories/roadbeds.nexus",
+    "kit/factories/roofs.nexus",
+    "kit/factories/signal-style.nexus",
+    "kit/factories/sky-escape.nexus",
+    "kit/factories/traversal.nexus",
+    "kit/factories/view-batches.nexus"
+  ],
+  "changes": {
+    "src/batches.mjs": {
+      "before": "f528f8ab73d79341a71187cda8722b24d47cf5b4f92eca05145ff0dc617a0187",
+      "after": "9be5a6020548b2f906c65d49a34646432c122ed36e459a47df43c4f71b0616db"
+    },
+    "src/box-stream.mjs": {
+      "before": null,
+      "after": "bf5f112ccc7f9fe26b410db09bd208fd5da92bc56d5fac373c2d9fc9db2fb26e"
+    },
+    "src/scene.mjs": {
+      "before": "b7569283935f2f98366b392dd94791942022554133ca36e0076f812770a0d1ca",
+      "after": "8412c145998fe800a955fd79e0bdd7ef1916f13a3e9ecff6147767029f21d826"
+    },
+    ".agent/skydash-kit/spine.json": {
+      "before": "492b50b015b30b910bac6d9b74a326cdbcee7adb6671038f0b237468d1e11540",
+      "after": "3f4b6101ca288b5596c51d3bc893ada5723ce571cc364ce6d8797acba1991797"
+    },
+    "BUILD.md": {
+      "before": "c3fba67c96914c75e7c02bdec95d5da6d445dacbcfa6bd0779ea04ef7d7c9007",
+      "after": "bbf32f2d16720c7e0f07917469d6ee986babca01f92318c8f6178b996079051d"
+    },
+    ".agent/skydash-kit/reports/audit-1.json": {
+      "before": "155b5e2a5cbc48bf45221543bf87b3ea8316ec955c2f9e1d5b0b5c52badd6124",
+      "after": "820028bc7a7c9b636ccaf7baf155a83bedb00a56d1a61372024b03c74aea6e38"
+    },
+    ".agent/skydash-kit/reports/audit-2.json": {
+      "before": "18fc983a662b1ff87256c66bcbaf817d543fedabb8002e178f0ec8ed6c90fc8d",
+      "after": "5211a7acb318659c0ba78361cffd2ef2adbf6c647d12be65fdbf405709263fa5"
+    },
+    ".agent/skydash-kit/reports/audit-3.json": {
+      "before": "41145f2f277a9bbbd691785bb71e857a6dec6ec5e5124476b1aad1552986a478",
+      "after": "636648a2b57e06aac1330303a990d735b2d61ddebfd46d3c44f75dc9681b6230"
+    },
+    ".agent/skydash-kit/reports/audit-4.json": {
+      "before": "14b80b4dd93f6f67f677e7384dbafe3bac7ea108633edac13887b2fdbf6c6550",
+      "after": "9f8f652ba2cbaedf48aad814c61dcb13a0c29422764252eacd513c72722cf0b3"
+    },
+    ".agent/skydash-kit/reports/audit-5.json": {
+      "before": "3084eef03752bbdfcf44e02085960fba413d7264ccf21f754b6d924004c5e7da",
+      "after": "d133a91cc423b5d4f01878545b79da2d5af24a82780391d10c4573dbb9fc54d7"
+    },
+    ".agent/skydash-kit/reports/audit-6.json": {
+      "before": "045593072a966060bcc593f61f6241e44b79bc0e8f4035498bdb1f9c22ea4bc7",
+      "after": "488e3077735ca573381883bc12bf755cb9c1e375f5753b9f908b1c9c7ccbe2db"
+    },
+    ".agent/skydash-kit/reports/central-capture.json": {
+      "before": "f715958b9cff7ec1789e6a121ca1e2516fab61d0b332fa068ddea88c2a0dbef0",
+      "after": "951150c49f289571b2144c113a6c6a4756cd9e59a4871496870374f712121c43"
+    },
+    ".agent/skydash-kit/reports/central-costs.json": {
+      "before": "9e65a6edadf1f82564bac86ce8fa621faf9203b02cbe552c9d1e78bf0c6429ec",
+      "after": "fa1648007616c2b0bdf6c541572fb0ceadda722fa211531f3668ea720f2de51c"
+    },
+    ".agent/skydash-kit/reports/compile-1.json": {
+      "before": "044537297a62972d6afa33e2cf38b7fd1e9790669ef6ef1677f1567a1b2a5a41",
+      "after": "3919a415e97c73962b6a69b36a2aa8ab6c6082611ebdaf304d4922f2e4b10682"
+    },
+    ".agent/skydash-kit/reports/compile-10.json": {
+      "before": "667654c9c14fb569e5681243e8a0d3d2f35d3ff1a49769e92ae22a539de450f5",
+      "after": "149f9ec9e1cc16878dfb01d522066b43c114019e083cc30936168c47711ec41c"
+    },
+    ".agent/skydash-kit/reports/compile-11.json": {
+      "before": "d4375b020a158681ecac42feb86aa56aae5df9fffcd7242192b1841ee22b9925",
+      "after": "d34600ca4efbbdce531a66ace8a5cfa09ca6398f702fbf4ccb1545b1df30616f"
+    },
+    ".agent/skydash-kit/reports/compile-12.json": {
+      "before": "f88fca72c6633cdf102a6afeeafee58f48afa4a3da8aca690869e2e2cac38239",
+      "after": "534e92aa0279e72d2ccf7de2db5c386167ed8b4fb5c74bb8bdb2034197795bc1"
+    },
+    ".agent/skydash-kit/reports/compile-13.json": {
+      "before": "a78367130e5227d945209d42e4f90bb32410c7b73e70d573e40a1a197ab4c46f",
+      "after": "d1d1d4515f6e256aab6b08f57f375a53ce0808f2731304205e521f5f5c5f01c7"
+    },
+    ".agent/skydash-kit/reports/compile-14.json": {
+      "before": "e94559510924d873a7cdfa1ad0fb49be49a93a85a160058500e19b726a3205b5",
+      "after": "55a0863c6b4b1252305b937a3cbb3c718db97c3e3dc6d4f641b9ad7dec628c3f"
+    },
+    ".agent/skydash-kit/reports/compile-15.json": {
+      "before": "47630cdcd32bc6125e1a3a68af68ebe40def946d544c2b7369880dec9aa2218a",
+      "after": "899f6bd86b211b42700506e28c8f64243f792f6b416327bba04c49c9d44699f9"
+    },
+    ".agent/skydash-kit/reports/compile-16.json": {
+      "before": "568f7315a8717c19d760fc3d7b13daf8246c013c85741cfd8147847452e88213",
+      "after": "c09ba1d9d7c01d4c8f80239e7abea072b8cf1f8d2279f88b41320b1bc5489c25"
+    },
+    ".agent/skydash-kit/reports/compile-17.json": {
+      "before": "9f8dc8b6d449539b1335a6b1ef6223f4c48ca66e2dc51683041b5fcf29ffadba",
+      "after": "a680ec0bb9e8d641f9751165fe2048bb38287e8b95ce9e35578d411b1b3c0942"
+    },
+    ".agent/skydash-kit/reports/compile-18.json": {
+      "before": "8f44df9b29bcd2d3a4d01f94511e1198703593660e774ef22625c1023fbaa21b",
+      "after": "9b55d20aa4db74574605c1eedb9b4af4d7a6709c5bf52d8c64ee83915f3b177c"
+    },
+    ".agent/skydash-kit/reports/compile-19.json": {
+      "before": "f6e38b9b16f49b9ac90a70a767b5a0cc28a914a7e53595f2f030655872c9e2e7",
+      "after": "83ffb80311beded0c2524709f7b238d4c9e7a201b2aa94e84db127a6105bf2d3"
+    },
+    ".agent/skydash-kit/reports/compile-2.json": {
+      "before": "5f26554a3e22c3d46f2f15ecf2a23e3ebcf74e359ba5cc6a2b74fcc463224462",
+      "after": "7b893263dcd3f9cb0843d99b07c0586daa2fb18df8c5d81325ed92ebf80d4bb9"
+    },
+    ".agent/skydash-kit/reports/compile-20.json": {
+      "before": "36f7536676fb94b68a6ef0e27652866b8087719a0400d82dc205ed789da3e674",
+      "after": "7489dab414b081f5b0f44ccec76d299e74af1e2ece168d452c32f10390b00965"
+    },
+    ".agent/skydash-kit/reports/compile-21.json": {
+      "before": "45fed9bdc00ec03f6c165f3707f4862b2a55338f71069b506b975efd5aa92fe9",
+      "after": "27fd0b73fca8208cd8c9fcfcbc797774ec5253dc5ccc47c597980d0cc62faa52"
+    },
+    ".agent/skydash-kit/reports/compile-22.json": {
+      "before": "549f03ba101f84486c58b04d46e3cd4137a82752a18f2a87ba162fb4d42508dc",
+      "after": "9c03643a5917a95da83902a4105789977f9cfd62ac9ffff8ee7928b0f59109f7"
+    },
+    ".agent/skydash-kit/reports/compile-23.json": {
+      "before": "c4905f3f11206e2fad4b740545393fc5d086b30ea7743aa1324225098ee62fee",
+      "after": "f4a01f6002074542cd88fcc195fc8f8d48504efa50db771080fdce76865b8e6b"
+    },
+    ".agent/skydash-kit/reports/compile-24.json": {
+      "before": "567268311ea61309af3f93f33e68e58577f375c70978775492397323de236224",
+      "after": "55cc0690f907ac9e7908443e5a6473f443d229124475e040f8e4582781e47018"
+    },
+    ".agent/skydash-kit/reports/compile-25.json": {
+      "before": "65ee303a6165b37ba29ba52a6d24c33af0d07d83d6046c9bf69b23558fcca7d2",
+      "after": "5fb4d72a62db86dee07732ffd98b634d51fb7ae08e5b601c67b58952c9fa6780"
+    },
+    ".agent/skydash-kit/reports/compile-26.json": {
+      "before": "f68594b4739d4b1ac4f6558dd0734ec0a5ef333863738e18cd201ee24b7bcd3a",
+      "after": "e0828c54fde915150c21560a970ba8b26477f00cc5b1970bbee8ea72438a171a"
+    },
+    ".agent/skydash-kit/reports/compile-27.json": {
+      "before": "08dfc6e065513528763989e2d04e4ee94a8ab86e9b104dec2639d5cc4c90fe8f",
+      "after": "5e14183a341ea0f745adaece8c471fd9d6480a2ffa562df709febe02aff3b756"
+    },
+    ".agent/skydash-kit/reports/compile-28.json": {
+      "before": "7cc5a79e025cc058b82449e06a09c9065cbef7d1f9578c4aae53469fc66fa966",
+      "after": "7501cebffd179cb9e19147c9ef235b6c214e8c92b5c9228f06f3c8ae26727af1"
+    },
+    ".agent/skydash-kit/reports/compile-29.json": {
+      "before": "342ed01ea82339e99a2f862506f4ac3ba881dc1eba45d27a820f2d0de5a6fe19",
+      "after": "d85774e12132a8b442ec088e58bf22d8d5b68e1349d03676d6eecba276322c86"
+    },
+    ".agent/skydash-kit/reports/compile-3.json": {
+      "before": "a790a4aac4cbdf12b111531c72d47c2920e54f7f1db105c58e82f21fc687327c",
+      "after": "dbbb43d4d7a169571642890570f808b6e79bc81122ba6ae84319250f5d0062d4"
+    },
+    ".agent/skydash-kit/reports/compile-30.json": {
+      "before": "67f05c52569a7e63a548177c95aeb96779ac385b918fd23578ef3e37078c94ba",
+      "after": "5997b9394da24bed634b2b215cdf42bc33452ae163736efe859e08f9768ae128"
+    },
+    ".agent/skydash-kit/reports/compile-31.json": {
+      "before": "e98ff15076c7ab62f4b491d1f4aaef05e0deeefe1da9e6da2a0b9bc031963dc8",
+      "after": "101a39935718aa53379c1f4bd63c52650c16b9bf7d063a5157540c6183325416"
+    },
+    ".agent/skydash-kit/reports/compile-32.json": {
+      "before": "07f3b6a67a7a58371d2051309f9193dc73a2ee10c76a2cf02e5ed955b7fca8c6",
+      "after": "938c747c124cc9f45344c7409e5d481673ef094409c65c0994092417a1c663b7"
+    },
+    ".agent/skydash-kit/reports/compile-33.json": {
+      "before": "922f0c1f9c43b695a234aded3caa35a4c1459bb0457188c9ec80c40ac2a8b9c7",
+      "after": "a4a0499fc0b911f1e7cc1f5239d7eacb6a87f974a1703c87fc8b5469b5666d5b"
+    },
+    ".agent/skydash-kit/reports/compile-34.json": {
+      "before": "e6fc2a11d2382ee823ddc97c290a283f1c25e6ef7d24d654b563bfc4cee9cc68",
+      "after": "cf00dbb74130bad4af8f89e390487466ae7c92133d3984aac618ee562440f694"
+    },
+    ".agent/skydash-kit/reports/compile-35.json": {
+      "before": "4af4e4f76aade1bfbb0dba365b260b05298d288b3078fafbe20f6a0c0253a97f",
+      "after": "e419430d56af00951827047baed4b279a697626beef9b4c8895d5aeed893c67e"
+    },
+    ".agent/skydash-kit/reports/compile-36.json": {
+      "before": "d04e092ec70a951f7c87ea80fc42b110caa1c01484f560b39d8cc8759c793f1b",
+      "after": "ee493e9f91122b0210a602054ebedba0a18cbbb915d37b80227417aa887be36e"
+    },
+    ".agent/skydash-kit/reports/compile-37.json": {
+      "before": "83168ea8cf7017616f1866297eb54482dc9d00059094d6d7062201513c38c6bc",
+      "after": "cd62bf6159b323568b4c5c8bd885412b57617cac24ecc69fe6b4a09aefd25d88"
+    },
+    ".agent/skydash-kit/reports/compile-38.json": {
+      "before": "5a1369a19b3dc9262cd7c65c5de4e6de6ef703550eac55746687365675646766",
+      "after": "72690f7af8dddfbeab6e44a0cee14004e9765b69e55d1df7b81b164890956755"
+    },
+    ".agent/skydash-kit/reports/compile-39.json": {
+      "before": "5cc1d89c82577dd3a0e140cdd3c29082ef54e8b9d768108eb3c495494a23d3a6",
+      "after": "f6e641b365c094b4a40a7792a98b9cc3086139d0c6a2fc981549d70ad56ae199"
+    },
+    ".agent/skydash-kit/reports/compile-4.json": {
+      "before": "2ea69daff008bc3f7974f9fc8de618a5fd1fd38c303adafa2c2c8e969c0d0aee",
+      "after": "de9f1c2f79b48701a7c753930a8b3f75ccab7d76f0d28e727abab4a8eeb51096"
+    },
+    ".agent/skydash-kit/reports/compile-40.json": {
+      "before": "f8e654627fbe2de2de68d41dd40e9f34f32acc239d062e9512b83bf93e7b56dc",
+      "after": "168ce4924c1ad1b919389c7ee6e0c25e0418318bc60627b8869a786099b89b3a"
+    },
+    ".agent/skydash-kit/reports/compile-41.json": {
+      "before": "55e58e621d9dc4d07bde536a42a4e4ea3d0dc5250f5eb9243ead3b1f42c0334e",
+      "after": "c3c76432590661e73c87a3e1a5e66fc9e4adccff900316268e586ff14eb5d81c"
+    },
+    ".agent/skydash-kit/reports/compile-42.json": {
+      "before": "9392fc2b478f8ea42f408517bab53cc2c644a9286c8ddf58fd810344053c2bea",
+      "after": "890e783e160500c5bdd92eb4f855109cdf16dfb174a9b7f25e3d30de86456a0b"
+    },
+    ".agent/skydash-kit/reports/compile-43.json": {
+      "before": "aac260f6e48bd4b8cd23ca08237977ffa7a30d90f30096a1c44994506925b473",
+      "after": "e2263a3bd429325e36a89a004c63b064a13427fecb8ff841a9c332aa00a97bab"
+    },
+    ".agent/skydash-kit/reports/compile-44.json": {
+      "before": "e0d1ce68b9269f039696056f65a741120ffc7948e423a3e31588bb06bc347386",
+      "after": "4dd964c8b5a1489487d423b48195d234ecec578747d29646eb6fa8ecb0994a52"
+    },
+    ".agent/skydash-kit/reports/compile-45.json": {
+      "before": "5153efba0e51a8fc4a65e63ea7d262ca931d9fce8e00c742aeb8e63ff882ec31",
+      "after": "2c0435828f28a20411d78401a8dcda0baeb9c1686e65109d07afcf5c96fc2b3d"
+    },
+    ".agent/skydash-kit/reports/compile-46.json": {
+      "before": "59238e70e4aa18ee581cec81b1578bfb320040f637de4eeb9ef31b49b984a241",
+      "after": "ec2c9055d091241ad6724bd305b82353c6e5fd1f4909f032bfa6f9293ba3e098"
+    },
+    ".agent/skydash-kit/reports/compile-47.json": {
+      "before": "3c3ea63274b3f4a78bf16461e4f34088e961bea1001579ba45c99995e33c73b9",
+      "after": "7c22af14c6ea6d6ed3e67b1c0e0b0add1ddbca8f072ef8cc804300c2663643cb"
+    },
+    ".agent/skydash-kit/reports/compile-48.json": {
+      "before": "c8890539cbd5e5acc15039a3666bfa3c9f62ac7c0798a47c3f62fc41375bb912",
+      "after": "3f049398c10dcd57d549329b08dbd0438ae555bf2e621a344bed56130f390831"
+    },
+    ".agent/skydash-kit/reports/compile-49.json": {
+      "before": "f72a06eeaa17460f466482c9d44e540aab688725f387bbc09a25a7363fae1f46",
+      "after": "3d0c6e43b52efb582874b8dc546a0b82df32630d675f86ca2f883db5c096d946"
+    },
+    ".agent/skydash-kit/reports/compile-5.json": {
+      "before": "12b824074fae92d981f9fa10245bed4469b40cfd543cde5080f8603d85022005",
+      "after": "5b0478bf8eb10a88983a599291e1211c3f328e1c4c9457b1f3b21df42419e738"
+    },
+    ".agent/skydash-kit/reports/compile-50.json": {
+      "before": "27ceb25436ded2b9e9563ac501a0eaa5ea7a4b23660338a2370e59bc4ca84ab3",
+      "after": "dfb85bd7b955db6d96f08756dd0a3c3c5b77a74c2cef587622242dd0757af1ae"
+    },
+    ".agent/skydash-kit/reports/compile-51.json": {
+      "before": "2b1a02bbad5a4e15e050daabd6332fe8b905a60c01bdedcb1254d713bd055c30",
+      "after": "67e5e5f3fae8ca0f30d4557560c9647cd470ab1ac91f03600f04ad011226dbf1"
+    },
+    ".agent/skydash-kit/reports/compile-52.json": {
+      "before": "ee98483cb86ba15452f16a321333a09fb5b3607b994118ae083dc94e99aca29a",
+      "after": "a690ab50db275b87b42c121bd725219d3053611db3d5dc4d433bcff962c2e03b"
+    },
+    ".agent/skydash-kit/reports/compile-53.json": {
+      "before": "8ed6ba295c9d1b97381195e29dc9492e9b0be2fd7c531aa7eb7db7ef2567533c",
+      "after": "0b0967a726cf28a46aac784ea9871631e0fb3759d293dafa0bf24125f2b00bb7"
+    },
+    ".agent/skydash-kit/reports/compile-54.json": {
+      "before": "5ed77ea03dbd1c8c6f71db67bd381f5eb5bc6de5c20bbace6329c27578708c26",
+      "after": "7b740b993a794a0f946f6a6baf4e79e136336d9e60dd6f382a6dc9fb24813407"
+    },
+    ".agent/skydash-kit/reports/compile-55.json": {
+      "before": "b0fad386d9b05b2958cae4a82ec66f38ba9996808e3e8d34455364fe614e9dd3",
+      "after": "70b71a5ab607c7e044e0678408ede2d644286d73aba9713473cc397df0fa42c6"
+    },
+    ".agent/skydash-kit/reports/compile-56.json": {
+      "before": "88796790eb1d3d9492c2fd55e96ef6d8e41b996c3135331eab24cc4aaae3d1a2",
+      "after": "4d3fc84c3e4ce536865e4d1168860ec1d3fd3f8493da5b24b2ef628c9d111b55"
+    },
+    ".agent/skydash-kit/reports/compile-57.json": {
+      "before": "3735246ac3b4eb724ba9f56b9789732e54dfd3c113a64d09804a892ec8dbddca",
+      "after": "30c3011e377a6c41b696b339068a6d22503745cb60f3d80fb2b8d0c116b50d36"
+    },
+    ".agent/skydash-kit/reports/compile-58.json": {
+      "before": "a2b1b59379df548dcdd381e574cf75ac3cc9245cdeca07aef782c8817d074873",
+      "after": "d6e641255bf6ffd0e5a98b4573de5b32be7faaa00b62267bca26b5f658ad2d19"
+    },
+    ".agent/skydash-kit/reports/compile-59.json": {
+      "before": "b230f8d335738874324961041518778f163585f4859b68cc08c1fd4cb34a1661",
+      "after": "c02ec06270b922e30c508292b1b53ce3a9a5261613272a6ab9be0444589535d7"
+    },
+    ".agent/skydash-kit/reports/compile-6.json": {
+      "before": "1e24109552d1abdc2458e22781d65b41cd1dad29184729a2a7193f3aa719c590",
+      "after": "3880b27b2b513b39c082a98091a23fa0a9d4a6784de57a9c4255565cb80cb953"
+    },
+    ".agent/skydash-kit/reports/compile-7.json": {
+      "before": "4adce6e63c7fddd1ba68f9a0192ebae021586c9e892735dab711ed7c2c52611e",
+      "after": "da653bff5928f15f67e6ecfddc95d0ffd34145851fe552fde224dfce1e42f712"
+    },
+    ".agent/skydash-kit/reports/compile-8.json": {
+      "before": "2a187340ee68547aefeeda7b5cef48051148b6abc0a09e812a0cb6081e24c10d",
+      "after": "a9e02e8866e5b3f4249456b227137511919119e256e3bef4229b4b9382c343a6"
+    },
+    ".agent/skydash-kit/reports/compile-9.json": {
+      "before": "de84b9947339c171b816d6aa545e218ceb652fba4061b512f322b0fa88592dd2",
+      "after": "51320b91d28eb7860274e1d1a53191e6ff9dfdc4d37e5762a58e4475b348953a"
+    },
+    ".agent/skydash-kit/reports/gate.json": {
+      "before": "6aebe90f9ccaf6cb008363e4cec86d5daa3a101fa9bc62375f904c5743585c37",
+      "after": "ee7d465ff43bff69f9cbfb43a0672ec7f215066b96014ab0c93b4337dcea30e5"
+    },
+    ".agent/skydash-kit/reports/pilot-geometry.json": {
+      "before": "b6282b2c464a6c2951b5ac04cc072763026f80672dfaaa87972327fe67ae36de",
+      "after": "4f89760ef34817bad7c1972e8744ea8e37e40f18f095ea1cf9a03ffe394cd9da"
+    },
+    ".agent/skydash-kit/reports/pilot-paths.json": {
+      "before": "fad0dcac66abd3aa278ac855b49bfe718265120454531dbad4590c5e7710c843",
+      "after": "9a99016db3e43c43989475dc334b5148d463b824ebd135d94e992adeced3e96c"
+    },
+    ".agent/skydash-kit/reports/totals.json": {
+      "before": "f4fa7bd87fd77d8a0893096071d67eff7925bbca08c86c41fb7a1204dfbd4243",
+      "after": "912c47484ee2dc93698befabdf9546edafa7c024fea66bdd0c1b1a4129234b26"
+    }
+  },
+  "tests": [
+    "PASS node tests/60/profile-contract.mjs",
+    "PASS node tests/60/rewards.mjs",
+    "PASS node tests/60/style.mjs",
+    "PASS node tests/60/continuity.mjs",
+    "PASS node tests/migration53.mjs",
+    "PASS npm run test:52",
+    "PASS node tests/art52.mjs",
+    "PASS node tests/paths52.mjs",
+    "PASS node tests/camera52.mjs",
+    "PASS npm test",
+    "PASS npm run test:50",
+    "PASS npm run test:51",
+    "PASS node tests/edge51.mjs",
+    "PASS node tests/contacts51.mjs",
+    "PASS npm run test:48",
+    "PASS npm run test:calendar",
+    "PASS node tests/system4.mjs",
+    "PASS node tests/hour4.mjs",
+    "PASS node tests/trials.mjs"
+  ],
+  "atlas": {
+    "build": "f69cff3b17f29fd059d7cade33e110ab335c7624d6ce151433751cff3e7365a9",
+    "pilot": "33e14518cf01d87c45216c4160adfa89ed01822f90ca97e146b8ed3d0b31f6b2",
+    "wards": 60,
+    "meters": 40800,
+    "blocks": 1200,
+    "curves": 3600,
+    "failed": [],
+    "routes": 181,
+    "deliveries": 9094,
+    "ticks": 804771,
+    "checks": {
+      "landings": 35505,
+      "stairs": 990,
+      "stairsWalked": 13860,
+      "transfers": 960,
+      "grateRecovery": 2400
+    },
+    "graphics": {
+      "views": 536100,
+      "rays": 3196046,
+      "transforms": 3251774,
+      "cuts": 237961,
+      "count": 0
+    },
+    "fixes": {
+      "8": {
+        "14": {
+          "left": "stair",
+          "right": "roof"
+        }
+      },
+      "30": {
+        "13": {
+          "left": "roof",
+          "right": "stair"
+        }
+      },
+      "32": {
+        "4": {
+          "left": "roof",
+          "right": "stair"
+        }
+      },
+      "33": {
+        "17": {
+          "left": "stair",
+          "right": "roof"
+        }
+      },
+      "46": {
+        "13": {
+          "left": "roof",
+          "right": "stair"
+        }
+      }
+    },
+    "matchingSignatures": 60
+  },
+  "pilot": {
+    "build": "33e14518cf01d87c45216c4160adfa89ed01822f90ca97e146b8ed3d0b31f6b2",
+    "name": "central",
+    "inputs": "af4f01a28054c9201c40095f48d74ddab095184cddf06dcd20f276f12a286920",
+    "frames": 12,
+    "maxPositionError": 0.0,
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "costs": {
+      "tris": {
+        "median": 88686.5,
+        "max": 120781
+      },
+      "calls": {
+        "median": 319.0,
+        "max": 417
+      },
+      "geoms": {
+        "median": 1493.0,
+        "max": 2100
+      },
+      "tex": {
+        "median": 15.0,
+        "max": 15
+      }
+    }
+  },
+  "artifacts": {
+    "Skydash-6.0-Performance.html": "f69cff3b17f29fd059d7cade33e110ab335c7624d6ce151433751cff3e7365a9",
+    "Skydash-6.0-Performance-HTML5.zip": "9cc6f02281b625e1fe949b7bf2d663996dd08d13568cb7695a9d473f719b9fdd"
+  },
+  "hardware": "Chromium SwiftShader only. The completion fence in the matched tests includes pixel readback. Real-time tests measure actual submissions on the same software renderer.",
+  "sha256": {
+    ".agent/skydash-kit/reports/audit-1.json": "820028bc7a7c9b636ccaf7baf155a83bedb00a56d1a61372024b03c74aea6e38",
+    ".agent/skydash-kit/reports/audit-2.json": "5211a7acb318659c0ba78361cffd2ef2adbf6c647d12be65fdbf405709263fa5",
+    ".agent/skydash-kit/reports/audit-3.json": "636648a2b57e06aac1330303a990d735b2d61ddebfd46d3c44f75dc9681b6230",
+    ".agent/skydash-kit/reports/audit-4.json": "9f8f652ba2cbaedf48aad814c61dcb13a0c29422764252eacd513c72722cf0b3",
+    ".agent/skydash-kit/reports/audit-5.json": "d133a91cc423b5d4f01878545b79da2d5af24a82780391d10c4573dbb9fc54d7",
+    ".agent/skydash-kit/reports/audit-6.json": "488e3077735ca573381883bc12bf755cb9c1e375f5753b9f908b1c9c7ccbe2db",
+    ".agent/skydash-kit/reports/central-capture.json": "951150c49f289571b2144c113a6c6a4756cd9e59a4871496870374f712121c43",
+    ".agent/skydash-kit/reports/central-costs.json": "fa1648007616c2b0bdf6c541572fb0ceadda722fa211531f3668ea720f2de51c",
+    ".agent/skydash-kit/reports/compile-1.json": "3919a415e97c73962b6a69b36a2aa8ab6c6082611ebdaf304d4922f2e4b10682",
+    ".agent/skydash-kit/reports/compile-10.json": "149f9ec9e1cc16878dfb01d522066b43c114019e083cc30936168c47711ec41c",
+    ".agent/skydash-kit/reports/compile-11.json": "d34600ca4efbbdce531a66ace8a5cfa09ca6398f702fbf4ccb1545b1df30616f",
+    ".agent/skydash-kit/reports/compile-12.json": "534e92aa0279e72d2ccf7de2db5c386167ed8b4fb5c74bb8bdb2034197795bc1",
+    ".agent/skydash-kit/reports/compile-13.json": "d1d1d4515f6e256aab6b08f57f375a53ce0808f2731304205e521f5f5c5f01c7",
+    ".agent/skydash-kit/reports/compile-14.json": "55a0863c6b4b1252305b937a3cbb3c718db97c3e3dc6d4f641b9ad7dec628c3f",
+    ".agent/skydash-kit/reports/compile-15.json": "899f6bd86b211b42700506e28c8f64243f792f6b416327bba04c49c9d44699f9",
+    ".agent/skydash-kit/reports/compile-16.json": "c09ba1d9d7c01d4c8f80239e7abea072b8cf1f8d2279f88b41320b1bc5489c25",
+    ".agent/skydash-kit/reports/compile-17.json": "a680ec0bb9e8d641f9751165fe2048bb38287e8b95ce9e35578d411b1b3c0942",
+    ".agent/skydash-kit/reports/compile-18.json": "9b55d20aa4db74574605c1eedb9b4af4d7a6709c5bf52d8c64ee83915f3b177c",
+    ".agent/skydash-kit/reports/compile-19.json": "83ffb80311beded0c2524709f7b238d4c9e7a201b2aa94e84db127a6105bf2d3",
+    ".agent/skydash-kit/reports/compile-2.json": "7b893263dcd3f9cb0843d99b07c0586daa2fb18df8c5d81325ed92ebf80d4bb9",
+    ".agent/skydash-kit/reports/compile-20.json": "7489dab414b081f5b0f44ccec76d299e74af1e2ece168d452c32f10390b00965",
+    ".agent/skydash-kit/reports/compile-21.json": "27fd0b73fca8208cd8c9fcfcbc797774ec5253dc5ccc47c597980d0cc62faa52",
+    ".agent/skydash-kit/reports/compile-22.json": "9c03643a5917a95da83902a4105789977f9cfd62ac9ffff8ee7928b0f59109f7",
+    ".agent/skydash-kit/reports/compile-23.json": "f4a01f6002074542cd88fcc195fc8f8d48504efa50db771080fdce76865b8e6b",
+    ".agent/skydash-kit/reports/compile-24.json": "55cc0690f907ac9e7908443e5a6473f443d229124475e040f8e4582781e47018",
+    ".agent/skydash-kit/reports/compile-25.json": "5fb4d72a62db86dee07732ffd98b634d51fb7ae08e5b601c67b58952c9fa6780",
+    ".agent/skydash-kit/reports/compile-26.json": "e0828c54fde915150c21560a970ba8b26477f00cc5b1970bbee8ea72438a171a",
+    ".agent/skydash-kit/reports/compile-27.json": "5e14183a341ea0f745adaece8c471fd9d6480a2ffa562df709febe02aff3b756",
+    ".agent/skydash-kit/reports/compile-28.json": "7501cebffd179cb9e19147c9ef235b6c214e8c92b5c9228f06f3c8ae26727af1",
+    ".agent/skydash-kit/reports/compile-29.json": "d85774e12132a8b442ec088e58bf22d8d5b68e1349d03676d6eecba276322c86",
+    ".agent/skydash-kit/reports/compile-3.json": "dbbb43d4d7a169571642890570f808b6e79bc81122ba6ae84319250f5d0062d4",
+    ".agent/skydash-kit/reports/compile-30.json": "5997b9394da24bed634b2b215cdf42bc33452ae163736efe859e08f9768ae128",
+    ".agent/skydash-kit/reports/compile-31.json": "101a39935718aa53379c1f4bd63c52650c16b9bf7d063a5157540c6183325416",
+    ".agent/skydash-kit/reports/compile-32.json": "938c747c124cc9f45344c7409e5d481673ef094409c65c0994092417a1c663b7",
+    ".agent/skydash-kit/reports/compile-33.json": "a4a0499fc0b911f1e7cc1f5239d7eacb6a87f974a1703c87fc8b5469b5666d5b",
+    ".agent/skydash-kit/reports/compile-34.json": "cf00dbb74130bad4af8f89e390487466ae7c92133d3984aac618ee562440f694",
+    ".agent/skydash-kit/reports/compile-35.json": "e419430d56af00951827047baed4b279a697626beef9b4c8895d5aeed893c67e",
+    ".agent/skydash-kit/reports/compile-36.json": "ee493e9f91122b0210a602054ebedba0a18cbbb915d37b80227417aa887be36e",
+    ".agent/skydash-kit/reports/compile-37.json": "cd62bf6159b323568b4c5c8bd885412b57617cac24ecc69fe6b4a09aefd25d88",
+    ".agent/skydash-kit/reports/compile-38.json": "72690f7af8dddfbeab6e44a0cee14004e9765b69e55d1df7b81b164890956755",
+    ".agent/skydash-kit/reports/compile-39.json": "f6e641b365c094b4a40a7792a98b9cc3086139d0c6a2fc981549d70ad56ae199",
+    ".agent/skydash-kit/reports/compile-4.json": "de9f1c2f79b48701a7c753930a8b3f75ccab7d76f0d28e727abab4a8eeb51096",
+    ".agent/skydash-kit/reports/compile-40.json": "168ce4924c1ad1b919389c7ee6e0c25e0418318bc60627b8869a786099b89b3a",
+    ".agent/skydash-kit/reports/compile-41.json": "c3c76432590661e73c87a3e1a5e66fc9e4adccff900316268e586ff14eb5d81c",
+    ".agent/skydash-kit/reports/compile-42.json": "890e783e160500c5bdd92eb4f855109cdf16dfb174a9b7f25e3d30de86456a0b",
+    ".agent/skydash-kit/reports/compile-43.json": "e2263a3bd429325e36a89a004c63b064a13427fecb8ff841a9c332aa00a97bab",
+    ".agent/skydash-kit/reports/compile-44.json": "4dd964c8b5a1489487d423b48195d234ecec578747d29646eb6fa8ecb0994a52",
+    ".agent/skydash-kit/reports/compile-45.json": "2c0435828f28a20411d78401a8dcda0baeb9c1686e65109d07afcf5c96fc2b3d",
+    ".agent/skydash-kit/reports/compile-46.json": "ec2c9055d091241ad6724bd305b82353c6e5fd1f4909f032bfa6f9293ba3e098",
+    ".agent/skydash-kit/reports/compile-47.json": "7c22af14c6ea6d6ed3e67b1c0e0b0add1ddbca8f072ef8cc804300c2663643cb",
+    ".agent/skydash-kit/reports/compile-48.json": "3f049398c10dcd57d549329b08dbd0438ae555bf2e621a344bed56130f390831",
+    ".agent/skydash-kit/reports/compile-49.json": "3d0c6e43b52efb582874b8dc546a0b82df32630d675f86ca2f883db5c096d946",
+    ".agent/skydash-kit/reports/compile-5.json": "5b0478bf8eb10a88983a599291e1211c3f328e1c4c9457b1f3b21df42419e738",
+    ".agent/skydash-kit/reports/compile-50.json": "dfb85bd7b955db6d96f08756dd0a3c3c5b77a74c2cef587622242dd0757af1ae",
+    ".agent/skydash-kit/reports/compile-51.json": "67e5e5f3fae8ca0f30d4557560c9647cd470ab1ac91f03600f04ad011226dbf1",
+    ".agent/skydash-kit/reports/compile-52.json": "a690ab50db275b87b42c121bd725219d3053611db3d5dc4d433bcff962c2e03b",
+    ".agent/skydash-kit/reports/compile-53.json": "0b0967a726cf28a46aac784ea9871631e0fb3759d293dafa0bf24125f2b00bb7",
+    ".agent/skydash-kit/reports/compile-54.json": "7b740b993a794a0f946f6a6baf4e79e136336d9e60dd6f382a6dc9fb24813407",
+    ".agent/skydash-kit/reports/compile-55.json": "70b71a5ab607c7e044e0678408ede2d644286d73aba9713473cc397df0fa42c6",
+    ".agent/skydash-kit/reports/compile-56.json": "4d3fc84c3e4ce536865e4d1168860ec1d3fd3f8493da5b24b2ef628c9d111b55",
+    ".agent/skydash-kit/reports/compile-57.json": "30c3011e377a6c41b696b339068a6d22503745cb60f3d80fb2b8d0c116b50d36",
+    ".agent/skydash-kit/reports/compile-58.json": "d6e641255bf6ffd0e5a98b4573de5b32be7faaa00b62267bca26b5f658ad2d19",
+    ".agent/skydash-kit/reports/compile-59.json": "c02ec06270b922e30c508292b1b53ce3a9a5261613272a6ab9be0444589535d7",
+    ".agent/skydash-kit/reports/compile-6.json": "3880b27b2b513b39c082a98091a23fa0a9d4a6784de57a9c4255565cb80cb953",
+    ".agent/skydash-kit/reports/compile-7.json": "da653bff5928f15f67e6ecfddc95d0ffd34145851fe552fde224dfce1e42f712",
+    ".agent/skydash-kit/reports/compile-8.json": "a9e02e8866e5b3f4249456b227137511919119e256e3bef4229b4b9382c343a6",
+    ".agent/skydash-kit/reports/compile-9.json": "51320b91d28eb7860274e1d1a53191e6ff9dfdc4d37e5762a58e4475b348953a",
+    ".agent/skydash-kit/reports/gate.json": "ee7d465ff43bff69f9cbfb43a0672ec7f215066b96014ab0c93b4337dcea30e5",
+    ".agent/skydash-kit/reports/pilot-geometry.json": "4f89760ef34817bad7c1972e8744ea8e37e40f18f095ea1cf9a03ffe394cd9da",
+    ".agent/skydash-kit/reports/pilot-paths.json": "9a99016db3e43c43989475dc334b5148d463b824ebd135d94e992adeced3e96c",
+    ".agent/skydash-kit/reports/totals.json": "912c47484ee2dc93698befabdf9546edafa7c024fea66bdd0c1b1a4129234b26",
+    ".agent/skydash-kit/spine.json": "3f4b6101ca288b5596c51d3bc893ada5723ce571cc364ce6d8797acba1991797",
+    "BUILD-6.0-Performance.md": "bbbeb9b51dde97410902ada9f30a769436876fa6e562d1b114a9c58f8f44ab36",
+    "BUILD.md": "bbf32f2d16720c7e0f07917469d6ee986babca01f92318c8f6178b996079051d",
+    "kit/Architecture.nexus": "24a2ad56ef1461efc52ed27a620cb631b21a52e16ae95b85dcb81eadd8c0c92b",
+    "kit/Avenues.nexus": "a10149fbbd16d297ee9ccd5c01b7a1c93eea6f14c18c9eb5deba1ea11c1b5567",
+    "kit/Aviation.nexus": "2896a6849e7de880b46268ccc776ef07838d198727f2dc6d1611c0ecc0571d3f",
+    "kit/Belvederes.nexus": "a809c972175486096474e957bcf91bc76ff198e1877a1426794fbd54a4f306f9",
+    "kit/Boroughs.nexus": "ac8522302bceed5da3964c2986c10d139220404654d4a534c4e11b0d4b06c36a",
+    "kit/Building.nexus": "65d97ac1c58514b5094cf95d6089c635c4ba418f7c084622da27f0120436ea66",
+    "kit/Buildings.nexus": "2e8740bce9efd2821f86de3784869df76edaf99a4221cbafb6888a2fa7512385",
+    "kit/Carriages.nexus": "f50390799f91d1a106ddc1f354660903117adcaa43ca2e8f0e5e91b347254f8c",
+    "kit/Characters.nexus": "1cbc478ea36ca76d5f31c0611d4b560d1d35bfc3d498bae1c270e73a62b4751f",
+    "kit/Citadels.nexus": "8d908d3b569d8cd9b6da6a4045e1c581a3832aeb7bf6f539ed2d23e9327b4d75",
+    "kit/City.nexus": "0ed64e4a1bf76d8ab41a6dd8537c137becd256fd353225779f49a9d9f4df50d1",
+    "kit/Construction.nexus": "3e2d28b87176fdccd1d4259e1ddeb863d0419d6d2846df7d16e8d9dca33d897d",
+    "kit/Crossings.nexus": "dfcfba3ee42b07ab682bd57ab579a7a1f4180b0f5e28e3a47d5bbbabbf08f3d7",
+    "kit/Details.nexus": "fd3e3b12bfdb0b0c8102a07020eca33ed990fac7691a256ac553b1482ab02ae4",
+    "kit/DistrictArt.nexus": "2753b8a54853ea93340cc75c4cfbd6ad8d805bb5b54ba04e2181640574162da3",
+    "kit/Districts.nexus": "375ab3aad2e3ae2121e66bc74d0f43aa6ff390a8778039e2c3f2deef829eaeda",
+    "kit/Downtown.nexus": "d5af3030885375c68a0c1b7449e36ab8c1fe288c34b95c57fe354eb87ba308d0",
+    "kit/Encounters.nexus": "53d78a82adf1db1b4c3b2ba8e462cafdeb39f1bbef551e6a911826b9d6bcc20d",
+    "kit/Expansion.nexus": "f712267201d5d7dd47122cb873e4216a15de1be492d8717280958aac6f1d4ce6",
+    "kit/Express.nexus": "8169b5e66754c3133923352843de1277f9dffd4fd38006ef6c3c7e478d2d062c",
+    "kit/Flightline.nexus": "7f1e73b0a0934a90fb6ae28347cdf7eb2006ab5b4affe9a30e4f025b53b27309",
+    "kit/Foundries.nexus": "00fd3205b85f03556cf79605e1d3dd06668ffd8dc4d17ec46a3060b566f18845",
+    "kit/Frontages.nexus": "0b39257adb748fe7dd7dc66f6a99faca8d653167a92ae16730bcf1eb8c2415a5",
+    "kit/Gardens.nexus": "ab4330a2d07189b17d14e7fb83b3b09d055e483fab3fe2c8e2b43f5b1a8e2eb0",
+    "kit/Havens.nexus": "e3a6ad9c6dcfed4b6644050fa71d488333004aea141c3dcaa1397ae8000975a4",
+    "kit/Highrises.nexus": "e141f3cc8b20cf04f9ccaea691ec41b4193102fd13e74c55ab0ae6aaa03d80e7",
+    "kit/Hover.nexus": "eef8f53116e6655faabbddbe7be38d27980ce3c61dc8924b1652749f4cf6f23a",
+    "kit/Infrastructure.nexus": "a0d48055bae5220961b4fda35389484b825da811a0a5cdaecab7b2a825a2e312",
+    "kit/Keepsakes.nexus": "7ff63438e481d36d417665eea1597e4a77c2dab9131db71ad54f5f043b8a1710",
+    "kit/Landmarks.nexus": "82186114047ca16bc9b1e7a533a6c7b8038bd89bf7de6cdb0aa2bc00e30770f2",
+    "kit/Lanes.nexus": "da1bf2776bc2fcc4f8993fc0b41832f615915617b9e833438d145225057c3546",
+    "kit/Lens.nexus": "de438f10dd1b353bd09dcff79a4b992b9b9a830ac756a2f2316cc6da65068247",
+    "kit/LivingCity.nexus": "55076ae86eb797ad89a69ce0bfa8ca9962e2dfdfccdf62cdfff651ccc85b394a",
+    "kit/Machinery.nexus": "9ce7b71e48e266edf117893295cad036624e2bdb4ac8919f8379a0ff3e636daf",
+    "kit/Markers.nexus": "1d0f4e3fee9507fb4d924af801a3add9a85df50b8fe2dffa4ccae6d0deb7c8e5",
+    "kit/Mobile.nexus": "567cb0b556ba7836d0a871299a5c55fef8fab5f5f6e8cf005a1f67e3450e52f7",
+    "kit/Monuments.nexus": "2e1883552e75582ebb5e1247a0f567f541240371e30d81dba460dc4992b59d84",
+    "kit/Motion.nexus": "645730097ffb07331e451c99396d14cf43db5acdcd65356419a7a8c2cfd3f9ad",
+    "kit/Outposts.nexus": "8ae483d611d4b7508067a04e6850ca80ee86cb8167d8199d239480687c31d9c8",
+    "kit/Particles.nexus": "7cefd23d98102aa2e25cbd0031675cb637fb366a73de004943c8ef3d0f223c90",
+    "kit/Patios.nexus": "bccb9b36d0dc86d075371bf972ba8d663f5fb8a01806fd2d56b39bb96e249753",
+    "kit/Performance.nexus": "0f5f1eb1f823733fdaf9f2963db1e7007b5ccf59eb9e83beac9c980712ac393f",
+    "kit/Playable.nexus": "44bbec42bee39ab9361a509024be163b6a9a02fbdedd4a5a267614f05e14d337",
+    "kit/Precincts.nexus": "e501800d3f2e24fcfe11bdc1d8e8440506dff31bc814c89dc840b917e99290d6",
+    "kit/Refuges.nexus": "be9004b85311f0ddbfe79eb19b46675faf52b5f32afee7d3ddf02fca0612de2a",
+    "kit/Rescue.nexus": "161d0816d3502dd00d7397a192612f9187919bb58b4e8d316395c1d3af7b3ad0",
+    "kit/Residents.nexus": "e9f286d6d494c9989e839cbf34eb208490e3aeee4da3369b7ac2d7bccf771043",
+    "kit/Rooftop.nexus": "aa85471aac2a50d6e9df2545d530e8a65748763b4b8eb687ee99a3b6f4a58ce1",
+    "kit/Rooftops.nexus": "2acc17b27cd142676c81c01d53edf71b07abc4c09f773261dbe1decf1ae9bfde",
+    "kit/Roofyards.nexus": "ea256c0a332e5476d10aa557058a10e28a7d391f61ac75aa59ef85a894ed504f",
+    "kit/Shelters.nexus": "5e1f76d103ee81944b4f66185b0c57f5646a86484d803eb5937bd5bb669405dd",
+    "kit/Signal.nexus": "2a62ea7d743143b39ce407c1484d2d0651e8ffa14f469bf3adbafdea0725f38c",
+    "kit/Skydash.nexus": "c857c263b258fbec7021578fffe64fc94113c924584735c9c2d44b84eb63b708",
+    "kit/Skyline.nexus": "f85e45e373e293264da68ea9521ba1f3fd866d0e468226a9f752d3264c5eb1da",
+    "kit/Skyward.nexus": "eec8fe4661863f27cd4349ea30825cfed7af7f2a9e72a52ba65e31fae2925b4e",
+    "kit/Spandrels.nexus": "b0752a8ffb41a8fce900e9a5af6099aa48eb2990dce43d96ec8277c5242e89cd",
+    "kit/Spires.nexus": "af5f2d6617e4c765722b459db9812c4d9861e06cd7841ed5c813e846d9a6d488",
+    "kit/Stations.nexus": "a187012073fb908969490d1237658bed4dca0bcea0b4cebf6752d60a2c253e95",
+    "kit/StreetLife.nexus": "c2b7198d97f90f280aa7767c65114d5e97976e45f0b4c539fec86e80c4953aa5",
+    "kit/Streetlights.nexus": "e8e39b3f165ac68c9e32c76fa2c8bc6a25d4777ecd05b345416389709c807ec1",
+    "kit/Terrain.nexus": "07351c76f4f5990552c202a1b97d55155a65560ec0b35942a21b0da73bb27c32",
+    "kit/Towers.nexus": "c2452b6db703677c7b00a473ec3bbe691c45a116ea047ec18922f418e5ec95eb",
+    "kit/Traffic.nexus": "8ac109292111240268d24718d7599e0cdb0d62cf8825bf0d1df4c488cc99da33",
+    "kit/Transit.nexus": "ae1680f2ad87c748591b82f51f492e24748d3870652589ba637a8d4f0ed83ef6",
+    "kit/Transportation.nexus": "19081402200ab525890a00807af983e98b33fbdc73c3bcb416c948637cc12135",
+    "kit/Traversal.nexus": "e178db5d47805ab504f4b7e8b1bed7e9ecb768c7f0b89bf94ca7fffe9356f290",
+    "kit/Utilities.nexus": "0fc80d90c2ab5359a3dee8dba7809ea17b48ea62a9836308f0628681aca14150",
+    "kit/Vehicles.nexus": "3d407913ea56788edfc19ac6defd71e305d9939104715b11d6aecff2181c7588",
+    "kit/Vignettes.nexus": "6b66e3e718b6491b548c112d8752d783ff69ebc6674ef0390c2f82f6eb22e1e7",
+    "kit/WallRuns.nexus": "71ecd0e751598ed616bef501cf0043b126c826aabad0ca5811e174b5af928a18",
+    "kit/Watchtowers.nexus": "6845552f56e2c012d7b042b011f8e3f63feb073c2990747d5a8f63aaf549e3ea",
+    "kit/Workshops.nexus": "c942dcc4af8f76551fe03434bcd92d2d14439807fc069e9aefdcb15fda501023",
+    "kit/factories/aircraft.nexus": "7f63d978458b883d3f55359ea8ad5a5a065c0d9276d4ee6d11ae9fc1a6bdb201",
+    "kit/factories/beacons.nexus": "4d816a9d486103bdc1f68434610d6f3b3ebbeafe1e5c1963b6216bb37917429d",
+    "kit/factories/blocks.nexus": "f2e1c0000f0df019de9e5090a33d09f50656938310222e47cfe95e2a0a6e7cbe",
+    "kit/factories/city-life.nexus": "66834161321202f794544942dbd15024e1370551006532beb257daa00448c488",
+    "kit/factories/city.nexus": "203d99c0cf08ae212bce758abfbce49a8a0d241c384f7277e3770fe01fcd334c",
+    "kit/factories/course.nexus": "376a4ece3bbd0d7a3211ffb11eda4f639c527d4682d19808438abd71dbce6f25",
+    "kit/factories/crew.nexus": "d596ab28d8cc284af570cc83c9720c3d59c81d008de96401c80d52ab7f5bb9dd",
+    "kit/factories/crt-noise.nexus": "d55ef751fa0f5e081fc8fba2f9ef6b2d3daffd4b5ba07b7372076862397defc3",
+    "kit/factories/daily-lines.nexus": "004e269c3197e7a96a71d5bfc6b0a88968f6a765ed9b96d2f225c776a836cd09",
+    "kit/factories/effects.nexus": "d45bc44d773ccc5e3d311ad2333ffafef2f46e115712030a6ed28ed3fa6830a5",
+    "kit/factories/elevators.nexus": "b5c58b2e734d78653229992988977caea4db317a8b12e474956e262d1b177ccb",
+    "kit/factories/endless-blocks.nexus": "a67654513169c7775d7924db5791f98049c3784bb14866890fb55d8930140307",
+    "kit/factories/facades.nexus": "18efe943078beab6dd1f1c28ee6894f61edf6f069a75091289be11664867c298",
+    "kit/factories/fixtures.nexus": "13e557a946762fdd65b56c32db1030aba9c1ce2b53df200c537b2399456b134e",
+    "kit/factories/fleet.nexus": "e9d22e7c8d0ef30dd5ea9c43eef8db8408fc351fb2a332a9e534d55ff81bcd1d",
+    "kit/factories/gear.nexus": "bed186cc03c3f1cac68b2b801c6d779b0efc66519b588326635f639b3fb726ae",
+    "kit/factories/hazards.nexus": "4c51ad158cbef4faaa0910b7f4e45c081ab545bcd2ee70500d497187de4c3dcd",
+    "kit/factories/landings.nexus": "5b6335bc957f7abfe70ad0a9dede0f0dc46bb90a3da973ea28845393c05de032",
+    "kit/factories/landmarks.nexus": "0a2afaafbeb0e5955337d3226b16965182b28e13443230e88e489f3d7160f213",
+    "kit/factories/links.nexus": "e72b212b5f41a3d7b622a95e55d501551915871a92f7ca635537cea84ba600e8",
+    "kit/factories/motion.nexus": "fda53ab2e53d37ea8d4a0c013b95c2f8a10cb9ad3d66e582387c1c4edccbc8bb",
+    "kit/factories/motors.nexus": "ffa1f2aeaf4ed933c3e1620d24a6eecb7d0bd9e60da98803c7d669a5c6416f84",
+    "kit/factories/navigation.nexus": "2ccc44a69d02fc7230875b5f501d20a61f68fce3cc22a9a9c814993541d10f56",
+    "kit/factories/outline-welds.nexus": "cbd4f92ebdf285d4473025c5013e7f20beda473954791cf5747d30784ff67ede",
+    "kit/factories/particle-leaf.nexus": "0084cfa13d6bea06516b489ddce342ed009e9184689d9ae29e5ff23869fad2d6",
+    "kit/factories/plane-sets.nexus": "dd0972a75f0ba35ccbd047f7114a38020e364897e2b97dafb4b66947d3bbbfed",
+    "kit/factories/powers.nexus": "c866bcbb1031a3d4ddad6b0b05ce88c734d3188953f42b75931d5b56a3809fb0",
+    "kit/factories/preferences.nexus": "59c207ed9f241e391f82dbcb557c8397dc619229fe6e02d5d94f1d00765be1f7",
+    "kit/factories/props.nexus": "0a759299454454c2d99db748249cd75ee525119b94d7ece0bb13a6630b8d6b37",
+    "kit/factories/railcars.nexus": "b91f9c0a27dfb054306ba50608f859b779fa2742325712d24a7774f0b8b32903",
+    "kit/factories/rigging.nexus": "5a60c6d499990bff2f9d51931ac68bec02af34dd488ece93b8db9300983c764e",
+    "kit/factories/roadbeds.nexus": "37b3212103ff17638219a27cd9f068129b2e9c80c45f5b060181abb6575d02fc",
+    "kit/factories/roofs.nexus": "ea2355b7496578048e323cfca723189d1abadad46f90cf7c7a2d8d07ee0e714d",
+    "kit/factories/signal-style.nexus": "5c43eea7111ceb671274c703c3674b309b25212fd8297b3c2fd40f898293bce9",
+    "kit/factories/sky-escape.nexus": "c435898ebe941fd627f0f8206d2839b5a906d06a50538f66bd59a1cc8441489c",
+    "kit/factories/traversal.nexus": "5c80686c472fce7b91d26c0298b1d1dc8cf9a7bb9cf2cf2e8cd9a5ffd62109a4",
+    "kit/factories/view-batches.nexus": "5480176ab6a3f7bac0ef99eb4474394c19d5e3bcd86c933f3200085a3912751b",
+    "proof/perf/bench.json": "23e028b9e74aa233f7dc2c84b0640c98c0c122b8a2daa639cc2082d3e104bcfc",
+    "proof/perf/browser.zip": "1a0f337a288f78a4b4b651873e7326e8f0bbe1675586f7fddde1fff93ffc4bde",
+    "proof/perf/checks.log": "bc0cd6eba9da4c1181dc9e75423ed01050f10e4e8dac4acd17f4cef34f9a7766",
+    "proof/perf/controls.json": "d4c0da6f63c139b405fafe6ea6d74facf72f6488c1d64f70084e2437a0936e57",
+    "proof/perf/frames.zip": "5c72eef1c789ab0fb95f6576fe3d958be4fb2e6d11e605b6f999496af0ee0439",
+    "proof/perf/high-motion.json": "7696b93447d924c96e11dab20cb342d270a99922e797242a5f0035498cfc1023",
+    "proof/perf/high-static.json": "7e2e631bfcc5df00561151ba67929eda5ff324df6643234d1ace43079f1e604b",
+    "proof/perf/import53.json": "cfaaf8351be2b9cd672aa818ec6ac10619f28999e894c13c9342213cf3d78195",
+    "proof/perf/isolate.json": "863706e65bf4e45836a703babf27697f0260b491fbb30b87bda8b906fa2b1922",
+    "proof/perf/live-pairs.json": "7ca0b9fcca1d4aecc604b1f32c74e940b43652527a2810ae7376489c884acd14",
+    "proof/perf/loading.json": "175e7924014568d9dad47ced490c43080a3a2bcc2cc5ec3001ee7f7cda15550d",
+    "proof/perf/materials.json": "34f9028566d2cdeebd34f5a12e23dc342108b2a67ad32aa332303e3fda825bc2",
+    "proof/perf/migration.json": "ddf0872b5d9be7481a8292cc1fc76ada4845fa6429274ba99d2725d8f1ab3173",
+    "proof/perf/pixels-high.json": "03048c8d3abb2e00e575be3a7d222ebf2e4babf310dd2cd23427300f1df6c8ee",
+    "proof/perf/pixels-low.json": "39a542fdfef3722b0dd9fe0b1002fd1c5560239a1727697841528476262be5dd",
+    "proof/perf/pixels-medium.json": "863182559f72f61cac9e4f7c96173e74d0d879bbd8572401562c8df7859131db",
+    "proof/perf/pixels-portrait.json": "a42283699e896be3ba31f16c27e5cce634d3d75935e7ef24b41b17a4af595a86",
+    "proof/perf/pixels-quick.json": "1999de406c7f334e5e5cc8f78d218105314ef2b4061abcea8e11a6304e3d6ff3",
+    "proof/perf/pixels-shadow.json": "7a6264ef4d8629213318eb5e072cc235d425328fa62da17f7a38569e08551d8d",
+    "proof/perf/prior-reports.zip": "71b6a9b4f0c53695abcd00c4e6d2e869db6b2c843a8989503cbd8b826ad15263",
+    "proof/perf/profile-5a8671ec.json": "f741f62fffe31c99d3a2291cf724fbed2fb77e5180e14c46aebfd600651ba650",
+    "proof/perf/profile-b68400b8.json": "2ea6118abd48eeab287fa25059e1f1af01b2fb420189ee5f4752b37da33e9a1c",
+    "proof/perf/profile-b9797ec9.json": "34a464a04846dc1b3f0887292f8a992c80f9b1c3b439bccf29c5d78df541d622",
+    "proof/perf/realtime.json": "e894efa24ebf8627c19cbfa59058c5abef568dcdb320ff5801bcb59711aff42d",
+    "proof/perf/renderer.patch": "584dc1ed2ed8acacb5197c5b232e5a9dcda8a683856e9a5209292664c58eb126",
+    "proof/perf/results.txt": "7f80b794237122084eef3be2300fcbf5151ea77efbc47266bb1a3843a18eb5b6",
+    "proof/perf/reverse.json": "894d20601ab7c0ec7463e0e0d0a0cc79fabfd5009b928969b610865dd6e5079e",
+    "proof/perf/spine-before.json": "492b50b015b30b910bac6d9b74a326cdbcee7adb6671038f0b237468d1e11540",
+    "proof/perf/suites.log": "24d5556e7ee8225b4fb74663a0aa3dcd5f38cd280f5f956d4eabd8723de61d26",
+    "proof/perf/web.json": "ad1d776ab508400af2dc84cd142ad7147d67a9b4874bf84bb9f9fb46bafc2a82",
+    "src/air.mjs": "83b023a63a76287d5ddfe77a50f36afcc587f16272e60d005633c0c0825deae8",
+    "src/architectural-light.mjs": "2b26fdd12a57cb3a1dfb36f9f983a440f2097bdedac7406a9d9fe8eeb2215f9c",
+    "src/art-direction.mjs": "febb1c136031b29509efd3b7e7848f2801db329012e5cc9878353f36a9cc4b66",
+    "src/avenues.mjs": "10bbfd516e54002b721b7bcfd60616dc843f724cfca07061324bc94717211462",
+    "src/batches.mjs": "9be5a6020548b2f906c65d49a34646432c122ed36e459a47df43c4f71b0616db",
+    "src/bezier.mjs": "4109833c5f8ab1b3938b8b1153d2a0a185b601b13949a96f9f09efa4b95ed81e",
+    "src/box-stream.mjs": "bf5f112ccc7f9fe26b410db09bd208fd5da92bc56d5fac373c2d9fc9db2fb26e",
+    "src/camera.mjs": "c12143924ad57298916e5b437b26addd67fa34855c2223ab0c34fa1b2b4119e7",
+    "src/city-detail.mjs": "5f56d7d012a6d6b122b7325694a765a927255f9de8825a2f604943aba3c88fe1",
+    "src/city-save.mjs": "b2f0135b1d2593a63f0ee244ffb99542d28c9f13d6d9ea80f598ad2a58168494",
+    "src/city-screen.mjs": "a64f20d16cb8437dcd7031ef6c0bef28348c3107bb02303bc3173be6a5a1d55a",
+    "src/city-state.mjs": "cfbde335bead535ae8a1bd8f473bbd95b91c86f4724ba9971d7b32a828b0013a",
+    "src/city-view.mjs": "44cae7c391d47d6d9532c345fc3f0e4a76e0a4216461d72c420a0b8331c1b0c0",
+    "src/deck47.mjs": "0f1124f4a1f006d0f467f9e5b254b0975df87642f1997e366b4b1642d81101a6",
+    "src/departure.mjs": "646ff6818b24c3e19827305f94b2e3594254ad26e8dff498e369e3196a0ff028",
+    "src/district.mjs": "239c7fd3d8011a4b36bf8b15303c0b5bb79b6ef0530b84cae5a0492c472f2b0f",
+    "src/downtown.json": "242cb4d47dcc582764bb07b3b6f643ae1e9d759976f030fcf8f657ec962c510b",
+    "src/effect-atlas.json": "2cfd6a57019298c7ed3ac491e42960a5497309ed708ce4ec607a3ca6ddd685e2",
+    "src/effects.mjs": "a6279b64376aa3518759ac7d18c7e21e03a358b41d8f518692ba940a62349bdd",
+    "src/elevations.mjs": "3253c5abe8f38d83261aef5de5b411f43657bb1049b2d72272115bd82137f4e7",
+    "src/embers.mjs": "c95847e371b2b789d1044d04faf3993e7617b4aa916761203e3693c2087fd50e",
+    "src/encounters.json": "909bdd244f7d55712fb9cfb8fc2b7624c110cbd14bf84dc7ae83d88f5d4b001e",
+    "src/endless.mjs": "1f9c9068ef32338b6b50f536f30349e16145c620bba65be070ecd6f0619bb6be",
+    "src/engine-LICENSE": "4a0ae6ed06f277f289a4b0c20b6949640aa02bc491f0cb46b2be24d843256ca7",
+    "src/engine-runtime.mjs": "114eb814c2035d890c810d91abfae3e882b662b1afc07728a04b98e7ef03378c",
+    "src/express.json": "c7620b63170b4ef36403c8bd8cdf83073e857d40d5f86fef4b3230d72914f36a",
+    "src/express.mjs": "d35c9ee9e9208e557f4ee12e91594f4b2aee9a5043f2fc298e0189803c65f8d6",
+    "src/finish.mjs": "c31f5cda76e0448637cec6a43ab13ea3bc9d0c109d4d394ee3c35a7a5ed827ac",
+    "src/flightline-view.mjs": "7f50ebc89a711d571ea6ae51f39bd6a7684a0aaced3f3632999245723d0ed6be",
+    "src/flightline.json": "47a0a49537c86018ac500b4cc3e35e29bc038eb85a4aab00d7fa16d09d8c4921",
+    "src/floating.mjs": "5816f07ed0e91e69e4418837d4f2214b2b5e67e49c514d8190fd99e7450b30dc",
+    "src/flow.mjs": "df0ff57d03f152c5d6fad540ebe3416cb3da4116932c0f7f647b1be595709c55",
+    "src/followers.mjs": "9856797a1c8894ccfbeb9bcd3f5a89ab195389112a235fa9bd406a63fc2f7cc5",
+    "src/formation.mjs": "7303ca7d2a9be51ef466fb5ba18d4677ecefaeef9755a6e7a35ae4b41ac07b29",
+    "src/hazards.mjs": "0c4133c544eb1acd815193123d1b60606057598cae83236a0afff0e0a1812408",
+    "src/history.mjs": "3f91dff7ecc59d43869007f24730e705e5443632079114bf215b0f07c0bc2007",
+    "src/index.html": "5db71fac9682e573eff04f559f5d9f5e8dacc45ad332fd32e45896a454138201",
+    "src/interference.mjs": "3ed022b511f759dc2eb2d3e378a1ab1c22d9fee2d5335efc8347ad8da5d445d6",
+    "src/lanes.mjs": "d5a8654df848e72a3eba7f5d82ea6df2a5cefa07e2daf7deeb2dad52cbdb5268",
+    "src/main.mjs": "0d0a94132ac361d329b46cb105572f71d1ed7fc3248a9e52ace0e2f56d148128",
+    "src/mesh.mjs": "c192b52442ff528923b5ba4d0f7fef1646994db1ac259212ba7eed7eb567dd49",
+    "src/metropolis.mjs": "85f9636ba2e3b145ce26fc18d86323534a0e4bd2edd1f927c3c911c1ce8c07a0",
+    "src/movement.mjs": "2499e3d10ff114f56f23e4349ebd73cad00dcd3ad9b09ff6c22ce35fdb64a8f5",
+    "src/music.mjs": "22765dfcc658717a895b3eedf2bceb9fa79e9cf7aa484b6326bf0a7a9fa4a91f",
+    "src/options.mjs": "d9cba62d1c23e6f15dcbb611ccb8e99cb92a1d8bd1becbe5f295113caa2251bd",
+    "src/panels.json": "57a79ec3ce8ef41781f1923543338ac329876b34d813af459665a4a31bf9fc3e",
+    "src/passages.mjs": "8844fc6894cb7faa8456ae692d1ed977b6c425cb948290966ba98f4aba28e040",
+    "src/platforms.mjs": "776aaa5aa8a198a9b665d1f4c2fceef47bdd3c61226be6093a080bce8a77fa37",
+    "src/powers.mjs": "04942fcb740b3de8202fd95205c7502dd2f3b6cb764e204b2240b62ac3c4697f",
+    "src/precinct.mjs": "40c2ae16a6174897c9f3ca4ed009d5e076ec1c07375ee5d3b1bf27114cb2a753",
+    "src/profile.mjs": "280479f87db548ed6aad59456b682bdeff961f42a5c9b154603d68e75f8c5c64",
+    "src/profiles.mjs": "4219b38e1fc2b3307365f9f39c9e7c3f0de0597e674fae027bd9b776e2bc06fe",
+    "src/quality.mjs": "04bb727a2d69444382ae5ced163138be2531abfc3432554b48c07b1e04df3019",
+    "src/ragdolls.mjs": "2e524a661738f648245547035c14144ea7f641c5b3edd3cc4ae1b58eb78287c9",
+    "src/rescue-cue.mjs": "2135a210de7649bec102a59f1a2eb832730a1a245a80bdc7b3b5b184ea1c59a2",
+    "src/routes.mjs": "4985d66e15baf92d68b98a5b737f3d6ef3797057dd3cbd00cdc8b56f4b51dcb4",
+    "src/rules.mjs": "e76b64f27eb7fc1da271c6bb416789eb01e4b91a170a133254f36c898050a2a3",
+    "src/runbook.json": "6acde6bd553780a64f63fce9bb6d3f32cc8ac5ed6c1895874e9682187ac9fa34",
+    "src/runner-parts.json": "cecf25db6189ec224f7b2df8745d5ff3892de28e82109d0f0e21464be60c9216",
+    "src/scene.mjs": "8412c145998fe800a955fd79e0bdd7ef1916f13a3e9ecff6147767029f21d826",
+    "src/shift-inputs.json": "7373a43138b81cea5cbf921d5c5dbf2f494c3a9c1afa2c16e7c1c823732c2d97",
+    "src/sight.mjs": "35ebec92b99f924d38e60268634df792ac4755fe455de0f29d96f8ce1b92a9ae",
+    "src/signal-ui.mjs": "6f2def913d05f13a70a6713996c469d41fb4d131017af9d29cc1e38aa3e7d1ce",
+    "src/signal.json": "4bc7433dbadcab748973dcff6f4760a719a5aaf3e58422ff673f94634d74f9b5",
+    "src/sim.mjs": "5e0482b458b698e41b3e2880c81be4671c11064f0d048edb860d91f39dbfcb1b",
+    "src/sky-contact.mjs": "342691e110fbf27707a56d1c9debda7870cd32b1aebaf3aebba93858de6ae2d8",
+    "src/skyline-view.mjs": "50c4a444f6d04e2e159538876719c86c54eba1a8905fa71d00a5d1f17652870e",
+    "src/skyline.json": "282534fae67c4c8f4998d77b9b4d5ad4077cfb16a783cdbb5ab7d63f7a5bdb86",
+    "src/skyline.mjs": "4acdfb3fcebcedb1c6aa8642b7c2f6701b3fa8f37f5768da92a2b142018b4e3c",
+    "src/sound.mjs": "11da14536398d332f266809c846ad7d018219ac782c51b24fa8fb1e32ce621a3",
+    "src/street-batches.mjs": "f4d6d3e04729f3a72df3e9b3b130e4d547e24c5aa0028036f90aefe1faa033a6",
+    "src/style.css": "d9c99612a3ad46cd6f67f014f6b34663545f73a76e9bee5050e23632fad48ae3",
+    "src/surfaces.mjs": "3a3108b5ad9cff45f60df8d909071af5fa419dd12e6904376f80c49d88834459",
+    "src/terrain.json": "02d3089709c8a6d2e8b490dcc79ee08ace97cc49a98c88629642eae545b7541a",
+    "src/three-LICENSE": "bfe119ea4fd413f5f7ca3fcd63adb0c4a073ed39daa2fe7d3e6b769e21272601",
+    "src/toon.mjs": "0bff3f79df37dd2e595a6212ef159a0608135affa011f102f83b753ad603e457",
+    "src/towers.json": "41f168ded26494ea576d363dc99cfa3beca07c46c8c827e3608f8b4b781ce5c9",
+    "src/towers.mjs": "a55c217759b60f1df0c3b156c0c479fe1b418615fc2d2c78f1c12a2652226479",
+    "src/trials.mjs": "096bc8c5fa417c810bc036ff52676832b0b759f84f5664dde0f230599a4eb23c",
+    "src/visibility.mjs": "b4ca134d4f0f9b2a9a15d6aa25d73bd8b67fb251c822e9544b445dff539e4900",
+    "src/ward-map.mjs": "e11c772d3271a6dcdaa7538714fa3119f7e58e40136dfb9bb6177162868b6b1d",
+    "src/wards.json": "797528a63cce21eeeec1220b2651f87bb86291abfadd994d79a1abb814799142",
+    "tests/perf/bench.py": "a40862a8700589e8a9c45eea566f7e7b2eb0a26c3e3f41397eff50c0d05fb463",
+    "tests/perf/compare.py": "6526347e33a97f5a80b1142ad32cfb8ecce9d6459c7a3586d477df5d4d928fcb",
+    "tests/perf/high-static.py": "5512409fde5625dedf9e6d7fea55de7da63b4960f994416329d7103af428a494",
+    "tests/perf/history.py": "e5feeae2e0880033ad9d6fbe548767b3c430fa86034fc6118de2e58c5e199867",
+    "tests/perf/isolate.py": "1e5df72049f9832d37e75355119565e2423ecd21fb539a6c38ef72d79199938a",
+    "tests/perf/live-pairs.py": "f7cd7613201cec8ef5c0c106edb61b1af5d184cbf851805ac8b05c5aa710ff63",
+    "tests/perf/profile.py": "eba90031e2341165cd7a2b59d44bfc74bf7df7718ff915ead1fa2731d8994167",
+    "tests/perf/realtime.py": "9e370fa34c7092358b4fe8e97abf77a267ad18f0726e6dd94e43220328329dd8",
+    "tests/perf/stream.mjs": "52b2f3c06ffa1508904c73cc8739582442d04b477916001de00b8daef16bf72f",
+    "tests/perf/verify.py": "bfd335ffbd467636da832d9a4aae2bcbc033539ca224e38a985fa0ec83ea92b5"
+  },
+  "publicCopy": {
+    "reason": "As in the 5.3 release, replace the two private content bank links with Internal Content Bank in the current and archived project records. Only the corresponding record hashes change. The game, tests, traces and performance samples are unchanged.",
+    "originalDigests": {
+      ".agent/skydash-kit/spine.json": "cd2392dbe397ef55c805d26d004e357a0efa709646d0d598dc854b9df07d2b49",
+      "proof/perf/spine-before.json": "0662999aad06702e3562b358311b7e816271338a94bb21367786da2f0f334921",
+      "proof/perf/validation.json": "267ad7672402c615f388169a5db6b80c2caf142f62d0dd557631f205ffecaa2f",
+      "proof/v60/passes.json": "fe86e1ad5994049a6f0d3272606ff1050f1bb5ef5d355e3f132d1a10c66eb80f",
+      "proof/v60/changes.zip": "6a9278e96269f03a1cac6e9eb47546d37ce61920a8a3249f3554e777ea750e40"
+    },
+    "publicDigests": {
+      "proof/v60/passes.json": "2106f36852cb5dbeff61dca8dd6c04cfeb2a439b9e4f21073c271becc9afb5cf",
+      "proof/v60/changes.zip": "05e0e3f16069f9c9f87f216f64e59687a6abca7f3621c215c64b3e8cbcbde96f"
+    },
+    "historicalSpineDigestMap": {
+      "a3ddce7cd30d8f8e2d90ff3af4d94697b367ac7206f702462905f835d435b5b2": "564f5dd0bfd4c2c53e1a12eebd7477ed2f041ea863db6f26a3ac709244f67258",
+      "55deb5bbc7bf49a65cc3d482d209c70be5c810d9fa93cee2b7e80f4944fc5d25": "4b5af81242b5103fd54ab33eefb719729fac27374545972772531d90fa3f5b92",
+      "3c4eab6cfb5f2a349761f0e3574bebae58a2c33665829b3272c2d019dfd30528": "ff881d0d0d5fff6649503db31cc705437ebe204ac9041461c552fb7e81419657",
+      "0662999aad06702e3562b358311b7e816271338a94bb21367786da2f0f334921": "492b50b015b30b910bac6d9b74a326cdbcee7adb6671038f0b237468d1e11540"
+    }
+  }
+}

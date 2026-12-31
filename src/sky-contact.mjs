@@ -1,3 +1,4 @@
+import {Motion} from './profiles.mjs'
 // A side normal points *toward* the wall, irrespective of which side of the
 // avenue the wall occupies. A forward collision only spends forward motion.
 import {axis} from './lanes.mjs'
@@ -45,7 +46,7 @@ export function faceContact(s,r,prior,dx,emit,award){
  if(++s.hang>(flight?148:81)){
   s.wall=0;s.kick=10;s.vx=side*2.3;return false
  }
- s.vz+=Math.max(0,Math.min(flight?.56:.166,(flight?11.85:10.8)-s.vz))
+ s.vz+=Math.max(0,Math.min(flight?.56:.166,(flight?Motion.wallSpeed:10.8)-s.vz))
  s.vy=flight?Math.min(4,Math.max(dx===normal?1.09:-.36,s.vy-.35)):Math.min(4,Math.max(dx===normal?1.6:-.68,s.vy-.3))
  s.y+=s.vy/60
  s.h=Math.max(.19,s.y-r.y)
