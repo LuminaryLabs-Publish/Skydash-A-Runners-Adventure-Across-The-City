@@ -18,6 +18,7 @@ jobs:
     timeout-minutes: 10
     permissions:
       contents: write
+      actions: read
       pages: write
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
@@ -30,8 +31,6 @@ jobs:
           ref: gh-pages
           path: site
       - name: Publish the verified HTML to the configured Pages branch
-        env:
-          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           test "$(git -C site ls-files)" = "$(printf '.nojekyll\nindex.html')"
@@ -44,10 +43,9 @@ jobs:
             git -C site -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m "Publish Skydash ${GITHUB_SHA}"
             git -C site push origin HEAD:refs/heads/gh-pages
           fi
-          # Bot pushes do not trigger branch-based Pages builds automatically.
-          # Request the native build, which deploys from gh-pages under its own rules.
-          gh api --method POST "repos/${GITHUB_REPOSITORY}/pages/builds" --silent
-      - name: Confirm the public game matches the verified input
+      - name: Verify the live game and request a build only if Pages did not start
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           url='https://luminarylabs-publish.github.io/Skydash-A-Runners-Adventure-Across-The-City/'
@@ -55,6 +53,18 @@ jobs:
             if curl --fail --location --silent --show-error --max-time 20 "${url}?build=${GITHUB_SHA}&try=${try}" -o live.html && cmp -s live.html checked/index.html; then
               echo "[Play Skydash](${url}) · verified ${GITHUB_SHA}" >> "$GITHUB_STEP_SUMMARY"
               exit 0
+            fi
+            # Give the branch publisher 40 seconds. A slow build is not a missing build.
+            if [ "$try" = 6 ]; then
+              revision=$(git -C site rev-parse HEAD)
+              builds=$(gh api "repos/${GITHUB_REPOSITORY}/actions/runs?head_sha=${revision}&per_page=100" \
+                --jq '[.workflow_runs[] | select(.path == "dynamic/pages/pages-build-deployment")] | length')
+              if [ "$builds" = 0 ]; then
+                echo "No Pages run for $revision. Requesting one build."
+                gh api --method POST "repos/${GITHUB_REPOSITORY}/pages/builds" --silent
+              else
+                echo "Pages already started for $revision. Waiting for the live file."
+              fi
             fi
             sleep 8
           done

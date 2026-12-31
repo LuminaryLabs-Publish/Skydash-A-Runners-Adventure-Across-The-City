@@ -270,7 +270,7 @@ The landscape route and recording tests drive keyboard events against a controll
 
 ## Publishing
 
-Every push to `main` runs [Deploy Skydash](.github/workflows/deploy.yml). It assembles the standalone game, checks its SHA-256 against `proof/candidate.json`, updates the dedicated `gh-pages` branch when needed, requests a Pages build and compares the live HTML with the assembled file. Run regression tests locally before pushing. The only workflow trigger is a push to `main`.
+Every push to `main` runs [Deploy Skydash](.github/workflows/deploy.yml). It assembles the standalone game, checks its SHA-256 against `proof/candidate.json`, updates `gh-pages` only when the game changes and compares the live HTML with the assembled file. If the site still differs after 40 seconds, it checks for a Pages run on that exact `gh-pages` commit. It requests a build only if none exists. Run regression tests locally before pushing. The only workflow trigger is a push to `main`.
 
 For a fork, initialize `gh-pages` with just `index.html` and an empty `.nojekyll` file. In Settings → Pages, select **Deploy from a branch → gh-pages → / (root)** and set the verification URL in the workflow to the fork's Pages site.
 
