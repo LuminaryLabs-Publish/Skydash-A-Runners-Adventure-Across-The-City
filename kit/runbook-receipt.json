@@ -1,23 +1,45 @@
 {
   "inputs": {
     "kit/Motion.nexus": "645730097ffb07331e451c99396d14cf43db5acdcd65356419a7a8c2cfd3f9ad",
-    "kit/Rescue.nexus": "161d0816d3502dd00d7397a192612f9187919bb58b4e8d316395c1d3af7b3ad0",
+    "kit/Rescue.nexus": "17fd2cc5bb06251fbcc94063df8f4ba6b3984a0bff616bc2654d07cf37c4b9f4",
     "kit/Lens.nexus": "de438f10dd1b353bd09dcff79a4b992b9b9a830ac756a2f2316cc6da65068247",
-    "kit/Performance.nexus": "0f5f1eb1f823733fdaf9f2963db1e7007b5ccf59eb9e83beac9c980712ac393f",
+    "kit/Performance.nexus": "d566d8a58a7dc8ae496bd1e6bf70a1d9e2b4dd633f648b7caf7c35d1a4b769a8",
     "kit/DistrictArt.nexus": "2753b8a54853ea93340cc75c4cfbd6ad8d805bb5b54ba04e2181640574162da3",
-    "kit/Skydash.nexus": "c857c263b258fbec7021578fffe64fc94113c924584735c9c2d44b84eb63b708"
+    "kit/circuit.mjs": "eef7d8f44b1458aca48934f003e9a81e04a7398f6f69a331189870fb8ca3c77a",
+    "kit/Circuit.nexus": "3e42d4c1ae0ccb19479e598b121e2907955a4a6a7144b356cb75875ec127a3d2",
+    "kit/circuit/downtown.nexus": "3c490512e92d30377011b55e82d80b97fcb4e7b68b87b6845fb8b71c5b99d2b9",
+    "kit/circuit/steelworks.nexus": "cb72c349712fdfcb5f00fa1bb3d143e895cc4de66549fa7393aba1cefcdd0d40",
+    "kit/circuit/vertical-city.nexus": "136cd22a6f68c570f3913d7b96a9dedcc2f50318ad7e47572648566638e4eb49",
+    "kit/circuit/crane-yard.nexus": "97d934655959f04ce7d17c3db7c2d74d3ff9501972ec5c145ea6c498b4ff6a7f",
+    "kit/circuit/express.nexus": "be22fa5f7bfa20ada09de9a6b47c204c6afe54eaca1288ee4e85611e523d16bd",
+    "kit/circuit/night-market.nexus": "4a4eca9a950a7ba7ea30f27e853f54f4a03691bb056efd98187601da97e78d37",
+    "kit/circuit/labyrinth.nexus": "5a08aae5a087667d387a0e68f7092f5a58515c982c4b182dccb1014763ea2e2c",
+    "kit/circuit/rescue-district.nexus": "044ea68bbe8694e5a51bbbd95245742c0038375efe9e6dd50e29b1856f3727ec",
+    "kit/circuit/spillway.nexus": "789e9acfe1116056993297dbb732c54402b762900de1c2d265cb182b1d39c71a",
+    "kit/circuit/harbor.nexus": "364f61eed694e6dd83be67884f58574b6bd155620449fbf94e3d899c4b5d528d",
+    "kit/circuit/freight-towers.nexus": "8f4de0701e0bfb52723781466a6afb65f9e9992b2fdbc9a644c735a55418ec52",
+    "kit/circuit/wind-corridor.nexus": "6974d45df038de59b9a285be2e291c0585b9b98891119cd8d95ed19be14114d5",
+    "kit/circuit/glass-district.nexus": "cff57d21512705f9d9fe9e8256f6425a34831886b98d4f5ffbbb795ac50a1b1d",
+    "kit/circuit/solar-heights.nexus": "01e63f051241ca0c3e715a4dab7eb421ed0a134bd385c2679d4409c3420b9fea",
+    "kit/circuit/power-grid.nexus": "96c55e25fde554b70e030d66c43ff416c8ef7b4f74cca59a10b1739ec317c8aa",
+    "kit/circuit/blackout.nexus": "0b72795583e1b8a371c5bbe1e0804751f399d04f008f441e8695773fa908d00f",
+    "kit/circuit/airspace.nexus": "5acc756c95e418494da46b2900da7c5754f5252d3e64bde8945a11f0c5632308",
+    "kit/circuit/skybridges.nexus": "58c6432b8df12e56682cd0e7d09e882b5a0ad0a8303028f3956ba7374f3dda27",
+    "kit/circuit/collapse.nexus": "f22d31837a2e2fff2f2850d2ff937cd97d6cd0b1c626df2953ffa0d0c02e044f",
+    "kit/circuit/homecoming.nexus": "34e82be7da233d70354437de131b73a3ef89d0aff93adf012aed1e8d4e2900cf",
+    "kit/Skydash.nexus": "4d006edd17dfa30bf7825d9b34f039310a6dc0a1474e956ddb486763b66550d7"
   },
-  "compiler": "83c937b307e465eeca99dc66ad1a33cd959741550997de3594042fea341086f2",
+  "compiler": "a77cba26f6ab3660c4540edef4978f6cb19570f7577504cbd5f7ec45d34aeb93",
   "receipt": {
     "schema": "nexusengine.production/1",
     "id": "skydash-runbook",
     "version": "1",
-    "lock": "14548429b599ab45",
+    "lock": "d6503b34bc29b86a",
     "inputs": {
       "state": {}
     },
-    "output": "9239c318a0789648",
-    "digest": "32e6041aa5b35b11"
+    "output": "7978f2c6f0e2a4b0",
+    "digest": "5c05017df40b7b06"
   },
-  "output": "6acde6bd553780a64f63fce9bb6d3f32cc8ac5ed6c1895874e9682187ac9fa34"
+  "output": "ce691c6d551b04f6ed0879589b932ca417f1a0a18478f08b4e6b3efefc8e27b9"
 }

@@ -1,0 +1,55 @@
+{
+  "kind": "producer",
+  "id": "skydash-leg-blackout",
+  "version": "1",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "part1",
+      "use": "skydash-bind-leg-blackout",
+      "version": "1",
+      "bind": {
+        "state": "input.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "part1.state"
+  },
+  "profile": {
+    "id": "blackout",
+    "name": "Blackout",
+    "hint": "Trace the path between light pulses",
+    "trim": 11403186,
+    "floor": 3164012,
+    "sky": 1515592,
+    "beats": [
+      "beacon",
+      "offset",
+      "beacon",
+      "fork",
+      "beacon",
+      "gap",
+      "beacon",
+      "offset",
+      "beacon",
+      "fork",
+      "beacon",
+      "gap",
+      "beacon",
+      "beacon",
+      "heli"
+    ],
+    "width": 3.35,
+    "shift": 1.86,
+    "period": 3.8,
+    "lit": 0.48,
+    "gap": 4.45,
+    "next": "airspace"
+  }
+}

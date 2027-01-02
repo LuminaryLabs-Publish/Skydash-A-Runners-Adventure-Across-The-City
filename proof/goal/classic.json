@@ -1,0 +1,59 @@
+{
+  "build": "687f18d00a2adeedd8ca1e8113ef7e960c03442554c22faed0cee446c988043f",
+  "pilot": "f6ee548872fabe3f8ea01fca4ca4cf03456a616f8aca75a00f84101ac28c2967",
+  "wards": 60,
+  "meters": 40800,
+  "blocks": 1200,
+  "curves": 3600,
+  "failed": [],
+  "routes": 181,
+  "deliveries": 9094,
+  "ticks": 804771,
+  "checks": {
+    "landings": 35505,
+    "stairs": 990,
+    "stairsWalked": 13860,
+    "transfers": 960,
+    "grateRecovery": 2400
+  },
+  "graphics": {
+    "views": 536100,
+    "rays": 3196046,
+    "transforms": 3251774,
+    "cuts": 237961,
+    "count": 0
+  },
+  "fixes": {
+    "8": {
+      "14": {
+        "left": "stair",
+        "right": "roof"
+      }
+    },
+    "30": {
+      "13": {
+        "left": "roof",
+        "right": "stair"
+      }
+    },
+    "32": {
+      "4": {
+        "left": "roof",
+        "right": "stair"
+      }
+    },
+    "33": {
+      "17": {
+        "left": "stair",
+        "right": "roof"
+      }
+    },
+    "46": {
+      "13": {
+        "left": "roof",
+        "right": "stair"
+      }
+    }
+  },
+  "matchingSignatures": 60
+}

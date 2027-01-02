@@ -1,0 +1,55 @@
+{
+  "kind": "producer",
+  "id": "skydash-leg-solar-heights",
+  "version": "1",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "part1",
+      "use": "skydash-bind-leg-solar-heights",
+      "version": "1",
+      "bind": {
+        "state": "input.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "part1.state"
+  },
+  "profile": {
+    "id": "solar-heights",
+    "name": "Solar Heights",
+    "hint": "Spin, then brace before landing",
+    "trim": 16769906,
+    "floor": 4218527,
+    "sky": 16761989,
+    "beats": [
+      "launch",
+      "chute",
+      "launch",
+      "long",
+      "launch",
+      "vault",
+      "launch",
+      "chute",
+      "long",
+      "launch",
+      "gap",
+      "launch",
+      "long",
+      "launch",
+      "grid"
+    ],
+    "width": 4.15,
+    "boost": 1.5,
+    "gap": 5.7,
+    "perfect": 215,
+    "drop": 1.45,
+    "next": "power-grid"
+  }
+}

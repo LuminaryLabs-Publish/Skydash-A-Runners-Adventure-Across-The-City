@@ -1,10 +1,11 @@
 import * as T from 'three'
+import {cityProgress,goalLine,wardCount} from './city-progress.mjs'
 import {locations} from './district.mjs'
 import {skills} from './rules.mjs'
 
 const kits=['dash','leap','clock','hook','pulse']
 const hints={
- city:['shoe','Living City','Build permanent rooftop shelters and find a way through 60 connected wards.'],
+ city:['shoe','Living City','Lead a runner through a green arch in each ward. Every shelter stays open.'],
  launchCity:['shoe','Start','Run from your selected station.'],
  continueCity:['resume','Continue','Resume the saved run.'],
  shelve:['home','Save and exit','Leave the city with your current run saved.'],
@@ -18,7 +19,7 @@ const hints={
  play:['clock','5 min shift','Lead 60 people through the green gates in five minutes.'],
  locker:['bolt','Abilities','Choose a timed power or try any skill in Endless.'],
  records:['trophy','Records','See your best score, longest line and total rescues.'],
- guide:['map','How to play','Learn how to wall run, vault and avoid your own train.'],
+ guide:['map','How to play','Lead runners to shelter, explore the city and learn the controls.'],
  settings:['gear','Settings','Adjust video, audio, controls and accessibility.'],
  pause:['pause','Pause','Take a break or change your settings.'],
  resume:['resume','Resume','Return to the course with your current line.'],
@@ -47,6 +48,7 @@ const hints={
  reduced:['access','Reduced motion','Stop floating icons and outline pulses. Skip the entrance.'],
  contrast:['eye','High contrast','Strengthen outlines and menu contrast.'],
  hud:['screen','HUD size','Resize the timer and rescue counter.'],
+ circuit:['map','10 km circuit','Change the rooftop challenge every 500 m on new City and Endless runs.'],
  arrival:['shoe','Animated entrance','Play the camera sweep before each run.'],
  swap:['swap','Left-handed touch','Swap the stick and the action buttons.'],
  buttons:['controls','Touch controls','Choose automatic, always visible or hidden.'],
@@ -55,9 +57,11 @@ const hints={
  slide:['slide','Slide','Duck under a violet barrier.']
 }
 const slot=id=>'<i aria-hidden="true" class="glyph" data-icon="'+id+'"></i>'
-export function home(save,stored){
+export function home(save,stored,memory){
+ const city=memory&&cityProgress(memory)
+ const title=city?.complete?'City restored · '+city.total+' home':city?.settled?city.settled+' / '+wardCount+' wards sheltered':goalLine
  const button=k=>'<button class="station s-'+(k==='endless'?'locker':k)+'" data-action="'+(k==='play'?'city':k)+'">'+slot(hints[k][0])+'<span class="tag">'+hints[k==='play'?'city':k][1]+(k==='play'?' <i>»</i>':'')+'</span></button>'
- return '<section class="title"><header class="brand"><h1 aria-label="Skydash">SKY<span>DASH</span></h1><div class="tagline">A Runner&#39;s Adventure Across The City</div></header>'+
+ return '<section class="title"><header class="brand"><h1 aria-label="Skydash">SKY<span>DASH</span></h1><div class="tagline">'+title+'</div></header>'+
  '<nav aria-label="Rooftop menu">'+['play','endless','guide','records','settings'].map(button).join('')+'</nav>'+
  '<button class="track" data-action="play">'+slot('clock')+'<strong>5 min shift</strong></button>'+
  '<div class="journeys"><button class="express" data-action="dispatch">'+slot('clock')+'<span>60s Escape　 /　 Daily</span></button></div>'+(!stored?'<div class="volatile">SESSION ONLY · Storage unavailable</div>':'')+'</section>'
@@ -170,7 +174,7 @@ export function makeFloating(models,finish,save){
    const symbol={dispatch:'clock',pause:'pause',win:'trophy',loss:'rescue',records:'medal',confirm:'close',guide:'map',locker:'bolt',settings:'gear',pausedSettings:'gear'}[next]
    if(sub&&symbol)sub.insertAdjacentHTML('afterbegin',slot(symbol))
    if(next==='records')surface.querySelectorAll('.stats div').forEach((el,i)=>el.insertAdjacentHTML('afterbegin',slot(['trophy','clock','bolt','medal','rescue','shoe'][i])))
-   if(next==='guide')surface.querySelectorAll('.guide p').forEach((el,i)=>el.insertAdjacentHTML('afterbegin',slot(['map','controls','jump','bolt','rescue'][i])))
+   if(next==='guide')surface.querySelectorAll('.guide p').forEach((el,i)=>el.insertAdjacentHTML('afterbegin',slot(['rescue','controls','jump','bolt','pause','map','clock'][i]??'map')))
   }
   for(const b of surface.querySelectorAll('button,label.option')){
    if(next==='planner'||b.closest('.connections,.runTools,.itinerary'))continue

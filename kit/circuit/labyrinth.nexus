@@ -1,0 +1,52 @@
+{
+  "kind": "producer",
+  "id": "skydash-leg-labyrinth",
+  "version": "1",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "part1",
+      "use": "skydash-bind-leg-labyrinth",
+      "version": "1",
+      "bind": {
+        "state": "input.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "part1.state"
+  },
+  "profile": {
+    "id": "labyrinth",
+    "name": "Labyrinth",
+    "hint": "Take corners wide for the crew",
+    "trim": 7471070,
+    "floor": 4296598,
+    "sky": 7781065,
+    "beats": [
+      "weave",
+      "split",
+      "weave",
+      "offset",
+      "weave",
+      "fork",
+      "weave",
+      "split",
+      "offset",
+      "weave",
+      "fork",
+      "weave",
+      "split",
+      "weave",
+      "rescue"
+    ],
+    "width": 3,
+    "shift": 2.05,
+    "next": "rescue-district"
+  }
+}

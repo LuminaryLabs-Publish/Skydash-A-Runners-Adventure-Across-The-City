@@ -1,0 +1,54 @@
+{
+  "kind": "producer",
+  "id": "skydash-leg-freight-towers",
+  "version": "1",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "part1",
+      "use": "skydash-bind-leg-freight-towers",
+      "version": "1",
+      "bind": {
+        "state": "input.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "part1.state"
+  },
+  "profile": {
+    "id": "freight-towers",
+    "name": "Freight Towers",
+    "hint": "Board lifts low, jump off high",
+    "trim": 16759395,
+    "floor": 7822700,
+    "sky": 15049601,
+    "beats": [
+      "lift",
+      "steps",
+      "lift",
+      "hoist",
+      "lift",
+      "hoist",
+      "climb",
+      "lift",
+      "steps",
+      "hoist",
+      "lift",
+      "hoist",
+      "steps",
+      "lift",
+      "gust"
+    ],
+    "width": 3.95,
+    "lift": 2.85,
+    "period": 5.8,
+    "height": 2.25,
+    "next": "wind-corridor"
+  }
+}

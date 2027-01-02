@@ -1,3 +1,4 @@
+import {circuitView,circuitSky} from './circuit-view.mjs'
 import {vents} from './embers.mjs'
 import {frontageStyle} from './art-direction.mjs'
 import {Lens,Motion,Rescue} from './profiles.mjs'
@@ -11,7 +12,7 @@ import {snapOffset,wardSky as districtSky,routeMark} from './art-direction.mjs'
 import {smooth} from './bezier.mjs'
 import {cityDetail,walkingPose} from './city-detail.mjs'
 import {cityBlock} from './city-view.mjs'
-import {support} from './lanes.mjs'
+import {support} from './crossings.mjs'
 import {fallingCrew,crashPose} from './ragdolls.mjs'
 import {chaseCamera,animated} from './camera.mjs'
 import {offset,liftHeight,ledge} from './routes.mjs'
@@ -55,6 +56,7 @@ export function makeScene(canvas,pack){
  renderer.shadowMap.type=T.PCFShadowMap
  const sun=new T.DirectionalLight(0xffeedc,2.22),hemi=new T.HemisphereLight(0xe4f4ff,0xe5b9b3,1.87)
  scene.add(sun,sun.target,hemi)
+ const normalSun=sun.intensity
  sun.castShadow=true;sun.shadow.mapSize.set(1024,1024)
  Object.assign(sun.shadow.camera,{left:-16,right:16,top:24,bottom:-19,near:.1,far:80})
  sun.shadow.radius=1.45;sun.shadow.normalBias=.026;sun.shadow.bias=-.000105
@@ -65,7 +67,7 @@ export function makeScene(canvas,pack){
  const lightY=new T.Vector3().crossVectors(new T.Vector3(-16,26,17).normalize(),lightX)
  const sky=scene.background=new T.Color(themes[0][0])
  renderer.setOpaqueSort((a,b)=>a.groupOrder-b.groupOrder||a.renderOrder-b.renderOrder||a.z-b.z||a.id-b.id)
- let plan=qualityPlan(),tier=1,quality=true,reduce=false,phase=-1,chase=1,particlesOn=true,drawCount=0
+ let lastCircuit=false,plan=qualityPlan(),tier=1,quality=true,reduce=false,phase=-1,chase=1,particlesOn=true,drawCount=0
  let inkHit=0,strong=false,uiClock=0
  function syncInk(s,t,events,entry){
   inkHit=reduce||!s||t<uiClock?0:inkHit*Math.exp(-Math.max(0,t-uiClock)*9)
@@ -400,13 +402,19 @@ export function makeScene(canvas,pack){
   }
   function place(id,x,z,y=deck(r,b+z),s=1,a=0){return put(g,id,x,b+z,y,s,a)}
   if(r.sky){
-   const {rail,trim}=streetsAbove(current,r,c=>mesh(g,cube,paint(c)),place)
+   const box=c=>mesh(g,cube,paint(c))
+   const {rail,trim}=streetsAbove(current,r,box,place)
+   const track=r.circuit?circuitView(current,r,box,place):null
+   if(track&&!current.town&&(r.gate||r.bonus)){
+    const gate=place('gate-'+skin,bankX(r)+offset(current,b+25.27)-r.origin-(b+25.27)*r.bend,25.27,Y+r.rise)
+    if(!r.gate)gate.scale.x=.39
+   }
    const transit=cityBlock(current,r,g,put)
    const life=cityDetail(current,r,g,place,(x,z,y,w,h,d,c)=>{
     const o=mesh(g,cube,paint(c),x,y,-b-z);o.scale.set(w,h,d);return o
    })
    const recruits=r.people.map(p=>[p,borrow(g,p.skin,'recruit')])
-   into.set(i,{g,r,rail,life,transit,trim,recruits})
+   into.set(i,{g,r,rail,life,transit,trim,recruits,track})
    return
   }
   const slab=place('terrace-'+f,0,9,Y)
@@ -559,7 +567,7 @@ export function makeScene(canvas,pack){
    nextWard=goal
    const count=t.crossings+1
    const level=Math.min(4,Math.floor(count/2)+Math.floor(goal/20)+(goal%10>4?1:0))
-   approach={...s,regions:new Map(),seed:t.api.seeds[goal],town:{...t,node:goal,crossings:count,level,layoutVersion:5,skyline:newLayout(goal)},z:-71,
+   approach={...s,circuit:s.nextCircuit?{version:61}:s.circuit,regions:new Map(),seed:t.api.seeds[goal],town:{...t,node:goal,length:t.length+680,crossings:count,level,layoutVersion:5,skyline:newLayout(goal)},z:-71,
     intensity:Math.min(1,.13*level+.4*count/(5+count))}
   }
   approach.z=visual.z-680;approach.time=visual.time
@@ -575,7 +583,7 @@ export function makeScene(canvas,pack){
     if(q.bar)q.bar.visible=zone(approach)>=1
    }
    const q=upcoming.get(i)
-   q.transit?.(visual.time,reduce);q.life?.update(time,reduce)
+   q.track?.(approach,visual.time,reduce);q.transit?.(visual.time,reduce);q.life?.update(time,reduce)
    if(q.moving)q.moving.position.y=q.r.y+liftHeight(approach,q.r)
    for(const [p,o] of q.recruits){
     o.spot.visible=p.z<approach.z+21
@@ -632,6 +640,15 @@ export function makeScene(canvas,pack){
    scene.fog.color.copy(sky)
    scene.fog.color.lerp(tempSky.set(light===4?0x9484ab:0xf2f3ff),light===4?.066:.104)
   }
+  if(s.circuit){
+   if(!s.town){sky.set(color[0]);scene.fog.color.copy(sky)}
+   hemi.intensity=light===4?1.72:1.92
+   circuitSky(s,sky,scene.fog.color,sun,hemi,tempSky,accentSky,normalSun)
+  }else{
+   sun.intensity=normalSun
+   if(lastCircuit){sky.set(color[0]);scene.fog.color.copy(sky);hemi.intensity=light===4?1.72:1.92}
+  }
+  lastCircuit=!!s.circuit
   const mobile=cam.aspect<.95
   const time=reduce?0:t,visual=animated(s)
   {
@@ -658,6 +675,7 @@ export function makeScene(canvas,pack){
     const {r,moving,rail,railShadow,bar,gate,shuttleMesh,recruits}=q
     q.g.position.y=r.tower?-Math.min(40,Math.max(0,s.wave-r.base-29)**2*.44):0
     if(q.transit)q.transit(visual.time,reduce)
+    q.track?.(s,visual.time,reduce)
     q.life?.update(time,reduce)
     if(r.sky){
      if(rail)rail.visible=!s.cleared.has(i)

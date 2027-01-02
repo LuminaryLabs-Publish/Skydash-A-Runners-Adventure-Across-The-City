@@ -1,0 +1,54 @@
+{
+  "kind": "producer",
+  "id": "skydash-leg-spillway",
+  "version": "1",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "part1",
+      "use": "skydash-bind-leg-spillway",
+      "version": "1",
+      "bind": {
+        "state": "input.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "part1.state"
+  },
+  "profile": {
+    "id": "spillway",
+    "name": "Spillway",
+    "hint": "Build speed and jump at the lip",
+    "trim": 7401471,
+    "floor": 3701671,
+    "sky": 6602474,
+    "beats": [
+      "chute",
+      "long",
+      "chute",
+      "gap",
+      "long",
+      "chute",
+      "long",
+      "chute",
+      "vault",
+      "long",
+      "chute",
+      "long",
+      "chute",
+      "long",
+      "barge"
+    ],
+    "width": 4.4,
+    "boost": 2.55,
+    "gap": 6.9,
+    "drop": 1.9,
+    "next": "harbor"
+  }
+}

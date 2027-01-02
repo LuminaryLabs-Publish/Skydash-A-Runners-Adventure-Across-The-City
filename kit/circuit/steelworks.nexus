@@ -1,0 +1,54 @@
+{
+  "kind": "producer",
+  "id": "skydash-leg-steelworks",
+  "version": "1",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "part1",
+      "use": "skydash-bind-leg-steelworks",
+      "version": "1",
+      "bind": {
+        "state": "input.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "part1.state"
+  },
+  "profile": {
+    "id": "steelworks",
+    "name": "Steelworks",
+    "hint": "Follow the narrow beams",
+    "trim": 16761690,
+    "floor": 5271690,
+    "sky": 8434639,
+    "beats": [
+      "beam",
+      "beam",
+      "offset",
+      "beam",
+      "offset",
+      "gap",
+      "beam",
+      "offset",
+      "fork",
+      "gap",
+      "offset",
+      "beam",
+      "fork",
+      "beam",
+      "steps"
+    ],
+    "width": 2.65,
+    "taper": 0.85,
+    "shift": 1.8,
+    "gap": 3.5,
+    "next": "vertical-city"
+  }
+}

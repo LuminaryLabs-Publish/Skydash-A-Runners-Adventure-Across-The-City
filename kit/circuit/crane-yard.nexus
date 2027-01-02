@@ -1,0 +1,54 @@
+{
+  "kind": "producer",
+  "id": "skydash-leg-crane-yard",
+  "version": "1",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "part1",
+      "use": "skydash-bind-leg-crane-yard",
+      "version": "1",
+      "bind": {
+        "state": "input.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "part1.state"
+  },
+  "profile": {
+    "id": "crane-yard",
+    "name": "Crane Yard",
+    "hint": "Jump onto swinging loads",
+    "trim": 16755524,
+    "floor": 9659220,
+    "sky": 16762766,
+    "beats": [
+      "swing",
+      "beam",
+      "swing",
+      "twin",
+      "swing",
+      "gap",
+      "twin",
+      "beam",
+      "swing",
+      "twin",
+      "swing",
+      "offset",
+      "twin",
+      "swing",
+      "train"
+    ],
+    "width": 3.5,
+    "sway": 2.05,
+    "period": 4.6,
+    "gap": 4.2,
+    "next": "express"
+  }
+}

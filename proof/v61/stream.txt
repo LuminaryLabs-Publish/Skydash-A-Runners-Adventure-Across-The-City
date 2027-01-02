@@ -1,0 +1,1 @@
+PASS · Full cube attributes and face order, lossless transform/color packing, 4096 slots, growth, reuse, zero count, shadow fallback and limits

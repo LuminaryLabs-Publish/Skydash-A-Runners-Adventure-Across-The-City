@@ -1,0 +1,56 @@
+{
+  "kind": "producer",
+  "id": "skydash-leg-homecoming",
+  "version": "1",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "part1",
+      "use": "skydash-bind-leg-homecoming",
+      "version": "1",
+      "bind": {
+        "state": "input.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "part1.state"
+  },
+  "profile": {
+    "id": "homecoming",
+    "name": "Homecoming",
+    "hint": "Link skills and bring the crew home",
+    "trim": 14155621,
+    "floor": 4755079,
+    "sky": 16755833,
+    "beats": [
+      "hurdle",
+      "beam",
+      "wall",
+      "swing",
+      "train",
+      "awning",
+      "weave",
+      "rescue",
+      "long",
+      "barge",
+      "lift",
+      "glide",
+      "grid",
+      "rescue",
+      "hurdle"
+    ],
+    "width": 4.2,
+    "perfect": 200,
+    "bounty": 110,
+    "updraft": 5,
+    "gap": 6.15,
+    "boost": 1.4,
+    "next": "downtown"
+  }
+}

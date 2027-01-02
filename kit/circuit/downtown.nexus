@@ -1,0 +1,52 @@
+{
+  "kind": "producer",
+  "id": "skydash-leg-downtown",
+  "version": "1",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "part1",
+      "use": "skydash-bind-leg-downtown",
+      "version": "1",
+      "bind": {
+        "state": "input.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "part1.state"
+  },
+  "profile": {
+    "id": "downtown",
+    "name": "Downtown",
+    "hint": "Lead runners over red rails",
+    "trim": 4915153,
+    "floor": 11130839,
+    "sky": 7919615,
+    "beats": [
+      "hurdle",
+      "open",
+      "vault",
+      "hurdle",
+      "split",
+      "open",
+      "slide",
+      "vault",
+      "rescue",
+      "hurdle",
+      "split",
+      "slide",
+      "open",
+      "vault",
+      "beam"
+    ],
+    "width": 5.9,
+    "taper": 2.2,
+    "next": "steelworks"
+  }
+}

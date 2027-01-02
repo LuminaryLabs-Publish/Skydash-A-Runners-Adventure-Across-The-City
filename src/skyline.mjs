@@ -1,14 +1,16 @@
+import {planBlock,buildCrossing} from './circuit.mjs'
 import {activeWard,skyRow} from './ward-map.mjs'
 import flight from './flightline.json' with {type:'json'}
 import {has} from './city-state.mjs'
 import map from './skyline.json' with {type:'json'}
 import {axis} from './lanes.mjs'
 import {laneX} from './bezier.mjs'
-export const aerial=s=>!!activeWard(s)||s?.town?.node===0&&s.town.layoutVersion===5&&(s.town.skyline===51||s.town.skyline===52)
+export const aerial=s=>!!s?.circuit||!!activeWard(s)||s?.town?.node===0&&s.town.layoutVersion===5&&(s.town.skyline===51||s.town.skyline===52)
 export const street=map.street
 export function buildSkyline(s,r){
- const spec=skyRow(s,r.i)??(s.town?.skyline===52?flight:map).rows[r.i]
+ let spec=skyRow(s,r.i)??(s.town?.skyline===52?flight:map).rows[r.i]
  if(!aerial(s)||!spec)return r
+ if(s.circuit)spec=planBlock(s,r,spec)
  r.sky=spec;r.weak=false;r.sling=false;r.splitTower=null;r.train=false
  r.flowBlock={...r.flowBlock,title:spec.name}
  const {base:b,i}=r
@@ -59,13 +61,36 @@ export function buildSkyline(s,r){
   make('balcony',lane(22)+side*2.95,20.25,24,2.36,r.y+r.rise-1.08,side)
  }
  r.main=['hurdle','vault','slide'].includes(spec.center)?spec.center:'none'
- if(has(s.town,0)&&(i===7||i===13||i===18)){
+ if(s.town&&has(s.town,0)&&(i===7||i===13||i===18)){
   // Workshop residents provide an additional low crossing beneath the jumps.
   make('repair',0,7.62,23.38,2.7,r.y-1.84,0)
   make('repair',0,20.7,23.4,2.5,r.y+r.rise-.91,0)
  }
+ if(r.circuit){
+  buildCrossing(r)
+  r.exit='bridge'
+  r.circuit.allRides=r.city.rides.concat(r.circuit.rides)
+ }
  const people=r.people.filter(p=>p.key>i*6+5)
  const mark=(slot,x,z,y)=>people.push({key:i*6+slot,x,z:b+z,y,high:false,skin:1+(i*6+slot)%19})
+ if(r.circuit){
+  const {side,beat}=r.circuit
+  const rescue=beat==='rescue'
+  // Preserve the six resident slots and both outer boarding slots. Gold
+  // detours put the pair on actual catch pads instead of over a moving gap.
+  mark(0,0,4.9,r.y)
+  mark(5,-side*5.25,5.2,r.y)
+  mark(1,rescue?side*2.48:0,rescue?6.45:7,r.y)
+  mark(2,rescue?side*2.48:0,23.68,r.y+r.rise)
+  for(const k of [-1,1]){
+   const p=r.city.surfaces.find(v=>v.sky&&v.side===k&&v.kind!=='catwalk'&&
+     Math.abs(v.z-b-10.86)<v.d/2+.001)
+   if(p)mark(k<0?3:4,axis(p,b+10.86),10.86,p.y)
+   else mark(k<0?3:4,k*5.65,24.17,r.y+r.rise)
+  }
+  r.people=people
+  return r
+ }
  if(spec.flight){
   // Every resident stands on a generated plate. Stable identity slots allow
   // settlers from a saved city to keep their jobs after a layout upgrade.

@@ -1,3 +1,4 @@
+import {registerCircuit} from './circuit.mjs'
 // Compile once. Never resolve a producer inside a gameplay tick.
 import {createFactoryService,parseProducerDocument} from './Engine/src/core-domains/factory/services.js'
 import {fileURLToPath} from 'node:url'
@@ -21,13 +22,17 @@ export async function compile(write=true){
   operations.set(id,{id,version:'1',inputs:doc.inputs,outputs:doc.outputs,fingerprint:inputs['kit/'+name+'.nexus'],
    execute({state}){assert(!Object.hasOwn(state,name));return {state:{...state,[name]:doc.profile}}}})
  }
+ inputs['kit/circuit.mjs']=hash(fs.readFileSync(root+'kit/circuit.mjs'))
+ registerCircuit(operations,read,inputs)
  const job=createFactoryService(id=>operations.get(id)).open(read('Skydash'))
  const {outputs:{state},receipt}=await job.produce({state:{}})
  const {Motion:m,Rescue:r,Lens:l,Performance:p,DistrictArt:d}=state
- assert.deepEqual(Object.keys(state).sort(),[...profiles].sort())
+ assert.deepEqual(Object.keys(state).sort(),[...profiles,'Circuit'].sort())
  for(const v of [m.gravity,m.speed,m.jump,m.spacing,l.follow,p.poses.reach])assert(Number.isFinite(v)&&v>0)
  assert(m.triggerHeight>0&&Number.isInteger(m.brace)&&m.brace>0&&m.brace<60)
  assert(r.skills.length===5&&r.skills.every(x=>x[2]>0)&&r.projects.length===5&&r.boroughs.length===10)
+ assert(r.stops.length*r.boroughs.length===60&&r.tasks.length===4&&r.taskTargets.length===r.tasks.length)
+ assert(r.taskTargets.every(n=>Number.isInteger(n)&&n>0)&&r.wardTicks>0&&r.finishTicks>=r.wardTicks)
  assert.deepEqual(r.hubs,[0,4,8,12,16,19],'Shelter identity is persistent')
  assert(l.rest>=35&&l.rest<=l.jog&&l.jog<l.run&&l.run<=l.burst&&l.burst<105)
  assert(d.wardSky.length===10&&Object.keys(p.cues).length>10)

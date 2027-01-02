@@ -48,9 +48,17 @@
       "bind": {
         "state": "pass3.state"
       }
+    },
+    {
+      "id": "pass5",
+      "use": "skydash-circuit",
+      "version": "1",
+      "bind": {
+        "state": "pass4.state"
+      }
     }
   ],
   "publish": {
-    "state": "pass4.state"
+    "state": "pass5.state"
   }
 }

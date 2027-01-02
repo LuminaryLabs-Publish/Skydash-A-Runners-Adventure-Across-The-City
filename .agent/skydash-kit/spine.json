@@ -1,7 +1,7 @@
 {
   "intent": "Skydash: A Runner's Adventure Across The City",
   "goal": "Learn one stable city. Every delivery changes the skyline and physical routes across runs. A fall costs the run, never the settlement.",
-  "scope": "Skydash 6.0 | sandbox candidate",
+  "scope": "Skydash 6.1 | Living City goal | sandbox",
   "production": [
     "Showcase ward",
     "Branching Bézier graph",
@@ -5911,5 +5911,40 @@
     ],
     "finding": "The per-pixel building surface on 1,662 boxes dominated the original jump regression. Preserve all shading and face order with shared indexed geometry.",
     "limits": "Chromium SwiftShader only. Stationary results varied by sampling method. See results.txt."
+  },
+  "v61": {
+    "goal": "One continuous journey across 20 distinct playable sections, with persistent settlements and optional water breaks.",
+    "base": "ca92cab7850563015ffda0e59fd31f5db4364886",
+    "blocks": "All 60 City wards and streamed Endless roofs, 500 m sections independent of 680 m exits",
+    "source": [
+      "kit/Skydash.nexus",
+      "kit/Circuit.nexus",
+      "kit/circuit",
+      "src/circuit.mjs",
+      "src/circuit-view.mjs",
+      "src/crossings.mjs"
+    ],
+    "evidence": "proof/v61/validation.json",
+    "status": "Sandbox validated",
+    "open": [
+      "Physical GPU and phone playtesting",
+      "Publishing requires separate approval"
+    ],
+    "build": "e39f1702b4ae7603cd1132c9551c77b9ad0ef3ad23a660b3b0f3839a0955e59d",
+    "atlas": "proof/v61/classic-atlas.json",
+    "published": false
+  },
+  "cityGoal": {
+    "goal": "Escort at least one resident through a green arch in each of the 60 wards. Keep playing after the last ward. A fall ends the attempt, with settled residents and services retained.",
+    "before": "e39f1702b4ae7603cd1132c9551c77b9ad0ef3ad23a660b3b0f3839a0955e59d",
+    "blocks": "All existing shelter addresses. No change to ward IDs, routes, the 20 circuit profiles, event timing or collision.",
+    "evidence": "proof/goal/validation.json",
+    "status": "Verified in sandbox",
+    "open": [
+      "Observe a new player on a physical phone",
+      "Publication needs separate approval"
+    ],
+    "build": "687f18d00a2adeedd8ca1e8113ef7e960c03442554c22faed0cee446c988043f",
+    "published": false
   }
 }

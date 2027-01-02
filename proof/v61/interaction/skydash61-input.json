@@ -1,0 +1,32 @@
+[
+  {
+    "size": [
+      390,
+      844
+    ],
+    "touch": true,
+    "swap": 4,
+    "exit": 2,
+    "errors": []
+  },
+  {
+    "size": [
+      844,
+      390
+    ],
+    "touch": true,
+    "swap": 4,
+    "exit": 2,
+    "errors": []
+  },
+  {
+    "size": [
+      1120,
+      680
+    ],
+    "touch": false,
+    "swap": 4,
+    "exit": 2,
+    "errors": []
+  }
+]

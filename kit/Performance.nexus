@@ -325,7 +325,7 @@
       ],
       "border": 1,
       "showXp": true,
-      "runLabel": "RUN",
+      "runLabel": "SAFE",
       "localLabel": "HERE",
       "rescue": "#b4ff7c"
     },

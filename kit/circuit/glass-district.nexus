@@ -1,0 +1,53 @@
+{
+  "kind": "producer",
+  "id": "skydash-leg-glass-district",
+  "version": "1",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "part1",
+      "use": "skydash-bind-leg-glass-district",
+      "version": "1",
+      "bind": {
+        "state": "input.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "part1.state"
+  },
+  "profile": {
+    "id": "glass-district",
+    "name": "Glass District",
+    "hint": "Keep moving on cracked panes",
+    "trim": 9175039,
+    "floor": 6860491,
+    "sky": 8044264,
+    "beats": [
+      "glass",
+      "gap",
+      "glass",
+      "glass",
+      "fork",
+      "glass",
+      "gap",
+      "glass",
+      "offset",
+      "glass",
+      "glass",
+      "gap",
+      "glass",
+      "fork",
+      "launch"
+    ],
+    "width": 3.65,
+    "delay": 0.61,
+    "gap": 4.7,
+    "next": "solar-heights"
+  }
+}

@@ -1,6 +1,6 @@
 import {Lens} from './profiles.mjs'
 import {aerial} from './skyline.mjs'
-import {support} from './lanes.mjs'
+import {support} from './crossings.mjs'
 import {createThirdPersonCameraDescriptor,constrainCameraDescriptor} from './engine-runtime.mjs'
 import {center,tangent,smooth,downtown,laneX} from './bezier.mjs'
 
@@ -18,13 +18,13 @@ export function snapshot(s){
 export function lens(s){
  const a=s.lens??={speed:0,hold:0,target:Lens.rest,fov:Lens.rest,people:0,reward:0,
   crowd:0,vcrowd:0,follow:0,height:s.y-s.h,roll:0,pace:0,vfollow:0,vheight:0,vroll:0,vpace:0,vfov:0}
- const flow=downtown(s),vertical=aerial(s)
+ const flow=!!s.circuit||downtown(s),vertical=aerial(s)
  if(flow&&a.heading==null){a.heading=tangent(s,s.z);a.vheading=0;a.look=0;a.vlook=0}
  const prev=a.before??={}
  for(const k of ['follow','height','roll','pace','fov','crowd'])prev[k]=a[k]
  if(flow){
   prev.heading=a.heading;prev.look=a.look
-  if(s.town.skyline>=52){
+  if(s.circuit||s.town.skyline>=52){
    // Ease the eye toward open air when banking alongside a tower. The
    // target stays on the runner. No corrections are written to movement.
    a.shoulder??=0;a.vshoulder??=0;prev.shoulder=a.shoulder
@@ -79,11 +79,11 @@ export function chaseCamera(cam,s,d,reduce){
  const a=s.lens,read=(k,f)=>a?mix(a.before[k],a[k],Math.max(0,Math.min(1,s.fraction))):f
  const x=read('follow',s.x),y=read('height',s.y-s.h),pace=read('pace',0)
  const lead=12+pace*9,z=s.z,cx=center(s,z)
- const flow=downtown(s)&&a?.before?.heading!=null
+ const flow=(s.circuit||downtown(s))&&a?.before?.heading!=null
  const anticipation=flow&&!reduce?read('look',0):0
  const slope=flow?read('heading',0):.45*tangent(s,z)+.55*(center(s,z+lead)-cx)/lead
  const crew=reduce?0:read('crowd',0)
- const roofRun=flow&&s.town.skyline>=52
+ const roofRun=flow&&(s.circuit||s.town.skyline>=52)
  const shoulder=roofRun&&!reduce&&a.before.shoulder!=null?read('shoulder',0):0
  const wall=roofRun&&!reduce?Math.min(1,Math.abs(read('roll',0))/Lens.bank):0
  const back=(11.75-(roofRun?1.13+wall*.48:0)+(reduce?0:pace*1.15)+crew*.38)*d, rise=(6.9+(roofRun?.56+wall*.41:0)+(aerial(s)?.84:0)+1.45*crew)*d,look=back*.46

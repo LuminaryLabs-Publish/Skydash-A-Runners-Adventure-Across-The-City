@@ -1,0 +1,192 @@
+{
+  "kind": "producer",
+  "id": "skydash-circuit",
+  "version": "1",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "part1",
+      "use": "skydash-leg-downtown",
+      "version": "1",
+      "bind": {
+        "state": "input.state"
+      }
+    },
+    {
+      "id": "part2",
+      "use": "skydash-leg-steelworks",
+      "version": "1",
+      "bind": {
+        "state": "part1.state"
+      }
+    },
+    {
+      "id": "part3",
+      "use": "skydash-leg-vertical-city",
+      "version": "1",
+      "bind": {
+        "state": "part2.state"
+      }
+    },
+    {
+      "id": "part4",
+      "use": "skydash-leg-crane-yard",
+      "version": "1",
+      "bind": {
+        "state": "part3.state"
+      }
+    },
+    {
+      "id": "part5",
+      "use": "skydash-leg-express",
+      "version": "1",
+      "bind": {
+        "state": "part4.state"
+      }
+    },
+    {
+      "id": "part6",
+      "use": "skydash-leg-night-market",
+      "version": "1",
+      "bind": {
+        "state": "part5.state"
+      }
+    },
+    {
+      "id": "part7",
+      "use": "skydash-leg-labyrinth",
+      "version": "1",
+      "bind": {
+        "state": "part6.state"
+      }
+    },
+    {
+      "id": "part8",
+      "use": "skydash-leg-rescue-district",
+      "version": "1",
+      "bind": {
+        "state": "part7.state"
+      }
+    },
+    {
+      "id": "part9",
+      "use": "skydash-leg-spillway",
+      "version": "1",
+      "bind": {
+        "state": "part8.state"
+      }
+    },
+    {
+      "id": "part10",
+      "use": "skydash-leg-harbor",
+      "version": "1",
+      "bind": {
+        "state": "part9.state"
+      }
+    },
+    {
+      "id": "part11",
+      "use": "skydash-leg-freight-towers",
+      "version": "1",
+      "bind": {
+        "state": "part10.state"
+      }
+    },
+    {
+      "id": "part12",
+      "use": "skydash-leg-wind-corridor",
+      "version": "1",
+      "bind": {
+        "state": "part11.state"
+      }
+    },
+    {
+      "id": "part13",
+      "use": "skydash-leg-glass-district",
+      "version": "1",
+      "bind": {
+        "state": "part12.state"
+      }
+    },
+    {
+      "id": "part14",
+      "use": "skydash-leg-solar-heights",
+      "version": "1",
+      "bind": {
+        "state": "part13.state"
+      }
+    },
+    {
+      "id": "part15",
+      "use": "skydash-leg-power-grid",
+      "version": "1",
+      "bind": {
+        "state": "part14.state"
+      }
+    },
+    {
+      "id": "part16",
+      "use": "skydash-leg-blackout",
+      "version": "1",
+      "bind": {
+        "state": "part15.state"
+      }
+    },
+    {
+      "id": "part17",
+      "use": "skydash-leg-airspace",
+      "version": "1",
+      "bind": {
+        "state": "part16.state"
+      }
+    },
+    {
+      "id": "part18",
+      "use": "skydash-leg-skybridges",
+      "version": "1",
+      "bind": {
+        "state": "part17.state"
+      }
+    },
+    {
+      "id": "part19",
+      "use": "skydash-leg-collapse",
+      "version": "1",
+      "bind": {
+        "state": "part18.state"
+      }
+    },
+    {
+      "id": "part20",
+      "use": "skydash-leg-homecoming",
+      "version": "1",
+      "bind": {
+        "state": "part19.state"
+      }
+    },
+    {
+      "id": "part21",
+      "use": "skydash-bind-circuit",
+      "version": "1",
+      "bind": {
+        "state": "part20.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "part21.state"
+  },
+  "profile": {
+    "span": 500,
+    "blend": 34,
+    "loopBoost": 0.44,
+    "loopLimit": 4,
+    "clearBonus": 250,
+    "lapBonus": 2500
+  }
+}

@@ -1,10 +1,12 @@
+import {routeLabel,sectionAt,metres} from './circuit.mjs'
 import {rescueCue} from './rescue-cue.mjs'
 import {journal,readStamps,trackStamps,tally} from './trials.mjs'
 import {vault,hydrateRun} from './city-save.mjs'
 import {downtownBlock} from './bezier.mjs'
 import {fresh,courseRoof} from './rules.mjs'
 import {nameOf,boroughs,stops,projects,hubs,jobAt,navigate,selectExit,drink} from './city-state.mjs'
-import {planner,defaultJobs,cityPause,transit,tasks,clock as elapsed} from './city-screen.mjs'
+import {cityProgress,exitLabel,bonusAvailable,citySummary,cityMoment,firstDelivery,wardScore,wardCount} from './city-progress.mjs'
+import {planner,startingWards,defaultJobs,cityPause,transit,cityResult} from './city-screen.mjs'
 import {cityMix} from './music.mjs'
 import {makeSignalUI} from './signal-ui.mjs'
 import {profiler,shiftDriver} from './profile.mjs'
@@ -37,7 +39,7 @@ function archive(s,keep=true){
 function launchCity(resume=false){
  wake();clear()
  const rc=resume?hydrateRun(world.run):null
- run=makeRun(rc?.kit??params.ability,'city',undefined,undefined,{...params,memory:world.memory,resume:rc})
+ run=makeRun(rc?.kit??params.ability,'city',undefined,undefined,{...params,circuit:save.circuit,memory:world.memory,resume:rc})
  if(!rc)personal(run.s,save)
  startStamps=stamps;impact=false
  skillButton.dataset.kit=run.s.kit;params.overwrite=false
@@ -46,7 +48,7 @@ function launchCity(resume=false){
  else{enter();app.render(run.s,run.s.time)}
 }
 function selectCity(a){
- if(a==='city'){run=null;params.ability=endlessKit;params.overwrite=false;show('planner');return true}
+ if(a==='city'){if(!bonusAvailable(world.memory,params.goal))params.goal=0;run=null;params.ability=endlessKit;params.overwrite=false;show('planner');return true}
  if(menu!=='planner')return false
  if(a==='continueCity'&&world.run){launchCity(true);return true}
  if(a==='launchCity'){
@@ -58,11 +60,10 @@ function selectCity(a){
   params.node=j<5?j:world.memory.seen.find(k=>k%10===j)??params.node
   params.plan=defaultJobs[j]
  }else if(a==='nextWard'){
-  const d=params.node%10
-  const list=[...new Set([d,...world.memory.seen.filter(i=>i%10===d)])].filter(i=>i<5||world.memory.seen.includes(i))
+  const list=startingWards(world.memory,params.node)
   params.node=list[(list.indexOf(params.node)+1)%list.length]??params.node
  }else if(a==='project')params.plan=(params.plan+1)%5
- else if(a==='task')params.goal=(params.goal+1)%4
+ else if(a==='task'){do{params.goal=(params.goal+1)%4}while(!bonusAvailable(world.memory,params.goal))}
  else return false
  params.overwrite=false;show('planner',a);return true
 }
@@ -102,20 +103,20 @@ function show(page,focus=''){
  if(layer.hidden){listen='';deck?.sync(page);return}
  clear()
  if(page==='title'){
-  layer.innerHTML=home(save,stash)
+  layer.innerHTML=home(save,stash,world.memory)
   deck.sync(page)
   if(focus)layer.querySelector('[data-action="'+focus+'"]')?.focus({preventScroll:true})
   return
  }else if(page==='planner'){
-  body=planner(world,params)
+  body=planner(world,{...params,circuit:save.circuit})
  }else if(s?.town&&page==='pause'){
   mark='Water break　/　'+s.meters.toLocaleString()+' m'
   body=cityPause(s,world)
   actions=button('resume','Keep running','go')+button('shelve','Save & exit')+button('settings','Settings')+button('play','Restart')
  }else if(s?.town&&page==='loss'){
   mark='Living city　/　'+nameOf(s.town.node)
-  body='<h2>Run <span>over</span></h2><p>'+s.fail+'　 /　 '+elapsed(s.active)+'</p><div class="stats">'+stat(s.meters,'METERS')+stat(s.safe,'SAVED THIS RUN')+stat(world.memory.total,'RESIDENTS')+'</div><p>'+(s.town.goalMet?'Mission complete · ':'')+tasks[s.town.goal]+'</p><p>Your residents and restored routes stay in the city.</p>'
-  actions=button('play','Run again','go')+button('city','Start district')+button('title','Title')
+  body=cityResult(s)
+  actions=button('play','Run again','go')+button('city','Choose ward')+button('title','Title')
  }else if(page==='dispatch'){
   const day=dateKey(),job=daily(day),look=looks[save.look]
   const best=k=>{
@@ -133,7 +134,7 @@ function show(page,focus=''){
  }else if(page==='records'){
   mark='Runner profile   /   Supporter Edition'
   body='<h2>City <span>records</span></h2><p>Endless best　<em>'+save.bestMeters.toLocaleString('en-US')+' m</em></p><div class="stats">'+stat(save.best,'BEST SCORE')+stat(save.runs,'SHIFTS')+stat(skills.filter(a=>a[1]<=save.xp).length,'SKILLS')+'</div><div class="stats">'+stat(save.wins,'WINS')+stat(save.evacuated,'RESCUED')+stat(save.record,'BEST LINE')+'</div><p>Five-minute shift　·　'+(save.records.shift?.medal||'Unranked')+'<br>Sky Escape　·　'+(save.records.escape?.medal||'Unranked')+'<br>Daily　·　'+(save.records.daily?.day===dateKey()?save.records.daily.medal:'Unranked')+'</p>'
-  body+=journal(stamps)
+  body+='<div class="cityLine"><b>Living City</b> · '+citySummary(cityProgress(world.memory))+'</div>'+journal(stamps)
   actions=button('title','Back')+button('locker','Abilities')+button('play','5 min shift','go')
  }else if(page==='locker'){
   mark='Timed abilities'
@@ -141,10 +142,18 @@ function show(page,focus=''){
   actions=button('play','5 min shift','go')+button('title','Back')
  }else if(page==='guide'){
   mark='How to play'
-  body='<h2>Lead the <span>line</span></h2><div class="guide"><p><b>Living City</b> saves your residents and repairs. The street ends your run. Land on roofs, gold fire escapes or vehicles. Jump red rails. Slide under purple bars. Follow cyan arrows to green arches. Time orange machinery. Pause at a populated arch to transfer. At the end of each ward, steer left, straight or right. Walk back through the start to return. <b>Records</b> tracks 12 trials. <b>Endless</b> gives you one life. Open Powers during the run. Run 680 m to reach the next district. Only your best distance carries over. Cross the side bridges to explore three routes. Jump onto car roofs or the H deck beside a helicopter. Avoid the blades. Leap back to a rooftop, then rejoin the green gates.</p><p><b>Move with '+[bind.up,bind.left,bind.down,bind.right].map(keyName).join(' / ')+' or arrows.</b> Run into gold + signs to recruit. Jump across your own line to avoid a crash.</p><p><b>'+keyName(bind.jump)+'</b> jumps red rails and gaps. Jump beside a teal wall to run along it, then jump again to kick off. Sprint to vault blue crates. <b>'+keyName(bind.slide)+'</b> slides under violet bars. In the air, press it to spin, steer for a different trick and press it again just before landing. Chain clean landings on successive blocks.</p><p><b>'+keyName(bind.act)+'</b> uses your ability. Tap the power at top left or press Q for powers, or use 1–5. Timed modes require XP. In City, B or pause takes a water break and lets you choose your next ward. Deliver a crew to bank one refill for a power on cooldown. Glowing hands and shoes mean ready. Remapped controls take priority over shortcuts. Use the stick and buttons on touchscreens. Swipe up on the course to jump or down to slide.</p><p>Deliver your line through green gates or take side exits. Cracked panels drop. <b>P</b> pauses.</p></div>'
+  body='<h2>Lead the <span>line</span></h2><div class="guide">'+[
+   '<b>Open a shelter in all '+wardCount+' wards.</b> Collect gold + runners and lead the line through a green arch. The first person inside opens that ward. A fall ends your run. Residents and repairs stay. You can keep running after all wards have shelter.',
+   '<b>'+[bind.up,bind.left,bind.down,bind.right].map(keyName).join(' / ')+' or arrows</b> steer. On touch, use the stick and buttons or swipe up to jump and down to slide. Jump over your own line to avoid a crash.',
+   '<b>'+keyName(bind.jump)+'</b> jumps gaps and red rails. Jump beside teal walls to wall run and again to kick off. Sprint at blue crates to vault. <b>'+keyName(bind.slide)+'</b> slides under violet bars. In the air, press it to spin, steer to vary the trick and press again just before landing for a boost.',
+   '<b>'+keyName(bind.act)+'</b> uses a power. Tap the power, press Q or use 1–5 to switch. Glowing hands and shoes mean ready. Timed modes need XP. Remapped keys take priority.',
+   '<b>P pauses.</b> In Living City, B also takes a water break. Recharge a power after a delivery, transfer at an occupied arch or choose your next turn. Steer at each 680 m fork or walk back through the start to return.',
+   '<b>Follow cyan arrows.</b> Gold fire escapes, car roofs and the H deck beside a helicopter can save your run. Avoid blades, orange machinery and cracked panels. Take side bridges for alternate routes.',
+   '<b>10 km circuit.</b> Living City and Endless change every 500 m. Each lap gets harder. Turn off Circuit under Settings › Access for classic routes. Endless gives you one life and saves your best distance. Records tracks 12 trials.'
+  ].map(text=>'<p>'+text+'</p>').join('')+'</div>'
   actions=button('city','Living City','go')+button('endless','Endless')+button('play','5 min shift')+button('title','Back')
  }else if(page==='pause'){
-  mark='Paused　 /　 '+districts[s.endless?s.section%5:zone(s)]
+  mark='Paused　 /　 '+(s.circuit?routeLabel(s):districts[s.endless?s.section%5:zone(s)])
   body='<h2>'+(s.endless?s.meters+' <span>meters</span>':fmt(s.limit-s.active)+' <span>left</span>')+'</h2><p>Pause time left　<em id="lease"></em><br>Play resumes automatically at zero.</p><p>'+s.safe+' rescued　·　'+s.chain.length+' in line</p><p><em>'+ready[0]+'</em>　'+ready[3]+'</p>'
   actions=button('resume','Resume','go')+button('settings','Settings')+button('play','Restart')+button('title','Main menu')
  }else if(page==='confirm'){
@@ -189,7 +198,7 @@ function begin(course='shift',day){
  startStamps=stamps
  wake();clear()
  if(automated){course='shift';save.kit=0;save.look=0;save.echo=false}
- run=makeRun(course==='endless'?endlessKit:save.kit,course,day,automated?shiftDriver():undefined);personal(run.s,save);impact=false
+ run=makeRun(course==='endless'?endlessKit:save.kit,course,day,automated?shiftDriver():undefined,{circuit:save.circuit});personal(run.s,save);impact=false
  skillButton.dataset.kit=run.s.kit
  if(!save.reduced&&save.arrival){show('arrival');intro=performance.now();badge.querySelector('b').textContent='Ready';app.render(run.s,0,[],0)}
  else enter()
@@ -237,7 +246,7 @@ function act(a){
   return
  }
  if(a==='shelve'&&menu==='pause'&&run?.s.town){
-  params.node=run.s.town.node;archive(run.s);run=null;show('planner');return
+  params.node=run.s.town.node;if(!bonusAvailable(world.memory,params.goal))params.goal=0;archive(run.s);run=null;show('planner');return
  }
  if(/^travel[0-9]+$/.test(a)&&menu==='pause'&&run?.s.town){
   const s=run.s
@@ -289,7 +298,7 @@ function act(a){
  else if(a==='keyReset')save.bindings={}
  else if(a==='detail'){save.detail=(save.detail+1)%4;save.shadows=save.detail===3}
  else if(a==='buttons')save.buttons=(save.buttons+1)%3
- else if(['sound','spatial','shadows','reduced','swap','contrast','particles','arrival','menuFx'].includes(a))save[a]=!save[a]
+ else if(['sound','spatial','shadows','reduced','swap','contrast','particles','arrival','circuit','menuFx'].includes(a))save[a]=!save[a]
  else return
  if(!a.startsWith('tab')&&!a.startsWith('bind-')){store();apply();if(a==='sound')wake()}
  show(menu,a)
@@ -416,8 +425,12 @@ function hud(s){
  const glow=s.slow||s.charge||s.focus&&!save.reduced?s.focus?'focus':'skill':''
  const technique=s.technique&&s.tick-s.technique.at<56?s.technique:null
  const help=s.stranded.size?rescueCue(s):''
+ const route=s.circuit?routeLabel(s).toUpperCase():''
+ const city=s.town?cityProgress(s.town.memory):null
+ const moment=city&&menu==='play'?cityMoment(s,city):''
+ const guide=city&&!city.total&&s.z<=27.1&&menu==='play'?firstDelivery(s,courseRoof(s,0)):''
  const rest=s.town?.breakUntil>s.tick&&s.town.walk.length===0
- const key=(technique?.at??-1)+'|'+String(rest?Math.floor(s.tick/120):0)+(s.town?.offer?.until>s.tick?'offer':'')+help+(s.town?[s.town.node,s.town.exit,s.town.memory.total,Math.floor(s.active/60)].join(':'):'')+w+' '+h+' '+pixels+' '+insetTop+' '+save.hud+' '+save.contrast+' '+zone(s)+' '+s.kit+' '+!!s.cd+' '+s.safe+' '+s.target+' '+clock+' '+s.course+' '+s.mode+' '+s.chain.length+' '+s.xp+' '+glow+' '+express+' '+!!s.restart+' '+(s.ttl?s.notice:'')
+ const key=moment+'|'+guide+'|'+route+'|'+(technique?.at??-1)+'|'+String(rest?Math.floor(s.tick/120):0)+(s.town?.offer?.until>s.tick?'offer':'')+help+(s.town?[s.town.node,s.town.exit,s.town.preferred,s.town.memory.total,s.town.walk.length].join(':'):'')+w+' '+h+' '+pixels+' '+insetTop+' '+save.hud+' '+save.contrast+' '+zone(s)+' '+s.kit+' '+!!s.cd+' '+s.safe+' '+s.target+' '+clock+' '+s.course+' '+s.mode+' '+s.chain.length+' '+s.xp+' '+glow+' '+express+' '+!!s.restart+' '+(s.ttl?s.notice:'')
  // Keep the native-resolution transparent canvas untouched on identical frames.
  if(key===lastPlate){if(s.mode==='pause')lease();return}
  lastPlate=key
@@ -426,29 +439,60 @@ function hud(s){
  const k=w/view.clientWidth,W=w/k,H=h/k,y=Math.max(insetTop+7,W<580?11:17),u=Math.min((W-126)/208,(W<580?.84:1)*save.hud/100)
  ctx.save();ctx.scale(k,k);ctx.textAlign='center';ctx.textBaseline='middle'
  function plate(x,y,w,h,c){ctx.fillStyle=c;ctx.fillRect(x,y,w,h);ctx.strokeStyle='#20efff';ctx.lineWidth=1;ctx.strokeRect(x+.5,y+.5,w-1,h-1)}
- function draw(t,x,y,n,c,font='Relay'){ctx.font=n+'px '+font;ctx.fillStyle=c;ctx.fillText(t,x,y)}
+ function draw(t,x,y,n,c,font='Relay',max=Infinity){
+  ctx.font=n+'px '+font;ctx.fillStyle=c
+  if(Number.isFinite(max))ctx.fillText(t,x,y,max)
+  else ctx.fillText(t,x,y)
+ }
  const c=save.contrast?'#020716':zone(s)===4?'#ad3325ed':'#0a1732ed'
  const a=W*.5-104*u
  plate(a,y,208*u,42*u,c)
  draw(readout,a+46*u,y+21*u,readout.length>6?19*u:27*u,'#ffffff')
  draw('✚',a+99*u,y+21*u,15*u,'#caff41','DM')
  const cityUI=s.town&&s.presentation?.ui
- const rescued=cityUI?cityUI.runLabel+'  '+s.safe:s.endless?s.safe+' SAFE':s.safe+' / '+s.target
+ const rescued=cityUI?s.safe+' '+cityUI.runLabel:s.endless?s.safe+' SAFE':s.safe+' / '+s.target
  draw(rescued,a+151*u,y+14*u,(cityUI?18:20)*u,cityUI?.rescue||'#caff41')
  if(s.town&&menu==='play'){
   const t=s.town,idx=Math.floor(s.z/34),h=hubs.indexOf(idx),goal=s.z>637
-  draw(elapsed(s.active),a+151*u,y+32*u,14*u,'#74e9ff')
-  const status=help|| (t.walk.length?t.walk.length+' ENTERING SHELTER':goal?['‹ ','↑ ','› '][t.exit]+nameOf(t.exits[t.exit]).toUpperCase():
+  const line=t.walk.length?t.walk.length+' ARRIVING':s.chain.length?s.chain.length+' IN LINE':moment?city.wards[t.openedWard]+' HERE':city.settled+'/'+wardCount+' WARDS'
+  draw(line,a+151*u,y+32*u,14*u,'#74e9ff','Relay',91*u)
+  const status=help|| (t.walk.length?'ENTERING SHELTER':goal?exitLabel(city,t):
    h!==-1&&s.z%34>10&&s.z%34<28?projects[jobAt(t,idx)][0].toUpperCase()+'   /   '+(t.memory.homes[t.node*6+h]?.n||0)+' '+cityUI.localLabel:
-   (courseRoof(s,idx).sky?.name??downtownBlock(s,idx)?.title??boroughs[t.node%10]).toUpperCase()+'   /   '+(680-Math.floor(s.z))+' m')
-  if(!s.ttl){
+   route||(courseRoof(s,idx).sky?.name??downtownBlock(s,idx)?.title??boroughs[t.node%10]).toUpperCase()+'   /   '+(680-Math.floor(s.z))+' m')
+  if(moment){
+   // The milestone uses simulation time. It crosses a ward boundary and
+   // survives a pause without a cinematic, modal or second award.
+   const x=W/2,cap=Math.min(W-14,316*u),top=y+46*u
+   const detail=city.complete?'ALL '+wardCount+' WARDS SHELTERED':wardScore(city)+' WARDS'+(t.until>s.tick?'   /   '+t.announcement:'')
+   plate(x-cap/2,top,cap,44*u,'#081e3bf7')
+   draw(moment.toUpperCase(),x,top+14*u,21*u,'#d4ff52','Relay',cap-18)
+   draw(detail,x,top+32*u,14*u,'#efffff','Relay',cap-12)
+   ctx.fillStyle='#caff41';ctx.fillRect(x-cap/2,top+42*u,cap*city.settled/wardCount,2*u)
+  }else if(guide||!s.ttl){
    const suggestion=t.offer?.until>s.tick&&!goal&&!help&&!t.walk.length?'TRY  '+skills[t.offer.kit][0].toUpperCase()+'  /  '+(t.offer.kit+1):''
    plate(W/2-104*u,y+44*u,208*u,21*u,c)
-   draw((rest&&!help&&!goal&&s.tick%240>=120?'WATER BREAK  /  Ⅱ':suggestion)||status,W/2,y+54*u,(status.length>23?13:15)*u,goal?'#f6ff72':t.walk.length?cityUI.rescue:'#99f1ff')
+   const caption=guide.toUpperCase()||(rest&&!help&&!goal&&s.tick%240>=120?'WATER BREAK  /  Ⅱ':suggestion)||status
+   draw(caption,W/2,y+54*u,(caption.length>23?13:15)*u,guide||goal?'#f6ff72':t.walk.length?cityUI.rescue:'#99f1ff','Relay',196*u)
   }
+  ink.dataset.sheltered=city.settled;ink.dataset.cityGoal=city.complete?'restored':'rescue'
+  ink.dataset.cue=moment||guide
   ink.dataset.ward=t.node;ink.dataset.residents=t.memory.total;ink.dataset.arriving=t.walk.length;ink.dataset.services=t.memory.open[t.node%10]
  }else if(s.presentation?.ui.showXp&&menu==='play')draw((s.endless?s.xp:save.xp+s.xp)+' XP',a+151*u,y+32*u,14*u,'#5cffff')
- if(s.ttl){
+ if(!city&&ink.dataset.cityGoal){
+  for(const field of ['cityGoal','sheltered','cue','ward','residents','arriving','services'])delete ink.dataset[field]
+ }
+ if(route&&menu==='play'){
+  const at=sectionAt(metres(s))
+  ink.dataset.section=at.profile.id;ink.dataset.lap=at.lap+1
+  if(!s.town&&!s.ttl){
+   plate(W/2-104*u,y+44*u,208*u,21*u,c)
+   draw(route,W/2,y+54*u,(route.length>23?13:15)*u,'#99f1ff')
+  }
+  ctx.fillStyle='#102141';ctx.fillRect(a,y+40*u,208*u,3*u)
+  ctx.fillStyle='#'+at.profile.trim.toString(16).padStart(6,'0')
+  ctx.fillRect(a,y+40*u,208*u*(at.local/(at.local+at.remaining)),3*u)
+ }else if(ink.dataset.section){delete ink.dataset.section;delete ink.dataset.lap}
+ if(s.ttl&&!guide&&!moment){
   const text=s.notice.toUpperCase();let sz=W<540?18:23
   ctx.font=sz+'px Relay';sz=Math.min(sz,Math.floor(sz*(W-54)/Math.max(1,ctx.measureText(text).width)))
   ctx.font=sz+'px Relay';const width=ctx.measureText(text).width+37
@@ -462,7 +506,7 @@ function hud(s){
   plate(W/2-81*u,top,162*u,22*u,c)
   draw(status,W/2,top+11*u,15*u,s.lift?'#caff41':'#ffffff')
  }
- if(technique&&!s.restart&&menu==='play'){
+ if(technique&&!s.restart&&!moment&&menu==='play'){
   const text=[technique.spin,technique.grade,technique.link>1?'×'+technique.link:''].filter(Boolean).join('   /   ').toUpperCase()
   const base=Math.min(H*.34,y+117)
   if(base>y+92){
@@ -481,7 +525,7 @@ function hud(s){
   ctx.fillStyle=fade;ctx.fillRect(0,0,W,H)
  }
  ink.dataset.clock=readout;ink.dataset.uses=s.stats.uses;ink.dataset.district=s.endless?s.section+1:zone(s)+1;ink.dataset.safe=s.safe;ink.dataset.line=s.chain.length;ink.dataset.xp=s.xp;ink.dataset.mode=s.mode
- ink.setAttribute('aria-label',readout+' • '+s.safe+' rescued')
+ ink.setAttribute('aria-label',readout+' • '+s.safe+' rescued'+(city?' • '+s.chain.length+' in line • '+wardScore(city)+' wards sheltered • '+(moment||guide):''))
  skillButton.style.borderColor=s.cd?'#fff4':skills[s.kit][4]
  ctx.restore();lease()
 }

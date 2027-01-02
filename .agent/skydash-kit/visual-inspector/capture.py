@@ -26,7 +26,7 @@ with sync_playwright() as pw:
  p=b.new_page(viewport=dict(width=width,height=height));p.set_default_timeout(120000)
  p.on('pageerror',lambda e:errors.append(str(e)))
  p.on('console',lambda m:errors.append(m.text[:280]) if m.type=='error' else None)
- p.add_init_script(observe+';localStorage.setItem("skydash.v1",JSON.stringify({detail:3,shadows:false,distance:'+os.getenv('DIST','100')+'}))')
+ p.add_init_script(observe+';localStorage.setItem("skydash.v1",JSON.stringify({circuit:false,detail:3,shadows:false,distance:'+os.getenv('DIST','100')+'}))')
  p.goto(target.as_uri());p.wait_for_function('document.body.dataset.ready',polling=80);p.evaluate('document.fonts.ready')
  p.evaluate(setup,dict(node=key.get('node',0),moves=key['moves']))
  if os.getenv('ARRIVE'):

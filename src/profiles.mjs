@@ -4,4 +4,4 @@ function seal(v){
  if(v&&typeof v==='object'){for(const item of Object.values(v))seal(item);Object.freeze(v)}
  return v
 }
-export const {Motion,Rescue,Lens,Performance,DistrictArt}=seal(compiled)
+export const {Motion,Rescue,Lens,Performance,DistrictArt,Circuit}=seal(compiled)

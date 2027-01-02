@@ -1,6 +1,6 @@
 import {landAction} from './air.mjs'
 import {Motion} from './profiles.mjs'
-import {platformById,platform,support,inside,axis} from './lanes.mjs'
+import {platformById,platform,support,inside,axis} from './crossings.mjs'
 
 // Translate a planted runner once per fixed tick. On a jump only the launch
 // velocity transfers. The airborne player is free to steer independently.
@@ -30,8 +30,8 @@ export function launch(s){
 // horizontal footprint at time of contact rather than at the end of the tick.
 export function sweep(s,r,prev){
  if(!r.city)return
- for(const a of r.city.rides){
-  if(s.x*a.side<7.02)continue
+ for(const a of r.circuit?.allRides??r.city.rides){
+  if(!a.crossing&&s.x*a.side<7.02)continue
   const old=platform(s,a,s.time-1/60),p=platform(s,a)
   const from=prev.y-old.y,to=s.y-p.y
   if(from<-.055||to>.015||to>=from)continue
@@ -64,8 +64,8 @@ export function outside(s,r,old,on,dx,emit,prize){
  if(r.sky&&s.wall&&s.surface==='facade'){s.wall=0;s.facade=false}
  if(s.wall&&!s.facade)s.wall=0
  if(s.grip){
-  const p=r.city.surfaces.find(v=>v.key===s.grip)
-  if(p&&inside(p,s.x,s.z,.28)){
+  const p=r.circuit&&s.grip.startsWith('span-')?support(s,r,s.x,s.z,Infinity,.28):r.city.surfaces.find(v=>v.key===s.grip)
+  if(p?.key===s.grip&&inside(p,s.x,s.z,.28)){
    s.y+=(p.y-s.y)/s.grab;s.h=.2;s.vy=0
    if(r.flowBlock){s.vz*=.981;s.vx*=.94}
    else{s.vz*=.65;s.vx=0}
@@ -74,7 +74,8 @@ export function outside(s,r,old,on,dx,emit,prize){
   }
   s.grip=null;s.grab=0
  }
- if(top&&(top.key===s.ride||on&&s.vy===0&&Math.abs(s.y-top.y)<.4)){land(top);return}
+ if(top&&(top.key===s.ride||on&&s.vy===0&&Math.abs(s.y-top.y)<.4&&
+    !(top.fragile!==undefined&&top.y<s.y-.03))){land(top);return}
  if(s.ride){s.ride=null;s.vy=-.01}
  if(!s.dash){s.vy-=Motion.gravity/60;s.y+=s.vy/60}
  const crossed=sweep(s,r,prior)

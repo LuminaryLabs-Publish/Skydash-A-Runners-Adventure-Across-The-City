@@ -5,7 +5,8 @@ const swept=new T.MeshBasicMaterial({vertexColors:true,transparent:true,opacity:
 const trail=new T.MeshBasicMaterial({vertexColors:true,transparent:true,opacity:.19,depthWrite:false})
 export const rotorRate=9.4
 import {avenue} from './avenues.mjs'
-import {platform,chord} from './lanes.mjs'
+import {platform} from './crossings.mjs'
+import {chord} from './lanes.mjs'
 import {center} from './bezier.mjs'
 
 // Local mesh units and contact volumes are kept separate. All placement
@@ -54,7 +55,8 @@ export function cityBlock(s,r,g,put){
   }
   if(p.kind==='roof'&&!p.index)fixed(put(g,'beacons-'+(p.j%20)),p,1,1,.055)
  }
- for(const q of r.city.rides){
+ for(const q of r.circuit?.allRides??r.city.rides){
+  if(q.crossing&&['barge','swing'].includes(q.kind))continue
   const body=put(g,vehicleId(q)),rotor=body.children.find(m=>m.name.startsWith('Rotor'))
   let tail
   if(rotor){

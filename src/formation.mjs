@@ -1,5 +1,5 @@
 import {Motion,Rescue} from './profiles.mjs'
-import {support,axis,rotor} from './lanes.mjs'
+import {support,axis,rotor} from './crossings.mjs'
 import {effectEvent} from './hazards.mjs'
 // Resolve each shoulder on the simulation tick. Drawing reads the same
 // saved offset, so followers collide where the player sees them.

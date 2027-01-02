@@ -17,6 +17,10 @@ export function freezeRun(s){
 export function hydrateRun(snapshot){
  if(!snapshot||snapshot.course!=='city'||!Number.isInteger(snapshot.town?.node)||snapshot.town.node<0||snapshot.town.node>=60||snapshot.ended||snapshot.restart||
  !Number.isFinite(snapshot.z)||snapshot.z<0||snapshot.z>680||!Array.isArray(snapshot.history)||snapshot.history.length>850||!Array.isArray(snapshot.chain)||snapshot.chain.length>36||!Number.isInteger(snapshot.kit)||snapshot.kit<0||snapshot.kit>4)return null
+ if(snapshot.circuit!==undefined&&snapshot.circuit!==false){
+  const c=snapshot.circuit
+  if(!c||c.version!==61||!Number.isSafeInteger(c.completed)||c.completed<0)return null
+ }
  const t=snapshot.town
  const index=(n,max)=>Number.isInteger(n)&&n>=0&&n<max
  if(t.preferred!=null&&!index(t.preferred,3))return null

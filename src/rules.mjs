@@ -1,3 +1,4 @@
+import {sectionNotice,circuitPace,crossingEvents,wave,crosswind} from './circuit.mjs'
 import {equip} from './powers.mjs'
 import {landAction,clearAir,aerialInput} from './air.mjs'
 import {Rescue} from './profiles.mjs'
@@ -5,7 +6,7 @@ import {Motion} from './profiles.mjs'
 import {faceContact} from './sky-contact.mjs'
 import {street} from './skyline.mjs'
 import {depart,cityTick,routeChoice} from './city-state.mjs'
-import {support,rotor} from './lanes.mjs'
+import {support,rotor} from './crossings.mjs'
 import {carry,launch,outside,followRide} from './platforms.mjs'
 import {steer,release,rideWall,towerContact} from './flow.mjs'
 import {downtown} from './bezier.mjs'
@@ -23,7 +24,7 @@ export const FPS=60,LIMIT=18000,LEASE=7200,WALL=25200,TARGET=60,SPAN=34
 export const skills=Rescue.skills
 export const districts=['Breakwater','Jade Heights','Ochre Works','Violet Exchange','Night Market']
 export const engineskin=['blaze','comet','sunny','mint','kiwi','dune','indigo','pop','orbit','fern','chili','salsa','jet','poppy','flash','swift','coral','moss','sam','opal']
-export const freshSave=()=>({bestMeters:0,look:0,echo:true,records:{},xp:0,best:0,kit:0,sound:true,shadows:false,reduced:false,runs:0,wins:0,evacuated:0,record:0,volume:75,music:52,ambience:48,spatial:true,menuFx:true,distance:100,contrast:false,scale:100,detail:0,hud:100,swap:false,buttons:0,particles:true,arrival:true,bindings:{}})
+export const freshSave=()=>({circuit:true,bestMeters:0,look:0,echo:true,records:{},xp:0,best:0,kit:0,sound:true,shadows:false,reduced:false,runs:0,wins:0,evacuated:0,record:0,volume:75,music:52,ambience:48,spatial:true,menuFx:true,distance:100,contrast:false,scale:100,detail:0,hud:100,swap:false,buttons:0,particles:true,arrival:true,bindings:{}})
 export function recover(raw){
  const q=freshSave()
  try{const o=JSON.parse(raw)
@@ -96,7 +97,7 @@ function award(s,key,xp,near=false){
 }
 const expressRoofs=new Map()
 export function courseRoof(s,i){
- if(s.endless)return streamRoof(s,i,roof)
+ if(s.endless)return streamRoof(s,s.circuit&&s.town?Math.min(19,i):i,roof)
  const base=roof(i),t=segment(s,base.i)
  if(!t)return base
  if(!expressRoofs.has(base.i))expressRoofs.set(base.i,{...base,...t,i:base.i,bonus:false,weak:t.tower?false:base.weak})
@@ -148,7 +149,7 @@ export function followers(s,animate=true,tail=[]){
   pose.missedRide=false
   if(pose.ride)followRide(s,courseRoof(s,Math.floor(pose.z/SPAN)),pose,animate?{...a}:a,k)
   else if(!animate)a.onboard=a.seatX=a.seatZ=undefined
-  if(downtown(s))formation(s,courseRoof(s,Math.floor(pose.z/SPAN)),a,pose,k,animate)
+  if(s.circuit||downtown(s))formation(s,courseRoof(s,Math.floor(pose.z/SPAN)),a,pose,k,animate)
   action(s,a,pose)
   if(animate&&a.rejoin){
    const t=Math.min(1,(s.tick-a.rejoin.tick)/24)
@@ -210,6 +211,11 @@ export function trainStep(s,travel){
   const dangerHere=w.risks[n]??={}
   if(n===numRisks){danger(s,r,dangerHere);numRisks++}
   if(r.sky)dangerHere.hot=dangerHere.warn=false
+  if(r.circuit&&(r.circuit.beat==='grid'||r.circuit.beat==='press')&&!s.cleared.has(r.i)){
+   const press=r.circuit.beat==='press',phase=wave(r.circuit,s.time)
+   Object.assign(dangerHere,{x:0,z:r.base+14,age:-1,kind:press?'crane':'electric',height:press?2.16:.53,
+    width:Math.min(r.circuit.width/2,2.44),depth:.68,hot:phase===2,warn:phase===1})
+  }
   if(!r.city||Math.abs(p.x)<=7)respond(s,a,p,r,dangerHere)
   let hit=contact(dangerHere,p),cause=dangerHere.kind
   if(rotor(s,r,p)){hit='hit';cause='rotor'}
@@ -327,15 +333,18 @@ function step(s,input){
  if(s.since++>215)s.combo=0
  for(const k of ['recoverStep','peel','flow','brace','flip','crossTime','kick','land','duck','vault','dash','pulse','charge','coyote'])if(s[k]>0)s[k]--
  const dx=input.right-input.left,dz=input.up-input.down,intent=heading(dx,dz)
- const reactive=downtown(s)
+ const reactive=!!s.circuit||downtown(s)
  if(reactive&&!input.jump)release(s,dx,dz)
  if(s.wall||s.rope||s.grab)s.queuedJump=0
  const prev=s.z,oldx=s.x,wasAir=s.h>.001,wasWall=s.wall
  const r0=courseRoof(s,Math.floor(s.z/SPAN)),on=(!wasAir&&!s.fall&&!s.rope&&!s.wall)
- const speed=s.stun>0?1.8:Motion.speed+zone(s)*.43+(s.endless?s.intensity*1.25:0)+Math.min(.9,s.combo*.064)+(s.flow?Motion.boostSpeed:0)
+ const speed=s.stun>0?1.8:Motion.speed+(r0.circuit?circuitPace(s,r0,on,dz):0)+zone(s)*.43+(s.endless?s.intensity*1.25:0)+Math.min(.9,s.combo*.064)+(s.flow?Motion.boostSpeed:0)
  if(s.stun)s.stun--
  if(!s.dash&&!s.rope){
-  if(reactive)steer(s,intent,on,speed)
+  if(reactive){
+   const drift=crosswind(r0,s.z)
+   steer(s,drift?{z:intent.z,x:intent.x+drift/Motion.side}:intent,on,speed)
+  }
   else{
   s.vz=toward(s.vz,speed*intent.z,(s.skid&&on?.108:on?.78:.42))
   if(!s.kick)s.vx=toward(s.vx,intent.x*Motion.side,s.skid&&on?.115:on?.97:.64)
@@ -396,15 +405,16 @@ function step(s,input){
   if(t>=1){s.rope=null;s.land=9;emit(s,'land',s.x,.65)}
  }else{
   if(s.wall&&!reactive){s.vz=Math.max(s.vz,10.8+zone(s)*.32);s.vx=0}
-  s.z=Math.max(.52,s.z+s.vz/60);s.x+=s.vx/60
+  s.z=Math.max(s.town&&s.circuit?0:.52,s.z+s.vz/60);s.x+=s.vx/60
   if(Math.hypot(s.vx,s.vz)>.42)s.angle=Math.atan2(s.vx,-s.vz)
  }
  if(s.endless&&!s.rope)launch(s)
- if(s.town&&s.z>679.5)s.z=679.5
+ if(s.town&&!s.circuit&&s.z>679.5)s.z=679.5
+ if(s.town&&s.circuit&&s.z>=680){s.overrun=s.z-680;s.z=680}
  if(s.endless&&!s.town&&advanceJourney(s,roof)){
   emit(s,'sector',s.x,.45,'rush');popup(s,'District '+(s.section+1)+'  /  '+s.meters+' m',95)
  }
- const r=courseRoof(s,Math.floor(s.z/SPAN))
+ const r=courseRoof(s,s.town?Math.min(19,Math.floor(s.z/SPAN)):Math.floor(s.z/SPAN))
  if(reactive)towerContact(s,r,oldx,prev)
  const u=s.z-r.base
  if(!r.sky&&reactive&&u>=5.4&&u<=20.8&&r.openSide!==Math.sign(oldx)&&Math.abs(oldx)>7.02&&Math.abs(s.x)<=7.02&&s.y<r.y+4.1){
@@ -421,6 +431,7 @@ function step(s,input){
   }
   if(s.y<=street){s.y=street;return crash(s,'Street contact')}
   if(rotor(s,r,s))return crash(s,'Rotor strike')
+  if(r.circuit)crossingEvents(s,r,prev,emit)
   if(!s.cleared.has(r.i)&&!s.rope&&Math.abs(z-14)<.45&&Math.abs(s.x)<2.48){
    if(r.main==='hurdle'&&s.h<1.12)return crash(s,'Jump the red rail')
    if(r.main==='slide'&&!s.duck&&s.h<2.14)return crash(s,'Slide under violet')
@@ -520,6 +531,7 @@ function step(s,input){
  playerHazard(s,danger(s,r,workspace(s).player),prev)
  if(!s.h&&!s.ride)s.airX=s.airZ=s.liftOff=0
  }
+ if(s.circuit)sectionNotice(s)
  const travel=Math.hypot(s.x-oldx,s.z-prev)
  remember(s,travel)
  for(const p of trainStep(s,travel)){

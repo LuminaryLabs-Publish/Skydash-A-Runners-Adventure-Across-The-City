@@ -1,0 +1,53 @@
+{
+  "kind": "producer",
+  "id": "skydash-leg-vertical-city",
+  "version": "1",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "part1",
+      "use": "skydash-bind-leg-vertical-city",
+      "version": "1",
+      "bind": {
+        "state": "input.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "part1.state"
+  },
+  "profile": {
+    "id": "vertical-city",
+    "name": "Vertical City",
+    "hint": "Climb or kick off teal walls",
+    "trim": 7208954,
+    "floor": 5534873,
+    "sky": 6999777,
+    "beats": [
+      "steps",
+      "wall",
+      "climb",
+      "steps",
+      "wall",
+      "climb",
+      "wall",
+      "steps",
+      "climb",
+      "wall",
+      "climb",
+      "steps",
+      "wall",
+      "climb",
+      "swing"
+    ],
+    "width": 3.65,
+    "height": 2.2,
+    "wall": 1.2,
+    "next": "crane-yard"
+  }
+}

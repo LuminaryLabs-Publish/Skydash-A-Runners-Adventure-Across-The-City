@@ -1,0 +1,55 @@
+{
+  "kind": "producer",
+  "id": "skydash-leg-airspace",
+  "version": "1",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "part1",
+      "use": "skydash-bind-leg-airspace",
+      "version": "1",
+      "bind": {
+        "state": "input.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "part1.state"
+  },
+  "profile": {
+    "id": "airspace",
+    "name": "Airspace",
+    "hint": "Board the H deck clear of blades",
+    "trim": 16764759,
+    "floor": 5465745,
+    "sky": 9537499,
+    "beats": [
+      "heli",
+      "lift",
+      "heli",
+      "glide",
+      "heli",
+      "heli",
+      "lift",
+      "heli",
+      "twin",
+      "heli",
+      "glide",
+      "heli",
+      "lift",
+      "heli",
+      "fork"
+    ],
+    "width": 3.3,
+    "lift": 1.9,
+    "sway": 1.35,
+    "period": 6,
+    "updraft": 4.6,
+    "next": "skybridges"
+  }
+}

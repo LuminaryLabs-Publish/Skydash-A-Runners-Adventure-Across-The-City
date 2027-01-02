@@ -1,0 +1,52 @@
+{
+  "kind": "producer",
+  "id": "skydash-leg-night-market",
+  "version": "1",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "part1",
+      "use": "skydash-bind-leg-night-market",
+      "version": "1",
+      "bind": {
+        "state": "input.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "part1.state"
+  },
+  "profile": {
+    "id": "night-market",
+    "name": "Night Market",
+    "hint": "Slide under signs, bounce off cloth",
+    "trim": 16744637,
+    "floor": 10440335,
+    "sky": 5785235,
+    "beats": [
+      "awning",
+      "slide",
+      "awning",
+      "split",
+      "slide",
+      "awning",
+      "hurdle",
+      "slide",
+      "awning",
+      "rescue",
+      "slide",
+      "awning",
+      "split",
+      "awning",
+      "weave"
+    ],
+    "width": 4.7,
+    "bounce": 10.9,
+    "next": "labyrinth"
+  }
+}

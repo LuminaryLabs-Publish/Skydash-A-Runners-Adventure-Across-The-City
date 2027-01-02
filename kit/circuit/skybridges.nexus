@@ -1,0 +1,54 @@
+{
+  "kind": "producer",
+  "id": "skydash-leg-skybridges",
+  "version": "1",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "part1",
+      "use": "skydash-bind-leg-skybridges",
+      "version": "1",
+      "bind": {
+        "state": "input.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "part1.state"
+  },
+  "profile": {
+    "id": "skybridges",
+    "name": "Skybridges",
+    "hint": "Choose narrow paths or dash gaps",
+    "trim": 8975103,
+    "floor": 6059170,
+    "sky": 12171758,
+    "beats": [
+      "fork",
+      "reach",
+      "split",
+      "gap",
+      "reach",
+      "fork",
+      "reach",
+      "weave",
+      "split",
+      "reach",
+      "fork",
+      "gap",
+      "reach",
+      "split",
+      "crumble"
+    ],
+    "width": 2.85,
+    "gap": 5.25,
+    "reach": 12.2,
+    "power": 185,
+    "next": "collapse"
+  }
+}

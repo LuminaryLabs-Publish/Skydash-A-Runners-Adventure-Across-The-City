@@ -1,0 +1,19 @@
+PASS node tests/60/profile-contract.mjs
+PASS node tests/60/rewards.mjs
+PASS node tests/60/style.mjs
+PASS node tests/60/continuity.mjs
+PASS node tests/migration53.mjs
+PASS npm run test:52
+PASS node tests/art52.mjs
+PASS node tests/paths52.mjs
+PASS node tests/camera52.mjs
+PASS npm test
+PASS npm run test:50
+PASS npm run test:51
+PASS node tests/edge51.mjs
+PASS node tests/contacts51.mjs
+PASS npm run test:48
+PASS npm run test:calendar
+PASS node tests/system4.mjs
+PASS node tests/hour4.mjs
+PASS node tests/trials.mjs

@@ -1,0 +1,54 @@
+{
+  "kind": "producer",
+  "id": "skydash-leg-wind-corridor",
+  "version": "1",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "part1",
+      "use": "skydash-bind-leg-wind-corridor",
+      "version": "1",
+      "bind": {
+        "state": "input.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "part1.state"
+  },
+  "profile": {
+    "id": "wind-corridor",
+    "name": "Wind Corridor",
+    "hint": "Lean into gusts and ride updrafts",
+    "trim": 12386299,
+    "floor": 5409720,
+    "sky": 9560060,
+    "beats": [
+      "gust",
+      "glide",
+      "gust",
+      "beam",
+      "gust",
+      "glide",
+      "offset",
+      "gust",
+      "glide",
+      "gust",
+      "beam",
+      "glide",
+      "gust",
+      "glide",
+      "glass"
+    ],
+    "width": 3.9,
+    "wind": 2.8,
+    "updraft": 6.4,
+    "gap": 6.5,
+    "next": "glass-district"
+  }
+}

@@ -1,3 +1,4 @@
+import {beginCircuit} from './circuit.mjs'
 import {Rescue} from './profiles.mjs'
 import {newLayout} from './ward-map.mjs'
 import {effectEvent} from './hazards.mjs'
@@ -73,8 +74,8 @@ export function configureStreet(s,r){
  r.gate=r.station;r.bonus=false
  if(r.station){r.exit='bridge';r.weak=false;r.sling=false}
  if(i===1||i===5||i===9||i===13||i===17)r.exit=has(t,0)?'bridge':'gap'
- if(i===1)r.main='hurdle'
- if(i===19)r.main='vault'
+ if(!r.circuit&&i===1)r.main='hurdle'
+ if(!r.circuit&&i===19)r.main='vault'
  const m=t.memory
  r.people=r.people.filter(q=>m.settlers[identity(t,q.key)]===undefined)
  if(i===19)r.people=r.people.filter(q=>q.z-r.base<21)
@@ -95,6 +96,10 @@ export function depart(s,r,poses){
  s.chain.length=0;s.dropped=false;s.stats.deliveries++
  s.notice=projects[job][0]+'  /  '+n+' arriving';s.ttl=55
 }
+export function taskValue(s){
+ const t=s.town
+ return t.goal===0?s.safe:t.goal===1?t.projectCount:t.goal===2?t.marks:s.meters
+}
 export function welcome(s,finish=false){
  const t=s.town,m=t.memory
  if(t.walk.length){
@@ -109,7 +114,10 @@ export function welcome(s,finish=false){
     t.revision++
     const already=Object.keys(m.homes).some(j=>+j!==w.home&&Math.floor(+j/6)===t.node)
     const a=t.node%10
-    if(!already)t.api.landmarks.complete({operationId:'admit-'+t.node,landmarkId:'ward-'+t.node})
+    if(!already){
+     t.api.landmarks.complete({operationId:'admit-'+t.node,landmarkId:'ward-'+t.node})
+     t.openedWard=t.node;t.openedAt=s.tick;t.save=true
+    }
     if(!(m.open[a]&(1<<w.job))){
      m.open[a]|=1<<w.job;t.projectCount++;opened=projects[w.job][2]+' ONLINE'
      s.regions.clear()
@@ -132,8 +140,8 @@ export function welcome(s,finish=false){
    if(!live)effectEvent(s,'bank',{x:last.side*5.31,y:last.base+1.73,z:last.to-.9},.32)
   }
  }
- if(!t.goalMet&&[s.safe>=12,t.projectCount>=2,t.marks>=2,s.meters>=3400][t.goal]){
-  t.goalMet=true;m.milestones++;t.save=true;t.finishedAt=s.tick;s.notice='Mission complete  /  '+['12 safe','2 repairs','2 new wards','3,400 m'][t.goal];s.ttl=130
+ if(!t.goalMet&&taskValue(s)>=Rescue.taskTargets[t.goal]){
+  t.goalMet=true;m.milestones++;t.save=true;t.finishedAt=s.tick;s.notice='Bonus complete  /  '+Rescue.tasks[t.goal];s.ttl=130
  }
 }
 export function cityTick(s){
@@ -156,8 +164,9 @@ export function navigate(s,next,create,back=false){
  if(back)t.trail.pop()
  else{t.trail.push(t.node);if(t.trail.length>64)t.trail.shift()}
  // Retain the damped lens across a local coordinate reset. It never enters a save.
- const keep={link:s.link,linkUntil:s.linkUntil,technique:s.technique,town:t,lens:s.lens,time:s.time,active:s.active,tick:s.tick,wallTime:s.wallTime,sub:s.sub,fraction:s.fraction,rate:s.rate,safe:s.safe,score:s.score,stats:s.stats,xp:s.xp,kit:s.kit,cd:s.cd,look:s.look,best:s.best,combo:s.combo,peak:s.peak,events:s.events,presentation:s.presentation,meters:s.meters}
+ const keep={circuit:s.circuit,link:s.link,linkUntil:s.linkUntil,technique:s.technique,town:t,lens:s.lens,time:s.time,active:s.active,tick:s.tick,wallTime:s.wallTime,sub:s.sub,fraction:s.fraction,rate:s.rate,safe:s.safe,score:s.score,stats:s.stats,xp:s.xp,kit:s.kit,cd:s.cd,look:s.look,best:s.best,combo:s.combo,peak:s.peak,events:s.events,presentation:s.presentation,meters:s.meters}
  t.length+=s.z>677?680:t.peak
+ if(s.nextCircuit)keep.circuit=beginCircuit(t.length)
  t.node=next;t.crossings++
  const vz=Math.max(0,s.vz)
  for(const key of Object.keys(s))if(!(key in keep))delete s[key]
@@ -184,7 +193,7 @@ export function selectExit(s,index){
 export function routeChoice(s,input,create){
  const t=s.town
  if(!t||s.restart)return
- if(s.z>678.9){
+ if(s.circuit?s.z>=680:s.z>678.9){
   // On a through run, admit the remaining group to its original shelter
   // before retiring the ward. The departure animation must never brake the runner.
   const flowing=t.layoutVersion===5&&(t.node===0||t.skyline===53)
@@ -192,6 +201,14 @@ export function routeChoice(s,input,create){
   if(t.walk.length||s.chain.length){s.z=678.9;s.vz=0;return}
   const motion=flowing?{x:s.x,vx:s.vx,angle:s.angle,step:s.step,flow:s.flow,
    y:Math.max(0,s.y),h:Math.max(0,s.y),vy:s.vy,duck:s.duck,doubleSpent:s.doubleSpent}:null
+  if(s.circuit&&motion){
+   // Translate the local coordinate only. A trick, slow-time, power or
+   // swing started on the departure pad completes in the receiving ward.
+   for(const key of ['brace','braceTick','trick','style','flip','dash','charge','pulse','slow','focus','focusDelay',
+     'recoverStep','queuedJump','pendingDash','kick','land','since','coyote','airX','airZ','liftOff','skid','stun'])motion[key]=s[key]
+   motion.z=s.overrun||0
+   motion.rope=s.rope?{...s.rope,z:s.rope.z-680}:null
+  }
   if(navigate(s,t.exits[t.exit??1],create)&&motion)Object.assign(s,motion)
  }else if(s.z<=.6&&input.down&&t.trail.length&&!s.chain.length)navigate(s,t.trail.at(-1),create,true)
  else if(s.z>646&&s.z<674.9)t.exit=t.preferred??(s.x< -1.8?0:s.x>1.8?2:1)

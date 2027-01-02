@@ -1,0 +1,53 @@
+{
+  "kind": "producer",
+  "id": "skydash-leg-power-grid",
+  "version": "1",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "part1",
+      "use": "skydash-bind-leg-power-grid",
+      "version": "1",
+      "bind": {
+        "state": "input.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "part1.state"
+  },
+  "profile": {
+    "id": "power-grid",
+    "name": "Power Grid",
+    "hint": "Jump hot strips, duck machinery",
+    "trim": 16772711,
+    "floor": 4149357,
+    "sky": 11960228,
+    "beats": [
+      "grid",
+      "slide",
+      "grid",
+      "vault",
+      "grid",
+      "press",
+      "grid",
+      "slide",
+      "press",
+      "grid",
+      "grid",
+      "slide",
+      "grid",
+      "press",
+      "beacon"
+    ],
+    "width": 4.55,
+    "period": 2.7,
+    "live": 0.45,
+    "next": "blackout"
+  }
+}

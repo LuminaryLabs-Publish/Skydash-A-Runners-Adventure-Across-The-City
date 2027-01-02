@@ -1,10 +1,20 @@
 # Skydash: A Runner's Adventure Across The City
 
-![Living City in Skydash 6.0](proof/v60/iframe/web-jump.jpg)
+![The 20 sections of the Skydash 6.1 circuit](proof/v61/gallery.jpg)
 
 Lead a line of runners across the city. Everyone behind you repeats your turns, jumps and wall kicks. Take a corner too sharply and you can run into your own train. Reach a green gate to get your followers to safety, then decide whether to take the short route or go back for more people.
 
+## Skydash 6.1
+
+**Open a shelter in all 60 wards.** Start in Living City. Run through a gold + and lead that runner through a green arch. A window lights up when the first person gets inside. Each borough has six windows, one per ward.
+
+Revisit a ward to rescue more residents or restore a service. At a fork, choose where to go next. Press B to plan a turn or take a water break. You can reach the goal across many runs. After a fall, residents stay home and repairs stay in place. When all 60 wards have shelter, the city celebrates and the run continues.
+
+The 10 km circuit introduces a new traversal challenge every 500 m in Living City and Endless. Keep running to enter a harder lap. The classic routes remain available in Settings → Access. Read the [6.1 build and controls](BUILD-6.1.md).
+
 ## Play
+
+This sandbox build is available in the local files. The public link below points to the published release.
 
 [Open Skydash on GitHub Pages](https://luminarylabs-publish.github.io/Skydash-A-Runners-Adventure-Across-The-City/) · [3.1 playable city](SKYDASH-31.md) · [3.0 routes, factory batches and tests](SKYDASH-30.md) · [2.3 changes and validation](SIGNAL-23.md) · [2.2 mobile results](MOBILE-22.md) · [Sky Escape and 2.1 test results](SKY-ESCAPE.md) · [Previous mobile tests](MOBILE.md) · [Deployment history](https://github.com/LuminaryLabs-Publish/Skydash-A-Runners-Adventure-Across-The-City/actions/workflows/deploy.yml)
 
@@ -14,7 +24,7 @@ Start with **Settings → Video → Graphics → Auto**. If your device gets war
 
 For consistent local saves, serve the folder with `python3 -m http.server 8000 --bind 127.0.0.1` and visit http://127.0.0.1:8000/. Each browser and origin has its own records. If local storage is blocked the game keeps the current session in memory.
 
-### Living City in 6.0
+### Living City controls carried over from 6.0
 
 Open **Living City**, choose a start and select **Start run**. Steer with WASD or the stick. Press Space or tap Jump to take off. Press C or tap Slide in the air to trick, then press again just before landing. Change powers during play with Q or the power button. Use E or Skill to activate the equipped power.
 
@@ -134,13 +144,13 @@ Use Node 24 and npm from the repository root. No build is needed to play the che
 node assemble.mjs
 npm ci
 npm run build
-python3 tests/perf/verify.py
+node tests/61/verify.mjs
+node tests/61/replay.mjs
 npm test
-python3 tests/perf/history.py
 npm run test:44
 ```
 
-Use a disposable checkout for tests that refresh reports. Run the steps in order. Assembly joins the checked-in index and model bundle, and the test suite generates the media fixtures used for historical checks. The standalone source archive already contains the assembled HTML.
+Use a disposable checkout for tests that refresh reports. Run the steps in order. Assembly joins the checked-in index and model bundle, and the test suite generates the media fixtures used for historical checks. The standalone HTML download already includes all models. See [the 6.1 checks](BUILD-6.1.md) to regenerate the circuit reports or [the 6.0 performance archive](BUILD-6.0-Performance.md) to verify the prior checkout against its own manifest.
 
 The build recovers the individual GLB files into `kit/models` from the compressed archive in the shipped index when starting from a clean checkout. Keep that index for the first build, or generate the models with Blender. The builder verifies the pinned engine, model fingerprints, file hashes and family receipts before embedding the assets. The same layout is used for the desktop and touch versions.
 

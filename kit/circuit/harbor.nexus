@@ -1,0 +1,55 @@
+{
+  "kind": "producer",
+  "id": "skydash-leg-harbor",
+  "version": "1",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "part1",
+      "use": "skydash-bind-leg-harbor",
+      "version": "1",
+      "bind": {
+        "state": "input.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "part1.state"
+  },
+  "profile": {
+    "id": "harbor",
+    "name": "Harbor",
+    "hint": "Time the floating containers",
+    "trim": 5767130,
+    "floor": 3900309,
+    "sky": 5883861,
+    "beats": [
+      "barge",
+      "twin",
+      "barge",
+      "gap",
+      "barge",
+      "twin",
+      "barge",
+      "barge",
+      "twin",
+      "gap",
+      "barge",
+      "twin",
+      "barge",
+      "twin",
+      "lift"
+    ],
+    "width": 4.1,
+    "sway": 1.41,
+    "period": 5.5,
+    "bob": 0.73,
+    "gap": 4.4,
+    "next": "freight-towers"
+  }
+}

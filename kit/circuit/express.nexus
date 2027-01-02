@@ -1,0 +1,53 @@
+{
+  "kind": "producer",
+  "id": "skydash-leg-express",
+  "version": "1",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "part1",
+      "use": "skydash-bind-leg-express",
+      "version": "1",
+      "bind": {
+        "state": "input.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "part1.state"
+  },
+  "profile": {
+    "id": "express",
+    "name": "Express",
+    "hint": "Switch trains at the stripes",
+    "trim": 16767843,
+    "floor": 5662862,
+    "sky": 9999542,
+    "beats": [
+      "train",
+      "train",
+      "switch",
+      "slide",
+      "switch",
+      "train",
+      "slide",
+      "switch",
+      "train",
+      "switch",
+      "slide",
+      "train",
+      "switch",
+      "train",
+      "awning"
+    ],
+    "width": 3.65,
+    "period": 3.5,
+    "travel": 2.65,
+    "next": "night-market"
+  }
+}

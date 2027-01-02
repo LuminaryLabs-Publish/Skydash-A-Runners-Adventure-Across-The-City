@@ -1,3 +1,4 @@
+import {beginCircuit} from './circuit.mjs'
 import {Performance} from './profiles.mjs'
 import {connectTown,places,newCity} from './city-state.mjs'
 import {createDataKit,createSpatialKit,createWorldDomain,createProceduralGenerationKit,createLandmarkGuidanceKit,createPersistenceKit,createEngine,createPresentationKit,createUIKit,createAudioKit,createAnimationKit} from './engine-runtime.mjs'
@@ -13,6 +14,13 @@ export function makeRun(kit=0,course='shift',day,readInput,options={}){
  engine.n.audio.setDescriptor('mix','city',structuredClone(Performance.mix))
  s.presentation={ui:engine.n.ui.getDescriptors('hud').run,poses:engine.n.animation.getDescriptors('poses').rescue,mix:engine.n.audio.getDescriptors('mix').city}
  if(course==='city')connectTown(s,engine,{...options,memory})
+ // The UI requests the circuit for new City and Endless runs. Existing kit
+ // consumers can still create the canonical unmodified atlas for inspection.
+ if(s.endless&&options.circuit){
+  if(!options.resume)s.circuit=beginCircuit()
+  else if(s.circuit===undefined)s.nextCircuit=true
+ }
+ if(s.endless&&options.circuit===false&&!options.resume)s.circuit=false
  engine.scheduler.addSystem('simulate',(_world,{delta})=>advance(s,delta,input,readInput))
  return {s,engine,input,frame:seconds=>engine.tick(seconds)}
 }

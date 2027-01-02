@@ -1,0 +1,362 @@
+TEST node tests/60/profile-contract.mjs
+Reproduced profile receipt 6d6812187379dba00220bc6631406a18894a0ace83d01726fd1b5c006e79e22a
+TEST node tests/60/rewards.mjs
+Technique checks 248
+TEST node tests/60/style.mjs
+Directional tricks, grade and launch priority passed
+TEST node tests/60/continuity.mjs
+5 modes, swaps, water, saves, 4 turn choices, 501 sightline samples and recovery prompts passed
+TEST node tests/migration53.mjs
+{
+  build: '97cc6c0307579a3d7f4a359fc6a1a53ab5060e0209ac612b4f4d0cdb9dec4446',
+  legacySource: '98a9b3ae590eb75cdffae0cca4f02a97cd1c83889707312b5775917707457bdf',
+  fixtures: 'fcec60e370f8d28a3a9012ebea6a2ec95152aec8e1a24f1dea6945c57ebeae95',
+  wards: 60,
+  samples: 780,
+  match: true,
+  automaticCrossing: 10
+}
+TEST npm run test:52
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> skydash@6.1.0 test:52
+> VERIFY_ONLY=1 node kit/flightline.mjs && node tests/flow52.mjs
+
+Flightline 20 463 47a0a49537c86018ac500b4cc3e35e29bc038eb85a4aab00d7fa16d09d8c4921
+{
+  sha256: '97cc6c0307579a3d7f4a359fc6a1a53ab5060e0209ac612b4f4d0cdb9dec4446',
+  landings: 543,
+  stairs: 13,
+  stairsWalked: 182,
+  transfers: 16,
+  failed: [ 0 ],
+  forks: [
+    117.80000000000001,
+    117.79999999999998,
+    117.79999999999995,
+    117.79999999999995,
+    83.79999999999995
+  ],
+  departures: [
+    [ 'west', 0, 9, 48, 4844 ],
+    [ 'east', 1, 10, 52, 4863 ],
+    [ 'weave', 2, 1, 48, 4922 ],
+    [ 'climb', 3, 9, 50, 4921 ],
+    [ 'sprint', 4, 10, 49, 4883 ],
+    [ 'corner', 0, 9, 46, 4816 ]
+  ],
+  deliveries: 293,
+  grateRecovery: 40,
+  resumeAt: 77.65132495323452,
+  resumeChecks: 4285
+}
+TEST node tests/art52.mjs
+{
+  sha: '97cc6c0307579a3d7f4a359fc6a1a53ab5060e0209ac612b4f4d0cdb9dec4446',
+  profiles: [ 'sawtooth', 'lantern', 'arcade', 'radio', 'aviary' ],
+  boxes: [
+    554, 455, 713, 367, 535,
+    757, 595, 457, 453, 727,
+    483, 593, 561, 395, 713,
+    483, 616, 839, 367, 543
+  ],
+  maxFourBlockSkyBoxes: 2651,
+  transforms: 717976,
+  trimmed: 55238,
+  surfaces: 543
+}
+TEST node tests/paths52.mjs
+routes 32 failed 0 []
+TEST node tests/camera52.mjs
+{
+  aspect: 1.7777777777777777,
+  scale: 1,
+  reduce: false,
+  ticks: 14598,
+  walls: 62,
+  dx: 0.0640023146084734,
+  dy: 0.3154802563094641,
+  peak: 0.24226457210153518,
+  fov: 0.3975515342337559,
+  angle: 0.010253294399842908,
+  bad: 0
+}
+{
+  aspect: 0.46208530805687204,
+  scale: 1.64,
+  reduce: false,
+  ticks: 14598,
+  walls: 62,
+  dx: 0.1405748236964315,
+  dy: 0.2933212705428324,
+  peak: 0.25804997303863697,
+  fov: 0.3975515342337559,
+  angle: 0.006325849924590842,
+  bad: 0
+}
+{
+  aspect: 2.164102564102564,
+  scale: 0.9,
+  reduce: false,
+  ticks: 14598,
+  walls: 62,
+  dx: 0.05846380160852331,
+  dy: 0.3217156326491808,
+  peak: 0.23983037765071039,
+  fov: 0.3975515342337559,
+  angle: 0.01138879152127172,
+  bad: 0
+}
+{
+  aspect: 1,
+  scale: 1,
+  reduce: true,
+  ticks: 14598,
+  walls: 62,
+  dx: 0.25279967302008494,
+  dy: 0.4296455227327271,
+  peak: 0.22482535439623177,
+  fov: 0,
+  angle: 0.003158589023380118,
+  bad: 0
+}
+TEST npm test
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> skydash@6.1.0 test
+> node tests/route.mjs && node tests/rules.mjs && node tests/materials.mjs && node tests/quality.mjs && node tests/hazards.mjs && node tests/express.mjs && node tests/visibility.mjs && node tests/endless.mjs && node tests/parkour.mjs && node tests/playable.mjs
+
+crash 0 770 3 9.11 0.06 0.00 Train collision
+{"lift":false,"kit":"Air dash","ticks":18000,"safe":193,"crashes":1,"score":76000,"xp":1573,"best":9,"combo":37,"mode":"win","boardings":0,"airlifts":0,"fatal":0,"evades":0,"grabs":0,"climbs":0,"catches":0,"rides":0,"transfers":0,"precision":0,"tricks":0,"escapes":0,"lost":29,"stumbles":8,"returns":2,"impacts":12,"jumps":104,"wallRuns":23,"kicks":20,"slides":27,"vaults":12,"gaps":57,"near":8,"uses":30,"deliveries":32,"shortcuts":3,"moving":2,"collapses":0,"blasts":2} {"Train collision":1}
+crash 1 770 3 9.11 0.06 0.00 Train collision
+{"lift":false,"kit":"Double jump","ticks":18000,"safe":181,"crashes":1,"score":72570,"xp":1518,"best":9,"combo":35,"mode":"win","boardings":0,"airlifts":0,"fatal":0,"evades":0,"grabs":0,"climbs":0,"catches":0,"rides":0,"transfers":0,"precision":0,"tricks":0,"escapes":0,"lost":32,"stumbles":3,"returns":2,"impacts":12,"jumps":102,"wallRuns":22,"kicks":19,"slides":25,"vaults":12,"gaps":56,"near":9,"uses":47,"deliveries":31,"shortcuts":3,"moving":0,"collapses":0,"blasts":2} {"Train collision":1}
+crash 2 830 3 8.45 0.06 0.00 Train collision
+{"lift":false,"kit":"Slow motion","ticks":18000,"safe":139,"crashes":1,"score":54195,"xp":1189,"best":9,"combo":40,"mode":"win","boardings":0,"airlifts":0,"fatal":0,"evades":0,"grabs":0,"climbs":0,"catches":0,"rides":0,"transfers":0,"precision":0,"tricks":0,"escapes":0,"lost":28,"stumbles":5,"returns":2,"impacts":9,"jumps":84,"wallRuns":19,"kicks":16,"slides":19,"vaults":10,"gaps":46,"near":8,"uses":29,"deliveries":26,"shortcuts":3,"moving":0,"collapses":0,"blasts":2} {"Train collision":1}
+crash 3 835 3 19.19 0.06 0.00 Train collision
+{"lift":false,"kit":"Grapple","ticks":18000,"safe":176,"crashes":1,"score":67820,"xp":1419,"best":9,"combo":24,"mode":"win","boardings":0,"airlifts":0,"fatal":0,"evades":0,"grabs":0,"climbs":0,"catches":0,"rides":0,"transfers":0,"precision":0,"tricks":0,"escapes":0,"lost":35,"stumbles":9,"returns":3,"impacts":12,"jumps":88,"wallRuns":21,"kicks":18,"slides":13,"vaults":4,"gaps":56,"near":7,"uses":36,"deliveries":31,"shortcuts":3,"moving":0,"collapses":0,"blasts":0} {"Train collision":1}
+crash 4 770 3 9.15 0.06 0.00 Train collision
+{"lift":false,"kit":"Shockwave","ticks":18000,"safe":186,"crashes":1,"score":72690,"xp":1545,"best":9,"combo":19,"mode":"win","boardings":0,"airlifts":0,"fatal":0,"evades":0,"grabs":0,"climbs":0,"catches":0,"rides":0,"transfers":0,"precision":0,"tricks":0,"escapes":0,"lost":28,"stumbles":3,"returns":2,"impacts":11,"jumps":101,"wallRuns":21,"kicks":18,"slides":25,"vaults":4,"gaps":56,"near":4,"uses":36,"deliveries":31,"shortcuts":3,"moving":0,"collapses":0,"blasts":36} {"Train collision":1}
+PASS The Nexus tick honours long deltas and stops at 18,000 active ticks
+PASS Repeated pauses and forced expiry cannot exceed 420 seconds
+PASS Acceleration and braking retain momentum for several steps
+PASS Wall entry, wall kick, air control and delayed wall poses
+PASS Solid rail catches, strong jump clears and slide clears violet
+PASS Vault, landing recovery and takeoff pad work on distinct surfaces
+PASS Fracture panels collapse after contact, with time to jump clear
+PASS Shuttle support follows the moving platform and a missed gap costs the chain
+PASS Reversal crashes, airborne crossings survive, banks persist
+PASS A long line can replay turns and jumps without dropping stored samples
+PASS A single equipped action fires once and respects its cooldown
+PASS Shockwave removes rail collision and grapple clears a blocked route
+PASS Combos expire, repeat visits do not farm XP and final-minute bank value doubles
+PASS Earned XP, corrupt save handling, lock thresholds and one settlement per run
+PASS Five full routes produce the same scores at three render cadences
+Validated 2871 mapped mesh parts and inverted hulls across 2670 models including 30 icons. { weave: 180, enamel: 723, steel: 1863, stone: 95, tread: 10 }
+OK · Frame pacing, downshift, recovery, user ceiling, preset persistence and reset
+PASS All 100 layouts have a passable side, synchronized contact, a valid variant and a clear jump
+PASS Each equipped kit faces the ten new hazards as leader and as an individual follower
+PASS A second barrel detonates at tick 12 only, with a single reward and no damage from an equipped pulse
+PASS Nine original hazards still stop, interrupt or separate an affected member
+PASS Off-camera member 36 can fall independently and rejoin on a safe roof
+PASS 200 nonempty presets respect all three pool ceilings, reduced motion clears the stream
+PASS escape finishes on all five abilities at three tick intervals
+PASS daily finishes on all five abilities at three tick intervals
+PASS Jump transfers to the opposite wall with directional input grace and focus recovery
+PASS Falling edge, missed lift, pause lease, defeat and clean restart
+PASS Course records, one-time rewards and invalid saves
+PASS All daily IDs, weather batches and roster are reachable
+PASS Rescue animation converges on the sampled trail without moving the collision cursor
+PASS {
+  build: '97cc6c0307579a3d7f4a359fc6a1a53ab5060e0209ac612b4f4d0cdb9dec4446',
+  models: 2670,
+  nodes: 2871,
+  weldedCorners: 1613798,
+  triangleChecks: 6426176,
+  rejected: 2244352,
+  frontFacesRemoved: 0,
+  historyWraps: 3,
+  benchmarkHz: [ 7, 60, 90, 120 ]
+}
+PASS All three producers match the Signal contract
+PASS Double Jump shares one airborne charge with Skill through landing
+PASS Wall kick takes priority over airborne input
+PASS Seeded districts reproduce after eviction and share collision geometry
+PASS No district retrigger on backtracking and bounded history
+PASS A single crash ends the run. Only distance survives
+PASS Six automated seeded routes continue past both timed caps
+PASS Nexus descriptors and sustained speed, lateral stability, boost, 60-tick hold
+PASS All 50 routes connect in both directions, in three resident regions
+PASS Every design can be crossed by the central route with every kit and reached by wall
+PASS Each power fires once in every terrain family
+PASS Grab, dodge, emergency jump, return, fatal loss and bounded articulation
+PASS Pilot keyboard route covers a full seeded 680 m without resets
+PASS 300 models {
+  car: 339,
+  heli: 353,
+  service: 1200,
+  bus: 343,
+  truck: 351,
+  train: 345,
+  lift: 344,
+  cargo: 325
+} 31200 surfaces 1800 seams
+TEST npm run test:50
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> skydash@6.1.0 test:50
+> VERIFY_ONLY=1 node kit/downtown.mjs && node tests/flow50.mjs
+
+Downtown 20 60 242cb4d47dcc582764bb07b3b6f643ae1e9d759976f030fcf8f657ec962c510b
+PASS Three C1 paths, 20 blocks, all shelters, two physical lateral crossings per side per block
+PASS Wall approach, immediate steering release, kick and voluntary grapple release
+PASS Air steering, carried boost, low-speed vault and ledge cancel
+PASS Moving decks transfer once, a missed boarding can land on a lower route
+PASS 60 Hz damping and active-route framing with actual camera descriptors
+PASS Compatible old snapshots and deterministic mid-branch resume
+PASS No stop or center snap on a shelter transfer, buffered landing jump, independent step
+PASS All three ward exits and five equipped kits from a clean start
+PASS End-to-end lateral routes, changing levels, moving platforms, multi-branch recovery and delivery
+TEST npm run test:51
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> skydash@6.1.0 test:51
+> VERIFY_ONLY=1 node kit/skyline.mjs && node tests/flow51.mjs
+
+Skyline 20 268 282534fae67c4c8f4998d77b9b4d5ad4077cfb16a783cdbb5ab7d63f7a5bdb86
+PASS {
+  game: '97cc6c0307579a3d7f4a359fc6a1a53ab5060e0209ac612b4f4d0cdb9dec4446',
+  exits: [ 9, 10, 1 ],
+  routes: [
+    { kit: 0, exit: 9, safe: 41, ticks: 5045 },
+    { kit: 1, exit: 10, safe: 32, ticks: 5212 },
+    { kit: 2, exit: 1, safe: 31, ticks: 5229 },
+    { kit: 3, exit: 9, safe: 24, ticks: 5255 },
+    { kit: 4, exit: 10, safe: 36, ticks: 5056 }
+  ],
+  samples: 3858,
+  grateRecoveries: 40,
+  resumeAt: 182.0282066316739,
+  deliveries: 6
+}
+TEST node tests/edge51.mjs
+PASS {
+  sha: '97cc6c0307579a3d7f4a359fc6a1a53ab5060e0209ac612b4f4d0cdb9dec4446',
+  walls: 16,
+  landings: 379,
+  fronts: 8,
+  grates: 66
+}
+TEST node tests/contacts51.mjs
+{
+  game: '97cc6c0307579a3d7f4a359fc6a1a53ab5060e0209ac612b4f4d0cdb9dec4446',
+  cases: 135,
+  vehicles: {
+    car: 26,
+    heli: 11,
+    service: 50,
+    truck: 19,
+    bus: 21,
+    lift: 4,
+    train: 4
+  },
+  actions: [ 0, 1, 2, 3, 4 ]
+}
+TEST npm run test:48
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> skydash@6.1.0 test:48
+> npm run test:47
+
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> skydash@6.1.0 test:47
+> npm run test:46 && node tests/deck47.mjs
+
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> skydash@6.1.0 test:46
+> VERIFY_ONLY=1 node kit/towers.mjs && node tests/towers46.mjs && npm run test:45
+
+Tower profiles 120 41f168ded26494ea576d363dc99cfa3beca07c46c8c827e3608f8b4b781ce5c9
+{
+  placements: 4800,
+  placed: 390,
+  addresses: 1200,
+  profiles: 120,
+  highest: 18.939999999999998,
+  lowest: 10.18,
+  max: 62
+}
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> skydash@6.1.0 test:45
+> npm run test:44 && node tests/avenues45.mjs && python3 tests/assets45.py && python3 tests/faces45.py && python3 tests/seams45.py
+
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> skydash@6.1.0 test:44
+> npm run test:43 && node tests/runners44.mjs && node tests/precincts44.mjs
+
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> skydash@6.1.0 test:43
+> npm run test:42 && node tests/runners43.mjs && node tests/outposts43.mjs
+
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> skydash@6.1.0 test:42
+> node tests/runners42.mjs && node tests/boroughs42.mjs
+
+PASS native runner descriptors, immutable trail, constrained shoulders, projected clearance and shared depth on 4 camera configurations
+PASS 300 new district models addressable at 1,200 deterministic block positions
+PASS 4,800 native ticks, unchanged crossing result, timed stride, compression, wall descriptors, staggered celebration {
+  samples: 24834,
+  airborne: 3874,
+  arrivals: 60,
+  minimumAirCenterRatioAt2248: '1.713'
+}
+PASS {
+  build: '97cc6c0307579a3d7f4a359fc6a1a53ab5060e0209ac612b4f4d0cdb9dec4446',
+  placements: 6300,
+  addresses: 1200,
+  models: 250,
+  snapChecks: 20002,
+  groups: [
+    60, 50, 40, 30,
+    30, 20, 20
+  ]
+}
+PASS unchanged 4800-tick result, saved state, two-shoulder spacing, recovery, fatal flare and fixed-step falls {
+  grounded: 20140,
+  guarded: 7,
+  relieved: 2178,
+  matched: 112,
+  peak: '1.814'
+}
+PASS {
+  build: '97cc6c0307579a3d7f4a359fc6a1a53ab5060e0209ac612b4f4d0cdb9dec4446',
+  models: 300,
+  addresses: 1200,
+  layouts: 40,
+  activeSites: 4840,
+  gapsTested: 2272,
+  rotorRate: 9.4
+}
+PASS 1200 addresses, 4800 bridge transforms, 350 new assets, zero missing
+PASS 2670 verified models, 2871 meshes, unmeasured byte changes
+Counter({'triangles': 803272, 'nodes': 2871}) Counter()
+{'build': '97cc6c0307579a3d7f4a359fc6a1a53ab5060e0209ac612b4f4d0cdb9dec4446', 'pairs': 700, 'flushControl': {'nearPlanePairs': 700, 'minimumSeparation': 0.0}, 'recessed': {'nearPlanePairs': 0, 'minimumSeparation': 0.012}}
+Deck area and bounds preserved
+TEST npm run test:calendar
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> skydash@6.1.0 test:calendar
+> node tests/route.mjs daily --calendar
+
+Daily wins with starting kit 366 / 366
+TEST node tests/system4.mjs
+PASS {"topology":{"seedCount":60,"pairs":1200,"exits":180},"newAssetsAddressable":700,"projects":[{"plan":0,"n":3,"systems":1},{"plan":1,"n":3,"systems":2},{"plan":2,"n":3,"systems":4},{"plan":3,"n":3,"systems":8},{"plan":4,"n":4,"systems":16}],"steering":[9,10,1],"storage":"Stale writer refused. Invalid snapshot discarded. Mid-admission resume matches the original."}
+TEST node tests/hour4.mjs
+{"assertion":"Saved at one simulated hour. Resumed into a new engine. The next 7,200 ticks agree with the uninterrupted run.","first":{"ward":59,"wards":60,"seconds":3600,"meters":40555,"people":2786,"x":-2.398382296950561,"z":435.0759357888194},"sizes":{"skydash.city.v4":403284,"skydash.city.v4.old":397570},"final":{"node":10,"meters":41944,"seconds":3720,"safe":2814}}
+TEST node tests/trials.mjs
+12 trial predicates, accumulation, reload, corrupt and unavailable storage, idempotency and state isolation passed

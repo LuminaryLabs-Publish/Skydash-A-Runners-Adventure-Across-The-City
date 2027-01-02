@@ -1,0 +1,54 @@
+{
+  "kind": "producer",
+  "id": "skydash-leg-collapse",
+  "version": "1",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "part1",
+      "use": "skydash-bind-leg-collapse",
+      "version": "1",
+      "bind": {
+        "state": "input.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "part1.state"
+  },
+  "profile": {
+    "id": "collapse",
+    "name": "Collapse",
+    "hint": "Stay ahead of falling floors",
+    "trim": 16747096,
+    "floor": 8733780,
+    "sky": 11888736,
+    "beats": [
+      "crumble",
+      "glass",
+      "crumble",
+      "gap",
+      "crumble",
+      "beam",
+      "crumble",
+      "glass",
+      "crumble",
+      "gap",
+      "crumble",
+      "crumble",
+      "glass",
+      "crumble",
+      "hurdle"
+    ],
+    "width": 3.7,
+    "delay": 0.5,
+    "gap": 5,
+    "lead": 1.35,
+    "next": "homecoming"
+  }
+}

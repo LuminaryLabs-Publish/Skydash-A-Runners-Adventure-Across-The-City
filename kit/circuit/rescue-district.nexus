@@ -1,0 +1,52 @@
+{
+  "kind": "producer",
+  "id": "skydash-leg-rescue-district",
+  "version": "1",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "part1",
+      "use": "skydash-bind-leg-rescue-district",
+      "version": "1",
+      "bind": {
+        "state": "input.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "part1.state"
+  },
+  "profile": {
+    "id": "rescue-district",
+    "name": "Rescue District",
+    "hint": "Take the gold branch for recruits",
+    "trim": 14221151,
+    "floor": 5547925,
+    "sky": 8969658,
+    "beats": [
+      "rescue",
+      "fork",
+      "rescue",
+      "split",
+      "rescue",
+      "offset",
+      "rescue",
+      "split",
+      "fork",
+      "rescue",
+      "offset",
+      "rescue",
+      "fork",
+      "rescue",
+      "chute"
+    ],
+    "width": 3.8,
+    "bounty": 72,
+    "next": "spillway"
+  }
+}
