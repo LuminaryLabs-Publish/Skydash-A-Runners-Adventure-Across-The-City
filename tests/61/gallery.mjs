@@ -6,7 +6,7 @@ import path from 'node:path'
 const input=fs.readFileSync('src/main.mjs','utf8')+`
 window.reviewSave=file=>{
  world.memory=file.memory;world.run=file.run
- launchCity(true)
+ launchCity()
  const s=run.s
  return [s.tick,s.town.node,s.z,s.active,s.stats.sections]
 }

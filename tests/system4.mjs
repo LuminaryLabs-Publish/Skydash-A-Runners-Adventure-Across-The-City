@@ -4,7 +4,7 @@ import {makeRun} from '../src/sim.mjs'
 import {courseRoof,neutral,fresh,pause,supported} from '../src/rules.mjs'
 import {freezeRun,hydrateRun,vault} from '../src/city-save.mjs'
 import {newCity,validCity,exits,has,navigate,routeChoice,hubs,jobAt} from '../src/city-state.mjs'
-import {transit,clock} from '../src/city-screen.mjs'
+import {cityPause,clock} from '../src/city-screen.mjs'
 import {houseIndex,designs,walkingPose} from '../src/city-detail.mjs'
 import {driver} from './endure4.mjs'
 const boot=(node=0,plan=0,memory=newCity(),more={})=>makeRun(plan,'city',undefined,undefined,{node,plan,memory,...more})
@@ -65,8 +65,8 @@ for(let plan=0;plan<5;plan++){
   assert.equal(s.stranded.size,0);assert.equal(s.town.walk.length,1)
   a.frame(1);assert.equal(m.total,4)
  }
- assert.ok(transit(s).includes('travel9'))
- assert.equal(transit(s).includes('>Rail ·'),plan===2);assert.equal(transit(s).includes('>Fly ·'),plan===3)
+ assert.doesNotMatch(cityPause(s,{}),/travel[0-9]|turn[0-3]/)
+ assert.match(cityPause(s,{}),/Level 1 \/ 60/)
  pause(s);const active=s.active;a.frame(200);assert.equal(s.active,active);assert.equal(s.mode,'pause')
  pause(s)
  const up=()=>fresh(s.kit,'city',s.day)

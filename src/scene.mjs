@@ -31,7 +31,8 @@ import {makeSurfaces} from './surfaces.mjs'
 import {makeBatches,passingRoom,refinePose,leaderSilk,crewLane,crewCoverage,crewPhase,landingLoad,welcomeHop} from './batches.mjs'
 import {makeBoard} from './district.mjs'
 import {finishKit} from './finish.mjs'
-import {templates} from './mesh.mjs'
+import {yieldTask} from './startup.mjs'
+import {templates,modelBatches} from './mesh.mjs'
 import {skills,engineskin,followers,courseRoof,roof,deck,ground,zone,sweeper,shuttle,sink,supported,bankX} from './rules.mjs'
 const bits='hut vent solar tower water wind crane sign pipe palm umbrella planter tank dish shop horn kite cargo duct lounge marker arrow flag mast halo rings pylon ad helipad sails hoist depot rotor door satellite'.split(' ')
 const themes=[
@@ -41,12 +42,24 @@ const themes=[
  [0xcc96fb,0xffabb6,0x72689c,0x513998],
  [0x463b86,0xffa7bd,0x32305d,0x181634]
 ]
-export function makeScene(canvas,pack){
- const finish=finishKit(),models=templates(finish),scene=new T.Scene(),cam=new T.PerspectiveCamera(Lens.rest,1,Lens.near,Lens.far)
+export async function openScene(canvas,{data,pack}){
+ const finish=finishKit(),models={},cuts=viewCuts({},pack)
+ let start=performance.now(),batch=0
+ for(const name of modelBatches(finish,data,models)){
+  cuts.prepare(name,models[name],pack.models[name])
+  if(++batch>=64||performance.now()-start>=5){
+   await yieldTask();batch=0;start=performance.now()
+  }
+ }
+ await yieldTask()
+ return makeScene(canvas,null,{finish,models,cuts})
+}
+export function makeScene(canvas,pack,prepared){
+ const finish=prepared?.finish??finishKit(),models=prepared?.models??templates(finish),scene=new T.Scene(),cam=new T.PerspectiveCamera(Lens.rest,1,Lens.near,Lens.far)
  const renderer=new T.WebGLRenderer({canvas,antialias:false,alpha:false,powerPreference:'high-performance'})
  const interfere=makeInterference(renderer)
  scene.matrixWorldAutoUpdate=false
- const cuts=viewCuts(models,pack)
+ const cuts=prepared?.cuts??viewCuts(models,pack)
  for(const [id,model] of Object.entries(models))if(id.startsWith("terrace-")){
   const deck=model.children[0]
   deck.geometry=partitionDeck(deck.geometry,false,true)

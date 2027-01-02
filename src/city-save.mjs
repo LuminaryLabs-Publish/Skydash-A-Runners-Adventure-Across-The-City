@@ -1,4 +1,5 @@
 // One bounded city slot, with the last committed version retained for recovery.
+import {checkpoint} from './campaign.mjs'
 import {newCity,validCity} from './city-state.mjs'
 const slot='skydash.city.v4'
 const maps=['stranded','cool','entered','aim','destroyed','broken','cleared']
@@ -43,6 +44,8 @@ export function vault(storage,seed=1234){
   const d=JSON.parse(raw)
   if(!validCity(d.memory)||!Number.isSafeInteger(d.revision))throw Error('Bad slot')
   data.memory=d.memory;data.revision=d.revision
+  // Ignore malformed optional checkpoint metadata without losing older cities.
+  if(!checkpoint(data.memory))delete data.memory.checkpoint
   try{data.run=d.run&&hydrateRun(d.run)?d.run:null}catch{data.run=null}
   return true
  }
@@ -54,9 +57,10 @@ export function vault(storage,seed=1234){
  data.commit=(s,keep=true)=>{
   const t=s.town
   if(!t)return false
+  if(t.linear&&t.memory.checkpoint)t.memory.checkpoint.kit=s.kit
   const d={revision:data.revision+1,memory:t.memory,run:keep?freezeRun(s):null}
   const raw=JSON.stringify(d)
-  // The common play path only needs the snapshot when the planner opens.
+  // A suspension is needed only on Continue. The fallback pad lives in memory.
   // Keep an immutable serialized snapshot without parsing every checkpoint.
   let pending=keep&&d.run?raw:null,ready=null
   Object.defineProperty(data,'run',{configurable:true,enumerable:true,

@@ -7,13 +7,13 @@ import {control} from '../61/drive.mjs'
 import {makeRun} from '../../src/sim.mjs'
 import {courseRoof} from '../../src/rules.mjs'
 import {taskValue} from '../../src/city-state.mjs'
-import {startingWards} from '../../src/city-screen.mjs'
+import {levelOf} from '../../src/campaign.mjs'
 import {cityProgress,sideProgress,bonusAvailable} from '../../src/city-progress.mjs'
 import {hash} from '../../.agent/skydash-kit/common.mjs'
 const rows=[]
 for(const [goal,max] of Rescue.taskTargets.entries()){
  const run=makeRun(1,'city','2027-01-01',undefined,{circuit:true,goal}),s=run.s,t=s.town,m=t.memory
- assert.deepEqual(startingWards(m,0),[0])
+ assert.equal(levelOf(t.node),1)
  assert(bonusAvailable(m,goal))
  let completed,threshold
  for(let i=0;i<35000;i++){
@@ -36,7 +36,7 @@ for(const [goal,max] of Rescue.taskTargets.entries()){
  assert(completed)
  assert.equal(sideProgress(s),'Complete')
  assert(!cityProgress(m).complete)
- if(t.crossings)assert(startingWards(m,0).includes(10))
+ if(t.crossings)assert(m.seen.includes(10))
  rows.push({task:Rescue.tasks[goal],threshold,tick:completed,paid:m.milestones,wards:cityProgress(m).settled})
 }
 console.log(rows)

@@ -1,3 +1,4 @@
+import {onward,levelOf,levels,markPad,startRoute,checkpoint} from './campaign.mjs'
 import {beginCircuit} from './circuit.mjs'
 import {Rescue} from './profiles.mjs'
 import {newLayout} from './ward-map.mjs'
@@ -29,6 +30,7 @@ export const has=(town,i)=>!!(town.memory.open[town.node%10]&(1<<i))
 export const homeID=(town,i)=>town.node*6+hubs.indexOf(i)
 export const jobAt=(town,i)=>town.memory.homes[homeID(town,i)]?.job??((town.plan+(town.crossings||0))%5)
 export function exits(town){
+ if(town.linear)return Array(3).fill(onward(town.node))
  const n=town.node,r=Math.floor(n/10),j=n%10
  return [r*10+(j+9)%10,n<50?n+10:(j+1)%10,r*10+(j+1)%10]
 }
@@ -44,8 +46,16 @@ export function connectTown(s,engine,options){
  if(resume){
   const {town:rest,...body}=resume
   Object.assign(s,body);Object.assign(town,rest);s.town=town
+  if(options.linear||town.linear){
+   startRoute(town,{...options,resume})
+   if(!checkpoint(memory)){
+    const prior=hubs.filter(i=>i*34+26<=s.z).at(-1)
+    markPad(s,prior??-1)
+   }else markPad(s,-1)
+  }
   s.mode='play';s.ended=false;s.settled=false;s.prior=null;s.regions.clear()
  }else{
+  if(options.linear)startRoute(town,options)
   memory.started++
   arrive(s)
  }
@@ -59,12 +69,14 @@ export function arrive(s){
  t.level=Math.min(4,Math.floor(t.crossings/2)+Math.floor(id/20)+(id%10>4?1:0))
  s.intensity=Math.min(1,.13*t.level+.4*t.crossings/(5+t.crossings))
  t.population=Object.entries(m.homes).reduce((n,[k,h])=>n+(Math.floor(+k/6)===id?h.n:0),0);t.exit=1;t.peak=0;t.entered=s.active;t.aid=0;t.seq++;t.revision++
- t.walk=[];t.exits=exits(t);t.preferred=null;t.offer=null;t.breakUntil=0
+ t.walk=[];t.padAt=null;t.exits=exits(t);t.preferred=null;t.offer=null;t.breakUntil=0
  if(!m.seen.includes(id)){
   t.api.landmarks.reach({operationId:'reach-'+id,landmarkId:'ward-'+id})
   m.seen.push(id);t.marks++
  }
- s.notice=nameOf(id);s.ttl=95;t.save=true;t.cueUntil=s.tick+16
+ markPad(s,-1)
+ s.notice=t.linear?'Level '+levelOf(id)+'  /  '+nameOf(id):nameOf(id)
+ s.ttl=95;t.save=true;t.cueUntil=s.tick+16
 }
 export function configureStreet(s,r){
  const t=s.town,i=r.i
@@ -98,7 +110,7 @@ export function depart(s,r,poses){
 }
 export function taskValue(s){
  const t=s.town
- return t.goal===0?s.safe:t.goal===1?t.projectCount:t.goal===2?t.marks:s.meters
+ return t.goal===0?s.safe:t.goal===1?t.projectCount:t.goal===2?t.marks:Math.max(0,s.meters-(t.startMetres||0))
 }
 export function welcome(s,finish=false){
  const t=s.town,m=t.memory
@@ -161,7 +173,10 @@ export function cityTick(s){
 export function navigate(s,next,create,back=false){
  const t=s.town
  if(!t||!Number.isInteger(next)||next<0||next>=60||next===t.node||s.ended||s.restart||t.walk.length||s.chain.length)return false
- if(back)t.trail.pop()
+ if(t.linear){
+  if(back||next!==onward(t.node)||s.z<(s.circuit?680:678.9))return false
+  if(levelOf(t.node)===levels)t.loops++
+ }else if(back)t.trail.pop()
  else{t.trail.push(t.node);if(t.trail.length>64)t.trail.shift()}
  // Retain the damped lens across a local coordinate reset. It never enters a save.
  const keep={circuit:s.circuit,link:s.link,linkUntil:s.linkUntil,technique:s.technique,town:t,lens:s.lens,time:s.time,active:s.active,tick:s.tick,wallTime:s.wallTime,sub:s.sub,fraction:s.fraction,rate:s.rate,safe:s.safe,score:s.score,stats:s.stats,xp:s.xp,kit:s.kit,cd:s.cd,look:s.look,best:s.best,combo:s.combo,peak:s.peak,events:s.events,presentation:s.presentation,meters:s.meters}
@@ -172,6 +187,9 @@ export function navigate(s,next,create,back=false){
  for(const key of Object.keys(s))if(!(key in keep))delete s[key]
  Object.assign(s,create(),keep);s.vz=vz;s.meters=t.length
  arrive(s)
+ if(t.linear&&t.loops&&levelOf(next)===1){
+  s.notice=levels+' levels cleared  /  City run '+(t.loops+1);s.ttl=186
+ }
  return true
 }
 export function drink(s){
@@ -184,7 +202,7 @@ export function drink(s){
 }
 export function selectExit(s,index){
  const t=s.town
- if(!t||s.mode!=='pause'||!Number.isInteger(index)||index<0||index>3)return false
+ if(!t||t.linear||s.mode!=='pause'||!Number.isInteger(index)||index<0||index>3)return false
  t.preferred=index===3?null:index
  t.exit=t.preferred??(s.x< -1.8?0:s.x>1.8?2:1)
  t.save=true
@@ -197,7 +215,7 @@ export function routeChoice(s,input,create){
   // On a through run, admit the remaining group to its original shelter
   // before retiring the ward. The departure animation must never brake the runner.
   const flowing=t.layoutVersion===5&&(t.node===0||t.skyline===53)
-  if(flowing&&t.walk.length&&!s.chain.length)welcome(s,true)
+  if((flowing||t.linear)&&t.walk.length&&!s.chain.length)welcome(s,true)
   if(t.walk.length||s.chain.length){s.z=678.9;s.vz=0;return}
   const motion=flowing?{x:s.x,vx:s.vx,angle:s.angle,step:s.step,flow:s.flow,
    y:Math.max(0,s.y),h:Math.max(0,s.y),vy:s.vy,duck:s.duck,doubleSpent:s.doubleSpent}:null
@@ -209,7 +227,8 @@ export function routeChoice(s,input,create){
    motion.z=s.overrun||0
    motion.rope=s.rope?{...s.rope,z:s.rope.z-680}:null
   }
-  if(navigate(s,t.exits[t.exit??1],create)&&motion)Object.assign(s,motion)
- }else if(s.z<=.6&&input.down&&t.trail.length&&!s.chain.length)navigate(s,t.trail.at(-1),create,true)
+  if(navigate(s,t.linear?onward(t.node):t.exits[t.exit??1],create)&&motion)Object.assign(s,motion)
+ }else if(t.linear)return
+ else if(s.z<=.6&&input.down&&t.trail.length&&!s.chain.length)navigate(s,t.trail.at(-1),create,true)
  else if(s.z>646&&s.z<674.9)t.exit=t.preferred??(s.x< -1.8?0:s.x>1.8?2:1)
 }

@@ -2,7 +2,8 @@
 Run tests/goal/city.mjs first to record the final approach to the last shelter."""
 from preview import Path,sys,os,sync_playwright,browser
 import json,hashlib
-out=Path('proof/goal')
+out=Path(os.environ.get('EVIDENCE','proof/linear'))
+out.mkdir(exist_ok=True,parents=True)
 cap=Path(os.environ.get('CAPTURE','proof/goal/fixtures'))
 errors=[];events=[];frames=[]
 html=Path('index.html').resolve()
@@ -46,24 +47,20 @@ with sync_playwright() as pw:
   assert not errors,errors
   return state
  def size(w,h):
-  p.set_viewport_size({'width':w,'height':h});tick(30);tick()
+  p.set_viewport_size({'width':w,'height':h});p.evaluate("window.dispatchEvent(new Event('resize'))");tick(30);tick()
+ def screen():return p.evaluate("document.body.dataset.page")
+ def slot():return p.evaluate("JSON.parse(localStorage.getItem('skydash.city.v4'))")
+ def no_picker():
+  assert not p.locator('.planner,.worldGrid,[data-action^=turn],[data-action^=place],[data-action^=travel],[data-action=nextWard],[data-action=launchCity]').count()
  def layout():
-  counts=p.evaluate("""()=>[document.querySelectorAll('.windows i').length,document.querySelectorAll('.windows i.on').length,...[...document.querySelectorAll('.planner,.planner button')].filter(el=>el.scrollWidth>el.clientWidth+2).map(e=>e.outerHTML.slice(0,120))]""")
-  print(counts,flush=True)
-  assert counts[:2]==[60,0],counts
-  assert p.locator('.pick.fixed').count()==1 and not p.locator('[data-action=nextWard]').count()
-  return counts[2:]
+  return p.evaluate("""()=>[...document.querySelectorAll('.pause,.pause button,.actions')].filter(el=>el.scrollWidth>el.clientWidth+2).map(e=>e.outerHTML.slice(0,110))""")
  p.goto(html.as_uri());live()
  shot('title');click('guide')
  assert p.locator('.guide p').count()==7 and p.locator('[data-icon=undefined]').count()==0
- click('city')
+ click('city');no_picker()
+ assert screen()=='play' and check('start')['level']=='1'
  overflow=[]
- for w,h in [(1120,680),(844,390),(390,844),(320,568)]:
-  size(w,h)
-  action=p.locator('#overlay [data-action=launchCity]').bounding_box()
-  assert 0<action['y']<h-action['height'],(w,h,action)
-  shot('plan-'+str(w));overflow+=layout()
- size(390,844);click('launchCity',True);tick(17)
+ size(390,844)
  assert check('start')['cue']=='Run through a gold +'
  shot('start')
  p.keyboard.down('w');tick(1134)
@@ -78,33 +75,58 @@ with sync_playwright() as pw:
  assert int(first['sheltered'])==1 and int(first['safe'])>=1
  shot('open');click('pause',True);shot('rest')
  assert '1 / 60' in text() and 'Bonus' in text()
- click('turn2',True);click('shelve',True);shot('suspended')
- assert p.locator('.windows i.on').count()==1
- click('launchCity',True)
- assert p.locator('#overlay [data-action=launchCity]').text_content()=='Replace run?',text()
- click('continueCity',True);tick(50);click('pause')
- assert p.locator('[data-action=turn2]').get_attribute('aria-pressed')=='true'
- click('shelve');size(1120,680)
+ for w,h in [(1120,680),(844,390),(390,844),(320,568)]:
+  size(w,h);no_picker()
+  shot('break-'+str(w));overflow+=layout()
+  assert p.locator('[data-action=shelve]').count()==1
+ size(390,844)
+ prior=slot()['run']
+ assert slot()['memory']['checkpoint']['roof']==0,prior['z']
+ click('shelve',True);shot('suspended')
+ assert screen()=='title' and 'Continue' in p.locator('.s-play').text_content()
+ no_picker()
+ p.reload();live();click('city',True);tick(1200)
+ assert check('resumed')['level']=='1'
+ click('pause')
+ assert slot()['run']['z']==prior['z'] and slot()['run']['active']==prior['active']
+ click('retryPad');assert screen()=='confirm';click('cancel')
+ assert screen()=='play'
+ p.keyboard.down('d');p.keyboard.down('w')
+ for i in range(16):
+  tick(530)
+  if screen()=='loss': break
+ p.keyboard.up('d');p.keyboard.up('w')
+ assert screen()=='loss',text()
+ shot('fall');no_picker()
+ lost=slot()
+ assert lost['run']==None and lost['memory']['total']>=1
+ p.keyboard.press('Enter');tick(0)
+ assert screen()=='play' and check('retry')['level']=='1'
+ assert slot()['run']['z']==lost['memory']['checkpoint']['roof']*34+26
+ shot('retry')
+ click('pause');click('shelve');size(1120,680)
+ # Last shelter, independent from the completion of the route.
  p.evaluate("d=>localStorage.setItem('skydash.city.v4',d)",(cap/'last-arrival.json').read_text())
  p.reload();live();click('city');shot('last')
- assert p.locator('.windows i.on').count()==59
- click('continueCity');tick(17)
- assert check('pending')['sheltered']=='59'
- tick(800)
+ assert check('pending')['sheltered']=='59' and check('level60')['level']=='60'
+ p.keyboard.down('w');tick(800);p.keyboard.up('w')
  win=check('finish')
  assert win['cityGoal']=='restored' and win['sheltered']=='60' and win['cue']=='City restored' and win['mode']=='play'
  shot('restored');click('pause');shot('done')
  assert '60 / 60' in text()
- click('shelve');shot('complete')
- assert p.locator('.windows i.on').count()==60
- assert 'shelters open' in p.locator('.goalBar b').text_content()
- start=p.locator('[data-action=nextWard]').text_content()
- click('nextWard')
- assert p.locator('[data-action=nextWard]').text_content()!=start
- click('title');shot('victory')
- assert 'city restored' in text().lower()
+ click('shelve');shot('complete');no_picker()
  click('records');assert 'city restored' in text().lower()
- click('title');click('endless');tick(100)
+ click('title')
+ for name,expected in [('seam','2'),('finish','1')]:
+  p.evaluate("d=>localStorage.setItem('skydash.city.v4',d)",(cap/(name+'.json')).read_text())
+  p.reload();live();p.keyboard.press('Enter');tick(0)
+  p.keyboard.down('w');p.keyboard.down('a');tick(200);p.keyboard.up('a');tick(1100);p.keyboard.up('w')
+  observed=check('boundary-'+name)
+  assert observed['level']==expected and observed['mode']=='play',observed
+  assert slot()['memory']['checkpoint']['node']==int(observed['ward'])
+  if name=='finish':assert observed['loops']=='1'
+  shot('after-'+name);click('pause');click('shelve')
+ click('endless');tick(100)
  assert check('endless').get('cityGoal') is None
  assert not overflow,overflow
  assert not errors,errors

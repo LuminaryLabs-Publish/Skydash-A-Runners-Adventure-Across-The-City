@@ -1,4 +1,4 @@
-"""Replay real keydowns via the shipped City menu. Capture only the 3D layer for editorial clips."""
+"""Replay real keydowns via the shipped Play button. Capture only the 3D layer for editorial clips."""
 from preview import *
 import base64, hashlib, json
 from statistics import median
@@ -32,7 +32,7 @@ with sync_playwright() as pw:
  if os.getenv('ARRIVE'):
   for i in range(30):save(f'intro{i:03}.jpg',p.evaluate('arrival()'))
   p.evaluate('step(1200);step(0)')
- else:p.evaluate('step(2200);step(0)')
+ else:p.evaluate('step(0)')
  marks=sorted(set(range(int(start),int(end)+1,int(stride)))|set(map(int,filter(bool,os.getenv('MARKS','').split(',')))))
  if os.getenv('DENSE'):
   marks=sorted(set(marks)|{n for row in os.environ['DENSE'].split(',') for n in range(*map(int,row.split(':')))})

@@ -9,7 +9,7 @@ import {metres} from '../../src/circuit.mjs'
 import {validCity,exits} from '../../src/city-state.mjs'
 import {freezeRun,hydrateRun,vault} from '../../src/city-save.mjs'
 import {cityProgress,cityMoment,firstDelivery,nextRescue,bonusAvailable} from '../../src/city-progress.mjs'
-import {cityResult,cityPause,planner} from '../../src/city-screen.mjs'
+import {cityResult,cityPause} from '../../src/city-screen.mjs'
 import {hash} from '../../.agent/skydash-kit/common.mjs'
 
 const cap=process.env.CAPTURE||'proof/goal/fixtures'
@@ -75,7 +75,7 @@ assert(validCity(saved.memory));assert(saved.run)
 const again=play({memory:saved.memory,resume:hydrateRun(saved.run)})
 assert.equal(again.s.town.node,t.node)
 assert.equal(cityProgress(again.s.town.memory).settled,60)
-assert.match(planner(saved,{node:0,goal:0,plan:0}),/restored/)
+assert.match(cityPause(again.s,saved),/restored/)
 const before=m.total
 Object.assign(G.input,neutral(),{right:1})
 for(let i=0;i<1300&&!s.ended;i++)G.frame(1/60)

@@ -1,0 +1,30 @@
+import assert from 'node:assert/strict'
+import {readFileSync} from 'node:fs'
+import {json} from '../../.agent/skydash-kit/common.mjs'
+export function verifyCampaign(client,evidence){
+ const get=name=>json('proof/linear/'+name+'.json')
+ const run=get('campaign'),boot=get('loading'),ui=get('ui')
+ const migration=get('migration')
+ const checks=readFileSync('proof/linear/checks.txt','utf8').trim().split('\n')
+ assert.equal(checks.length,19);assert(checks.every(k=>k.startsWith('PASS ')))
+ assert.equal(migration.snapshots,120);assert.equal(migration.retired,120);assert.equal(migration.frames,3600)
+ assert.equal(migration.source,json('spine.json').linear.before)
+ for(const result of [run,boot,ui,migration,get('city'),get('continuity'),get('bonuses')])assert.equal(result.build,client)
+ assert.equal(evidence.cleanRebuild,client)
+ assert.equal(run.profiles,20);assert.equal(run.settled,60)
+ assert.equal(run.legacy,60);assert.equal(run.suspensions,60)
+ assert.equal(run.classic,420);assert.equal(run.restores,420)
+ assert.equal(run.checkpoints.length,360)
+ assert.deepEqual(run.entries.map(x=>x.level),[...Array.from({length:60},(_,i)=>i+1),1])
+ assert(run.meters>=40800&&run.fall.level===2&&run.loops===1)
+ assert.equal(boot.results.length,3)
+ assert(boot.results.every(x=>!x.errors.length&&!x.strings.length))
+ assert.deepEqual(boot.results.map(x=>x.workers),[2,2,0])
+ assert(!ui.errors.length&&!ui.overflow.length)
+ const play=Object.fromEntries(ui.events)
+ assert(play.retry.level==='1'&&play.resumed.level==='1'&&play.finish.cityGoal==='restored')
+ assert(play['boundary-finish'].loops==='1'&&play['boundary-seam'].level==='2')
+ const inputs=get('interaction/linear-input')
+ assert(inputs.length===3&&inputs.every(x=>x.level===1&&!x.errors.length))
+ console.log('PASS  60 levels, 360 arches, two layouts, suspension, fall, v4 and wordless boot')
+}

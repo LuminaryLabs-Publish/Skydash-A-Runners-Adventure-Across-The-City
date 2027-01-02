@@ -2,15 +2,15 @@
 
 ![The 20 sections of the Skydash 6.1 circuit](proof/v61/gallery.jpg)
 
-Lead a line of runners across the city. Everyone behind you repeats your turns, jumps and wall kicks. Take a corner too sharply and you can run into your own train. Reach a green gate to get your followers to safety, then decide whether to take the short route or go back for more people.
+Lead a line of runners across the rooftops. The people behind you follow your turns, jumps and wall kicks. Take a corner too tightly and you can run into your own line. Run through a gold + and lead a follower under a green arch to open a shelter.
 
-## Skydash 6.1
+## Skydash 6.1 · Linear campaign
 
-**Open a shelter in all 60 wards.** Start in Living City. Run through a gold + and lead that runner through a green arch. A window lights up when the first person gets inside. Each borough has six windows, one per ward.
+Choose **Play** or **Continue** on the center roof. The city unfolds as 60 connected levels, six in each district. Each level is 680 m long. Cross the finish at 40.8 km and the route loops for another run with your residents and services intact.
 
-Revisit a ward to rescue more residents or restore a service. At a fork, choose where to go next. Press B to plan a turn or take a water break. You can reach the goal across many runs. After a fall, residents stay home and repairs stay in place. When all 60 wards have shelter, the city celebrates and the run continues.
+A level entrance and each green arch set an automatic checkpoint. After a fall, choose **Continue** to restart on safe ground. Press B for a water break or **Save & exit** to return to the exact point later. A suspended run waits for your first movement. You can open a shelter in every level without stopping at a map.
 
-The 10 km circuit introduces a new traversal challenge every 500 m in Living City and Endless. Keep running to enter a harder lap. The classic routes remain available in Settings → Access. Read the [6.1 build and controls](BUILD-6.1.md).
+The 10 km circuit changes the challenge every 500 m in the campaign and Endless. The classic routes remain available in Settings → Access for new attempts. See the [build and controls](BUILD-6.1.md).
 
 ## Play
 
@@ -24,15 +24,15 @@ Start with **Settings → Video → Graphics → Auto**. If your device gets war
 
 For consistent local saves, serve the folder with `python3 -m http.server 8000 --bind 127.0.0.1` and visit http://127.0.0.1:8000/. Each browser and origin has its own records. If local storage is blocked the game keeps the current session in memory.
 
-### Living City controls carried over from 6.0
+### Campaign controls
 
-Open **Living City**, choose a start and select **Start run**. Steer with WASD or the stick. Press Space or tap Jump to take off. Press C or tap Slide in the air to trick, then press again just before landing. Change powers during play with Q or the power button. Use E or Skill to activate the equipped power.
+Steer with WASD or the stick. Press Space or tap Jump to take off. Press C or tap Slide in the air to trick, then again just before landing. Change powers during play with Q or the power button. Water breaks let you refill, retry the current checkpoint, change settings or save and exit.
 
-At a water break, choose an exit or leave it on Steer. Save and exit to continue the same trip later. Keep the same browser profile and site for older saves. An existing 5.3 trip keeps its route through the next ward boundary.
+Keep the same browser profile and site to resume older saves. Existing trip geometry stays intact up to the next level boundary. If an older save has no suspended trip, it starts at the last newly visited ward.
 
 The [6.0 reference](BUILD.md) covers inputs and saves. The [renderer report](proof/perf/results.txt) compares three routes on Medium and High against 5.3 and the initial 6.0 candidate. These are software WebGL measurements. The [build guide](BUILD-6.0-Performance.md) describes how to repeat them. For a Git checkout, use the setup below before running the archive checks.
 
-### Living City in 4.4
+### Historical controls in 4.4 (archived)
 
 Choose **Living City** on the center roof. On a touchscreen, tap once to focus the shoe and again to open the city map. Pick a starting district, a project, an objective and a power. Select **Start run**. Follow the marked route and bring people through the first green shelter to restore a service.
 

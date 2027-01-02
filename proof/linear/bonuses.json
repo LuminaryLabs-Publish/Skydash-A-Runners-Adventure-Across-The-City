@@ -1,0 +1,33 @@
+{
+  "build": "a870c9a17bd92be62f9adb4afbdc87035c7cfb83bf23e60967f273d5c9295575",
+  "rows": [
+    {
+      "task": "Rescue 12 people",
+      "threshold": 1155,
+      "tick": 1155,
+      "paid": 1,
+      "wards": 1
+    },
+    {
+      "task": "Restore 2 services",
+      "threshold": 4880,
+      "tick": 4880,
+      "paid": 1,
+      "wards": 2
+    },
+    {
+      "task": "Discover 2 wards",
+      "threshold": 4681,
+      "tick": 4682,
+      "paid": 1,
+      "wards": 1
+    },
+    {
+      "task": "Travel 3,400 m",
+      "threshold": 20322,
+      "tick": 20323,
+      "paid": 1,
+      "wards": 5
+    }
+  ]
+}

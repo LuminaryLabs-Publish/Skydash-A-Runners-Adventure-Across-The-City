@@ -1,3 +1,4 @@
+import {markPad} from './campaign.mjs'
 import {sectionNotice,circuitPace,crossingEvents,wave,crosswind} from './circuit.mjs'
 import {equip} from './powers.mjs'
 import {landAction,clearAir,aerialInput} from './air.mjs'
@@ -547,6 +548,8 @@ function step(s,input){
   s.lift=true;prize(s,'lift',400,'Sky lift')
  }
  if(s.town){
+  // This point is beyond the obstacle and inside the fixed shelter deck.
+  if(r.station&&z>=26&&z<=32&&s.town.linear&&!s.restart&&s.y>=r.y+r.rise-.15&&!s.fall)markPad(s,r.i)
   if(s.chain.length&&r.station&&z>=23.7&&z<=27.1&&Math.abs(s.x)<5.3)depart(s,r,followers(s))
   if(r.i===19&&z>27&&s.chain.length)depart(s,r,followers(s))
   routeChoice(s,input,()=>fresh(s.kit,'city',s.day))

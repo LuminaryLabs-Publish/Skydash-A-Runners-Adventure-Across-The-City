@@ -8,7 +8,7 @@ import {neutral,courseRoof,pause} from '../../src/rules.mjs'
 import {hydrateRun,vault} from '../../src/city-save.mjs'
 import {selectExit,validCity,exits} from '../../src/city-state.mjs'
 import {cityProgress,cityMoment,nextRescue,bonusAvailable,exitLabel} from '../../src/city-progress.mjs'
-import {planner,cityResult} from '../../src/city-screen.mjs'
+import {cityPause,cityResult} from '../../src/city-screen.mjs'
 import {control} from '../61/drive.mjs'
 const cap=process.env.CAPTURE||'proof/goal/fixtures'
 const fixture=id=>fs.readFileSync(cap+'/'+id+'.json','utf8')
@@ -36,7 +36,7 @@ assert(validCity(m))
 pause(s);assert(selectExit(s,2));assert(save.commit(s));pause(s)
 const previous=vault(disk)
 assert.equal(previous.run.town.preferred,2)
-assert.match(planner(previous,{node:0,goal:0,plan:0}),/straight toward/)
+assert.doesNotMatch(cityPause(s,previous),/turn[0-3]|Choose a turn/)
 assert.equal(nextRescue(cityProgress(m),0).turn,1)
 assert.equal(t.preferred,2)
 const before=m.total,active=m.open.slice()

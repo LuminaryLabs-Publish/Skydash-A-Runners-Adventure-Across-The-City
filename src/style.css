@@ -90,13 +90,13 @@ body[data-touch="1"] #touch{display:flex!important}
 #arrive b{font:clamp(53px,12vh,104px)/1.1 Relay;color:var(--acid);transform:skew(-9deg);text-transform:uppercase;text-shadow:0 4px #0b1735}
 #arrive button{position:absolute;right:4vw;bottom:5vh;padding:12px 17px;border-radius:8px;font:13px DM;background:#081735e6;pointer-events:auto;text-transform:none}
 #cut{pointer-events:none;position:fixed;left:0;top:0;width:23vw;height:100vh;background:linear-gradient(90deg,transparent 0%,#cdff4455 78%,#cdff44 78% 83%,transparent 84%);transform:translateX(-280%)}
-.loading{display:block;width:34%;border-top:4px solid var(--acid);transform-origin:left;animation:boot .85s ease infinite alternate}
+
 body:not(.reduce) .layer:not(.same) section{animation:rise .225s cubic-bezier(.15,.75,.23,1)}
 body:not(.reduce) .layer.home:not(.same) section{animation:slidein .38s cubic-bezier(.15,.75,.23,1)}
 body:not(.reduce) #arrive b{animation:rise .28s ease both}
 @keyframes rise{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1}}
 @keyframes slidein{from{opacity:0;transform:translateX(-32px)}to{opacity:1}}
-@keyframes boot{from{transform:scaleX(.06)}to{transform:scaleX(1)}}
+
 .reduce *,.reduce *::before,.reduce *::after{transition:none!important;animation:none!important}
 /* Rooftop controls. Every glyph is a live orthographic mesh. */
 #floating{position:fixed;pointer-events:none;z-index:5;display:block}
@@ -324,90 +324,20 @@ body:not(.reduce) .modal .option.lit{border-color:var(--sd-cyan)}
 .records .trials p{padding:0 14px;margin:.7em 0;font:14px/1.45 DM,sans-serif}
 
 
-/* Living City. The poster and the route board share the same ink palette. */
+/* Roof menu and water break. */
 .home .station.s-play .tag{white-space:nowrap;width:max-content;padding-inline:.68em;font-size:clamp(18px,min(4.2vh,3.25vw),46px)}
 .home .journeys{position:absolute;display:flex;align-items:center;bottom:max(2.5vh,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);gap:6px}
 .home .journeys .express{position:relative;display:flex;align-items:center;left:auto;top:auto;bottom:auto;right:auto;margin:0;white-space:nowrap;transform:none;gap:6px;padding:7px 11px;font:clamp(16px,2.6vh,23px) Relay;border:1px solid #6cefff;background:#091b3c;color:white}
 .home .journeys .express .glyph{width:1.2em;height:1.2em}
-.layer.modal section.planner{width:min(94vw,915px);max-height:95dvh;padding:clamp(14px,3.2vw,32px);border:1px solid #66e4ea;background:linear-gradient(120deg,#102855 0%,#101e41 52%,#0d1b36);box-shadow:7px 7px #02092b}
-.planner>.flag,.planner>.actions,.planner .glyph,.connections .glyph{display:none}
-.planner .worldTop,.planner .worldActions,.planner .pick,.planner .circuit{display:flex;justify-content:space-between;align-items:center}
-.planner .worldTop b,.planner small,.connections small{font:700 11px DM;color:#76e8ef;letter-spacing:.1em;text-transform:uppercase}
-.layer .planner h2{font:clamp(35px,5vw,62px)/.98 Relay;margin:4px 0 0;letter-spacing:0}.planner h2 span{color:var(--acid)}
-.planner .worldStat{font:18px Relay;text-align:right;line-height:1.2;color:white}.planner .worldStat strong{font:29px Relay;color:var(--acid)}
-.planner .worldGrid{display:grid;grid-template-columns:minmax(0,1.42fr) minmax(265px,1fr);gap:23px;align-items:center;margin-top:19px}
-.planner .circuit{font:28px Relay;text-transform:uppercase;color:var(--zone);line-height:1.1;margin-bottom:8px}
-.planner .circuit em{font:18px Relay;color:#8dd4fa}
-.layer .planner .pick{padding:9px 12px;gap:4px;width:100%;background:#193663;color:white;text-align:left;border:1px solid #34568a;margin:4px 0;height:47px}
-.layer .planner .pick.fixed{background:#102545;border-color:#294468}
-.planner .pick small{font:700 10px DM;letter-spacing:.03em;color:#bacdea;flex:1}.planner .pick strong{font:21px Relay;text-transform:uppercase}.planner .pick u{font:26px Relay;color:var(--acid);text-decoration:none}
-.layer .tiny,.planner .how{font:600 13px/1.4 DM;color:#bed8ef;margin:9px 0}.planner .how{font-size:12px;color:#afeef8}
-.planner .worldActions{gap:7px;flex-wrap:wrap;margin-top:18px;border-top:1px solid #32547d;padding-top:15px}
-.planner .worldActions button,.connections button{min-height:43px;font:23px Relay;text-transform:uppercase;padding:9px 18px;border:1px solid #557bb3;background:#183262;color:white}
-.planner .worldActions .fly{background:var(--acid);color:#081733;border-color:var(--acid);box-shadow:3px 3px #74a542}
-.planner .worldActions .returnTrip{margin-left:auto;min-width:9em}
-.planner .returnTrip small{display:block;color:#17264a;letter-spacing:.04em;font-size:10px;margin-top:3px}
-.planner .worldActions .newTrip{font-size:17px}
-.planner .worldStat{text-transform:uppercase}
-.planner .goalBar{margin:14px 0 0;padding:10px 14px;display:flex;align-items:center;gap:15px;background:#091c3d;border-left:4px solid var(--acid)}
-.planner .goalBar b{flex:none;color:var(--acid);font:clamp(16px,2.2vw,23px)/1.14 Relay;text-transform:uppercase}
-.planner .goalBar span,.cityLine{font:600 13px/1.35 DM;color:#dcf3ff}
-.cityLine{padding:9px 11px;background:#0b1d40;border-left:3px solid var(--acid);margin:7px 0}
-.planner .leftAtlas,.planner .rightAtlas{min-width:0}
-.planner .leftAtlas .tiny{margin-bottom:0}
-.planner .windows{display:flex;gap:2px;align-items:end;margin-left:auto}
-.planner .windows i{position:relative;display:block;width:clamp(4px,.65vw,7px);height:13px;background:#0a1831;border:1px solid #4b6386}
-.planner .windows i:nth-child(3n){height:16px}
-.planner .windows i:nth-child(3n+1){height:10px}
-.planner .windows i.on{background:var(--acid);border-color:#e7ffac;box-shadow:0 0 5px #bdff3444}
-@media(max-width:695px){
- .planner .goalBar{align-items:start;flex-direction:column;gap:2px;margin-top:8px;padding:7px 9px}
- .planner .goalBar span,.cityLine{font-size:12px}
- .planner .returnTrip small{font-size:9px}
- .planner .worldActions .returnTrip{min-width:0}
-}
-@media(max-height:490px) and (orientation:landscape){
- .planner .goalBar{flex-direction:row;align-items:center;gap:8px;padding:4px 8px;margin-top:5px}
- .planner .goalBar span,.cityLine{font-size:11px}
- .planner .circuit em{font-size:14px}
- .cityLine{margin:4px 0;padding:5px 8px}
- .planner .worldActions .returnTrip small{display:none}
- .layer.modal section.planner{width:min(96vw,915px)}
-}
-@media(max-width:368px){
- .planner .worldTop h2{font-size:27px}
- .planner .worldStat strong{display:block}
- .layer .planner .worldActions{gap:4px}
- .layer .planner .worldActions button{font-size:15px;padding:5px 6px}
- .planner .pick small{font-size:9px}
-}
-.connections{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}.connections small{width:100%}
-.connections button{font:18px Relay;padding:5px}
-@media(max-width:695px){
- .planner .worldGrid{grid-template-columns:1fr;gap:4px;margin-top:12px}
- .layer.modal section.planner{width:min(97vw,490px);padding:14px}
- .planner .worldStat{font-size:14px}.planner .worldStat strong{font-size:20px}
- .planner .worldTop b{font-size:10px}.planner .pick strong{font-size:19px}
- .layer .planner .pick{height:42px}
- .planner .circuit{font-size:22px}.planner .worldActions{margin-top:8px;padding-top:10px}
- .layer .planner .worldActions button{font-size:17px;padding:6px 9px}
- .planner .tiny,.planner .how{font-size:11px;margin:6px 0}
- .home .journeys .express{font-size:16px}
-}
-@media(max-height:490px) and (orientation:landscape){
- .layer.modal section.planner{padding:12px}.planner .worldGrid{margin-top:7px;grid-template-columns:1.3fr 1fr;gap:14px}
- .layer .planner h2{font-size:28px}.planner .worldTop b{display:none}.planner .worldStat{font-size:13px}.planner .worldStat strong{font-size:15px}
- .layer .planner .pick{height:34px;margin:2px 0}.planner .pick strong{font-size:17px}
- .planner .circuit{font-size:19px;margin-bottom:4px}.planner .tiny,.planner .how{font-size:10px;margin:4px 0}
- .planner .worldActions{margin-top:6px;padding-top:6px}.layer .planner .worldActions button{font-size:18px;min-height:36px;padding:6px 12px}
-.home .journeys .express{font-size:14px;padding:4px 9px}
-}
-
+ .layer .tiny{font:600 13px/1.4 DM;color:#bed8ef;margin:9px 0}
+.cityLine{font:600 13px/1.35 DM;color:#dcf3ff;padding:9px 11px;background:#0b1d40;border-left:3px solid var(--acid);margin:10px 0}
+@media(max-width:695px){.cityLine{font-size:12px}.home .journeys .express{font-size:16px}}
+@media(max-height:490px) and (orientation:landscape){.cityLine{font-size:11px;margin:4px 0;padding:5px 8px}.home .journeys .express{font-size:14px;padding:4px 9px}}
 .layer.modal section.pause{height:auto;max-height:94dvh}
 .layer.modal section.pause h2{white-space:normal;overflow-wrap:anywhere}
-.pause .connections button{font-size:17px;min-height:44px}
-@media(max-width:510px){.pause .connections{gap:5px}.pause .connections button{font-size:16px;flex:1 1 41%}.pause .actions button{min-height:44px;flex:1 1 40%}}
-@media(max-height:490px) and (orientation:landscape){.layer.modal section.pause{width:min(95vw,790px);padding:11px 15px}.layer.modal section.pause h2{font-size:26px;margin:5px 0}.layer.modal section.pause p{margin:4px 0;font-size:13px}.pause .tiny{font-size:11px;margin:5px 0}.pause .connections{margin:7px 0;gap:4px}.pause .connections button{font-size:15px;min-height:38px}.pause .actions{margin:5px 0 0}}
+
+@media(max-width:510px){.pause .actions button{min-height:44px;flex:1 1 40%}}
+@media(max-height:490px) and (orientation:landscape){.layer.modal section.pause{width:min(95vw,790px);padding:11px 15px}.layer.modal section.pause h2{font-size:26px;margin:5px 0}.layer.modal section.pause p{margin:4px 0;font-size:13px}.pause .tiny{font-size:11px;margin:5px 0}.pause .actions{margin:5px 0 0}}
 
 .runTools{position:absolute;left:max(10px,env(safe-area-inset-left));top:max(10px,calc(env(safe-area-inset-top) + 7px));pointer-events:auto}
 .runTools button{font:18px Relay;background:#10213af7;border:1px solid var(--power,#6fe5ff);border-left-width:4px;color:white;text-align:left;padding:6px 10px;min-height:44px;border-radius:4px;display:block;text-transform:uppercase}
@@ -418,32 +348,11 @@ body:not(.reduce) .modal .option.lit{border-color:var(--sd-cyan)}
 #loadout button:disabled{color:#8294af}
 @media(max-width:580px){#powers{font-size:14px;padding:4px;width:50px}#powers small{font-size:9px}}
 
-.planner .stops{display:grid;grid-template-columns:1fr 1fr;gap:5px}
-.layer .planner .stops button{display:flex;align-items:center;gap:4px;background:#112949;color:#f1fbff;min-height:42px;padding:7px 9px;text-align:left;border:0;border-left:4px solid var(--zone);border-radius:3px;font:clamp(14px,2vw,19px) Relay;text-transform:uppercase;white-space:nowrap}
-.layer .planner .stops [aria-pressed=true]{background:#285775;box-shadow:inset 0 0 0 1px var(--zone)}
-.layer .planner .stops button:disabled{opacity:.54;filter:saturate(.4)}
-@media(max-height:550px),(max-width:600px){.layer .planner .stops button{font-size:clamp(13px,4vw,16px);padding:4px 6px;min-height:33px}.planner .stops{gap:3px}}
-@media(max-width:355px),(max-height:490px) and (max-width:670px){.planner .windows{gap:1px}.planner .windows i{width:3px}.layer .planner .stops button{font-size:13px;padding-inline:4px}.planner .worldStat strong{display:block}}
-@media(max-width:670px) and (max-height:490px) and (orientation:landscape){.planner .pick small{font-size:9px}.planner .pick strong{font-size:15px}.planner .worldGrid{grid-template-columns:1.11fr 1fr;gap:8px}}
-@media(max-height:380px) and (orientation:landscape){.layer.modal section.planner{padding:8px 12px}.planner .leftAtlas .tiny{display:none}.planner .worldActions{padding-top:4px;margin-top:3px}.planner .goalBar{margin:3px 0}.planner .worldGrid{margin-top:4px}.planner .how{margin:2px 0}}
-
 .itinerary{display:flex;gap:5px;flex-wrap:wrap;align-items:center;justify-content:center;margin:10px 0}
 .itinerary small{font:11px DM;letter-spacing:.12em;color:#95f3ff}
 .layer .itinerary button{font:16px Relay;min-height:36px;background:#132c51;color:white;padding:6px 10px;border-radius:3px;margin:0}
 .layer .itinerary button[aria-pressed=true]{background:#caff45;color:#0a1b36}
 
-.boot #departure{position:fixed;inset:0;width:100%;height:100%}
-.layer.boot section{position:absolute;top:10vh;left:0;width:100%;max-width:100%;background:none;border:none;padding:0;text-align:center;box-shadow:none}
-.layer.boot section h1{font:clamp(48px,min(18vw,16vh),154px)/1 Relay;letter-spacing:-.028em;transform:skewX(-9deg);text-shadow:0 .065em #0c2142;color:white;margin:0}
-.layer.boot section h1 span{color:#c8ff36}
-.layer.boot #boarding{font:clamp(11px,2vh,17px) DM;text-transform:uppercase;letter-spacing:.16em;color:#edfbff;margin-top:2.5vh}
-/* Keep the run controls reachable while the ward list scrolls on short screens. */
-@media(max-height:750px) and (orientation:portrait),(max-height:430px) and (orientation:landscape){
- .layer.modal section.planner{scroll-padding-bottom:74px}
- .planner .worldActions{position:sticky;bottom:-1px;z-index:2;background:#0d1b36;box-shadow:0 15px #0d1b36}
- .layer .planner .worldActions button{white-space:nowrap}
-}
-@media(max-width:368px){
- .layer .planner .worldActions button{font-size:15px;padding-inline:5px}
- .planner .worldActions .returnTrip small{display:none}
-}
+#departure{position:fixed;inset:0;z-index:20;width:100%;height:100%;background:#122957;pointer-events:none;transition:opacity .32s cubic-bezier(.4,0,.35,1)}
+#departure.done{opacity:0}
+.reduce #departure{transition:none}

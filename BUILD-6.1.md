@@ -2,22 +2,46 @@
 
 ## Play
 
-Open index.html in a WebGL 2 browser. Pick Living City for permanent settlements or Endless for a single continuous attempt. New runs use a 10 km circuit by default. Turn off **Settings → Access → 10 km circuit** before starting for the original routes. Timed, Daily and Sky Escape keep their existing courses. The HUD shows the remaining distance to the next section, with a preview in the final 34 m. The 680 m City exit and service gates still use their original addresses.
+Open the assembled index.html in a WebGL 2 browser. Select Play or Continue on the center roof. The city uses one route from Level 1 through Level 60. The 20 circuit challenges still change every 500 m. Endless, the timed shift and rush routes retain separate rules. Turn off Circuit in Settings → Access to begin a new attempt on classic geometry.
 
 - Move with WASD or the stick. Jump with Space. Tap C to slide, spin in the air, then tap again just before landing. Press Q or 1–5 for a power and E to use it.
-- Green arches bank followers. Press B in Living City for an optional water break, route planning, refill and save. Normal play requires no stop.
+- Green arches bank followers. Press B for a water break, power refill, checkpoint retry or save. Normal play requires no stop.
 - Use the bright edge stripes to judge gaps. Board moving decks near their low point, then jump again. A gold branch offers extra recruits or points. Red means jump, violet means slide. The dark section keeps its deck outline even when its running lights switch off.
 - City and Endless carry momentum through all 20 sections. Each full lap increases the pace and tightens the crossings up to four times. A suspended classic trip authored before 6.1 retains its geometry through the current ward when continuing into the new circuit. A trip explicitly started in classic mode stays classic.
 - Save data belongs to the browser origin. An offline copy cannot read an existing Pages save directly.
 
-## Living City goal
+## Linear campaign
 
-The objective is one occupied shelter in each of the 60 wards. A visit unlocks a starting point. A person following the player or still walking inside is pending. The first permanent admission lights the matching window in the planner. Further deliveries can restore services and increase the resident count. Water breaks, bonus goals, a 10 km lap and full city completion all leave the route open. A fall clears the live attempt. It leaves settlements intact.
+The existing through route visits all six stops in a borough before crossing to the next one. A public city run sets the linear flag. The atlas tools can still generate individual legacy layouts for comparison. Side paths within each level remain playable. The last crossing records a completed city run and moves into Level 1 without stopping.
 
-- The existing `skydash.city.v4` save holds resident identities, shelter occupancy and services. `src/city-progress.mjs` counts occupied wards from those records. It caches the count until admissions change the population and uses the real three-way exit graph for directions. The original turn controls have priority.
-- `kit/Rescue.nexus` sets the four bonus targets and the duration of each message. The current settlement handler uses the existing landmark and persistence kits. Only the announcement timestamp and originating ward travel in a suspended run. Old saves need no new keys.
-- The start screen, water break, results and records read the same count. At the start of a new city, a short sequence teaches recruiting, clearing the bar and delivering. Completion stays visible in the planner and records after the announcement clears.
-- The game counts visited wards separately for travel unlocks. The short discovery and service bonuses are offered only while enough targets remain. A suspended run keeps its original bonus.
+The v4 save retains its settlement data and full suspension. Its optional checkpoint holds the last safe pad, ward, kit, distance, crossings and completed loops. After a fall the suspension is retired while the checkpoint stays. Retries spawn on a fixed landing using the same platform support as the simulation. An old suspension keeps its distance and layout. Without a suspension or valid checkpoint, the last newly visited ward supplies the start. Older saves without history start at Level 1.
+
+Opening one shelter in each ward is a separate goal. Only residents who reach the shelter count. Services and bonuses use the existing Rescue profile. No route selector or transfer menu is required.
+
+## Startup
+
+The wordless runner uses Blaze’s authored rig before the archive arrives. A local animation worker draws the scene while another worker decodes the packs. The importer builds geometry in small batches and yields between them. After both WebGL surfaces have drawn the first frame the runner fades out. Reduced motion uses a still frame. Browsers blocking workers use the same canvas and a cooperative decoder. Fonts, packs and worker code are embedded.
+
+## Sandbox checks
+
+From an assembled checkout, install dependencies with `npm ci`. Use `node tests/61/verify.mjs` for receipt verification. To capture new evidence in a disposable checkout, install Python Playwright and Pillow, point CHROMIUM to a WebGL 2 Chromium binary and run the following commands.
+
+```sh
+export PYTHONPATH=tests PYTHONDONTWRITEBYTECODE=1
+export CAPTURE="$(mktemp -d)"
+npm run build
+node tests/linear/campaign.mjs
+node tests/goal/city.mjs
+node tests/goal/continuity.mjs
+node tests/goal/bonuses.mjs
+python3 tests/linear/loading.py
+python3 tests/goal/ui.py
+python3 tests/61/interaction.py index.html linear
+```
+
+For the migration test run `node tests/linear/migrate.mjs ../published` with the original standalone 6.1 city release and its source and dependencies in the sibling published directory. It compares every ward in both layouts using saves created by that release.
+
+The campaign trace drives the unmodified simulation with normal inputs. It checks all entries and shelter pads in both layouts, then tests a real failure, recovery and v4 conversion. The browser tests use the assembled HTML. The boot test pauses the local HTTP response before the asset payload to isolate the first frames. Other tests use a controlled clock for reproducible keyboard and touch input. Keep historical results in proof/v61 and proof/goal separate from the current proof/linear directory.
 
 ## Edit
 
@@ -68,8 +92,8 @@ The original layout tests use the classic course explicitly. In a disposable bui
 
 The input tapes in proof/v61 drive 10,060 m without a restart. Replay alternates seven render intervals and checks each section crossing, final position, residents, points and movement statistics. The longer 20,060 m traces cover the shared ward and section boundary at 17 km. The classic compatibility fixtures compare all 60 old save slots and use a separate constructed end-of-ward position to check migration. Physical device performance needs a hardware run.
 
-## Evidence for the city update
+## Archived evidence for the previous city update
 
-Use `node tests/61/verify.mjs` after assembly and dependency installation to verify the current candidate and receipts. The city test uses the original 6.1 keyboard controller at 60 Hz. It records real pending and completed admissions, follows every straight fork, crosses into the next ward after completion, falls and restarts. The continuity test resumes a group between admissions, checks repeated deliveries and reads a completed city without announcement fields. The browser test uses the recorded approach to ward 60 only after testing a fresh first delivery. Keep CAPTURE set to the same temporary directory for these steps.
+Run `node tests/61/verify.mjs` to verify the current campaign and its archived predecessor. The city test uses the original 6.1 keyboard controller at 60 Hz. It records real pending and completed admissions, follows every straight fork, crosses into the next ward after completion, falls and restarts. The continuity test resumes a group between admissions, checks repeated deliveries and reads a completed city without announcement fields. The browser test uses the recorded approach to ward 60 only after testing a fresh first delivery. Keep CAPTURE set to the same temporary directory for these steps.
 
 The current results are under `proof/goal`. The original circuit release comparisons, galleries and timings remain under `proof/v61`. They describe that earlier candidate. Run regenerating tests in a disposable copy. A software browser test cannot establish performance on a physical device or whether a new player understands the game without coaching.

@@ -1,13 +1,13 @@
 import * as T from 'three'
-import {cityProgress,goalLine,wardCount} from './city-progress.mjs'
+import {levelLabel,position} from './campaign.mjs'
+import {nameOf} from './city-state.mjs'
 import {locations} from './district.mjs'
 import {skills} from './rules.mjs'
 
 const kits=['dash','leap','clock','hook','pulse']
 const hints={
- city:['shoe','Living City','Lead a runner through a green arch in each ward. Every shelter stays open.'],
- launchCity:['shoe','Start','Run from your selected station.'],
- continueCity:['resume','Continue','Resume the saved run.'],
+ city:['shoe','Play','Run 60 levels in order. Green arches save your progress.'],
+ retryPad:['restart','Retry checkpoint','Return to your last checkpoint. Rescued residents stay safe.'],
  shelve:['home','Save and exit','Leave the city with your current run saved.'],
  dispatch:['clock','Rush routes','Play a 60-second escape, try today’s course or change your runner.'],
  escape:['shoe','Sky Escape','Lead 12 people to safety and cross the lift on roof 12.'],
@@ -57,10 +57,9 @@ const hints={
  slide:['slide','Slide','Duck under a violet barrier.']
 }
 const slot=id=>'<i aria-hidden="true" class="glyph" data-icon="'+id+'"></i>'
-export function home(save,stored,memory){
- const city=memory&&cityProgress(memory)
- const title=city?.complete?'City restored · '+city.total+' home':city?.settled?city.settled+' / '+wardCount+' wards sheltered':goalLine
- const button=k=>'<button class="station s-'+(k==='endless'?'locker':k)+'" data-action="'+(k==='play'?'city':k)+'">'+slot(hints[k][0])+'<span class="tag">'+hints[k==='play'?'city':k][1]+(k==='play'?' <i>»</i>':'')+'</span></button>'
+export function home(save,stored,memory,route=position(memory)){
+ const title=(route.loops?'Run '+(route.loops+1)+' · ':'')+levelLabel(route.node)+' · '+nameOf(route.node)
+ const button=k=>'<button class="station s-'+(k==='endless'?'locker':k)+'" data-action="'+(k==='play'?'city':k)+'">'+slot(hints[k==='play'?'city':k][0])+'<span class="tag">'+(k==='play'&&route.started?'Continue':hints[k==='play'?'city':k][1])+(k==='play'?' <i>»</i>':'')+'</span></button>'
  return '<section class="title"><header class="brand"><h1 aria-label="Skydash">SKY<span>DASH</span></h1><div class="tagline">'+title+'</div></header>'+
  '<nav aria-label="Rooftop menu">'+['play','endless','guide','records','settings'].map(button).join('')+'</nav>'+
  '<button class="track" data-action="play">'+slot('clock')+'<strong>5 min shift</strong></button>'+
@@ -98,6 +97,8 @@ export function makeFloating(models,finish,save){
  function info(button){
   const k=button.dataset.action||button.dataset.control||button.querySelector('input')?.dataset.value
   const txt=button.innerText.trim()
+  if(k==='city'&&txt.startsWith('Continue'))return ['resume','Continue','Pick up at your last saved point.']
+  if(k==='accept'&&txt.startsWith('Retry'))return hints.retryPad
   if(k==='act'){
    const i=Number(button.dataset.kit??save.kit)
    return [kits[i],skills[i][0],skills[i][3]]
@@ -177,7 +178,7 @@ export function makeFloating(models,finish,save){
    if(next==='guide')surface.querySelectorAll('.guide p').forEach((el,i)=>el.insertAdjacentHTML('afterbegin',slot(['rescue','controls','jump','bolt','pause','map','clock'][i]??'map')))
   }
   for(const b of surface.querySelectorAll('button,label.option')){
-   if(next==='planner'||b.closest('.connections,.runTools,.itinerary'))continue
+   if(b.closest('.runTools,.itinerary'))continue
    const [id,name,note]=info(b)
    b.dataset.help=name;b.setAttribute('aria-description',note)
    if(!b.querySelector('.glyph'))b.insertAdjacentHTML('afterbegin',slot(id))

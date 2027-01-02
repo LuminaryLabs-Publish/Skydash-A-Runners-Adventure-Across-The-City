@@ -54,7 +54,7 @@ setup="""({node,moves})=>{
  const select=k=>document.querySelector('[data-action="'+k+'"]').click()
  step(1000)
  if(node===-1){select('dispatch');select('escape')}
- else if(node!==null){select('city');step(600);select('place'+node);select('launchCity')}
+ else if(node!==null){select('city');if(+ink.dataset.ward!==node)throw Error('Load a save for the requested level before capture')}
  else{const r=Math.random; Math.random=()=>1234/4294967296;select('endless'); Math.random=r}
  document.getAnimations().forEach(a=>{if(isFinite(a.effect.getComputedTiming().endTime))a.finish()})
  const o=document.createElement('canvas');o.width=960;o.height=540

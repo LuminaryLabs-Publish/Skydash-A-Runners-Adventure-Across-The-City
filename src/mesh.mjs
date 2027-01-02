@@ -4,13 +4,21 @@ import {cueFor,routeInk} from './art-direction.mjs'
 const wayColors=Object.fromEntries(Object.entries(routeInk).map(([id,srgb])=>[id,new T.Color(srgb).toArray()]))
 import {engineskin} from './rules.mjs'
 export function templates(finish){
- const data=JSON.parse(document.getElementById('assets').textContent)
+ const el=document.getElementById('assets'),models={}
+ for(const _ of modelBatches(finish,JSON.parse(el.textContent),models)){}
+ el.textContent=''
+ return models
+}
+// Synchronous kit inspection and async browser assembly share this importer.
+export function* modelBatches(finish,data,models){
+ const decoder=new TextDecoder()
  if(Object.keys(data).length!==2670)throw Error('Incomplete model pack')
- const models={},mat=new T.MeshLambertMaterial({vertexColors:true})
- for(const [name,raw] of Object.entries(data)){
-  const buf=Uint8Array.from(atob(raw),c=>c.charCodeAt(0)).buffer,dv=new DataView(buf)
+ const mat=new T.MeshLambertMaterial({vertexColors:true})
+ for(const name of Object.keys(data)){
+  const raw=data[name];data[name]=null
+  const buf=typeof raw==='string'?Uint8Array.from(atob(raw),c=>c.charCodeAt(0)).buffer:raw,dv=new DataView(buf)
   if(dv.getUint32(0,true)!==0x46546c67||dv.getUint32(8,true)!==buf.byteLength)throw Error(name+' is damaged')
-  const n=dv.getUint32(12,true),j=JSON.parse(new TextDecoder().decode(new Uint8Array(buf,20,n)))
+  const n=dv.getUint32(12,true),j=JSON.parse(decoder.decode(new Uint8Array(buf,20,n)))
   function attr(id){
    const a=j.accessors[id],v=j.bufferViews[a.bufferView],start=28+n+(a.byteOffset||0)+(v.byteOffset||0)
    const type=({5126:Float32Array,5123:Uint16Array,5125:Uint32Array})[a.componentType]
@@ -35,7 +43,6 @@ export function templates(finish){
    finish.prepare(name,mesh,engineskin.includes(name));mesh.castShadow=mesh.receiveShadow=true;group.add(mesh)
   }
   models[name]=group
+  yield name
  }
- document.getElementById('assets').textContent=''
- return models
 }

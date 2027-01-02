@@ -1,3 +1,4 @@
+import {levelOf,levels,onward} from './campaign.mjs'
 import {avenue} from './avenues.mjs'
 import {precinct} from './precinct.mjs'
 import {wayfinding as signs} from './art-direction.mjs'
@@ -155,7 +156,7 @@ export function cityDetail(s,r,g,place,box){
   label=sign(g,base,Y+3.12,b+25.14,3.42,.66);panels.push(label)
   const name=face=sign(g,0,Y+3.39,b+24.79,6.27,.724);panels.push(name)
   // The outer corners of the bay use its district identity.
-  name.write(i===19?'WEST   /   NEXT   /   EAST':projects[job][0]+'  +')
+  name.write(i===19?(levelOf(node)===levels?'FINISH':'LEVEL  '+levelOf(onward(node))+'  ↑'):projects[job][0]+'  +')
   for(const f of [-1,1]){
    posts.push(box(f*3.54,25.15,Y+1.76,.26,3.54,.43,0x132c4c))
    posts.push(box(f*3.54,24.88,Y+1.67,.13,3.19,.135,signs.beacon))

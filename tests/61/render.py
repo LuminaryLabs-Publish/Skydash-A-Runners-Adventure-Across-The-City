@@ -30,7 +30,7 @@ with sync_playwright() as pw:
   p.reload()
   p.wait_for_function('document.body.dataset.ready',polling=50)
   p.evaluate("document.fonts.ready")
-  state=p.evaluate("""()=>{step(700);action('city');action('continueCity');step(17);step(17);
+  state=p.evaluate("""()=>{step(700);action('city');step(17);step(17);
    return [ink.dataset.section,ink.dataset.lap,view.dataset.position,ink.dataset.mode,view.dataset.pieces]}""")
   assert not errors and state[0]==key and state[3]=='play',(key,state,errors)
   p.evaluate("document.getAnimations().forEach(a=>{if(isFinite(a.effect.getComputedTiming().endTime))a.finish()})")
@@ -38,8 +38,7 @@ with sync_playwright() as pw:
   p.screenshot(path=str(screens/(key+'.jpg')),quality=89)
   report.append([key,state])
   print(i+1,key,state,flush=True)
- # Enter with a real fallback slot. A new run must be confirmed when a
- # suspended trip exists, even when it was recovered from the backup.
+ # A valid fallback suspension is resumed even after changing preferences.
  p.evaluate("d=>{localStorage.setItem('skydash.city.v4.old',d);localStorage.removeItem('skydash.city.v4')}",(captures/'homecoming.json').read_text())
  p.reload();p.wait_for_function('document.body.dataset.ready',polling=50)
  p.evaluate("step(700);action('endless');step(50)")
@@ -50,11 +49,11 @@ with sync_playwright() as pw:
  assert p.evaluate('ink.dataset.mode')=='play'
  p.evaluate("action('pause');action('settings');action('tab3');action('circuit');action('back');action('title');action('accept');step(100)")
  assert p.evaluate("JSON.parse(localStorage.getItem('skydash.v1')).circuit") is False
- p.evaluate("action('city');action('launchCity');step(120)")
- confirm=p.locator('#overlay [data-action=launchCity]').inner_text(timeout=5000)
- print('Recovery',confirm,flush=True)
- assert 'replace run?' in confirm.casefold()
- p.evaluate("action('launchCity');step(120)")
+ confirm=p.locator('.home [data-action=city]').inner_text()
+ assert 'continue' in confirm.lower()
+ p.evaluate("action('city');step(120)")
+ assert p.evaluate('ink.dataset.section')=='homecoming'
+ p.evaluate("action('pause');action('retryPad');action('accept');step(120)")
  state=p.evaluate("""()=>[ink.dataset.course,ink.dataset.mode,ink.dataset.section||'',JSON.parse(localStorage.getItem('skydash.city.v4')).run.circuit]""")
  print('Classic launch',state,flush=True)
  assert state==['city','play','',False],(state,errors)

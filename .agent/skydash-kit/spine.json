@@ -1,7 +1,7 @@
 {
   "intent": "Skydash: A Runner's Adventure Across The City",
   "goal": "Learn one stable city. Every delivery changes the skyline and physical routes across runs. A fall costs the run, never the settlement.",
-  "scope": "Skydash 6.1 | Living City goal | sandbox",
+  "scope": "Skydash 6.1 | Linear campaign | sandbox",
   "production": [
     "Showcase ward",
     "Branching Bézier graph",
@@ -5946,5 +5946,25 @@
     ],
     "build": "687f18d00a2adeedd8ca1e8113ef7e960c03442554c22faed0cee446c988043f",
     "published": false
+  },
+  "linear": {
+    "goal": "Lead people through 60 consecutive levels. Save automatically at each entry and shelter. Keep the runner moving throughout startup.",
+    "before": "687f18d00a2adeedd8ca1e8113ef7e960c03442554c22faed0cee446c988043f",
+    "blocks": "Existing 60 ward IDs in through-route order. All 20 circuit profiles and classic geometry remain in place. Retain v4 saves, residents, water breaks and other modes.",
+    "evidence": "proof/linear/validation.json",
+    "status": "Verified in sandbox",
+    "open": [
+      "Check touch feel on physical devices and graphics on hardware GPUs.",
+      "No push or deployment requested."
+    ],
+    "published": false,
+    "build": "a870c9a17bd92be62f9adb4afbdc87035c7cfb83bf23e60967f273d5c9295575",
+    "checks": [
+      "60 consecutive levels completed with the standard input controller",
+      "420 checkpoint positions tested on circuit and classic geometry",
+      "120 suspended saves and 120 retired saves migrated from the published 6.1 source",
+      "Chromium with software WebGL, desktop and emulated touch",
+      "Clean assembly and build reproduced the standalone file"
+    ]
   }
 }

@@ -9,13 +9,13 @@ function indexed(source,indices){
  g.boundingBox=source.boundingBox;g.boundingSphere=source.boundingSphere
  return g
 }
-const decode=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0))
+const decode=s=>Uint8Array.fromBase64?Uint8Array.fromBase64(s):Uint8Array.from(atob(s),c=>c.charCodeAt(0))
 
 export function viewCuts(models,pack){
  const info=new WeakMap(),eye=new T.Vector3(),inverse=new T.Matrix4(),box=new T.Box3()
  const toView=new T.Matrix4(),center=new T.Vector3(),half=new T.Vector3()
- if(pack)for(const [name,o] of Object.entries(models)){
-  const list=pack.models[name]
+ if(pack)for(const [name,o] of Object.entries(models))prepare(name,o,pack.models[name])
+ function prepare(name,o,list){
   if(list?.length!==o.children.length)throw Error('Incomplete visibility batch '+name)
   for(let j=0;j<list.length;j++){
    const mesh=o.children[j],g=mesh.geometry,{hull,faces,groups}=list[j]
@@ -79,5 +79,5 @@ export function viewCuts(models,pack){
   o.layers.mask=shadow||frustum.intersectsBox(box.expandByScalar(.012))?1:0
   o.geometry=o.layers.mask?select(source,cam.position,o.matrixWorld,shadow):source
  }
- return {original,select,apply}
+ return {original,select,apply,prepare}
 }

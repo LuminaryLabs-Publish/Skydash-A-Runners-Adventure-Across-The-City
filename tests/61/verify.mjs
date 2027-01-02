@@ -8,15 +8,21 @@ import {compile} from '../../kit/runbook.mjs'
 const dir='proof/v61/',read=name=>json(dir+name+'.json')
 const client=hash('index.html'),circuit=read('validation'),spine=json('spine.json')
 const update=spine.cityGoal
-const evidence=update?json('proof/goal/validation.json'):circuit
+const linear=spine.linear
+const evidence=linear?json(linear.evidence):update?json('proof/goal/validation.json'):circuit
 assert.equal(json('proof/candidate.json').game,client,'First run node assemble.mjs')
 assert.equal(client,evidence.build)
 assert.equal(spine.v61.build,circuit.build)
 if(update){
  assert.equal(update.before,circuit.build)
- assert.equal(update.build,client)
+ if(linear){
+  assert.equal(linear.before,update.build)
+  assert.equal(linear.build,client)
+  const {verifyCampaign}=await import('../linear/verify.mjs')
+  verifyCampaign(client,evidence)
+ }
  const {verifyGoal}=await import('../goal/verify.mjs')
- verifyGoal(client,evidence)
+ verifyGoal(update.build,json('proof/goal/validation.json'))
 }
 for(const [p,digest] of Object.entries(evidence.sha256))assert.equal(hash(p),digest,p)
 const {state,stamp}=await compile(false)
@@ -78,4 +84,4 @@ for(const test of [pair,reverse]){
  assert(test.errors.length===0&&test.runs.every(v=>v.frames.length===48))
  for(const [i,frame] of test.runs[0].frames.entries())assert.deepEqual(frame.slice(3),test.runs[1].frames[i].slice(3))
 }
-console.log('PASS  Skydash 6.1  '+client+'  | 20 datasets, both modes, 60 wards, 181 classic routes, 19 regression checks, controls and browser evidence')
+console.log('PASS  Skydash 6.1  '+(linear?'linear campaign  ':'')+client+'  | 20 datasets, both modes, 60 wards, 181 classic routes, 19 regression checks, controls and browser evidence')

@@ -1,0 +1,447 @@
+{
+  "build": "a870c9a17bd92be62f9adb4afbdc87035c7cfb83bf23e60967f273d5c9295575",
+  "instructions": [
+    "Run through a gold +",
+    "Jump the red rail",
+    "Cross the green arch"
+  ],
+  "opens": [
+    {
+      "node": 0,
+      "label": "Downtown · Central sheltered",
+      "metres": 29.27,
+      "residents": 1,
+      "tick": 197
+    },
+    {
+      "node": 10,
+      "label": "Downtown · East sheltered",
+      "metres": 709.3,
+      "residents": 53,
+      "tick": 4880
+    },
+    {
+      "node": 20,
+      "label": "Downtown · Riverside sheltered",
+      "metres": 1390.27,
+      "residents": 109,
+      "tick": 9509
+    },
+    {
+      "node": 30,
+      "label": "Downtown · Crown sheltered",
+      "metres": 2070.64,
+      "residents": 156,
+      "tick": 13350
+    },
+    {
+      "node": 40,
+      "label": "Downtown · West sheltered",
+      "metres": 2751.4,
+      "residents": 205,
+      "tick": 17070
+    },
+    {
+      "node": 50,
+      "label": "Downtown restored",
+      "metres": 3567.29,
+      "residents": 247,
+      "tick": 21169
+    },
+    {
+      "node": 1,
+      "label": "Ironworks · Central sheltered",
+      "metres": 4112.88,
+      "residents": 280,
+      "tick": 23800
+    },
+    {
+      "node": 11,
+      "label": "Ironworks · East sheltered",
+      "metres": 4791.2,
+      "residents": 331,
+      "tick": 26998
+    },
+    {
+      "node": 21,
+      "label": "Ironworks · Riverside sheltered",
+      "metres": 5471.52,
+      "residents": 375,
+      "tick": 30503
+    },
+    {
+      "node": 31,
+      "label": "Ironworks · Crown sheltered",
+      "metres": 6287.48,
+      "residents": 429,
+      "tick": 34452
+    },
+    {
+      "node": 41,
+      "label": "Ironworks · West sheltered",
+      "metres": 6833.67,
+      "residents": 478,
+      "tick": 36847
+    },
+    {
+      "node": 51,
+      "label": "Ironworks restored",
+      "metres": 7511.47,
+      "residents": 533,
+      "tick": 40037
+    },
+    {
+      "node": 2,
+      "label": "Airport · Central sheltered",
+      "metres": 8191.63,
+      "residents": 582,
+      "tick": 43377
+    },
+    {
+      "node": 12,
+      "label": "Airport · East sheltered",
+      "metres": 9007.62,
+      "residents": 606,
+      "tick": 47405
+    },
+    {
+      "node": 22,
+      "label": "Airport · Riverside sheltered",
+      "metres": 9551.49,
+      "residents": 656,
+      "tick": 50062
+    },
+    {
+      "node": 32,
+      "label": "Airport · Crown sheltered",
+      "metres": 10231.8,
+      "residents": 702,
+      "tick": 53300
+    },
+    {
+      "node": 42,
+      "label": "Airport · West sheltered",
+      "metres": 10911.91,
+      "residents": 754,
+      "tick": 56513
+    },
+    {
+      "node": 52,
+      "label": "Airport restored",
+      "metres": 11591.91,
+      "residents": 808,
+      "tick": 59718
+    },
+    {
+      "node": 3,
+      "label": "Highrise · Central sheltered",
+      "metres": 12271.97,
+      "residents": 852,
+      "tick": 62919
+    },
+    {
+      "node": 13,
+      "label": "Highrise · East sheltered",
+      "metres": 12951.89,
+      "residents": 898,
+      "tick": 66122
+    },
+    {
+      "node": 23,
+      "label": "Highrise · Riverside sheltered",
+      "metres": 13767.57,
+      "residents": 936,
+      "tick": 70038
+    },
+    {
+      "node": 33,
+      "label": "Highrise · Crown sheltered",
+      "metres": 14311.99,
+      "residents": 977,
+      "tick": 72386
+    },
+    {
+      "node": 43,
+      "label": "Highrise · West sheltered",
+      "metres": 14991.84,
+      "residents": 1023,
+      "tick": 75415
+    },
+    {
+      "node": 53,
+      "label": "Highrise restored",
+      "metres": 15671.79,
+      "residents": 1070,
+      "tick": 78600
+    },
+    {
+      "node": 4,
+      "label": "Harbour · Central sheltered",
+      "metres": 16351.82,
+      "residents": 1124,
+      "tick": 81753
+    },
+    {
+      "node": 14,
+      "label": "Harbour · East sheltered",
+      "metres": 17031.96,
+      "residents": 1170,
+      "tick": 84573
+    },
+    {
+      "node": 24,
+      "label": "Harbour · Riverside sheltered",
+      "metres": 17711.8,
+      "residents": 1226,
+      "tick": 87771
+    },
+    {
+      "node": 34,
+      "label": "Harbour · Crown sheltered",
+      "metres": 18391.97,
+      "residents": 1271,
+      "tick": 90961
+    },
+    {
+      "node": 44,
+      "label": "Harbour · West sheltered",
+      "metres": 19071.97,
+      "residents": 1291,
+      "tick": 94199
+    },
+    {
+      "node": 54,
+      "label": "Harbour restored",
+      "metres": 19751.41,
+      "residents": 1349,
+      "tick": 97393
+    },
+    {
+      "node": 5,
+      "label": "Railyard · Central sheltered",
+      "metres": 20432.09,
+      "residents": 1392,
+      "tick": 100478
+    },
+    {
+      "node": 15,
+      "label": "Railyard · East sheltered",
+      "metres": 21112.28,
+      "residents": 1445,
+      "tick": 103568
+    },
+    {
+      "node": 25,
+      "label": "Railyard · Riverside sheltered",
+      "metres": 21792.12,
+      "residents": 1496,
+      "tick": 106651
+    },
+    {
+      "node": 35,
+      "label": "Railyard · Crown sheltered",
+      "metres": 22472.15,
+      "residents": 1540,
+      "tick": 109734
+    },
+    {
+      "node": 45,
+      "label": "Railyard · West sheltered",
+      "metres": 23152.09,
+      "residents": 1585,
+      "tick": 112836
+    },
+    {
+      "node": 55,
+      "label": "Railyard restored",
+      "metres": 23831.88,
+      "residents": 1614,
+      "tick": 115991
+    },
+    {
+      "node": 6,
+      "label": "Gardens · Central sheltered",
+      "metres": 24512.1,
+      "residents": 1661,
+      "tick": 118711
+    },
+    {
+      "node": 16,
+      "label": "Gardens · East sheltered",
+      "metres": 25192.14,
+      "residents": 1703,
+      "tick": 121793
+    },
+    {
+      "node": 26,
+      "label": "Gardens · Riverside sheltered",
+      "metres": 25872.12,
+      "residents": 1753,
+      "tick": 124842
+    },
+    {
+      "node": 36,
+      "label": "Gardens · Crown sheltered",
+      "metres": 26554.26,
+      "residents": 1802,
+      "tick": 127849
+    },
+    {
+      "node": 46,
+      "label": "Gardens · West sheltered",
+      "metres": 27232.17,
+      "residents": 1853,
+      "tick": 130624
+    },
+    {
+      "node": 56,
+      "label": "Gardens restored",
+      "metres": 27912.29,
+      "residents": 1905,
+      "tick": 133729
+    },
+    {
+      "node": 7,
+      "label": "Night Market · Central sheltered",
+      "metres": 28727.91,
+      "residents": 1943,
+      "tick": 137448
+    },
+    {
+      "node": 17,
+      "label": "Night Market · East sheltered",
+      "metres": 29272.09,
+      "residents": 1974,
+      "tick": 139932
+    },
+    {
+      "node": 27,
+      "label": "Night Market · Riverside sheltered",
+      "metres": 29951.76,
+      "residents": 2027,
+      "tick": 142972
+    },
+    {
+      "node": 37,
+      "label": "Night Market · Crown sheltered",
+      "metres": 30632.37,
+      "residents": 2076,
+      "tick": 145964
+    },
+    {
+      "node": 47,
+      "label": "Night Market · West sheltered",
+      "metres": 31312.52,
+      "residents": 2128,
+      "tick": 148953
+    },
+    {
+      "node": 57,
+      "label": "Night Market restored",
+      "metres": 31992.39,
+      "residents": 2176,
+      "tick": 151933
+    },
+    {
+      "node": 8,
+      "label": "Mercy Hill · Central sheltered",
+      "metres": 32672.44,
+      "residents": 2220,
+      "tick": 154914
+    },
+    {
+      "node": 18,
+      "label": "Mercy Hill · East sheltered",
+      "metres": 33488.16,
+      "residents": 2263,
+      "tick": 158546
+    },
+    {
+      "node": 28,
+      "label": "Mercy Hill · Riverside sheltered",
+      "metres": 34034.05,
+      "residents": 2288,
+      "tick": 160957
+    },
+    {
+      "node": 38,
+      "label": "Mercy Hill · Crown sheltered",
+      "metres": 34712.57,
+      "residents": 2341,
+      "tick": 163605
+    },
+    {
+      "node": 48,
+      "label": "Mercy Hill · West sheltered",
+      "metres": 35392.54,
+      "residents": 2384,
+      "tick": 166584
+    },
+    {
+      "node": 58,
+      "label": "Mercy Hill restored",
+      "metres": 36072.55,
+      "residents": 2436,
+      "tick": 169509
+    },
+    {
+      "node": 9,
+      "label": "Skybridge · Central sheltered",
+      "metres": 36754.62,
+      "residents": 2485,
+      "tick": 172338
+    },
+    {
+      "node": 19,
+      "label": "Skybridge · East sheltered",
+      "metres": 37432.39,
+      "residents": 2538,
+      "tick": 175154
+    },
+    {
+      "node": 29,
+      "label": "Skybridge · Riverside sheltered",
+      "metres": 38112.56,
+      "residents": 2589,
+      "tick": 178167
+    },
+    {
+      "node": 39,
+      "label": "Skybridge · Crown sheltered",
+      "metres": 38928.36,
+      "residents": 2617,
+      "tick": 181757
+    },
+    {
+      "node": 49,
+      "label": "Skybridge · West sheltered",
+      "metres": 39472.56,
+      "residents": 2660,
+      "tick": 184143
+    },
+    {
+      "node": 59,
+      "label": "City restored",
+      "metres": 40288.6,
+      "residents": 2709,
+      "tick": 187639
+    }
+  ],
+  "finish": {
+    "node": 59,
+    "label": "City restored",
+    "metres": 40288.6,
+    "residents": 2709,
+    "tick": 187639
+  },
+  "completeRun": {
+    "distance": 40800.20154002062,
+    "rescued": 2755,
+    "occupied": 350,
+    "sections": 81,
+    "ticks": 189815
+  },
+  "pending": true,
+  "fall": "Street contact",
+  "afterRetry": 2755
+}

@@ -1,5 +1,6 @@
+import {levelOf,levels,onward} from './campaign.mjs'
 // City progress is a view of admitted residents. No parallel save, unlock
-// counters or migration. Visiting a ward still unlocks its start point.
+// counters. Rescue completion is independent of the route checkpoint.
 import {boroughs,stops,hubs,projects,exits,nameOf,taskValue} from './city-state.mjs'
 import {Rescue} from './profiles.mjs'
 
@@ -62,6 +63,7 @@ export function nextRescue(city,node){
  return null
 }
 export function exitLabel(city,t){
+ if(t.linear)return levelOf(t.node)===levels?'FINISH  /  LEVEL '+levels:'NEXT  /  '+levelOf(onward(t.node))+'  '+nameOf(onward(t.node)).toUpperCase()
  const next=t.exits[t.exit],destination=['‹ ','↑ ','› '][t.exit]+nameOf(next).toUpperCase()
  if(city.complete)return destination
  // Keep the selected exit visible. Only suggest a change if that exit

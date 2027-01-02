@@ -1,5 +1,5 @@
 {
-  "build": "f6ee548872fabe3f8ea01fca4ca4cf03456a616f8aca75a00f84101ac28c2967",
+  "build": "0c1685c5c5775d9e7a2dfc7d0fcdf7f95be84e9827f347223abbae6a15501f16",
   "name": "central",
   "inputs": "af4f01a28054c9201c40095f48d74ddab095184cddf06dcd20f276f12a286920",
   "frames": 12,
@@ -8,15 +8,15 @@
   "costs": {
     "tris": {
       "median": 88686.5,
-      "max": 120781
+      "max": 120757
     },
     "calls": {
       "median": 319.0,
       "max": 417
     },
     "geoms": {
-      "median": 1493.0,
-      "max": 2100
+      "median": 1437.0,
+      "max": 2059
     },
     "tex": {
       "median": 15.0,

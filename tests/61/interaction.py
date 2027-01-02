@@ -1,6 +1,6 @@
 from preview import *
 import json
-out=Path('proof/v61/interaction')
+out=Path(os.getenv('EVIDENCE','proof/linear'))/'interaction'
 out.mkdir(exist_ok=True,parents=True)
 url=Path(sys.argv[1] if len(sys.argv)>1 else 'index.html').resolve().as_uri()
 tag=sys.argv[2] if len(sys.argv)>2 else 'local'
@@ -31,7 +31,9 @@ with sync_playwright() as pw:
    p.screenshot(path=str(out/(tag+'-'+str(w)+'-'+k+'.jpg')),quality=90)
   tick(1000);shot('home')
   assert p.locator('[data-action=cycle]').count()==0
-  click('city');shot('start');click('launchCity');tick(2250);tick(0)
+  click('city');shot('start');tick(0)
+  assert p.evaluate("ink.dataset.level==='1'&&document.body.dataset.page==='play'")
+  assert not p.locator('.planner,[data-action=launchCity]').count()
   assert p.locator('#hud').is_visible(),errors
   click('powers');click('equip4');tick(34)
   assert p.locator('[data-control=act]').get_attribute('data-kit')=='4',errors
@@ -41,11 +43,12 @@ with sync_playwright() as pw:
   else:p.keyboard.press('Space')
   tick(218);assert p.locator('#view').get_attribute('data-pose')=='jump'
   p.keyboard.press('KeyC');tick(235);tick(400);tick(163);p.keyboard.press('KeyC');tick(147)
-  shot('run');click('pause');shot('rest');click('turn2');click('shelve');click('continueCity');tick(25)
+  shot('run');click('pause');shot('rest');click('shelve');click('city');tick(25)
   assert p.locator('[data-control=act]').get_attribute('data-kit')=='4'
-  click('pause');assert p.locator('[data-action=turn2]').get_attribute('aria-pressed')=='true'
+  click('pause');assert not p.locator('[data-action^=turn],[data-action^=travel]').count()
+  assert 'Level 1 / 60' in p.locator('.pause').text_content()
   click('resume');tick(20);assert p.locator('#hud').is_visible()
   assert not errors,errors
-  result.append(dict(size=[w,h],touch=touch,swap=4,exit=2,errors=errors));b.close()
+  result.append(dict(size=[w,h],touch=touch,swap=4,level=1,errors=errors));b.close()
   print('PASS',tag,w,h,flush=True)
 (out/(tag+'-input.json')).write_text(json.dumps(result,indent=2))
