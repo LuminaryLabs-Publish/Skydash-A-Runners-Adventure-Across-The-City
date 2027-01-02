@@ -10,6 +10,8 @@ Choose **Play** or **Continue** on the center roof. The city unfolds as 60 conne
 
 A level entrance and each green arch set an automatic checkpoint. After a fall, choose **Continue** to restart on safe ground. Press B for a water break or **Save & exit** to return to the exact point later. A suspended run waits for your first movement. You can open a shelter in every level without stopping at a map.
 
+In **Campaign and Endless**, two or three landings per 680 m stretch narrow to one open lane. Watch for the lane name, then follow the cyan chevrons when the roof widens. Red X panels block jumps and powers. If you hit one, steer sideways to continue. Checkpoints keep the same openings. [See a right turn](proof/lanes/right-approach.jpg).
+
 The 10 km circuit changes the challenge every 500 m in the campaign and Endless. The classic routes remain available in Settings → Access for new attempts. See the [build and controls](BUILD-6.1.md).
 
 ## Play

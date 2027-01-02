@@ -5,8 +5,8 @@
     "kit/Lens.nexus": "de438f10dd1b353bd09dcff79a4b992b9b9a830ac756a2f2316cc6da65068247",
     "kit/Performance.nexus": "d566d8a58a7dc8ae496bd1e6bf70a1d9e2b4dd633f648b7caf7c35d1a4b769a8",
     "kit/DistrictArt.nexus": "2753b8a54853ea93340cc75c4cfbd6ad8d805bb5b54ba04e2181640574162da3",
-    "kit/circuit.mjs": "eef7d8f44b1458aca48934f003e9a81e04a7398f6f69a331189870fb8ca3c77a",
-    "kit/Circuit.nexus": "3e42d4c1ae0ccb19479e598b121e2907955a4a6a7144b356cb75875ec127a3d2",
+    "kit/circuit.mjs": "535f0dfeef26fd7771cb22ab5e938fcf9e11c5fa3eb46f5ce21683c4b4e01eb8",
+    "kit/Circuit.nexus": "7730d186ded88ec960d41ac52ea66653046021b2129834c623db73389f7a86c4",
     "kit/circuit/downtown.nexus": "3c490512e92d30377011b55e82d80b97fcb4e7b68b87b6845fb8b71c5b99d2b9",
     "kit/circuit/steelworks.nexus": "cb72c349712fdfcb5f00fa1bb3d143e895cc4de66549fa7393aba1cefcdd0d40",
     "kit/circuit/vertical-city.nexus": "136cd22a6f68c570f3913d7b96a9dedcc2f50318ad7e47572648566638e4eb49",
@@ -34,12 +34,12 @@
     "schema": "nexusengine.production/1",
     "id": "skydash-runbook",
     "version": "1",
-    "lock": "d6503b34bc29b86a",
+    "lock": "e39dd693b97e8729",
     "inputs": {
       "state": {}
     },
-    "output": "7978f2c6f0e2a4b0",
-    "digest": "5c05017df40b7b06"
+    "output": "5f0e10e67c5f2a9d",
+    "digest": "ff0903632304e6d3"
   },
-  "output": "ce691c6d551b04f6ed0879589b932ca417f1a0a18478f08b4e6b3efefc8e27b9"
+  "output": "85f209dc3b0b55a65b4d66c49e39533dcbcc5df8f708570ce4e66aa4542cbfbe"
 }

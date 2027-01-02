@@ -1,0 +1,22 @@
+{
+  "build": "72b4f8df4ed6e3763fb8912ca884d9d4df92250d9b1105a48af89752734669d6",
+  "first": 1,
+  "repeat": 4,
+  "sheltered": 1,
+  "afterFall": 12,
+  "existingCity": 60,
+  "exitLabels": 180,
+  "directed": 121,
+  "services": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ]
+}

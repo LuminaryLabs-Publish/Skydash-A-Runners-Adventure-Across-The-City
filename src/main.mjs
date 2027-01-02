@@ -1,3 +1,4 @@
+import {laneNotice} from './closures.mjs'
 import {routeLabel,sectionAt,metres} from './circuit.mjs'
 import {rescueCue} from './rescue-cue.mjs'
 import {journal,readStamps,trackStamps,tally} from './trials.mjs'
@@ -43,7 +44,8 @@ function launchCity(retry=false){
  const kit=rc?.kit??pad?.kit??endlessKit
  let goal=memory.started%4
  while(!bonusAvailable(memory,goal))goal=(goal+1)%4
- run=makeRun(kit,'city',undefined,undefined,{linear:true,circuit:save.circuit,memory,resume:rc,goal})
+ const laneSeed=rc?.town.laneSeed??pad?.laneSeed??Math.floor(Math.random()*4294967296)
+ run=makeRun(kit,'city',undefined,undefined,{linear:true,circuit:save.circuit,memory,resume:rc,goal,laneSeed})
  if(!rc)personal(run.s,save)
  startStamps=stamps;impact=false;skillButton.dataset.kit=run.s.kit
  // An exact mid-jump resume must wait for input, including on a slow device.
@@ -130,7 +132,7 @@ function show(page,focus=''){
    '<b>'+keyName(bind.jump)+'</b> jumps gaps and red rails. Jump beside teal walls to wall run and again to kick off. Sprint at blue crates to vault. <b>'+keyName(bind.slide)+'</b> slides under violet bars. In the air, press it to spin, steer to vary the trick and press again just before landing for a boost.',
    '<b>'+keyName(bind.act)+'</b> uses a power. Tap the power, press Q or use 1–5 to switch. Glowing hands and shoes mean ready. Timed modes need XP. Remapped keys take priority.',
    '<b>P pauses.</b> In the city, B also takes a water break. Recharge after a delivery or save and exit. Continue picks up where you left off. After Level 60 the route loops for more rescues.',
-   '<b>Follow cyan arrows.</b> Gold fire escapes, car roofs and the H deck beside a helicopter can save your run. Avoid blades, orange machinery and cracked panels. Take side bridges for alternate routes.',
+   '<b>Follow cyan arrows.</b> Red X panels close lanes. Steer through the cyan opening. Gold fire escapes, car roofs and the H deck beside a helicopter can save your run. Avoid blades, orange machinery and cracked panels.',
    '<b>10 km circuit.</b> The city and Endless change every 500 m. Each lap gets harder. Turn off Circuit under Settings › Access for classic routes. Endless gives you one life and saves your best distance. Records tracks 12 trials.'
   ].map(text=>'<p>'+text+'</p>').join('')+'</div>'
   actions=button('city',world.memory.seen.length?'Continue':'Play','go')+button('endless','Endless')+button('play','5 min shift')+button('title','Back')
@@ -401,10 +403,11 @@ function hud(s){
  const glow=s.slow||s.charge||s.focus&&!save.reduced?s.focus?'focus':'skill':''
  const technique=s.technique&&s.tick-s.technique.at<56?s.technique:null
  const help=s.stranded.size?rescueCue(s):''
- const route=s.circuit?routeLabel(s).toUpperCase():''
+ const diversion=s.circuit&&menu==='play'?laneNotice(s,courseRoof(s,Math.floor(s.z/34))):''
+ const route=diversion||(s.circuit?routeLabel(s).toUpperCase():'')
  const city=s.town?cityProgress(s.town.memory):null
- const moment=city&&menu==='play'?cityMoment(s,city):''
- const guide=city&&!city.total&&s.z<=27.1&&menu==='play'?firstDelivery(s,courseRoof(s,0)):''
+ const moment=city&&menu==='play'&&!diversion?cityMoment(s,city):''
+ const guide=diversion||(city&&!city.total&&s.z<=27.1&&menu==='play'?firstDelivery(s,courseRoof(s,0)):'')
  const rest=s.town?.breakUntil>s.tick&&s.town.walk.length===0
  const savedAt=s.town?.padAt
  const saved=savedAt!=null&&s.tick-savedAt<78&&!world.offline
@@ -466,7 +469,7 @@ function hud(s){
  if(route&&menu==='play'){
   const at=sectionAt(metres(s))
   ink.dataset.section=at.profile.id;ink.dataset.lap=at.lap+1
-  if(!s.town&&!s.ttl){
+  if(!s.town&&(!s.ttl||diversion)){
    plate(W/2-104*u,y+44*u,208*u,21*u,c)
    draw(route,W/2,y+54*u,(route.length>23?13:15)*u,'#99f1ff')
   }
@@ -499,6 +502,8 @@ function hud(s){
    draw(text,W/2,base,size,technique.grade==='Perfect'?'#caff43':'#8aeaff')
   }
  }
+ if(diversion)ink.dataset.lane=diversion
+ else if(ink.dataset.lane)delete ink.dataset.lane
  ink.dataset.grade=technique?.grade??''
  ink.dataset.course=s.course
  if(s.slow||s.charge||s.focus&&!save.reduced){
@@ -507,7 +512,7 @@ function hud(s){
   ctx.fillStyle=fade;ctx.fillRect(0,0,W,H)
  }
  ink.dataset.clock=readout;ink.dataset.uses=s.stats.uses;ink.dataset.district=s.endless?s.section+1:zone(s)+1;ink.dataset.safe=s.safe;ink.dataset.line=s.chain.length;ink.dataset.xp=s.xp;ink.dataset.mode=s.mode
- ink.setAttribute('aria-label',readout+' • '+s.safe+' rescued'+(city?' • '+levelLabel(s.town.node)+' • '+s.chain.length+' in line • '+wardScore(city)+' wards sheltered • '+(moment||guide):''))
+ ink.setAttribute('aria-label',readout+' • '+s.safe+' rescued'+(city?' • '+levelLabel(s.town.node)+' • '+s.chain.length+' in line • '+wardScore(city)+' wards sheltered • '+(moment||guide):diversion?' • '+diversion:''))
  skillButton.style.borderColor=s.cd?'#fff4':skills[s.kit][4]
  ctx.restore();lease()
 }

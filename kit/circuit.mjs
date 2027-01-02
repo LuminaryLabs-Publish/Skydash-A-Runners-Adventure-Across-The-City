@@ -30,6 +30,16 @@ export function registerCircuit(operations,read,inputs){
   assert.equal(legs.length,20)
   assert.equal(plan.span,500)
   assert(plan.blend>0&&plan.blend<plan.span/2)
+  const g=plan.closures
+  assert(g.windows.length===3&&g.middleChance>=0&&g.middleChance<=1)
+  let last=-2
+  for(const [a,b] of g.windows){
+   assert(Number.isInteger(a)&&Number.isInteger(b)&&a-last>=3&&a<=b&&b<19)
+   last=b
+  }
+  assert(g.line>=31&&g.line<33&&g.warning<=g.line&&g.warning>=24)
+  assert(g.depth>.5&&g.depth<=1&&g.shoulder>.25&&g.shoulder<.5)
+  assert(g.opening>3.5&&g.spacing>g.opening/2&&g.spacing+g.opening/2<7.3)
   for(let i=0;i<legs.length;i++){
    const p=legs[i],next=legs[(i+1)%legs.length]
    assert.equal(p.next,next.id)

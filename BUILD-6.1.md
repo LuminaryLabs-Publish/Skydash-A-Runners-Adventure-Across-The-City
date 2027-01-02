@@ -10,6 +10,24 @@ Open the assembled index.html in a WebGL 2 browser. Select Play or Continue on t
 - City and Endless carry momentum through all 20 sections. Each full lap increases the pace and tightens the crossings up to four times. A suspended classic trip authored before 6.1 retains its geometry through the current ward when continuing into the new circuit. A trip explicitly started in classic mode stays classic.
 - Save data belongs to the browser origin. An offline copy cannot read an existing Pages save directly.
 
+## Lane closures
+
+With Circuit enabled, each 680 m section has two or three diversions. A red X closes a lane. The cyan opening is 4.5 m wide. A cue appears 29 m ahead and changes on the wide landing. A blocked runner can sidestep without restarting. Active saves from the previous release retain the current level until the next entrance. Classic layouts and timed modes use their original rules.
+
+The Circuit producer owns spacing, window selection, opening dimensions and warning distance. The existing roof generator selects eligible landings from the route seed and section index. The seed travels with the v4 checkpoint and suspension. Rendering, contact, the HUD and follower spacing all read the same closure. The two outer roofs get a walkable return at the barrier.
+
+After assembling the game, run these checks in a disposable copy. The upgrade test takes a second assembled checkout at commit 80050df.
+
+```sh
+node tests/lanes/clearance.mjs
+node tests/lanes/upgrade.mjs ../linear
+node tests/lanes/fixtures.mjs
+PYTHONPATH=tests python3 tests/lanes/browser.py
+REPLAY_LANES=1 node tests/61/replay.mjs
+```
+
+The current campaign and closure evidence lives under `proof/lanes`. The earlier linear campaign records stay in `proof/linear`. The public launch picks a fresh seed for a new route, while the automated driver accepts `LANE_SEED` for repeatable runs.
+
 ## Linear campaign
 
 The existing through route visits all six stops in a borough before crossing to the next one. A public city run sets the linear flag. The atlas tools can still generate individual legacy layouts for comparison. Side paths within each level remain playable. The last crossing records a completed city run and moves into Level 1 without stopping.

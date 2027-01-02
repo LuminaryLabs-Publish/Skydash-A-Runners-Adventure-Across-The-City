@@ -9,7 +9,8 @@ const dir='proof/v61/',read=name=>json(dir+name+'.json')
 const client=hash('index.html'),circuit=read('validation'),spine=json('spine.json')
 const update=spine.cityGoal
 const linear=spine.linear
-const evidence=linear?json(linear.evidence):update?json('proof/goal/validation.json'):circuit
+const lanes=spine.laneClosures
+const evidence=lanes?json(lanes.evidence):linear?json(linear.evidence):update?json('proof/goal/validation.json'):circuit
 assert.equal(json('proof/candidate.json').game,client,'First run node assemble.mjs')
 assert.equal(client,evidence.build)
 assert.equal(spine.v61.build,circuit.build)
@@ -17,9 +18,16 @@ if(update){
  assert.equal(update.before,circuit.build)
  if(linear){
   assert.equal(linear.before,update.build)
-  assert.equal(linear.build,client)
+  assert.equal(linear.build,lanes?.before??client)
   const {verifyCampaign}=await import('../linear/verify.mjs')
-  verifyCampaign(client,evidence)
+  verifyCampaign(linear.build,json(linear.evidence))
+  if(lanes){
+   assert.equal(lanes.build,client)
+   assert.equal(evidence.before,linear.build)
+   verifyCampaign(client,evidence,'proof/lanes/')
+   const {verifyLanes}=await import('../lanes/verify.mjs')
+   verifyLanes(client,lanes.before)
+  }
  }
  const {verifyGoal}=await import('../goal/verify.mjs')
  verifyGoal(update.build,json('proof/goal/validation.json'))

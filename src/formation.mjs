@@ -33,6 +33,12 @@ export function formation(s,r,a,p,index,view){
    }
   }
  }
+ // A follower's sampled path already fits. Fold the shoulder offsets
+ // before the shutter so a tight turn cannot send the crew through a jamb.
+ if(r.closure&&Math.abs(p.z-r.closure.z)<2.25){
+  if(!view)a.spacing=0
+  return
+ }
  if(!view&&branch&&!p.ride&&!p.rope&&!p.wall&&p.h<.15&&p.vz>2&&!a.move&&p.z-r.base<30){
   // A follower can shorten a climb independently when a step is ahead.
   // Probe the new top on the same branch before committing to a hop.

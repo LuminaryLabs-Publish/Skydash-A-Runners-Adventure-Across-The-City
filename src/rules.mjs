@@ -1,3 +1,4 @@
+import {shutterContact} from './closures.mjs'
 import {markPad} from './campaign.mjs'
 import {sectionNotice,circuitPace,crossingEvents,wave,crosswind} from './circuit.mjs'
 import {equip} from './powers.mjs'
@@ -416,6 +417,7 @@ function step(s,input){
   emit(s,'sector',s.x,.45,'rush');popup(s,'District '+(s.section+1)+'  /  '+s.meters+' m',95)
  }
  const r=courseRoof(s,s.town?Math.min(19,Math.floor(s.z/SPAN)):Math.floor(s.z/SPAN))
+ if(r.closure)shutterContact(s,r.closure,oldx,prev)
  if(reactive)towerContact(s,r,oldx,prev)
  const u=s.z-r.base
  if(!r.sky&&reactive&&u>=5.4&&u<=20.8&&r.openSide!==Math.sign(oldx)&&Math.abs(oldx)>7.02&&Math.abs(s.x)<=7.02&&s.y<r.y+4.1){

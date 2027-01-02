@@ -1,0 +1,47 @@
+{
+  "build": "72b4f8df4ed6e3763fb8912ca884d9d4df92250d9b1105a48af89752734669d6",
+  "results": [
+    {
+      "variant": "stream",
+      "viewport": [
+        1120,
+        680
+      ],
+      "workers": 2,
+      "frames": 131,
+      "asyncMs": 7001,
+      "gapMs": 661,
+      "strings": [],
+      "decode": 1,
+      "errors": []
+    },
+    {
+      "variant": "normal",
+      "viewport": [
+        390,
+        844
+      ],
+      "workers": 2,
+      "frames": 141,
+      "asyncMs": 6295,
+      "gapMs": 533,
+      "strings": [],
+      "decode": 1,
+      "errors": []
+    },
+    {
+      "variant": "fallback",
+      "viewport": [
+        844,
+        390
+      ],
+      "workers": 0,
+      "frames": 47,
+      "asyncMs": 4700,
+      "gapMs": 550,
+      "strings": [],
+      "decode": 0,
+      "errors": []
+    }
+  ]
+}

@@ -4,9 +4,9 @@ import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import {makeRun} from '../../src/sim.mjs'
 import {courseRoof,neutral} from '../../src/rules.mjs'
-import {metres,sectionAt,lapLength} from '../../src/circuit.mjs'
+import {metres,sectionAt,lapLength,ferry} from '../../src/circuit.mjs'
 import {freezeRun} from '../../src/city-save.mjs'
-const run=mode=>makeRun(1,mode,'2027-01-01',undefined,{circuit:true})
+const run=mode=>makeRun(1,mode,'2027-01-01',undefined,{circuit:true,laneSeed:Number(process.env.LANE_SEED??1234)})
 const trace=process.env.TRACE
 const out=process.env.CAPTURE
 const jumpSet=new Set(['hurdle','grid','wall','climb','steps','gap','long','launch','glide','fork','reach','rescue'])
@@ -23,6 +23,12 @@ export function control(s,r){
   const q=c.spans.find(q=>ahead<=q.hi)
   if(q&&ahead>q.lo)x=q.x+q.slope*(ahead+r.base-q.z)
  }
+ // A diversion changes arrival time. Aim at a real moving platform rather
+ // than hoping the route's double jumps happen to collect a boarding.
+ const board=b==='swing'&&!s.town&&(!s.stats.boardings||s.ride?.startsWith('cross-'))
+ if(board&&u<19)x=ferry(c.rides[0],s.time+Math.max(0,(15-u)/11.6)).x
+ // Read the next merge only after landing. Do not change the authored jump.
+ if(r.closure&&u>=23.4&&s.z<=r.closure.back)x=r.closure.x*.82
  const predict=s.x+s.vx*(s.h>.01?.104:.063)
  if(x-predict>.36)n.right=1
  if(x-predict<-.36)n.left=1
@@ -33,16 +39,16 @@ export function control(s,r){
   if(u>=edge&&u<edge+.86&&grounded)n.jump=true
  }
  if(c.rides.length){
-  if(u>6.85&&u<7.64&&grounded)n.jump=true
+  if(grounded&&u<7.64&&u>(board?4.3:6.85))n.jump=true
   if(s.ride?.startsWith('cross-')&&u>13.65)n.jump=true
-  if(!grounded&&!s.doubleSpent&&u>14.7&&u<17&&s.vy<0)n.jump=true
+  if(!grounded&&!s.doubleSpent&&u>14.7&&u<17&&s.vy<0&&!board)n.jump=true
  }
  if(['launch','long','glide'].includes(b)&&s.h>1.4&&s.vy>2&&!s.trick)n.slide=true
  if(s.trick&&s.vy<0&&s.h<.64&&!s.brace)n.slide=true
  return n
 }
 export function drive(mode='city',to=lapLength+60){
- const game=run(mode),{s}=game,groups=[],successes={},rides={},seams=[],samples=[],seen=new Set(),moves=[]
+ const game=run(mode),{s}=game,groups=[],closures=[],successes={},rides={},seams=[],samples=[],seen=new Set(),moves=[]
  let prev=-1,last={},old=-1,recorded=0
  const stamp=()=>({d:+metres(s).toFixed(3),x:+s.x.toFixed(2),y:+s.y.toFixed(2),vz:+s.vz.toFixed(2),crew:s.chain.length,safe:s.safe,tick:s.tick})
  for(let step=0;step<to*12;step++){
@@ -76,6 +82,10 @@ export function drive(mode='city',to=lapLength+60){
   const guard=s.circuit.completed,chain=s.chain,lens=s.lens,ward=s.town?.crossings
   const before=stamp(),now=s.time
   game.frame(1/60)
+  if(r.closure&&u<r.closure.z-r.base&&s.z>=r.closure.z){
+   assert(Math.abs(s.x-r.closure.x)<=r.closure.clear+1e-6)
+   closures.push([r.i,r.closure.lane])
+  }
   if(s.circuit.completed!==guard){
    assert.equal(s.circuit.completed,guard+1)
    assert.strictEqual(s.lens,lens)
@@ -101,7 +111,7 @@ export function drive(mode='city',to=lapLength+60){
  assert(s.regions.size<=3)
  if(mode==='city'&&out)assert.equal(seen.size,20)
  if(out)fs.writeFileSync(out+'/'+mode+'-input.json',JSON.stringify(moves))
- const report={mode,sections:groups,seams,successes,rides,finish:stamp(),stats:s.stats,score:s.score,wards:s.town?.crossings}
+ const report={mode,laneSeed:s.circuit.laneSeed,closures,sections:groups,seams,successes,rides,finish:stamp(),stats:s.stats,score:s.score,wards:s.town?.crossings}
  fs.writeFileSync('proof/v61/'+mode+(to>lapLength+60?'-'+to:'')+'-run.json',JSON.stringify(report,null,2)+'\n')
  console.log(mode,JSON.stringify({finish:stamp(),seams:seams.length,rides,stats:s.stats}))
  return report

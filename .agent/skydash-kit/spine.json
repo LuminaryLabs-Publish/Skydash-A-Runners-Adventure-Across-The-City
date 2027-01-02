@@ -1,7 +1,7 @@
 {
   "intent": "Skydash: A Runner's Adventure Across The City",
   "goal": "Learn one stable city. Every delivery changes the skyline and physical routes across runs. A fall costs the run, never the settlement.",
-  "scope": "Skydash 6.1 | Linear campaign | sandbox",
+  "scope": "Skydash 6.1 | Lane closures | sandbox",
   "production": [
     "Showcase ward",
     "Branching Bézier graph",
@@ -5965,6 +5965,28 @@
       "120 suspended saves and 120 retired saves migrated from the published 6.1 source",
       "Chromium with software WebGL, desktop and emulated touch",
       "Clean assembly and build reproduced the standalone file"
+    ]
+  },
+  "laneClosures": {
+    "goal": "Make the player read a changing route and steer through the open lane on selected landings.",
+    "before": "a870c9a17bd92be62f9adb4afbdc87035c7cfb83bf23e60967f273d5c9295575",
+    "sourceCommit": "80050df53db4989c5a95bb7c6bffafe475274cf4",
+    "blocks": "Default circuit in the linear city and Endless. Reuse the authored crossings, keep the departure and shelter pads clear, save the route across retries and preserve older suspensions.",
+    "status": "Verified in sandbox",
+    "evidence": "proof/lanes/validation.json",
+    "open": [
+      "Touch input was emulated. Physical phones and graphics hardware remain untested.",
+      "Publication requires separate approval."
+    ],
+    "published": false,
+    "build": "72b4f8df4ed6e3763fb8912ca884d9d4df92250d9b1105a48af89752734669d6",
+    "checks": [
+      "Continuous campaign across all 60 levels with 420 safe starts per layout",
+      "868 closures in 348 generated layouts with shoulder and side-route checks",
+      "All five powers, reverse contact, repeatable retries and resumes",
+      "Seven in-progress saves from 80050df retained their approach until the next level",
+      "Two laps in Endless and a replay at seven frame rates",
+      "Wordless startup, desktop and touch controls in Chromium, 181 classic routes and 19 regression suites"
     ]
   }
 }

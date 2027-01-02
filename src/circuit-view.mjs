@@ -1,3 +1,4 @@
+import {closureView} from './closure-view.mjs'
 // The existing instanced solid stream draws track markings, deck ribs and
 // machinery. Each pose is reconstructed from the simulation's own descriptor.
 import {center} from './bezier.mjs'
@@ -178,6 +179,7 @@ export function circuitView(s,r,box,place){
    }
   })
  }
+ if(r.closure)updates.push(closureView(r,solid))
  if(flag)updates.push((v,t,reduce)=>{
   const bright=reduce||phaseAt(c,t)<p.lit
   for(const o of markers)o.visible=bright

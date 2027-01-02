@@ -28,7 +28,7 @@ export function markPad(s,roof){
  if(!t.linear)return
  const old=checkpoint(m)
  if(old&&old.node===t.node&&old.crossings===t.crossings&&old.roof>=roof)return
- m.checkpoint={node:t.node,roof,length:t.length,crossings:t.crossings,kit:s.kit,loops:t.loops}
+ m.checkpoint={node:t.node,roof,length:t.length,crossings:t.crossings,kit:s.kit,loops:t.loops,laneSeed:t.laneSeed}
  t.save=true
  if(roof>=0)t.padAt=s.tick
 }
@@ -44,6 +44,8 @@ export function startRoute(t,options){
   return
  }
  t.first=t.node
+ // Keep the same diversions after a fall, even when only the safe pad survives.
+ t.laneSeed=(p?.laneSeed??options.laneSeed??t.memory.seed)>>>0
  t.crossings=p?.crossings??levelOf(t.node)-1
  t.length=p?.length??680*t.crossings
  t.startMetres=t.length+(p?.roof>=0?archZ(p.roof):0)

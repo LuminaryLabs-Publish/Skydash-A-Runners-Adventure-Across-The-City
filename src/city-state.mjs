@@ -66,6 +66,8 @@ export function arrive(s){
  // Old suspended runs keep their original layout until the next ward entry.
  t.layoutVersion=5;t.skyline=newLayout(id)
  s.seed=t.api.seeds[id];s.section=t.crossings
+ // An earlier suspension has no lane seed. Finish that ward exactly as saved.
+ if(t.linear)t.laneSeed??=s.seed
  t.level=Math.min(4,Math.floor(t.crossings/2)+Math.floor(id/20)+(id%10>4?1:0))
  s.intensity=Math.min(1,.13*t.level+.4*t.crossings/(5+t.crossings))
  t.population=Object.entries(m.homes).reduce((n,[k,h])=>n+(Math.floor(+k/6)===id?h.n:0),0);t.exit=1;t.peak=0;t.entered=s.active;t.aid=0;t.seq++;t.revision++

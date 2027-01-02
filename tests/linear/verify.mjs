@@ -1,11 +1,11 @@
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {json} from '../../.agent/skydash-kit/common.mjs'
-export function verifyCampaign(client,evidence){
- const get=name=>json('proof/linear/'+name+'.json')
+export function verifyCampaign(client,evidence,dir='proof/linear/'){
+ const get=name=>json(dir+name+'.json')
  const run=get('campaign'),boot=get('loading'),ui=get('ui')
  const migration=get('migration')
- const checks=readFileSync('proof/linear/checks.txt','utf8').trim().split('\n')
+ const checks=readFileSync(dir+'checks.txt','utf8').trim().split('\n')
  assert.equal(checks.length,19);assert(checks.every(k=>k.startsWith('PASS ')))
  assert.equal(migration.snapshots,120);assert.equal(migration.retired,120);assert.equal(migration.frames,3600)
  assert.equal(migration.source,json('spine.json').linear.before)

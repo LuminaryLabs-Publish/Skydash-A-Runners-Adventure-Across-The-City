@@ -142,7 +142,7 @@ export function streetsAbove(s,r,box,place){
   stripe.position.set(v*9.2,street+.032,-b-17);stripe.scale.set(.36,.062,33.85)
  }
  if(!flight||r.sky.entry)for(const d of [-1,1])arrow(d*3.93,4.15,r.y,-d*.82,.8)
- if(!r.station&&!flight)arrow(0,26.2,r.y+r.rise)
+ if(!r.station&&!flight&&!r.closure)arrow(0,26.2,r.y+r.rise)
  if((!flight||r.sky.entry)&&(barrier||r.sky.center==='crown'))arrow(0,6,r.y)
  // Trim only the pieces between the camera and the runner. The far
  // half of the wall and every simulation plane stay in their original place.

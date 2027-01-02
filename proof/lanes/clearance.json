@@ -1,0 +1,23 @@
+{
+  "build": "72b4f8df4ed6e3763fb8912ca884d9d4df92250d9b1105a48af89752734669d6",
+  "windows": 868,
+  "lanes": [
+    314,
+    229,
+    325
+  ],
+  "layouts": 348,
+  "hardStops": 3472,
+  "clear": 3472,
+  "retries": 360,
+  "reloads": 60,
+  "approaches": 148,
+  "bridges": 3472,
+  "openWidth": 4.5,
+  "margin": 0.34,
+  "maxFour": 2460,
+  "maxWithPreview": 3005,
+  "abilities": 30,
+  "uniqueFirstLevels": 29,
+  "contacts": 48
+}

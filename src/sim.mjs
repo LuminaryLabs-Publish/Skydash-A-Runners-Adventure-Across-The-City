@@ -21,6 +21,8 @@ export function makeRun(kit=0,course='shift',day,readInput,options={}){
  if(s.endless&&options.circuit){
   if(!options.resume)s.circuit=beginCircuit(s.town?.length||0)
   else if(s.circuit===undefined)s.nextCircuit=true
+  // Old input tapes predate diversions and explicitly carry a null seed.
+  if(!s.town)s.circuit.laneSeed=options.laneSeed===undefined?s.seed:options.laneSeed
  }
  if(s.endless&&options.circuit===false&&!options.resume)s.circuit=false
  if(s.town?.linear&&!options.resume){

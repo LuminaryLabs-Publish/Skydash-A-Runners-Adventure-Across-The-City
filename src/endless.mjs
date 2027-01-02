@@ -1,4 +1,5 @@
 import {configureStreet} from './city-state.mjs'
+import {planClosures} from './closures.mjs'
 import {attach} from './routes.mjs'
 // 20 normal 34 m roofs form a 680 m district. Only the previous, current and
 // upcoming districts remain resident. All collision and scene code read these
@@ -31,6 +32,7 @@ function generate(s,index,roof){
    weak:!train&&!gate&&i>1&&v[6]<19+43*hard,level,encounter:i===0?0:v[2],phase:i===0?0:v[3],
    cadence:1-.24*hard,variant:mix(group+i)%3},mix(group+i+8273))))
  }
+ if(s.circuit)planClosures(s,rows,index,mix)
  return rows
 }
 export function streamRoof(s,i,roof){

@@ -187,6 +187,16 @@
     "loopBoost": 0.44,
     "loopLimit": 4,
     "clearBonus": 250,
-    "lapBonus": 2500
+    "lapBonus": 2500,
+    "closures": {
+      "windows": [[1, 3], [6, 10], [13, 17]],
+      "middleChance": 0.55,
+      "warning": 29,
+      "line": 32,
+      "spacing": 4.15,
+      "opening": 4.5,
+      "depth": 0.84,
+      "shoulder": 0.34
+    }
   }
 }

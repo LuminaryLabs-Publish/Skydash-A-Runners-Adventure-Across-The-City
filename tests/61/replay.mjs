@@ -5,7 +5,7 @@ import assert from 'node:assert/strict'
 import {makeRun} from '../../src/sim.mjs'
 import {neutral} from '../../src/rules.mjs'
 import {metres} from '../../src/circuit.mjs'
-const get=name=>JSON.parse(readFileSync('proof/v61/'+name+'.json'))
+const get=name=>JSON.parse(readFileSync((process.env.REPLAY_LANES&&name.startsWith('endless')?'proof/lanes/':'proof/v61/')+name+'.json'))
 const rates=[30,60,90,120,24,144,45],report={rates,runs:[]}
 for(const mode of ['city','endless']){
  const run=get(mode+'-run'),moves=get(mode+'-input')
@@ -35,7 +35,7 @@ for(const mode of ['city','endless']){
    joins++
   }
  }
- const g=makeRun(1,mode,'2027-01-01',read,{circuit:true})
+ const g=makeRun(1,mode,'2027-01-01',read,{circuit:true,laneSeed:run.laneSeed??null})
  for(;!done&&frame<130000;frame++){
   g.frame(1/rates[frame%rates.length])
   assert(!g.s.restart&&!g.s.ended)
@@ -45,4 +45,4 @@ for(const mode of ['city','endless']){
  report.runs.push({mode,frame,buttons:k,joins,target:run.finish})
 }
 console.log(report)
-writeFileSync('proof/v61/replay.json',JSON.stringify(report,null,2)+'\n')
+writeFileSync(process.env.REPLAY_LANES?'proof/lanes/replay.json':'proof/v61/replay.json',JSON.stringify(report,null,2)+'\n')
